@@ -211,6 +211,9 @@ a{color:var(--ac);text-decoration:none}a:hover{color:var(--tx)}
 /* every scroll area is a real one: the sidebar/drawer and the page scroll on their own,
    touch pans are never swallowed, and a short laptop screen can reach the bottom of the sidebar */
 [data-r="side"]{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:manipulation}
+/* the whole sidebar is one scroll, top to the last client: no inner box that stops half way */
+[data-r="side"]>*{flex-shrink:0!important}
+[data-r="side"] [data-ind="sites"],[data-r="side"] [data-r="readlist"]{overflow:visible!important}
 [data-r="pane"]{-webkit-overflow-scrolling:touch;touch-action:manipulation;overscroll-behavior-y:contain}
 [data-r="airapanel"],[data-r="notepanel"],[data-r="readernav"]{-webkit-overflow-scrolling:touch;touch-action:manipulation}
 /* Horizontal scrollers (wide tables, tab rows, the schedule) must never be vertically scrollable: a fractional
@@ -887,7 +890,7 @@ body{background:transparent!important}
 </sc-if>
 <sc-if value="{{ isAcademy }}" hint-placeholder-val="{{ false }}">
 <div style="padding:14px 16px 6px"><span style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;color:var(--fnt);text-transform:uppercase">Continue reading</span></div>
-<div style="overflow-y:auto;padding:2px 8px 16px;display:flex;flex-direction:column;gap:2px">
+<div data-r="readlist" style="overflow-y:auto;padding:2px 8px 16px;display:flex;flex-direction:column;gap:2px">
 <sc-for list="{{ reading }}" as="b" hint-placeholder-count="3">
 <div onClick="{{ b.open }}" style="padding:8px 9px;border-radius:6px;cursor:pointer;background:{{ b.navBg }}" style-hover="background:var(--act)">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
@@ -1678,6 +1681,12 @@ body{background:transparent!important}
 </div>
 </sc-if></sc-if>
 <sc-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ pstart.show }}" hint-placeholder-val="{{ true }}"><div data-r="pstart" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--tx3)">
+<span style="font-weight:600;color:var(--tx2)">Project start</span>
+<input type="date" value="{{ pstart.val }}" onChange="{{ pstart.onChange }}" readOnly="{{ pstart.ro }}" aria-label="Project start date" title="Day 1 of the project; the schedule moves with it" style="height:30px;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:0 8px;color:var(--tx);font-family:inherit;font-size:12px">
+<span style="color:var(--fnt)">{{ pstart.label }}</span>
+<sc-if value="{{ pstart.hasAgree }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ pstart.useAgree }}" style="height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--ac);font-size:11.5px;font-weight:600;cursor:pointer">{{ pstart.agreeLabel }}</button></sc-if>
+</div></sc-if>
 <div data-r="split" style="display:grid;grid-template-columns:1.45fr 1fr;gap:14px;animation:fadeup .2s ease">
 <div style="display:flex;flex-direction:column;gap:14px">
 <div data-r="ovLedger" style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 18px">
@@ -2232,6 +2241,7 @@ body{background:transparent!important}
 
 <div style="display:{{ matWarnDisplay }};align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:12px 14px;border-radius:9px;background:rgba(180,83,9,.09);border:1px solid rgba(180,83,9,.32)">
 <div style="flex:1;min-width:220px;font:400 11.5px/1.6 'Plus Jakarta Sans',sans-serif;color:#b45309;text-wrap:pretty">{{ matWarnText }}</div>
+<button type="button" onClick="{{ docMaterials }}" data-r="tap" style="flex:none;height:30px;padding:0 13px;border-radius:7px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap">Materials sheet (PDF)</button>
 <div onClick="{{ priceMats }}" data-r="tap" style="flex:none;height:30px;padding:0 13px;border-radius:7px;background:var(--ac);color:#ffffff;font-size:11.5px;font-weight:600;display:grid;place-items:center;cursor:pointer;white-space:nowrap">{{ priceMatsLabel }}</div>
 </div>
 <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">
@@ -2336,6 +2346,7 @@ Add images
 <div style="display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap">
 <div style="flex:1;min-width:220px"><div style="font:600 22px/1.15 'Source Serif 4',Georgia,serif;letter-spacing:-.01em;color:var(--tx)">Site changes</div><div style="font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.5;text-wrap:pretty">Every change made on site, stamped with date and time, with who asked and what it costs.</div></div>
+<sc-if value="{{ chg.hasAny }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ docChanges }}" data-r="tap" style="height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap">Change sheet (PDF)</button></sc-if>
 <sc-if value="{{ chg.hasAny }}" hint-placeholder-val="{{ false }}"><div onClick="{{ chg.share }}" data-r="tap" style="height:32px;padding:0 13px;border-radius:999px;display:flex;align-items:center;gap:6px;font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap;border:1px solid var(--ln2);color:var(--tx2)">↗ Share log</div></sc-if>
 <sc-if value="{{ chg.closed }}" hint-placeholder-val="{{ true }}"><div onClick="{{ chg.start }}" data-r="tap" style="height:42px;padding:0 20px;border-radius:999px;background:var(--ac);color:#ffffff;display:flex;align-items:center;gap:8px;font:600 13px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 8px 22px -8px var(--ac)"><span style="font-size:17px;line-height:1">+</span>Record a change</div></sc-if>
 </div>
@@ -2400,13 +2411,16 @@ Add images
 <div style="flex:1"></div>
 <span style="font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;color:var(--fnt);letter-spacing:.04em">{{ c.ref }}</span>
 </div>
-<div style="font-size:15px;font-weight:600;color:var(--tx);line-height:1.35;text-wrap:pretty">{{ c.title }}</div>
+<sc-if value="{{ c.canEdit }}" hint-placeholder-val="{{ true }}"><input value="{{ c.title }}" onChange="{{ c.onTitle }}" aria-label="Change title" style="font-size:15px;font-weight:600;color:var(--tx);line-height:1.35;background:transparent;border:1px solid transparent;border-radius:7px;padding:2px 6px;margin:0 -6px;font-family:inherit" style-hover="border-color:var(--ln2)">
+<div style="display:flex;gap:8px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)">Cost ₹<input inputMode="numeric" value="{{ c.costVal }}" onChange="{{ c.onCost }}" aria-label="Cost impact" style="width:96px;height:28px;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:0 8px;color:var(--tx);font-family:inherit;font-size:12px"></label><label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)">Days<input inputMode="numeric" value="{{ c.daysVal }}" onChange="{{ c.onDays }}" aria-label="Time impact in days" style="width:64px;height:28px;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:0 8px;color:var(--tx);font-family:inherit;font-size:12px"></label></div>
+<textarea value="{{ c.noteVal }}" onChange="{{ c.onNote }}" rows="2" aria-label="Change note" placeholder="Note" style="background:var(--s2);border:1px solid var(--ln2);border-radius:9px;padding:7px 9px;color:var(--tx);font-family:inherit;font-size:12.5px;resize:vertical"></textarea></sc-if>
+<sc-if value="{{ c.readOnly }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;font-weight:600;color:var(--tx);line-height:1.35;text-wrap:pretty">{{ c.title }}</div></sc-if>
 <sc-if value="{{ c.hasMeta }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--mut)">{{ c.meta }}</div></sc-if>
 <div style="display:flex;gap:6px;flex-wrap:wrap">
 <sc-if value="{{ c.hasCost }}" hint-placeholder-val="{{ false }}"><span style="height:24px;padding:0 10px;border-radius:8px;background:var(--s2);border:1px solid var(--ln);color:{{ c.costFg }};display:inline-flex;align-items:center;font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;font-variant-numeric:tabular-nums">{{ c.cost }}</span></sc-if>
 <sc-if value="{{ c.hasDays }}" hint-placeholder-val="{{ false }}"><span style="height:24px;padding:0 10px;border-radius:8px;background:var(--s2);border:1px solid var(--ln);color:{{ c.daysFg }};display:inline-flex;align-items:center;font:600 11.5px/1 'Plus Jakarta Sans',sans-serif">{{ c.days }}</span></sc-if>
 </div>
-<sc-if value="{{ c.hasNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;line-height:1.6;color:var(--tx3);white-space:pre-wrap;text-wrap:pretty">{{ c.note }}</div></sc-if>
+<sc-if value="{{ c.showNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;line-height:1.6;color:var(--tx3);white-space:pre-wrap;text-wrap:pretty">{{ c.note }}</div></sc-if>
 <sc-if value="{{ c.hasPhoto }}" hint-placeholder-val="{{ false }}"><div role="img" style="width:100%;max-width:340px;aspect-ratio:3/2;max-height:220px;background:var(--s2) center/cover no-repeat;background-image:url({{ c.photo }});border-radius:12px;border:1px solid var(--ln)"></div></sc-if>
 <div style="font-size:10.5px;color:var(--fnt);line-height:1.6">{{ c.trail }}</div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px">
@@ -2423,8 +2437,71 @@ Add images
 </div>
 </sc-if>
 
+<sc-if value="{{ tabSignoffs }}" hint-placeholder-val="{{ false }}">
+<div data-r="signoffs" style="display:flex;flex-direction:column;gap:16px;animation:fadeup .2s ease">
+<div><div style="font:600 22px/1.15 'Source Serif 4',Georgia,serif;letter-spacing:-.01em;color:var(--tx)">Sign-offs</div><div style="font-size:12.5px;line-height:1.6;color:var(--mut);margin-top:6px;max-width:640px">The site sends a finished trade (with photos), a work brief or the week's work plan. The owner, a co-founder or the project manager approves it or sends it back with a note. Everything stays on record with who and when.</div></div>
+<sc-if value="{{ so.canSend }}" hint-placeholder-val="{{ true }}">
+<div data-r="signform" style="border:1px solid var(--ln2);background:var(--surf);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;padding:3px;background:var(--s2);border:1px solid var(--ln2);border-radius:999px;gap:2px;align-self:flex-start;flex-wrap:wrap">
+<sc-for list="{{ so.kinds }}" as="k" hint-placeholder-count="3"><button type="button" onClick="{{ k.pick }}" style="height:30px;padding:0 13px;border-radius:999px;border:none;background:{{ k.bg }};color:var(--tx);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">{{ k.label }}</button></sc-for>
+</div>
+<sc-if value="{{ so.showTrade }}" hint-placeholder-val="{{ true }}"><label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:600;color:var(--mut)">Trade<select value="{{ so.trade }}" onChange="{{ so.onTrade }}" aria-label="Trade" style="height:38px;border-radius:9px;border:1px solid var(--ln2);background:var(--s2);color:var(--tx);padding:0 10px;font-family:inherit;font-size:13px"><sc-for list="{{ so.trades }}" as="t" hint-placeholder-count="4"><option value="{{ t.v }}">{{ t.label }}</option></sc-for></select></label></sc-if>
+<sc-if value="{{ so.showWeek }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px"><sc-for list="{{ so.weeks }}" as="w" hint-placeholder-count="2"><button type="button" onClick="{{ w.pick }}" style="height:30px;padding:0 13px;border-radius:999px;border:1px solid var(--ln2);background:{{ w.bg }};color:var(--tx);font-size:12px;font-weight:600;cursor:pointer">{{ w.label }}</button></sc-for><span style="align-self:center;font-size:11.5px;color:var(--mut)">{{ so.weekLine }}</span></div></sc-if>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<label data-r="tap" style="display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;border:1px dashed var(--ac);color:var(--ac);font-size:12px;font-weight:600;cursor:pointer;position:relative;overflow:hidden">＋ Add work photos<input type="file" accept="image/*" multiple="{{ true }}" onChange="{{ so.onPhotos }}" aria-label="Add work photos" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+<span style="font-size:11.5px;color:{{ so.photoFg }}">{{ so.photoLine }}</span>
+</div>
+<sc-if value="{{ so.libPhotos }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;line-height:1.5;color:var(--tx3)">{{ so.libPhotos }}</div></sc-if>
+<sc-if value="{{ so.hasPhotos }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ so.photos }}" as="ph" hint-placeholder-count="2"><div style="position:relative"><img src="{{ ph.src }}" alt="Work photo" style="width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--ln2);display:block"><button type="button" onClick="{{ ph.del }}" aria-label="Remove photo" style="position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:none;background:var(--tx);color:var(--surf);font-size:11px;cursor:pointer">×</button></div></sc-for></div></sc-if>
+<textarea value="{{ so.note }}" onChange="{{ so.onNote }}" rows="2" placeholder="Note for the approver (optional): what was done, anything to check" style="background:var(--s2);border:1px solid var(--ln2);border-radius:9px;padding:9px 11px;color:var(--tx);font-family:inherit;font-size:12.5px;resize:vertical"></textarea>
+<button type="button" onClick="{{ so.send }}" data-r="tap" style="align-self:flex-start;height:38px;padding:0 18px;border-radius:999px;border:none;background:var(--ac);color:#ffffff;font-size:12.5px;font-weight:600;cursor:pointer">Send for approval</button>
+</div>
+</sc-if>
+<sc-if value="{{ so.empty }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--mut);border:1px dashed var(--ln2);border-radius:12px;padding:16px">Nothing sent for approval on this project yet.</div></sc-if>
+<sc-for list="{{ so.items }}" as="r" hint-placeholder-count="2">
+<div data-r="signitem" style="border:1px solid {{ r.brd }};background:var(--surf);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap">
+<div style="flex:1 1 220px;min-width:0"><div style="font-size:13.5px;font-weight:600;color:var(--tx)">{{ r.title }}</div><div style="font-size:11px;color:var(--fnt);margin-top:3px">{{ r.meta }}</div></div>
+<span style="flex:none;height:24px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;font-size:11px;font-weight:700;background:{{ r.chipBg }};color:{{ r.chipFg }}">{{ r.status }}</span>
+</div>
+<sc-if value="{{ r.hasPhotos }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ r.photos }}" as="ph" hint-placeholder-count="2"><img src="{{ ph }}" alt="Work photo" style="width:110px;height:82px;object-fit:cover;border-radius:8px;border:1px solid var(--ln2)"></sc-for></div></sc-if>
+<sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.55;color:var(--tx3)">{{ r.note }}</div></sc-if>
+<sc-if value="{{ r.hasPlan }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;color:var(--mut)">{{ r.planLine }}</div></sc-if>
+<sc-if value="{{ r.hasComment }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.55;color:{{ r.chipFg }}">{{ r.comment }}</div></sc-if>
+<sc-if value="{{ r.canDecide }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<input value="{{ r.dnote }}" onChange="{{ r.onDnote }}" placeholder="Note (needed to send back)" aria-label="Approval note" style="flex:1 1 200px;min-width:0;height:36px;background:var(--s2);border:1px solid var(--ln2);border-radius:9px;padding:0 10px;color:var(--tx);font-family:inherit;font-size:12.5px">
+<button type="button" onClick="{{ r.approve }}" data-r="tap" style="height:36px;padding:0 16px;border-radius:999px;border:none;background:#2f9a6a;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer">Approve</button>
+<button type="button" onClick="{{ r.back }}" data-r="tap" style="height:36px;padding:0 16px;border-radius:999px;border:1px solid #c73e34;background:transparent;color:#c73e34;font-size:12px;font-weight:600;cursor:pointer">Send back</button>
+</div>
+</sc-if>
+<div><button type="button" onClick="{{ r.doc }}" style="height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;font-weight:600;cursor:pointer">Sign-off sheet (PDF)</button></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
 <sc-if value="{{ tabFiles }}" hint-placeholder-val="{{ false }}">
 <div style="animation:fadeup .2s ease">
+<sc-if value="{{ cdocs.show }}" hint-placeholder-val="{{ true }}">
+<div data-r="cdocs" style="border:1px solid var(--ln);background:var(--surf);border-radius:12px;padding:14px 16px;margin-bottom:16px">
+<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px"><span style="font-size:13.5px;font-weight:600;color:var(--tx)">Client documents</span><span style="font-size:11.5px;color:var(--mut)">One studio template for everything the client receives. Open, edit, download as PDF, share, or save a copy here.</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px">
+<sc-for list="{{ cdocs.kinds }}" as="k" hint-placeholder-count="5">
+<button type="button" onClick="{{ k.open }}" data-r="tap" style="text-align:left;border:1px solid var(--ln2);background:var(--s2);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--tx);font-family:inherit"><div style="font-size:12.5px;font-weight:600">{{ k.label }}</div><div style="font-size:10.5px;color:var(--mut);margin-top:2px;line-height:1.4">{{ k.sub }}</div></button>
+</sc-for>
+</div>
+<sc-if value="{{ cdocs.hasSaved }}" hint-placeholder-val="{{ false }}">
+<div style="font:600 9.5px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px">Saved documents</div>
+<sc-for list="{{ cdocs.saved }}" as="d" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--trk)">
+<div style="flex:1;min-width:0"><div style="font-size:12.5px;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ d.title }}</div><div style="font-size:10.5px;color:var(--fnt)">{{ d.meta }}</div></div>
+<button type="button" onClick="{{ d.open }}" style="height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;font-weight:600;cursor:pointer">Open</button>
+<button type="button" onClick="{{ d.del }}" aria-label="Remove saved document" style="width:28px;height:28px;border-radius:50%;border:1px solid var(--ln2);background:transparent;color:var(--fnt);cursor:pointer">×</button>
+</div>
+</sc-for>
+</sc-if>
+</div>
+</sc-if>
 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px">
 <span style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)">{{ filesCrumb }}</span>
 <div style="flex:1"></div>
@@ -2539,6 +2616,7 @@ Add images
 </div>
 <div style="display:{{ aiErrDisplay }};margin-bottom:9px;padding:8px 10px;border-radius:7px;background:rgba(180,83,9,.09);border:1px solid rgba(180,83,9,.3);font:400 10.5px/1.55 'Plus Jakarta Sans',sans-serif;color:#b45309">{{ aiErr }}</div>
 <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+<div onClick="{{ briefSign }}" data-r="tap" title="Send this brief to the owner, co-founder or project manager for sign-off" style="height:28px;padding:0 12px;border-radius:7px;border:1px solid var(--ac);color:var(--ac);font-size:10.5px;font-weight:600;display:grid;place-items:center;cursor:pointer;white-space:nowrap">Send for sign-off</div>
 <div onClick="{{ genPrint }}" data-r="tap" style="height:28px;padding:0 12px;border-radius:7px;border:1px solid var(--ln2);color:var(--tx3);font-size:10.5px;font-weight:600;display:grid;place-items:center;cursor:pointer;white-space:nowrap" style-hover="color:var(--ac);border-color:var(--ac)">Print / PDF</div>
 <div onClick="{{ genDownload }}" data-r="tap" style="height:28px;padding:0 12px;border-radius:7px;border:1px solid var(--ln2);color:var(--tx3);font-size:10.5px;font-weight:600;display:grid;place-items:center;cursor:pointer;white-space:nowrap" style-hover="color:var(--ac);border-color:var(--ac)">Download</div>
 <div onClick="{{ genMail }}" data-r="tap" style="height:28px;padding:0 12px;border-radius:7px;border:1px solid var(--ln2);color:var(--tx3);font-size:10.5px;font-weight:600;display:grid;place-items:center;cursor:pointer;white-space:nowrap" style-hover="color:var(--ac);border-color:var(--ac)">✉ Email</div>
@@ -3098,8 +3176,9 @@ Choose files
 
 <sc-if value="{{ isDocs }}" hint-placeholder-val="{{ false }}">
 <div data-r="pad" style="padding:26px 28px 70px;animation:fadeup .22s ease">
-<h1 data-r="h1" style="margin:0 0 6px;font-size:24px;font-weight:600;letter-spacing:-.025em">Contract templates</h1>
-<div style="font-size:11.5px;color:var(--mut);margin-bottom:20px">Pick a template and a site. Details fill in from the project.</div>
+<h1 data-r="h1" style="margin:0 0 6px;font-size:24px;font-weight:600;letter-spacing:-.025em">Contracts &amp; work orders</h1>
+<div style="font-size:11.5px;color:var(--mut)">Ready-made agreements: pick a template and a site; details fill in from the project.</div>
+<div data-r="ctseg" style="display:inline-flex;padding:3px;background:var(--s2);border:1px solid var(--ln2);border-radius:999px;gap:2px;margin:10px 0 20px"><button type="button" onClick="{{ ctSeg.desk }}" style="height:30px;padding:0 14px;border-radius:999px;border:none;background:{{ ctSeg.deskBg }};color:var(--tx);font-size:12px;font-weight:600;cursor:pointer">Contract Desk</button><button type="button" onClick="{{ ctSeg.tpl }}" style="height:30px;padding:0 14px;border-radius:999px;border:none;background:{{ ctSeg.tplBg }};color:var(--tx);font-size:12px;font-weight:600;cursor:pointer">{{ ctSeg.tplLabel }}</button></div>
 <div data-r="docs" style="display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:16px;align-items:start">
 <div style="display:flex;flex-direction:column;gap:14px">
 <sc-for list="{{ docGroups }}" as="g" hint-placeholder-count="3">
@@ -3825,6 +3904,7 @@ Choose files
 </div>
 <input value="{{ s.rule }}" onChange="{{ s.onRule }}" placeholder="Hold point: what must be signed before the next step" aria-label="Hold point" style="width:100%;margin-top:6px;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:5px 8px;color:#c9781f;font-size:11px;outline:none">
 <input value="{{ s.check }}" onChange="{{ s.onCheck }}" placeholder="Acceptance check: how the supervisor knows it is right" aria-label="Acceptance check" style="width:100%;margin-top:6px;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:5px 8px;color:#2f9a6a;font-size:11px;outline:none">
+<textarea value="{{ s.photosEdit }}" onChange="{{ s.onPhotos }}" rows="2" placeholder="Photos needed before sign-off, one per line" aria-label="Photos needed" style="width:100%;margin-top:6px;resize:vertical;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:6px 8px;color:var(--tx);font-family:inherit;font-size:11.5px"></textarea>
 </sc-if>
 <sc-if value="{{ s.reading }}" hint-placeholder-val="{{ true }}">
 <div style="font-size:12.5px;line-height:1.6;color:var(--tx2)">{{ s.text }}</div>
@@ -3839,6 +3919,7 @@ Choose files
 <sc-if value="{{ s.hasCheck }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;gap:7px;margin-top:4px;font-size:11px;line-height:1.55;color:#2f9a6a"><span aria-hidden="true">✓</span><span>Accept when · {{ s.check }}</span></div>
 </sc-if>
+<div style="display:flex;gap:7px;margin-top:4px;font-size:11px;line-height:1.55;color:var(--tx3)"><span aria-hidden="true">◫</span><span>Photos before sign-off · {{ s.photos }}</span></div>
 </sc-if>
 </div>
 <div style="flex:none;text-align:right;min-width:92px">
@@ -4273,6 +4354,34 @@ Choose files
 <button type="button" onClick="{{ qv.aiChecks }}" style="height:30px;padding:0 13px;border-radius:999px;border:1px solid #c99a2e;background:transparent;color:#c99a2e;font-size:11.5px;font-weight:600;cursor:pointer">✦ AIRA, map them</button>
 </div>
 </sc-if>
+<sc-if value="{{ qv.gate.show }}" hint-placeholder-val="{{ false }}">
+<div data-r="qgate" style="border:1px solid var(--ln2);background:var(--surf);border-radius:12px;padding:14px 16px;margin-bottom:14px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+<div style="flex:1 1 240px;min-width:0"><div style="font-size:13.5px;font-weight:600;color:var(--tx)">Start this project</div><div style="font-size:11.5px;line-height:1.55;color:var(--mut);margin-top:2px">{{ qv.gate.line }}</div></div>
+<button type="button" onClick="{{ qv.gate.go }}" data-r="tap" style="flex:none;height:38px;padding:0 18px;border-radius:999px;border:none;background:{{ qv.gate.bg }};color:{{ qv.gate.fg }};font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap">{{ qv.gate.label }}</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px">
+<sc-for list="{{ qv.gate.items }}" as="g" hint-placeholder-count="3">
+<div style="display:flex;align-items:flex-start;gap:10px;border:1px solid {{ g.brd }};border-radius:10px;padding:10px 12px">
+<div onClick="{{ g.toggle }}" data-r="tap" data-gt="{{ g.on }}" role="checkbox" aria-checked="{{ g.on }}" title="{{ g.label }}" style="flex:none;width:36px;height:36px;margin:-8px -6px -8px -8px;display:grid;place-items:center;cursor:pointer"><div style="width:20px;height:20px;border-radius:6px;border:1.5px solid {{ g.box }};background:{{ g.fill }};display:grid;place-items:center;color:#ffffff;font-size:12px;font-weight:700">{{ g.mark }}</div></div>
+<div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:600;color:var(--tx)">{{ g.label }}</div><div style="font-size:10.5px;color:var(--fnt);margin:2px 0 6px">{{ g.sub }}</div>
+<sc-if value="{{ g.hasDate }}" hint-placeholder-val="{{ true }}"><input type="date" value="{{ g.date }}" onChange="{{ g.onDate }}" aria-label="{{ g.label }} date" style="width:100%;box-sizing:border-box;height:32px;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:0 8px;color:var(--tx);font-family:inherit;font-size:12px"></sc-if>
+<sc-if value="{{ g.hasAmt }}" hint-placeholder-val="{{ false }}"><input inputMode="decimal" value="{{ g.amt }}" onChange="{{ g.onAmt }}" placeholder="₹ amount (optional)" aria-label="Amount received" style="width:100%;box-sizing:border-box;height:32px;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:0 8px;color:var(--tx);font-family:inherit;font-size:12px"></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--tx3)">
+<span style="font-weight:600;color:var(--tx2)">Project starts</span>
+<div style="display:flex;padding:3px;background:var(--s2);border:1px solid var(--ln2);border-radius:999px;gap:2px">
+<button type="button" onClick="{{ qv.gate.pickAgree }}" style="height:28px;padding:0 12px;border-radius:999px;border:none;background:{{ qv.gate.agreeBg }};color:var(--tx);font-size:11.5px;font-weight:600;cursor:pointer">On the agreement date</button>
+<button type="button" onClick="{{ qv.gate.pickCustom }}" style="height:28px;padding:0 12px;border-radius:999px;border:none;background:{{ qv.gate.customBg }};color:var(--tx);font-size:11.5px;font-weight:600;cursor:pointer">On a date I choose</button>
+</div>
+<sc-if value="{{ qv.gate.modeCustom }}" hint-placeholder-val="{{ false }}"><input type="date" value="{{ qv.gate.start }}" onChange="{{ qv.gate.onStart }}" aria-label="Project start date" style="height:30px;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:0 8px;color:var(--tx);font-family:inherit;font-size:12px"></sc-if>
+<span style="color:var(--fnt)">{{ qv.gate.startNote }}</span>
+</div>
+</div>
+</sc-if>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
 <button type="button" onClick="{{ qv.printClient }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:none;background: var(--ac);color:#ffffff;font-size:12px;font-weight:600;cursor:pointer">Client quotation (PDF)</button>
 <button type="button" onClick="{{ qv.csv }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">Internal cost sheet (.csv)</button>
@@ -4280,7 +4389,7 @@ Choose files
 <button type="button" onClick="{{ qv.dup }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">New revision</button>
 <sc-if value="{{ qv.stCanLink }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ qv.stLink }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">Save in Studio</button></sc-if>
 <sc-if value="{{ qv.canReprice }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ qv.reprice }}" data-r="tap" title="Fetch the model Studio has now and price it again; lines you added by hand stay" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">Re-price from SketchUp</button></sc-if>
-<button type="button" onClick="{{ qv.toProject }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">{{ qv.projectLabel }}</button>
+<sc-if value="{{ qv.started }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ qv.toProject }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">{{ qv.projectLabel }}</button></sc-if>
 <sc-if value="{{ qv.stLinked }}" hint-placeholder-val="{{ false }}"><span style="align-self:center;font-size:11px;color:#2f9a6a">● {{ qv.stLinkText }}</span></sc-if>
 </div>
 <div data-r="split" style="display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start">
@@ -4357,6 +4466,7 @@ Choose files
 <div style="flex:1 1 360px;min-width:0">
 <h1 data-r="h1" style="margin:0 0 6px;font-size:26px;font-weight:600;letter-spacing:-.02em">{{ tool.title }}</h1>
 <div style="font-size:12px;line-height:1.7;color:var(--mut);max-width:720px">{{ tool.sub }}</div>
+<div data-r="ctseg" style="display:inline-flex;padding:3px;background:var(--s2);border:1px solid var(--ln2);border-radius:999px;gap:2px;margin-top:10px"><button type="button" onClick="{{ ctSeg.desk }}" style="height:30px;padding:0 14px;border-radius:999px;border:none;background:{{ ctSeg.deskBg }};color:var(--tx);font-size:12px;font-weight:600;cursor:pointer">Contract Desk</button><button type="button" onClick="{{ ctSeg.tpl }}" style="height:30px;padding:0 14px;border-radius:999px;border:none;background:{{ ctSeg.tplBg }};color:var(--tx);font-size:12px;font-weight:600;cursor:pointer">{{ ctSeg.tplLabel }}</button></div>
 </div>
 <sc-if value="{{ tool.hasSites }}" hint-placeholder-val="{{ false }}">
 <select value="{{ tool.site }}" onChange="{{ tool.onSite }}" aria-label="Prefill from project" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:var(--s2);color:var(--tx2);font-size:12px">
@@ -4417,6 +4527,18 @@ Choose files
 <sc-for list="{{ approvals }}" as="a" hint-placeholder-count="2">
 <div style="padding:10px 0;border-top:1px solid var(--trk)"><div style="font-size:13px;color:var(--tx)">{{ a.name }}</div><div style="font-size:11px;color:var(--fnt);margin:3px 0 8px">{{ a.meta }}</div>
 <div style="display:flex;gap:6px"><button type="button" onClick="{{ a.sign }}" data-r="tap" style="height:30px;padding:0 13px;border-radius:999px;border:none;background: var(--ac);color:#ffffff;font-size:11.5px;font-weight:600;cursor:pointer">Sign off</button><button type="button" onClick="{{ a.comment }}" style="height:30px;padding:0 13px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx3);font-size:11.5px;font-weight:600;cursor:pointer">Ask on WhatsApp</button></div></div>
+</sc-for>
+</div>
+<div data-r="apsigns" style="border:1px solid var(--ln); background:var(--surf);border-radius:14px;padding:16px">
+<div style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:12px">Trade, brief and weekly sign-offs</div>
+<sc-if value="{{ ap.noSigns }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.6;color:var(--mut)">Nothing waiting. Site teams send finished trades with photos from a project's Sign-offs tab.</div></sc-if>
+<sc-for list="{{ ap.signs }}" as="g" hint-placeholder-count="2">
+<div style="padding:10px 0;border-top:1px solid var(--trk);display:flex;flex-direction:column;gap:8px">
+<div><div style="font-size:13px;color:var(--tx)">{{ g.title }}</div><div style="font-size:11px;color:var(--fnt);margin-top:3px">{{ g.meta }}</div></div>
+<sc-if value="{{ g.hasPhotos }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ g.photos }}" as="ph" hint-placeholder-count="2"><img src="{{ ph }}" alt="Work photo" style="width:72px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--ln2)"></sc-for></div></sc-if>
+<sc-if value="{{ g.canDecide }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input value="{{ g.dnote }}" onChange="{{ g.onDnote }}" placeholder="Note (needed to send back)" aria-label="Approval note" style="flex:1 1 160px;min-width:0;height:30px;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:0 9px;color:var(--tx);font-family:inherit;font-size:12px"><button type="button" onClick="{{ g.approve }}" data-r="tap" style="height:30px;padding:0 13px;border-radius:999px;border:none;background:#2f9a6a;color:#ffffff;font-size:11.5px;font-weight:600;cursor:pointer">Approve</button><button type="button" onClick="{{ g.back }}" data-r="tap" style="height:30px;padding:0 13px;border-radius:999px;border:1px solid #c73e34;background:transparent;color:#c73e34;font-size:11.5px;font-weight:600;cursor:pointer">Send back</button></div></sc-if>
+<div><button type="button" onClick="{{ g.open }}" style="height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;font-weight:600;cursor:pointer">Open in the project</button></div>
+</div>
 </sc-for>
 </div>
 <div style="border:1px solid var(--ln); background:var(--surf);border-radius:14px;padding:16px">
@@ -4809,7 +4931,7 @@ Choose files
 </div>
 <div style="font:600 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Single titles</div>
 <div style="font-size:11px;color:var(--fnt);margin-bottom:12px">The three manuals, plus eight short field guides at ₹299 each on one trade or skill.</div>
-<div style="display:flex;gap:7px;margin-bottom:18px">
+<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px">
 <sc-for list="{{ storeChips }}" as="c" hint-placeholder-count="4">
 <div onClick="{{ c.open }}" style="height:29px;padding:0 13px;border-radius:8px;border:1px solid {{ c.brd }};background:{{ c.bg }};color:{{ c.fg }};font-size:11.5px;font-weight:500;display:grid;place-items:center;cursor:pointer;white-space:nowrap">{{ c.label }}</div>
 </sc-for>
@@ -5409,8 +5531,6 @@ Choose files
 <span style="display:flex;flex-direction:column;gap:3px"><span style="font:600 12px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.2em;color:var(--tx)">AIRA</span><span style="font:500 9.5px/1 'Plus Jakarta Sans',sans-serif;color:var(--mut)">{{ aira.dockHint }}</span></span>
 </div>
 <div onClick="{{ noteDock.toggle }}" data-r="tap" title="Notes" style="position:relative;height:44px;min-width:44px;padding:0 13px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--tx2);cursor:pointer;font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;transition:background .15s" style-hover="background:var(--ln2)"><span style="font-size:15px;line-height:1">✎</span><span>Notes</span><sc-if value="{{ dock.hasNotes }}" hint-placeholder-val="{{ false }}"><span style="min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--ac);font:700 10px/18px 'Plus Jakarta Sans',sans-serif;text-align:center">{{ dock.notes }}</span></sc-if></div>
-<div onClick="{{ swirl.show }}" data-r="tap" title="Swirl · a two-minute break" style="position:relative;height:44px;min-width:44px;padding:0 13px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--tx2);cursor:pointer;font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;transition:background .15s" style-hover="background:var(--s2)"><span style="font-size:15px;line-height:1">◌</span><span>Swirl</span></div>
-<div onClick="{{ news.show }}" data-r="tap" title="New" style="position:relative;height:44px;min-width:44px;padding:0 13px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--tx2);cursor:pointer;font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;transition:background .15s" style-hover="background:var(--ln2)"><span style="font-size:15px;line-height:1">✦</span><span>New</span><sc-if value="{{ news.hasUnseen }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#e2574c;box-shadow:0 0 0 2px var(--surf)"></span></sc-if></div>
 </div>
 
 <div onClick="{{ aira.toggle }}" data-r="airafab" data-lift="{{ aira.lift }}" title="AIRA" style="position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:260;width:58px;height:58px;border-radius:50%;background:var(--surf);display:{{ aira.fabPhone }};align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 28px rgba(var(--shadow),.26),inset 0 0 0 1px var(--ln2)">
@@ -5789,6 +5909,22 @@ Choose files
 <div onClick="{{ undo }}" title="Undo the last change" data-r="tap" style="position:fixed;right:18px;bottom:22px;z-index:88;height:36px;padding:0 15px;border-radius:9px;border:1px solid var(--ln2);background:var(--surf);color:var(--tx2);font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.10)" style-hover="border-color:var(--ac);color:var(--ac)">↺ Undo</div>
 </sc-if>
 
+<sc-if value="{{ docv.open }}" hint-placeholder-val="{{ false }}">
+<div data-r="docview" role="dialog" aria-label="{{ docv.title }}" style="position:fixed;inset:0;z-index:600;background:rgba(8,12,20,.72);display:flex;flex-direction:column;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--surf);border-bottom:1px solid var(--ln)">
+<div style="flex:1 1 180px;min-width:0;font-size:13.5px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ docv.title }}</div>
+<button type="button" onClick="{{ docv.download }}" data-r="tap" style="height:34px;padding:0 14px;border-radius:999px;border:none;background:var(--ac);color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Download PDF</button>
+<button type="button" onClick="{{ docv.share }}" data-r="tap" style="height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Share</button>
+<button type="button" onClick="{{ docv.edit }}" data-r="tap" style="height:34px;padding:0 14px;border-radius:999px;border:1px solid {{ docv.editBrd }};background:{{ docv.editBg }};color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">{{ docv.editLabel }}</button>
+<sc-if value="{{ docv.canSave }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ docv.save }}" data-r="tap" style="height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Save to project</button></sc-if>
+<button type="button" onClick="{{ docv.print }}" data-r="tap" style="height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Print</button>
+<button type="button" onClick="{{ docv.close }}" aria-label="Close document" data-r="tap" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:15px;cursor:pointer">✕</button>
+</div>
+<div style="flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px;display:flex;justify-content:center">
+<iframe data-r="docframe" title="{{ docv.title }}" srcDoc="{{ docv.html }}" style="width:min(820px,100%);height:100%;min-height:70vh;border:none;border-radius:10px;background:#ffffff;box-shadow:0 20px 60px rgba(0,0,0,.35)"></iframe>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ toastMsg }}" hint-placeholder-val="{{ false }}">
 <div data-r="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:520;max-width:calc(100vw - 32px);box-sizing:border-box;background:var(--tx);color:var(--surf);border-radius:10px;padding:11px 18px;font-size:12px;font-weight:500;box-shadow:0 8px 26px rgba(var(--shadow),.34);animation:fadeup .18s ease;text-align:center;display:flex;align-items:center;gap:14px">
 <span style="flex:1;min-width:0">{{ toastMsg }}</span>
@@ -5831,7 +5967,7 @@ const LEADS = { hook: '' };
 // sign-in so the new interface can be reviewed. On airup.space and github.io the
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
-const BUILD = 'v27 · 17 Dec 2026';
+const BUILD = 'v28 · 17 Dec 2026';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -5879,7 +6015,13 @@ const TRADES = [
   ['soft', 'Curtains, Blinds & Soft Furnishings', '#a25bb8'],
   ['loose', 'Loose Furniture & Styling', '#c4704a'],
   ['clean', 'Deep Cleaning', '#4ea38a'],
-  ['hand', 'Snagging & Handover', '#e0643c']
+  ['hand', 'Snagging & Handover', '#e0643c'],
+  ['gas', 'Piped Gas (PNG) & Hob Points', '#d0643f'],
+  ['auto', 'Home Automation & Smart Switches', '#3b5f96'],
+  ['acou', 'Acoustics & Home Theatre', '#5b3f8c'],
+  ['pooja', 'Pooja Unit & Mandir', '#c98a17'],
+  ['grill', 'Safety & Invisible Grills', '#626e78'],
+  ['deck', 'Balcony Deck, Garden & Planters', '#4d6b2f']
 ];
 const TRADE_NAME = {}, TRADE_COLOR = {};
 TRADES.forEach(([id, n, c]) => { TRADE_NAME[id] = n; TRADE_COLOR[id] = c; });
@@ -6527,10 +6669,161 @@ const LIB = {
     safety: ['Site cleared of tools and chemicals'],
     exit: ['Handover certificate signed', 'Final invoice raised'],
     defects: [['Client finds snags first', 'Internal snag walk before the client walkthrough']]
+  },
+  gas: {
+    code: 'PL-27', cat: 'mep', only: 'gas', onlyLabel: 'add it when the flat has piped gas', owner: 'Supervisor', crew: 'Licensed gas-agency fitter + helper', deps: [['civil', 'FS', 0]],
+    scope: 'Shifts or extends the piped natural gas (PNG) line to the new hob and geyser points through the authorised gas agency, tested before the kitchen is closed.',
+    entry: ['Kitchen layout with hob position frozen', 'Gas agency (MNGL / IGL / MGL) shifting request accepted by the client', 'Civil and chasing in the kitchen complete'],
+    procs: [
+      { name: 'Route & approval', steps: [
+        { t: 'Mark the new hob and meter-isolation valve positions with the agency fitter; keep the line exposed or in a ventilated sleeve, never inside a closed cabinet back.', who: 'Supervisor', d: 0.5, rule: 'only the authorised gas agency cuts or extends the line', chk: 'route signed by the agency fitter' },
+        { t: 'Agency fitter shifts or extends the GI / copper line with the approved valves and clamps every 600 mm.', who: 'Gas fitter', d: 1 }
+      ] },
+      { name: 'Test & close', steps: [
+        { t: 'Soap-solution leak test on every joint and pressure test witnessed by the supervisor; agency issues the test or commissioning slip.', who: 'Gas fitter', d: 0.5, chk: 'no bubbles at any joint; commissioning slip filed' },
+        { t: 'Fix the hob connection with an ISI-marked hose after the counter is in; keep a 150 mm clear zone around the valve in the cabinet design.', who: 'Supervisor', d: 0.5 }
+      ] }
+    ],
+    qc: ['No concealed gas joints', 'Isolation valve reachable without tools', 'Commissioning slip from the gas agency'],
+    mat: ['Agency-approved pipe, valves and clamps', 'ISI-marked hose'],
+    tools: ['Soap solution, pressure gauge, pipe cutter'],
+    safety: ['No naked flame or welding near the line', 'Line purged and tested before the hob is lit'],
+    exit: ['Leak test passed', 'Commissioning slip filed in 00 Client & Contract'],
+    defects: [['Gas line boxed inside a carcass back', 'Design a ventilated, openable access panel at the valve']]
+  },
+  auto: {
+    code: 'PL-28', cat: 'mep', only: 'auto', onlyLabel: 'add it when the client wants smart controls', owner: 'Project manager', crew: 'Automation integrator + electrician', deps: [['elec', 'SS', 2]],
+    scope: 'Smart switches, curtain motors, sensors, Wi-Fi coverage and scenes, wired during electrical rough-in and commissioned after paint.',
+    entry: ['Automation points and scenes signed off with the client', 'Neutral wire planned at every smart switch box', 'Router and access-point positions on the electrical layout'],
+    procs: [
+      { name: 'Rough-in', steps: [
+        { t: 'Run neutral to every smart switch box, CAT6 to access points and the hub, and power to curtain-motor boxes during electrical chasing.', who: 'Electrician', d: 1, rule: 'no smart box without a neutral and a 75 mm deep back box', chk: 'neutral and CAT6 continuity tested at every point' },
+        { t: 'Label every circuit and data run at both ends in the DB and the network point.', who: 'Electrician', d: 0.5 }
+      ] },
+      { name: 'Commission', steps: [
+        { t: 'Fix smart switches, sensors and curtain motors after final paint; pair every device to the hub on the client\u2019s Wi-Fi.', who: 'Integrator', d: 1, w: 0 },
+        { t: 'Set scenes (Good morning, Away, Movie), schedules and voice control; walk the client through the app and hand over the device list.', who: 'Integrator', d: 0.5, chk: 'every device responds in the app and by hand' }
+      ] }
+    ],
+    qc: ['Every device online and named by room', 'Manual switching works if the internet is down', 'Wi-Fi above -65 dBm in every room'],
+    mat: ['Smart switches and modules', 'Curtain motors and tracks', 'Access points, CAT6, hub'],
+    tools: ['Network tester, Wi-Fi survey app, label printer'],
+    safety: ['DB isolated while modules are fitted'],
+    exit: ['Device list with room, model and warranty handed over', 'Client app access transferred to the client\u2019s account'],
+    defects: [['Smart switch flickers or does not fit', 'Plan neutral and deep back boxes at rough-in, not at fixing time']]
+  },
+  acou: {
+    code: 'PL-29', cat: 'shell', only: 'acou', onlyLabel: 'add it for a media room or home theatre', owner: 'Designer', crew: 'Acoustic panel crew + AV installer', deps: [['ceil', 'SS', 1]],
+    scope: 'Sound insulation, acoustic wall and ceiling panels, speaker and projector points for a media room or home theatre.',
+    entry: ['Room layout with screen, seating and speaker positions frozen', 'Electrical and AV conduits planned to every speaker'],
+    procs: [
+      { name: 'Insulate', steps: [
+        { t: 'Frame the walls, fill with 50 mm rock-wool (48 kg/m\u00b3) and seal every gap and box with acoustic sealant before boarding.', who: 'Panel crew lead', d: 2, rule: 'insulation photographed before boarding', chk: 'no gaps around boxes or at the ceiling edge' },
+        { t: 'Run speaker cables, HDMI and power to the projector and screen positions in conduits with pull wires.', who: 'AV installer', d: 1 }
+      ] },
+      { name: 'Finish & tune', steps: [
+        { t: 'Fix fabric or slatted acoustic panels on the planned first-reflection points; door gets a drop seal.', who: 'Panel crew lead', d: 2 },
+        { t: 'Mount the screen and projector, place speakers, and calibrate levels and delays from the main seat.', who: 'AV installer', d: 1, chk: 'calibration report saved; no rattle at reference volume' }
+      ] }
+    ],
+    qc: ['No rattle or buzz at reference volume', 'Door and AC ducts sealed for sound', 'Panels level and joints aligned'],
+    mat: ['Rock-wool, acoustic sealant, panels', 'Speaker cable, HDMI, conduits'],
+    tools: ['SPL meter or calibration mic, laser level'],
+    safety: ['Mask and gloves while handling rock-wool'],
+    exit: ['Calibration report and AV manuals handed over'],
+    defects: [['Sound leaks under the door', 'Drop seal and a solid-core door from the start']]
+  },
+  pooja: {
+    code: 'PL-30', cat: 'join', only: 'pooja', onlyLabel: 'add it when the flat has a pooja unit', owner: 'Designer', crew: 'Carpenter + CNC jali vendor + electrician', deps: [['carp', 'SS', 2]],
+    scope: 'Pooja unit or mandir: carcass, CNC jali or back-lit panel, bells and diya ledge, with heat and smoke detailing.',
+    entry: ['Unit design, orientation and idol sizes confirmed with the family', 'Light and socket points for the back panel marked'],
+    procs: [
+      { name: 'Build', steps: [
+        { t: 'Make the carcass in BWP ply with a heat-resistant laminate or stone on the diya ledge; keep a vent gap at the top for smoke.', who: 'Carpenter', d: 2, rule: 'no laminate or veneer directly above the diya ledge', chk: 'stone or metal sheet under the diya zone' },
+        { t: 'Fix the CNC jali or back-lit panel with access for the LED driver.', who: 'Carpenter', d: 1 }
+      ] },
+      { name: 'Finish', steps: [
+        { t: 'Fix bells, drawers for puja items and the door; set the lights on a separate switch.', who: 'Carpenter', d: 0.5 },
+        { t: 'Family walkthrough before handover; adjust idol shelf heights if asked.', who: 'Designer', d: 0.5, chk: 'family approval noted' }
+      ] }
+    ],
+    qc: ['Diya zone heat-safe', 'Back-lit panel even, driver reachable', 'Doors and drawers aligned'],
+    mat: ['BWP ply, laminate or veneer, stone for the ledge', 'CNC jali panel, LED strip and driver'],
+    tools: ['Router, drill, level'],
+    safety: ['No open flame during finishing'],
+    exit: ['Family sign-off of the unit'],
+    defects: [['Smoke stains above the diya', 'Vent gap and stone or metal ledge in the design']]
+  },
+  grill: {
+    code: 'PL-31', cat: 'shell', only: 'grill', onlyLabel: 'add it for window or balcony grills', owner: 'Supervisor', crew: 'Grill fabricator + helper', deps: [['win', 'FS', 0]],
+    scope: 'Safety grills and invisible grills on windows and balconies, fixed to the structure and finished before painting.',
+    entry: ['Window frames fixed', 'Society rules on grill design and projection checked'],
+    procs: [
+      { name: 'Measure & fabricate', steps: [
+        { t: 'Measure every opening after the window frames are in; approve the design sample (MS grill or SS-316 invisible grill cable spacing 50\u2013100 mm).', who: 'Supervisor', d: 0.5, chk: 'design and cable spacing approved by the client' },
+        { t: 'Fabricate MS grills with a primer coat, or cut SS cables and rails to size.', who: 'Fabricator', d: 2 }
+      ] },
+      { name: 'Install', steps: [
+        { t: 'Anchor into RCC or masonry with chemical or sleeve anchors at the spacing in the drawing; no anchoring into the window frame.', who: 'Fabricator', d: 1, rule: 'every anchor in solid structure, not plaster', chk: 'pull test on two anchors per opening' },
+        { t: 'Tension invisible-grill cables evenly; finish MS grills with two coats of enamel after touch-up.', who: 'Fabricator', d: 1 }
+      ] }
+    ],
+    qc: ['No play when pushed or pulled', 'Cable spacing as approved and tension even', 'No rust spots or weld spatter'],
+    mat: ['MS sections or SS-316 cables and rails', 'Anchors, primer, enamel'],
+    tools: ['Drill, welding set, torque wrench, cable crimper'],
+    safety: ['Safety harness for work outside the building line', 'Nothing kept loose on the sill'],
+    exit: ['Grill and anchor photos filed'],
+    defects: [['Cable sags after a month', 'Re-tension and use the specified tensioners']]
+  },
+  deck: {
+    code: 'PL-32', cat: 'fit', only: 'deck', onlyLabel: 'add it for a balcony or terrace garden', owner: 'Designer', crew: 'Deck installer + gardener', deps: [['wp', 'FS', 2]],
+    scope: 'Balcony or terrace deck flooring, planters with drainage, and plants, laid over the waterproofing without damaging it.',
+    entry: ['Balcony waterproofing done and ponding-tested', 'Drain outlets and slopes checked'],
+    procs: [
+      { name: 'Deck', steps: [
+        { t: 'Lay WPC or wooden deck tiles on pedestals or click-joint bases; never drill into the waterproofed slab.', who: 'Deck installer', d: 1, rule: 'no drilling into the waterproofing', chk: 'drain outlets reachable through a lift-out tile' },
+        { t: 'Trim edges, fix skirting and leave a 5 mm expansion gap at the walls.', who: 'Deck installer', d: 0.5 }
+      ] },
+      { name: 'Planters', steps: [
+        { t: 'Place planters on feet with a drainage cell, geo-textile and outlet to the balcony drain; no soil in contact with the wall.', who: 'Gardener', d: 0.5, chk: 'water drains within 10 minutes of watering' },
+        { t: 'Plant, mulch and set up drip irrigation with a timer if specified; give the client a watering schedule.', who: 'Gardener', d: 0.5 }
+      ] }
+    ],
+    qc: ['Deck level, no rocking tiles', 'Drains reachable and flowing', 'No damp on the wall behind planters'],
+    mat: ['WPC or wood deck tiles, pedestals', 'Planters, drainage cell, geo-textile, soil mix', 'Drip kit and timer'],
+    tools: ['Level, cutter, drill (not on the slab)'],
+    safety: ['Edge protection while working on open balconies'],
+    exit: ['Watering and care sheet handed over'],
+    defects: [['Water stands under the deck', 'Keep the slope and drains clear; lift-out tile over every drain']]
   }
 };
 const LIB_SHORT = { survey: 'Survey', civil: 'Civil', plumb: 'Plumbing', elec: 'Electrical', elv: 'ELV', hvac: 'HVAC', fire: 'Fire safety', wp: 'Waterproofing', tile: 'Tiling', stone: 'Stone', ceil: 'False ceiling', win: 'Windows', fab: 'Fabrication', atc: 'Anti-termite', carp: 'Carpentry', mod: 'Modular', paint: 'Painting', polish: 'Polish', wall: 'Wall finishes', wood: 'Wood flooring', glass: 'Glass', fix: 'Fit-off', soft: 'Soft furnishings', loose: 'Styling', clean: 'Cleaning', hand: 'Handover' };
-const LIB_ORDER = ['survey', 'civil', 'plumb', 'elec', 'elv', 'hvac', 'fire', 'wp', 'tile', 'stone', 'ceil', 'win', 'fab', 'atc', 'carp', 'mod', 'paint', 'polish', 'wall', 'wood', 'glass', 'fix', 'soft', 'loose', 'clean', 'hand'];
+const LIB_ORDER = ['survey', 'civil', 'plumb', 'gas', 'elec', 'elv', 'auto', 'hvac', 'fire', 'wp', 'tile', 'stone', 'ceil', 'acou', 'win', 'grill', 'fab', 'atc', 'carp', 'mod', 'pooja', 'paint', 'polish', 'wall', 'wood', 'glass', 'fix', 'soft', 'loose', 'deck', 'clean', 'hand'];
+// Photos each library step asks for before it can be signed off: written per step when the studio edits it,
+// otherwise worked out from what the step does (site practice for Indian fit-outs).
+const PHOTO_RULES = [
+  [/demoli|hack|dismantl|break/i, 'Area after hacking, structure visible'],
+  [/mark|layout|line level|ffl|level line/i, 'Marking on site with the tape or level in frame'],
+  [/chas|conceal|conduit|pipe|rough|cable|wire|duct/i, 'Concealed work before it is closed, tape in frame for scale'],
+  [/pressure|test|ponding|flood|megger|insulation|earth|leak/i, 'Test reading on the gauge or meter, with date and time'],
+  [/waterproof|membrane|coat|primer/i, 'Each coat while wet, then the cured surface'],
+  [/tile|stone|marble|granite|grout|skirting/i, 'Laid area showing joints and level, plus one close-up'],
+  [/paint|putty|polish|pu |duco|enamel|texture/i, 'Finished surface in daylight, plus one close-up'],
+  [/ceiling|gypsum|pop|frame|board/i, 'Frame before boarding, then the finished ceiling'],
+  [/carcass|shutter|modular|wardrobe|kitchen|hinge|channel|cabinet|unit/i, 'Installed unit with shutters open and closed'],
+  [/deliver|material|stack|store|sample/i, 'Material on site with brand and batch visible'],
+  [/protect|cover|mask|sheet/i, 'Protection laid before work starts'],
+  [/clean/i, 'Room after cleaning: floor, glass and fixtures'],
+  [/handover|snag|walkthrough|certificate|sign/i, 'Signed sheet or the closed snag list'],
+  [/anchor|fix|mount|install/i, 'Fixing points before they are covered']
+];
+function libStepPhotos(s) {
+  if (Array.isArray(s.ph)) return s.ph;
+  const t = String(s.text || s.t || ''), out = [];
+  PHOTO_RULES.forEach(r => { if (out.length < 2 && r[0].test(t) && out.indexOf(r[1]) < 0) out.push(r[1]); });
+  out.push('Wide shot of the finished step');
+  return out;
+}
 function libQty(prof) {
   const q = Object.assign({}, prof);
   q.wet = (q.baths || 0) + (q.kit || 0);
@@ -7491,7 +7784,7 @@ const BLOBS = (function () {
     toDataUrl: blob => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result || '')); fr.onerror = () => res(''); fr.readAsDataURL(blob); })
   };
 })();
-const SAVE_KEYS = ['cutlists', 'desk', 'autoFired', 'todayOpen', 'product', 'acTab', 'role', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'storeChip', 'bought',
+const SAVE_KEYS = ['cdesk', 'projStart', 'signReqs', 'savedDocs', 'cutlists', 'desk', 'autoFired', 'todayOpen', 'product', 'acTab', 'role', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'storeChip', 'bought',
        'skin', 'extraSpaces', 'docId', 'docEdits', 'plEdits', 'taskEdits', 'newTasks', 'deleted',
        'gw', 'gwWant', 'spaceId', 'view', 'siteId', 'siteTab', 'subs', 'taskSt', 'chat', 'signed', 'signedAt', 'roles',
        'shelf', 'combos', 'bookEdits', 'profile', 'domain',
@@ -7713,7 +8006,7 @@ const DEMO_FILES = [
   { demo: true, ext: 'PDF', name: 'Fenix Windows — PO 0142 signed.pdf', folder: '04 Procurement', by: 'Procurement lead', size: '74 KB', date: '28 Jul' }
 ];
 const ROLE_KEY = { owner: 'rm', pm: 'as', des: 'sn', hr: 'hr', proc: 'dg', sup: 'vk' };
-const SHARED_KEYS = ['names', 'roles', 'removed', 'extraPeople', 'invites', 'teamRows', 'spaceName',
+const SHARED_KEYS = ['cdesk', 'projStart', 'signReqs', 'savedDocs', 'names', 'roles', 'removed', 'extraPeople', 'invites', 'teamRows', 'spaceName',
   'userSites', 'killedSites', 'money', 'clientOf', 'clientInfo', 'siteScope',
   'taskSt', 'taskEdits', 'taskKilled', 'taskExtra', 'taskWho', 'taskDay', 'phaseEdits',
   'msEdits', 'msKilled', 'msExtra', 'trEdits', 'trKilled', 'trExtra', 'costNames',
@@ -7723,7 +8016,7 @@ const SHARED_KEYS = ['names', 'roles', 'removed', 'extraPeople', 'invites', 'tea
 const TRACK_KEYS_EXTRA = ['spaceName', 'seeded'];
 // what gets stored in spaces.state — the same set localStorage keeps, minus
 // anything device- or session-specific
-const CLOUD_KEYS = ['product', 'acTab', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'bought',
+const CLOUD_KEYS = ['cdesk', 'projStart', 'signReqs', 'savedDocs', 'product', 'acTab', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'bought',
   'extraSpaces', 'docEdits', 'plEdits', 'taskEdits', 'newTasks', 'deleted', 'gw', 'spaceId',
   'siteId', 'subs', 'taskSt', 'chat', 'signed', 'signedAt', 'roles', 'shelf', 'combos', 'bookEdits',
   'profile', 'domain', 'plans', 'names', 'removed', 'extraPeople', 'spaceReady', 'spaceName',
@@ -7737,7 +8030,7 @@ const CLOUD_KEYS = ['product', 'acTab', 'bookId', 'chapter', 'readerSize', 'book
   'nwReviews', 'nwWait', 'nwSuggest'];
 // keys that belong to this device, never taken from another device's copy
 const PERSONAL_KEYS = ['auth', 'cloudId', 'authReady', 'role', 'seat', 'view', 'siteTab', 'setTab', 'notesOpen', 'noteDraft', 'product', 'acTab', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'siteId', 'skin', 'tint', 'trueRole', 'sessionEmail', 'spaceId', 'ovSec', 'navStack'];
-const UNDO_KEYS = ['names', 'roles', 'removed', 'taskSt', 'taskEdits', 'taskKilled', 'taskExtra', 'taskWho', 'taskDay',
+const UNDO_KEYS = ['projStart', 'signReqs', 'savedDocs', 'names', 'roles', 'removed', 'taskSt', 'taskEdits', 'taskKilled', 'taskExtra', 'taskWho', 'taskDay',
   'userNotes', 'events', 'leaves', 'holidays', 'punches', 'rates', 'matRows', 'matEdits', 'msEdits', 'msKilled', 'msExtra',
   'trEdits', 'trKilled', 'trExtra', 'costNames', 'docEdits', 'briefEdits', 'planEdits', 'mppEdits', 'plEdits',
   'siteFiles', 'siteImgs', 'clientInfo', 'claims', 'userSites', 'killedSites', 'dsItems', 'dsSigned', 'signed', 'signedAt',
@@ -7785,7 +8078,7 @@ class Component extends DCLogic {
     airaFiles: [], airaReading: false, airaOpen: false, airaMsgs: [], airaDraft: '', airaBusy: false, airaListen: false, airaMute: false, airaTalk: false,
     vRows: [], vState: '', lockedOut: false,
     searchOpen: false, searchQ: '', offline: false, canInstall: false,
-    tint: '', skinLight: 'paper', skinDark: 'midnight', quotes: [], quoteId: null, widgetOrder: [], liveDelay: {}, liveCrew: {}, liveShared: {}, siteStart: {}, sdDone: {},
+    tint: '', skinLight: 'paper', skinDark: 'midnight', quotes: [], quoteId: null, widgetOrder: [], liveDelay: {}, liveCrew: {}, liveShared: {}, siteStart: {}, projStart: {}, signReqs: {}, savedDocs: {}, cdesk: {}, sdDone: {},
     authNote: '', lastProvider: '',
     auth: null, authReady: false, authBusy: '', authErr: '', authEmail: '', authSent: '', authCode: '',
     cloudId: '', cloudState: 'off',
@@ -8187,7 +8480,7 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   fxTabRank(S) {
-    const site = ['hub', 'overview', 'design', 'gallery', 'tasks', 'gantt', 'live', 'people', 'kanban', 'materials', 'cutlist', 'desk', 'docs', 'changes', 'briefs', 'files'];
+    const site = ['hub', 'overview', 'design', 'gallery', 'tasks', 'gantt', 'live', 'people', 'kanban', 'materials', 'cutlist', 'desk', 'docs', 'changes', 'signoffs', 'briefs', 'files'];
     const set = SET_TABS.map(t => t[0]);
     return S.view === 'settings' ? set.indexOf(S.setTab) : site.indexOf(S.siteTab);
   }
@@ -8495,24 +8788,20 @@ class Component extends DCLogic {
     const S = this.state;
     const have = this.quoteSiteOf(q);
     if (have) { this.setState({ view: 'site', siteId: have.id, siteTab: 'overview' }); return; }
-    if (q.status === 'Finalised') { this.quoteStart(q); return; }
-    const id = 'qp-' + q.id;
-    const gone = SITES.concat(S.userSites || []).find(x => x.id === id);
-    this._undoing = true;
-    if (gone) {
+    // until it is started, a quotation's client lives only in Quotes
+    if (!q.started) { this.setState({ view: 'quote', quoteId: q.id }); this.toast('Tick agreement signed, payment received and measurements scheduled, then press Start project'); return; }
+    // a started quotation whose project was removed: bring the same project back with its ticks and photos
+    const all = SITES.concat(S.userSites || []);
+    const gone = (q.siteId && all.find(x => x.id === q.siteId)) || all.find(x => x.id === 'qp-' + q.id);
+    if (gone && gone.status !== 'Scoping') {
+      const id = gone.id;
+      this._undoing = true;
       this.setState(s => { const k = Object.assign({}, s.killedSites); delete k[id];
         return { killedSites: k, quotes: this.quotesAll().map(x => x.id === q.id ? Object.assign({}, x, { siteId: id, proj: true }) : x), view: 'site', siteId: id, siteTab: 'overview' }; });
       this.toast(q.client + ' — project restored');
       return;
     }
-    const parts = this.quoteSiteParts(q, id);
-    this.setState(s => {
-      let o = { userSites: (s.userSites || []).concat([parts.site]), newTasks: s.newTasks, msExtra: s.msExtra, trExtra: s.trExtra, siteScope: s.siteScope, matRows: s.matRows, matEdits: s.matEdits, money: s.money,
-        quotes: this.quotesAll().map(x => x.id === q.id ? Object.assign({}, x, { siteId: id, proj: true }) : x) };
-      if ((q.lines || []).length) { const p = this.quoteScopePatch(Object.assign({}, s, o), q, id, false); delete p.sc; o = Object.assign(o, p); const sc = o.siteScope[id]; o.userSites = o.userSites.map(x => x.id === id ? Object.assign({}, x, { days: sc.days, total: sc.phases.length + 1, budget: sc.value }) : x); }
-      return Object.assign(o, { view: 'site', siteId: id, siteTab: 'overview' });
-    });
-    this.toast(q.client + ' is now a proposal project. Mark the quotation Finalised to start the design phase.');
+    this.quoteStart(q);
   }
 
   // ===== SketchUp → quotation, Studio-style quote editing and the Airavarta print format =====
@@ -8979,20 +9268,21 @@ class Component extends DCLogic {
       money: Object.assign({}, s.money, { [sid]: { budget: sc.value, spent: ((s.money || {})[sid] || {}).spent || 0 } })
     };
   }
-  quoteStart(q) {
-    const sc = this.quotePlan(q), today = this.today();
+  quoteStart(q, opts) {
+    const sc = this.quotePlan(q), today = (opts && opts.start) || this.today();
     let sid = q.siteId;
     const all = SITES.concat(this.state.userSites || []);
     const parts = (!sid || !all.some(s => s.id === sid)) ? this.quoteSiteParts(Object.assign({}, q, { status: 'Finalised' }), sid = 'qp-' + q.id) : null;
     const execStart = this.wdAdd(today, sc.designDays);
     const tasks = sc.tasks.map((t, j) => ({ id: 'g' + sid + '-q' + j, site: sid, ph: t.phase, trade: t.trade, t: t.title, who: '', st: 'backlog', day: t.day, subs: (t.subs || []).map(x => [x, false]) }));
     const ms = sc.milestones.map(m => [m.name, m.day, m.phase === 1 ? 'design — fills in as it is signed' : 'from the quotation — fills in as the phase closes', m.phase]);
-    this.quoteEdit(q.id, x => { x.status = 'Finalised'; x.siteId = sid; });
+    this.quoteEdit(q.id, x => { x.status = 'Finalised'; x.siteId = sid; x.started = true; x.startedAt = new Date().toISOString(); x.startOn = today; });
     this._undoing = true;
     this.setState(s => {
       const base = parts ? (s.userSites || []).concat([parts.site]) : (s.userSites || []);
       return {
-        userSites: base.map(x => x.id === sid ? Object.assign({}, x, { status: 'Planning', stage: 'design', days: sc.days, total: sc.phases.length + 1, phase: 'Phase 1 · ' + sc.phases[0].name, budget: sc.value,
+        killedSites: (() => { const k = Object.assign({}, s.killedSites); delete k[sid]; return k; })(),
+        userSites: base.map(x => x.id === sid ? Object.assign({}, x, { status: 'Planning', stage: 'design', startDate: today, days: sc.days, total: sc.phases.length + 1, phase: 'Phase 1 · ' + sc.phases[0].name, budget: sc.value,
           meta: String(x.meta || '').replace(/quote .*$/, 'quote ' + q.no + ' · finalised') }) : x),
         newTasks: (s.newTasks || []).filter(t => t.site !== sid || /-ai/.test(t.id)).concat(tasks),
         msExtra: Object.assign({}, s.msExtra, { [sid + ':gen']: ms }),
@@ -9004,7 +9294,7 @@ class Component extends DCLogic {
         view: 'site', siteId: sid, siteTab: 'overview'
       };
     });
-    this.toast(q.client + ' finalised · ' + sc.designDays + ' days of design, then ' + (sc.days - sc.designDays) + ' days of execution · ' + tasks.length + ' tasks and ' + sc.materials.length + ' material lines from the quotation');
+    this.toast(q.client + ' started on ' + this.niceDate(today) + ' · ' + sc.designDays + ' days of design, then ' + (sc.days - sc.designDays) + ' days of execution · ' + tasks.length + ' tasks and ' + sc.materials.length + ' material lines from the quotation');
   }
 
   // ---- every quotation is also a project: imported and sent quotes appear under Sites ----
@@ -9047,7 +9337,8 @@ class Component extends DCLogic {
       return;
     }
     const PROJ = ['Quotation shared', 'In final discussions', 'Finalised', 'Delayed possession'];
-    const todo = qs.filter(q => (q.imp || q.proj || PROJ.indexOf(q.status) > -1) && !(q.siteId && ids[q.siteId]));
+    // a quotation becomes a project only when it is started (agreement, payment, measurements ticked)
+    const todo = qs.filter(q => q.started && PROJ.indexOf(q.status) > -1 && !(q.siteId && ids[q.siteId]));
     if (!todo.length) return;
     const add = [], link = {};
     todo.forEach(q => { const id = 'qp-' + q.id; link[q.id] = id; if (!ids[id]) add.push(this.quoteSiteParts(q, id)); });
@@ -9078,6 +9369,17 @@ class Component extends DCLogic {
     let k = Math.max(0, (site.day || 1) - 1);
     while (k > 0) { d.setDate(d.getDate() - 1); if (d.getDay() !== 0) k--; }
     return this.dstr(d);
+  }
+  // project day 1: what the owner set, else the day it was started from its quotation, else from the plan
+  projStartOf(site) { const S = this.state; return (S.projStart || {})[site.id] || site.startDate || this.siteStartOf(site); }
+  setProjectStart(site, d) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d || ''))) return;
+    const old = this.projStartOf(site);
+    const diff = Math.round((this.parseD(d) - this.parseD(old)) / 864e5);
+    const ws = this.parseD(this.siteStartOf(site)); ws.setDate(ws.getDate() + diff);
+    this.setState(s => ({ projStart: Object.assign({}, s.projStart, { [site.id]: d }), siteStart: Object.assign({}, s.siteStart, { [site.id]: this.dstr(ws) }) }));
+    this.feedAdd(site.id, { text: 'Project start set to ' + this.niceDate(d) });
+    this.toast('Project start: ' + this.niceDate(d) + ' · the schedule moved with it');
   }
   liveRun(site) {
     const S = this.state, prof = this.libProfileForSite(site.id), crews = (S.liveCrew || {})[site.id] || 1;
@@ -9491,7 +9793,7 @@ class Component extends DCLogic {
         out.qv.onDisc = e => { const v = Math.max(0, Math.min(90, +e.target.value || 0)); ed(q => { q.disc = v; }); };
         out.qv.onGst = e => { const v = Math.max(0, Math.min(40, +e.target.value || 0)) / 100; ed(q => { q.gst = v; }); };
         out.qv.stages = STAGES.map(([n, c]) => ({ label: n, bg: cur.status === n ? c : 'transparent', fg: cur.status === n ? '#ffffff' : 'var(--tx2)', bd: cur.status === n ? c : 'var(--ln2)',
-          pick: () => { if (n === cur.status) return; if (n === 'Finalised' && cur.siteId) return self.quoteStart(cur); ed(q => { q.status = n; }); self.toast(cur.client + ' · ' + n); } }));
+          pick: () => { if (n === cur.status) return; ed(q => { q.status = n; }); self.toast(n === 'Finalised' && !cur.started ? cur.client + ' · Finalised. Tick the three items under Start this project to make it a project.' : cur.client + ' · ' + n); } }));
         out.qv.hasSrc = !!cur.src; out.qv.src = cur.src || ''; out.qv.srcLabel = cur.srcLabel || 'source'; out.qv.note = cur.note || ''; out.qv.hasNote = !!cur.note;
         out.qv.srcText = cur.srcLabel || ''; out.qv.hasSrcText = !cur.src && !!cur.srcLabel;
         out.qv.kpis = [
@@ -9506,8 +9808,44 @@ class Component extends DCLogic {
         out.qv.csv = () => self.quoteCSV(cur);
         out.qv.studioFile = () => self.quoteStudioFile(cur);
         out.qv.dup = () => { const n = JSON.parse(JSON.stringify(cur)); n.id = 'q' + Date.now().toString(36); n.no = String(cur.no).replace(/(-R(\d+))?$/, (m, a, d) => '-R' + ((+d || 0) + 1)); n.status = 'In progress'; delete n.siteId; delete n.imp; self.setState({ quotes: [n].concat(self.quotesAll()), quoteId: n.id }); self.toast('Revision ' + n.no + ' started'); };
-        out.qv.projectLabel = self.quoteSiteOf(cur) ? 'Open its project' : 'Make it a project';
+        out.qv.projectLabel = self.quoteSiteOf(cur) ? 'Open its project' : 'Restore its project';
         out.qv.toProject = () => self.quoteToProject(cur);
+        // Start project: the client becomes a project (sidebar, dashboards, plans) only after these three ticks
+        out.qv.started = !!cur.started || !!self.quoteSiteOf(cur);
+        {
+          const g = cur.gate || {}, td = self.today();
+          const canGate = ['owner', 'pm', 'cofounder'].indexOf(S.role) > -1 || self.isAdmin();
+          const setG = (k, patch) => { if (!canGate) { self.toast('Only the owner, a co-founder or the project manager can start a project'); return; } ed(q => { q.gate = Object.assign({}, q.gate || {}); q.gate[k] = Object.assign({}, q.gate[k] || {}, patch); }); };
+          const mk = (k, label, sub, kind) => { const v = g[k] || {}, on = !!v.on;
+            return { key: k, label: label, sub: sub, on: on ? 'true' : 'false', mark: on ? '✓' : '', box: on ? '#2f9a6a' : 'var(--ln3)', fill: on ? '#2f9a6a' : 'transparent', brd: on ? 'color-mix(in srgb,#2f9a6a 45%,var(--ln))' : 'var(--ln2)',
+              hasDate: kind === 'date', hasAmt: kind === 'amt', date: v.date || '', amt: v.amt || '',
+              toggle: () => setG(k, on ? { on: false } : { on: true, date: v.date || (k === 'agree' ? td : v.date || '') }),
+              onDate: e => setG(k, { date: e.target.value, on: !!e.target.value || on }),
+              onAmt: e => setG(k, { amt: String(e.target.value).replace(/[^0-9.]/g, ''), on: true }) }; };
+          const items = [mk('agree', 'Agreement signed', 'Date it was signed', 'date'), mk('paid', 'Payment received', 'Booking or design fee, amount optional', 'amt'), mk('meas', 'Measurements scheduled', 'Date of the site measurement', 'date')];
+          const all = items.every(i => i.on === 'true');
+          const mode = g.mode || 'agree', agreeD = (g.agree || {}).date || '';
+          const startOn = mode === 'custom' ? (g.start || '') : agreeD;
+          out.qv.gate = {
+            show: !out.qv.started, items: items, ready: all,
+            line: all ? 'All three ticked. Start creates the project, its plan, tasks and materials from this quotation.' : 'Until it is started, ' + (cur.client || 'this client') + ' stays inside Quotes only: no project, plan or client anywhere else in AirUP.',
+            label: all ? 'Start project' : 'Start project · ' + items.filter(i => i.on === 'true').length + ' of 3 ticked',
+            bg: all ? 'var(--ac)' : 'var(--chip)', fg: all ? '#ffffff' : 'var(--mut)',
+            modeAgree: mode !== 'custom', modeCustom: mode === 'custom',
+            agreeBg: mode !== 'custom' ? 'var(--act)' : 'transparent', customBg: mode === 'custom' ? 'var(--act)' : 'transparent',
+            pickAgree: () => ed(q => { q.gate = Object.assign({}, q.gate || {}, { mode: 'agree' }); }),
+            pickCustom: () => ed(q => { q.gate = Object.assign({}, q.gate || {}, { mode: 'custom', start: (q.gate || {}).start || agreeD || td }); }),
+            start: g.start || agreeD || td, onStart: e => ed(q => { q.gate = Object.assign({}, q.gate || {}, { mode: 'custom', start: e.target.value }); }),
+            startNote: startOn ? 'Project day 1: ' + self.niceDate(startOn) : 'Project day 1: set the agreement date or pick a date',
+            go: () => {
+              if (!canGate) { self.toast('Only the owner, a co-founder or the project manager can start a project'); return; }
+              const miss = items.filter(i => i.on !== 'true').map(i => i.label.toLowerCase());
+              if (miss.length) { self.toast('Tick first: ' + miss.join(', ')); return; }
+              const st = /^\d{4}-\d{2}-\d{2}$/.test(startOn) ? startOn : td;
+              self.quoteStart(cur, { start: st });
+            }
+          };
+        }
         out.qv.roomOpts = roomNames.map(n => ({ v: n }));
         out.qv.rooms = C.rooms.map((R, ri) => ({
           name: R.name, total: this.inr0(R.total), fg: R.name === room ? 'var(--ac)' : 'var(--tx)', bd: R.name === room ? 'var(--ac)' : 'transparent', count: R.lines.length + ' item' + (R.lines.length === 1 ? '' : 's'),
@@ -9564,7 +9902,7 @@ class Component extends DCLogic {
       }[V];
       out.tool.title = T[0]; out.tool.sub = T[1]; out.tool.src = T[2];
       out.tool.onLoad = e => self.toolFrameLoad(e, V);
-      out.tool.hasSites = V === 'contracts' && sites.length > 0;
+      out.tool.hasSites = false;   // the Contract Desk lists your projects in its own site picker
       out.tool.site = S.toolSite || '';
       out.tool.sites = [{ id: '', name: 'Prefill from a project…' }].concat(sites.map(s => ({ id: s.id, name: s.name })));
       out.tool.onSite = e => { const v = e.target.value; self.setState({ toolSite: v }, () => { const f = document.querySelector('iframe.tool-frame'); if (f) self.toolFrameLoad({ target: f }, 'contracts'); }); };
@@ -9573,7 +9911,7 @@ class Component extends DCLogic {
     }
 
     // ---- approvals: everything waiting on a decision, across projects ----
-    out.ap = { changes: [], quotes: [] };
+    out.ap = { changes: [], quotes: [], signs: [] };
     if (out.isApprovals) {
       const fmt = ts => new Date(ts).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
       sites.forEach(st => ((S.changeLog || {})[st.id] || []).filter(c => c.status === 'requested').forEach(c => out.ap.changes.push({
@@ -9584,6 +9922,12 @@ class Component extends DCLogic {
         title: q.no + ' · ' + q.client, meta: this.inr0(C.tc) + ' excl. GST · ' + (C.noCost ? 'costs in the BOQ file' : Math.round(C.pct * 100) + '% gross profit') + (q.srcLabel ? ' · from ' + q.srcLabel : ''),
         approve: () => self.quoteEdit(q.id, x => { x.status = 'Quotation shared'; }), open: () => self.setState({ view: 'quote', quoteId: q.id })
       }); });
+      const canSign = self.signCanApprove(), ids = {}; sites.forEach(st => { ids[st.id] = st; });
+      out.ap.signs = self.signList().filter(r => r.status === 'pending' && ids[r.sid]).map(r => ({ title: r.title, meta: (ids[r.sid].short || ids[r.sid].name) + ' · sent by ' + (r.by || 'site') + ' · ' + new Date(r.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ((r.photos || []).length ? ' · ' + r.photos.length + ' photos' : ''),
+        hasPhotos: (r.photos || []).length > 0, photos: (r.photos || []).slice(0, 6).map(u => self.imgSrc(u)), canDecide: canSign,
+        dnote: (S.signNote || {})[r.id] || '', onDnote: e => { const v = e.target.value; self.setState(st => ({ signNote: Object.assign({}, st.signNote, { [r.id]: v }) })); },
+        approve: () => self.signDecide(r.id, true), back: () => self.signDecide(r.id, false), open: () => self.setState({ view: 'site', siteId: r.sid, siteTab: 'signoffs', ovSec: '' }) }));
+      out.ap.noSigns = !out.ap.signs.length;
       out.ap.noChanges = !out.ap.changes.length; out.ap.noQuotes = !out.ap.quotes.length;
       out.ap.board = () => { try { window.open('https://claude.ai/artifact/M2ggz35hXp58ABqcHUNwAk', '_blank', 'noopener'); } catch (e) {} };
     }
@@ -10256,6 +10600,12 @@ class Component extends DCLogic {
     this.fxInit();
     try { this.fitShellInit(); } catch (e) {}
     this.phoneInit();
+    // the Contract Desk (embedded tool) asks the app for the studio's own name, place and signatory
+    window.__airupHost = () => { try { const S = this.state, nm = this.studioName(), prof = S.profile || {}, city = (S.account && S.account.city) || '';
+      const sites = this.liveSites().map(x => this.withEdits(x)).map(x => ({ id: x.id, name: x.name, loc: x.addr || x.city || '', owner: (x.client || (x.name || '').split(' — ')[1] || ''), bhk: (/(\d)\s*BHK/i.exec(String(x.meta || x.name || '')) || [])[1] ? (/(\d)\s*BHK/i.exec(String(x.meta || x.name || ''))[1] + ' BHK') : '' }));
+      return { company: nm === 'Your studio' ? '' : nm, short: nm === 'Your studio' ? '' : nm.toUpperCase(), place: city, city: city, jurisdiction: city, signatory: prof.name || (S.auth && S.auth.name) || '', signRole: 'Founder or Co-founder', sites: sites }; } catch (e) { return {}; } };
+    // the Contract Desk keeps its register, settings, trades and drafts in the studio's synced data
+    window.__airupDesk = { get: k => ((this.state.cdesk || {})[k]), set: (k, v) => { this.setState(s => ({ cdesk: Object.assign({}, s.cdesk, { [k]: v }) })); } };
     setTimeout(() => { try { this.migrateBlobs(); } catch (e) {} }, 1500);
     // edits are written when the browser is idle; leaving the page writes them at once
     this._saveFlush = () => {
@@ -10266,10 +10616,16 @@ class Component extends DCLogic {
     window.addEventListener('pagehide', this._saveFlush);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') this._saveFlush(); });
     if (!this.state.joinedAt) this.setState({ joinedAt: this.today() });
-    // Come back to Home on a fresh open. Everything the user added or edited is
-    // restored as it was — only the screen they happened to be on is reset.
+    // A refresh keeps you on the screen you were on (same tab, same project, same section).
+    // A fresh open (new tab, app relaunched) starts at Home with a clean Back path.
     if (this.state.spaceReady || this.state.seeded || (this.state.userSites || []).length) {
-      this.setState({ view: 'dashboard', product: 'up', setTab: 'profile', claimOpen: false, notesOpen: false });
+      let scr = null; try { scr = JSON.parse(sessionStorage.getItem('airup:screen') || 'null'); } catch (e) {}
+      if (scr && scr.view) {
+        const keep = {}; ['product', 'view', 'siteTab', 'acTab', 'setTab', 'bookId', 'siteId', 'quoteId', 'ovSec'].forEach(k => { if (scr[k] !== undefined) keep[k] = scr[k]; });
+        this.setState(Object.assign(keep, { claimOpen: false, notesOpen: false }));
+      } else {
+        this.setState({ view: 'dashboard', product: 'up', setTab: 'profile', claimOpen: false, notesOpen: false, navStack: [] });
+      }
     }
     // the studio now owns airup.space — retire the placeholder host stored on older spaces
     const dh = ((this.state.domain || {}).host || '').trim();
@@ -10433,13 +10789,17 @@ class Component extends DCLogic {
   // ---- Back navigation ---------------------------------------------------
   // Every screen change pushes the previous one, so Back retraces the user's
   // own path rather than guessing a parent screen.
-  navKeys() { const S = this.state; return { product: S.product, view: S.view, siteTab: S.siteTab, acTab: S.acTab, setTab: S.setTab, bookId: S.bookId, siteId: S.siteId }; }
+  navKeys() { const S = this.state; return { product: S.product, view: S.view, siteTab: S.siteTab, acTab: S.acTab, setTab: S.setTab, bookId: S.bookId, siteId: S.siteId, quoteId: S.view === 'quote' ? (S.quoteId || null) : S.quoteId }; }
+  // a "page" is a screen you travelled to; tabs and sections inside it are not steps for Back
+  navPage(n) { return [n.product, n.view, n.view === 'site' ? n.siteId : '', n.product === 'ac' ? n.acTab + '/' + (n.bookId || '') : '', n.view === 'quote' ? (n.quoteId || '') : ''].join('|'); }
   navWatch() {
     const now = this.navKeys(), prev = this._navAt;
     this._navAt = now;
+    // the screen survives a refresh: reload brings you back here, a fresh open starts at Home
+    try { const S = this.state; if (S.spaceReady || S.seeded) sessionStorage.setItem('airup:screen', JSON.stringify(Object.assign({}, now, { ovSec: S.ovSec || '' }))); } catch (e) {}
     if (!prev) return;
-    const same = Object.keys(now).every(k => now[k] === prev[k]);
-    if (same || this._navBack) { this._navBack = false; return; }
+    if (this._navBack) { this._navBack = false; return; }
+    if (this.navPage(now) === this.navPage(prev)) return;
     const st = (this.state.navStack || []).concat([prev]).slice(-40);
     if (!this._navTrap) { this._navTrap = true; try { history.pushState({ airup: 1 }, ''); } catch (e) {} }
     this.setState({ navStack: st });
@@ -11185,8 +11545,13 @@ class Component extends DCLogic {
     const m = this._mz;
     return key in m ? m[key] : (m[key] = fn());
   }
+  // Sites nobody should see: removed ones, and quotation clients whose project has not been started yet
+  // (Start project needs the agreement signed, payment received and measurements scheduled).
+  hiddenSites() {
+    return this._memo('hiddenSites', () => { const S = this.state, h = Object.assign(Object.create(null), S.killedSites || {}); (S.userSites || []).forEach(x => { if (x && x.fromQuote && x.status === 'Scoping') h[x.id] = true; }); return h; });
+  }
   liveSites() {
-    return this._memo('liveSites', () => { const S = this.state; return (S.seeded ? SITES : []).concat(S.userSites).filter(s => !S.killedSites[s.id]); });
+    return this._memo('liveSites', () => { const S = this.state, H = this.hiddenSites(); return (S.seeded ? SITES : []).concat(S.userSites).filter(s => !H[s.id]); });
   }
   clientList() {
     const S = this.state;
@@ -12924,52 +13289,235 @@ class Component extends DCLogic {
     this._tt = setTimeout(() => { this._undo = null; this.setState({ toastMsg: '', toastUndo: false }); }, this._undo ? 5000 : 3200);
   }
 
-  docHTML(title, subtitle, blocks, signers) {
-    const STUDIO = this.studioName();
+  // ===== One fixed template for everything that leaves the studio: letterhead, document number, client block,
+  // signatures and footer. Opens in the document viewer (download PDF, share, print, edit, save to the project).
+  docHTML(title, subtitle, blocks, signers, meta) {
+    const S = this.state, F = this.quoteFmt(), STUDIO = F.company || this.studioName();
     const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const m = meta || {};
+    const site = m.site || (S.view === 'site' ? this.liveSites().map(x => this.withEdits(x)).find(x => x.id === S.siteId) : null);
+    const client = m.client || (site ? (this.withEdits(site).client || String(site.name || '').split(' — ')[1] || site.short || '') : '');
+    const where = m.where || (site ? [site.name, site.addr || site.city].filter(Boolean).join(', ') : '');
+    const date = m.date || new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    const acc = F.accent || '#2E4A42';
+    const ini = String(STUDIO).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'S';
+    const contact = [F.phone, F.email, m.addr].filter(Boolean).map(esc).join(' · ');
     const body = blocks.map(b => {
-      if (b.kind === 'facts') {
-        return '<table class="facts">' + b.rows.map(r => '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>';
-      }
-      if (b.kind === 'section') {
-        return '<h2>' + esc(b.num ? b.num + '. ' : '') + esc(b.title) + '</h2><ol>' +
-          b.items.map(i => '<li>' + esc(i.text) + (i.note ? '<div class="note">' + esc(i.note) + '</div>' : '') + '</li>').join('') + '</ol>';
-      }
-      if (b.kind === 'table') {
-        return '<h2>' + esc(b.title) + '</h2><table class="grid"><thead><tr>' + b.head.map(h => '<th>' + esc(h) + '</th>').join('') +
-          '</tr></thead><tbody>' + b.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
-      }
-      if (b.kind === 'prose') return '<h2>' + esc(b.title) + '</h2><p>' + esc(b.text) + '</p>';
+      if (b.kind === 'facts') return '<table class="facts">' + b.rows.map(r => '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>';
+      if (b.kind === 'section') return '<h2>' + esc(b.num ? b.num + '. ' : '') + esc(b.title) + '</h2><ol>' + b.items.map(i => '<li>' + esc(i.text) + (i.note ? '<div class="note">' + esc(i.note) + '</div>' : '') + '</li>').join('') + '</ol>';
+      if (b.kind === 'table') return (b.title ? '<h2>' + esc(b.title) + '</h2>' : '') + '<table class="grid"><thead><tr>' + b.head.map((h, k) => '<th' + ((b.num || []).indexOf(k) > -1 ? ' class="n"' : '') + '>' + esc(h) + '</th>').join('') +
+        '</tr></thead><tbody>' + b.rows.map(r => '<tr>' + r.map((c, k) => '<td' + ((b.num || []).indexOf(k) > -1 ? ' class="n"' : '') + '>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody>' +
+        (b.foot ? '<tfoot><tr>' + b.foot.map((c, k) => '<td' + ((b.num || []).indexOf(k) > -1 ? ' class="n"' : '') + '>' + esc(c) + '</td>').join('') + '</tr></tfoot>' : '') + '</table>';
+      if (b.kind === 'totals') return '<table class="totals">' + b.rows.map(r => '<tr class="' + (r[2] ? 'big' : '') + '"><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>';
+      if (b.kind === 'prose') return (b.title ? '<h2>' + esc(b.title) + '</h2>' : '') + String(b.text || '').split('\n').filter(Boolean).map(t => '<p>' + esc(t) + '</p>').join('');
+      if (b.kind === 'photos') return '<h2>' + esc(b.title || 'Photos') + '</h2><div class="photos">' + (b.urls || []).map(u => '<img src="' + esc(u) + '" alt="">').join('') + '</div>';
       return '';
     }).join('\n');
+    const stamp = m.stamp ? '<div class="stamp">' + esc(m.stamp) + '</div>' : '';
     const sign = signers && signers.length
-      ? '<div class="signs">' + signers.map(s => '<div class="sign"><div class="rule"></div><div>' + esc(s.name || s) + '</div><div class="role">' + esc(s.role || '') + '</div></div>').join('') + '</div>'
-      : '';
-    return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>' +
-      '@page{size:A4;margin:18mm}' +
-      'body{font:13px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#101b2d;max-width:760px;margin:32px auto;padding:0 24px}' +
-      'header{border-bottom:2px solid #0b6bcb;padding-bottom:14px;margin-bottom:22px}' +
-      '.brand{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#0b6bcb;font-weight:700;margin-bottom:8px}' +
-      'h1{font-size:22px;margin:0 0 6px;letter-spacing:-.02em}' +
-      '.sub{font-size:11.5px;color:#64748b}' +
-      'h2{font-size:13px;margin:24px 0 9px;padding-bottom:5px;border-bottom:1px solid #e3e9f0}' +
-      'ol{margin:0;padding-left:20px}li{margin-bottom:9px}' +
-      '.note{font-size:11px;color:#b45309;margin-top:4px}' +
-      'table{border-collapse:collapse;width:100%;font-size:11.5px}' +
-      '.facts th{text-align:left;width:150px;color:#64748b;font-weight:600;padding:5px 0}' +
-      '.facts td{padding:5px 0}' +
-      '.grid th,.grid td{border:1px solid #e3e9f0;padding:6px 8px;text-align:left}' +
-      '.grid th{background:#f4f7fb;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#64748b}' +
-      '.signs{display:flex;gap:30px;flex-wrap:wrap;margin-top:40px;padding-top:18px;border-top:1px solid #e3e9f0}' +
-      '.sign{min-width:150px}.rule{height:1px;background:#bccada;margin-bottom:7px}' +
-      '.role{font-size:10px;color:#94a3b8;margin-top:2px}' +
-      'footer{margin-top:34px;font-size:10px;color:#94a3b8;border-top:1px solid #e3e9f0;padding-top:10px}' +
-      '@media print{body{margin:0}}' +
-      '</style></head><body><header><div class="brand">AirUP · ' + esc(STUDIO) + '</div><h1>' + esc(title) +
-      '</h1><div class="sub">' + esc(subtitle) + '</div></header>' + body + sign +
-      '<footer>Generated by AirUP on ' + new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) + '</footer></body></html>';
+      ? '<div class="signs">' + signers.map(s => '<div class="sign"><div class="rule"></div><div>' + esc(s.name || s) + '</div><div class="role">' + esc(s.role || '') + '</div></div>').join('') + '</div>' : '';
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + (m.no ? ' ' + esc(m.no) : '') + '</title><style>' +
+      '@page{size:A4;margin:14mm 14mm 16mm}' +
+      '*{box-sizing:border-box}body{font:12.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:#17212b;max-width:794px;margin:0 auto;padding:28px 30px;background:#fff}' +
+      '.lh{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:3px solid ' + acc + '}' +
+      '.logo{width:46px;height:46px;border-radius:10px;background:' + acc + ';color:#fff;display:grid;place-items:center;font:700 17px/1 Inter,Arial,sans-serif;letter-spacing:.04em;flex:none}' +
+      '.co{flex:1;min-width:0}.co b{display:block;font-size:16px;letter-spacing:-.01em}.co span{font-size:10.5px;color:#5b6876}' +
+      '.dt{text-align:right}.dt .k{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:' + acc + ';font-weight:700}.dt .no{font-size:11px;color:#5b6876;margin-top:3px}' +
+      'h1{font-size:21px;margin:18px 0 4px;letter-spacing:-.02em}.sub{font-size:11.5px;color:#5b6876;margin-bottom:12px}' +
+      '.parties{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 6px}.party{border:1px solid #e2e8ef;border-radius:8px;padding:9px 12px}.party .k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#7b8794;font-weight:700;margin-bottom:3px}' +
+      'h2{font-size:12.5px;margin:20px 0 8px;padding:0 0 5px;border-bottom:1px solid #e2e8ef;color:' + acc + ';text-transform:uppercase;letter-spacing:.06em}' +
+      'p{margin:0 0 7px}ol{margin:0;padding-left:20px}li{margin-bottom:7px}.note{font-size:10.5px;color:#a15c07;margin-top:3px}' +
+      'table{border-collapse:collapse;width:100%;font-size:11.5px}.facts th{text-align:left;width:160px;color:#5b6876;font-weight:600;padding:4px 0;vertical-align:top}.facts td{padding:4px 0}' +
+      '.grid th,.grid td{border:1px solid #e2e8ef;padding:6px 8px;text-align:left;vertical-align:top}.grid th{background:#f3f6f9;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#5b6876}.grid .n{text-align:right;white-space:nowrap}' +
+      '.grid tfoot td{font-weight:700;background:#f8fafc}.grid tr{page-break-inside:avoid}' +
+      '.totals{width:auto;margin:10px 0 0 auto;min-width:280px}.totals th{text-align:left;font-weight:500;color:#5b6876;padding:4px 16px 4px 0}.totals td{text-align:right;padding:4px 0;white-space:nowrap}.totals .big th,.totals .big td{font-size:14px;font-weight:700;color:#17212b;border-top:2px solid ' + acc + ';padding-top:7px}' +
+      '.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid #e2e8ef}' +
+      '.stamp{display:inline-block;margin:14px 0 0;padding:7px 12px;border:2px solid #23704a;color:#23704a;border-radius:8px;font-weight:700;font-size:11.5px}' +
+      '.signs{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:16px}.sign{min-width:170px;flex:1}.rule{height:1px;background:#9aa7b4;margin:34px 0 7px}.role{font-size:10px;color:#7b8794;margin-top:2px}' +
+      'footer{margin-top:28px;font-size:9.5px;color:#8a96a3;border-top:1px solid #e2e8ef;padding-top:8px;display:flex;justify-content:space-between;gap:10px}' +
+      '[contenteditable="true"]{outline:none}' +
+      '@media print{body{padding:0;max-width:none}}' +
+      '</style></head><body>' +
+      '<div class="lh"><div class="logo">' + esc(ini) + '</div><div class="co"><b>' + esc(STUDIO) + '</b><span>' + (contact || esc(F.tagline || 'Interiors')) + '</span></div>' +
+      '<div class="dt"><div class="k">' + esc(m.kind || title) + '</div>' + (m.no ? '<div class="no">No. ' + esc(m.no) + '</div>' : '') + '<div class="no">' + esc(date) + '</div></div></div>' +
+      '<h1>' + esc(title) + '</h1>' + (subtitle ? '<div class="sub">' + esc(subtitle) + '</div>' : '') +
+      (client || where ? '<div class="parties"><div class="party"><div class="k">Prepared for</div>' + esc(client || '—') + '</div><div class="party"><div class="k">Project / site</div>' + esc(where || '—') + '</div></div>' : '') +
+      body + stamp + sign +
+      '<footer><span>' + esc(STUDIO) + (m.no ? ' · ' + esc(m.no) : '') + '</span><span>Prepared with AirUP · ' + esc(date) + '</span></footer></body></html>';
   }
 
+  // ===== Sign-offs: a site executive sends a trade (with photos), a work brief or a week's plan for approval;
+  // the owner, a co-founder or the project manager approves or sends it back, all inside AirUP.
+  signCanApprove() { const S = this.state; return S.role === 'owner' || S.role === 'pm' || S.seat === 'cofounder'; }
+  signList(sid) { return Object.values(this.state.signReqs || {}).filter(r => r && (!sid || r.sid === sid)).sort((a, b) => (b.at || '').localeCompare(a.at || '')); }
+  signPending(sid) { return this.signList(sid).filter(r => r.status === 'pending').length; }
+  signFormSet(patch) { this.setState(s => ({ signForm: Object.assign({}, s.signForm, patch) })); }
+  async signAddPhotos(e) {
+    const files = [...((e.target && e.target.files) || [])]; e.target.value = ''; if (!files.length) return;
+    this.toast('Adding ' + files.length + ' photo' + (files.length === 1 ? '' : 's') + '…');
+    const shrink = f => new Promise(res => { const img = new Image(), url = URL.createObjectURL(f); img.onload = () => { const k = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.78)); }; img.onerror = () => { URL.revokeObjectURL(url); res(''); }; img.src = url; });
+    const refs = [];
+    for (const f of files.slice(0, 8)) { const d = await shrink(f); if (d) refs.push(await this.blobRef(d)); }
+    this.setState(s => ({ signForm: Object.assign({}, s.signForm, { photos: ((s.signForm || {}).photos || []).concat(refs.filter(Boolean)).slice(0, 12) }) }));
+  }
+  signSubmit(sid) {
+    const S = this.state, f = S.signForm || {}, kind = f.kind || 'trade';
+    const ref = kind === 'week' ? (f.week || 'this') : (f.trade || '');
+    if (kind !== 'week' && !ref) { this.toast('Pick the trade first'); return; }
+    if (kind === 'trade' && (f.photos || []).length < 2) { this.toast('Add at least 2 photos of the finished work: approval needs them'); return; }
+    const label = kind === 'trade' ? (TRADE_NAME[ref] || ref) + ' complete' : kind === 'brief' ? 'Work brief · ' + (TRADE_NAME[ref] || ref) : (ref === 'next' ? 'Next week' : 'This week') + '\u2019s work plan';
+    const id = 's' + Date.now().toString(36);
+    const r = { id: id, sid: sid, kind: kind, ref: ref, title: label, photos: f.photos || [], note: String(f.note || '').trim(), by: this.meLabel(), byRole: S.role, at: new Date().toISOString(), status: 'pending' };
+    if (kind === 'week') r.plan = this.signWeekPlan(sid, ref);
+    this.setState(s => ({ signReqs: Object.assign({}, s.signReqs, { [id]: r }), signForm: { kind: kind } }));
+    this.feedAdd(sid, { text: 'Sent for approval: ' + label + (r.photos.length ? ' · ' + r.photos.length + ' photos' : '') });
+    this.toast('Sent for approval · the owner, co-founder or project manager signs it off');
+  }
+  signDecide(id, ok) {
+    if (!this.signCanApprove()) { this.toast('Only the owner, a co-founder or the project manager can approve'); return; }
+    const r = (this.state.signReqs || {})[id]; if (!r || r.status !== 'pending') return;
+    const note = String(((this.state.signNote || {})[id]) || '').trim();
+    if (!ok && !note) { this.toast('Write what needs fixing, then Send back'); return; }
+    const upd = Object.assign({}, r, { status: ok ? 'approved' : 'returned', decidedBy: this.meLabel(), decidedRole: this.state.role, decidedAt: new Date().toISOString(), comment: note });
+    this.setState(s => ({ signReqs: Object.assign({}, s.signReqs, { [id]: upd }), signNote: Object.assign({}, s.signNote, { [id]: '' }) }));
+    this.feedAdd(r.sid, { text: (ok ? '\u2713 Approved: ' : '\u21ba Sent back: ') + r.title + (note ? ' — ' + note : '') });
+    this.toast(ok ? 'Approved · ' + r.title : 'Sent back with your note');
+  }
+  signWeekPlan(sid, which) {
+    const site = this.liveSites().find(x => x.id === sid); if (!site) return [];
+    const start = this.parseD(this.projStartOf(site)), now = new Date(), wd = d => { let n = 0; const x = new Date(start); while (x < d) { x.setDate(x.getDate() + 1); if (x.getDay() !== 0) n++; } return n + 1; };
+    const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7) + (which === 'next' ? 7 : 0)); const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+    const a = wd(mon), b = wd(sun);
+    return this.liveTasks(sid).filter(t => { const d = this.taskDayOf(t); return d >= a && d <= b && this.taskStatus(t) !== 'done'; }).slice(0, 40).map(t => [((this.state.taskEdits || {})[t.id] || {}).t || t.t, TRADE_NAME[t.trade] || t.trade, this.person(this.taskWhoOf(t)).name || 'unassigned', 'Day ' + this.taskDayOf(t)]);
+  }
+  signDoc(id) {
+    const r = (this.state.signReqs || {})[id]; if (!r) return;
+    const site = this.liveSites().find(x => x.id === r.sid);
+    const when = d => d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+    const blocks = [{ kind: 'facts', rows: [['What', r.title], ['Sent by', r.by + ' · ' + when(r.at)], ['Status', r.status === 'approved' ? 'Approved' : r.status === 'returned' ? 'Sent back' : 'Waiting for approval'], ['Decided by', r.decidedBy ? r.decidedBy + ' · ' + when(r.decidedAt) : '—']].concat(r.comment ? [['Note', r.comment]] : []).concat(r.note ? [['From site', r.note]] : []) }];
+    if (r.plan && r.plan.length) blocks.push({ kind: 'table', title: 'Work plan', head: ['Task', 'Trade', 'Who', 'Day'], rows: r.plan });
+    if ((r.photos || []).length) blocks.push({ kind: 'photos', title: 'Work photos', urls: r.photos.map(u => this.imgSrc(u)) });
+    const html = this.docHTML('Sign-off · ' + r.title, site ? site.name : '', blocks, [{ name: r.by, role: 'Sent by' }, { name: r.decidedBy || '', role: 'Approved by' }], { site: site, no: this.docNo(r.sid, 'signoff'), kind: 'Sign-off', stamp: r.status === 'approved' ? 'APPROVED by ' + r.decidedBy + ' on ' + when(r.decidedAt) : '' });
+    this.printHTML(html, { sid: r.sid, kind: 'signoff', title: 'Sign-off · ' + r.title });
+  }
+  // ---- client documents of a project, all on the same template ----
+  docNo(sid, kind) {
+    const site = this.liveSites().find(x => x.id === sid) || {};
+    const code = String(site.short || site.name || 'P').replace(/[^A-Za-z ]/g, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 3).toUpperCase() || 'P';
+    const n = (((this.state.savedDocs || {})[sid]) || []).filter(x => x.kind === kind).length + 1;
+    const d = new Date(), yy = String(d.getFullYear()).slice(2), mm = String(d.getMonth() + 1).padStart(2, '0');
+    return { plan: 'EP', changes: 'CS', materials: 'MS', invoice: 'INV', brief: 'WB', signoff: 'SO' }[kind] + '/' + code + '/' + yy + mm + '-' + String(n).padStart(2, '0');
+  }
+  clientDoc(sid, kind) {
+    const site0 = this.liveSites().find(x => x.id === sid); if (!site0) { this.toast('Open a project first'); return; }
+    const site = this.withEdits(site0), S = this.state, inr = n => '₹' + NF_IN.format(Math.round(+n || 0));
+    const start = this.projStartOf(site0), dayDate = k => { const d = this.parseD(start); let n = Math.max(0, (+k || 1) - 1); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) n--; } return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
+    const meta = { site: site, no: this.docNo(sid, kind) };
+    const owner = this.pnameRole ? this.pnameRole('owner') : 'Studio';
+    let html = '', title = '';
+    if (kind === 'plan') {
+      title = 'Execution plan';
+      const ph = this.phasesOf(sid), ms = this.msDefs(sid);
+      const rows = ph.map(p => [String(p.num), p.name, (p.trades || []).map(t => TRADE_NAME[t] || t).join(', '), 'Day ' + p.s + (p.e ? '–' + p.e : ''), dayDate(p.s)]);
+      const mrows = ms.map(x => [S.msEdits[sid + ':ms' + x.i] || x.m[0], 'Day ' + x.m[1], dayDate(x.m[1]), this.msDone(sid, x, x.i) ? 'Signed off' : 'Open']);
+      html = this.docHTML(title, site.name + ' · starts ' + dayDate(1), [
+        { kind: 'facts', rows: [['Project start', dayDate(1)], ['Duration', (site.days || '') + ' working days, Sundays off'], ['Phases', String(ph.length)], ['Milestones', String(ms.length)]] },
+        { kind: 'table', title: 'Phases', head: ['#', 'Phase', 'Trades', 'Days', 'Starts'], rows: rows },
+        { kind: 'table', title: 'Milestones and sign-offs', head: ['Milestone', 'Day', 'Date', 'Status'], rows: mrows },
+        { kind: 'prose', title: 'How this plan works', text: 'Every milestone is signed off on site before the next phase starts. Payments follow the signed milestones, not calendar dates. Dates move only when a change is approved in writing.' }
+      ], [{ name: owner, role: 'For the studio' }, { name: '', role: 'Client' }], Object.assign(meta, { kind: 'Execution plan' }));
+    } else if (kind === 'changes') {
+      title = 'Change sheet';
+      const all = ((S.changeLog || {})[sid] || []).slice().sort((a, b) => a.at - b.at);
+      const ST = { requested: 'Awaiting decision', approved: 'Approved', done: 'Done on site', rejected: 'Rejected' };
+      const live = all.filter(c => c.status === 'approved' || c.status === 'done');
+      const cost = live.reduce((a, c) => a + (c.cost || 0), 0), days = live.reduce((a, c) => a + (c.days || 0), 0);
+      html = this.docHTML(title, all.length + ' change' + (all.length === 1 ? '' : 's') + ' recorded on ' + (site.short || site.name), [
+        { kind: 'table', head: ['No.', 'Date', 'Change', 'Type', 'Area', 'Asked by', 'Status', 'Cost', 'Days'], num: [7, 8],
+          rows: all.map(c => ['CR-' + String(c.no).padStart(3, '0'), new Date(c.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }), c.title + (c.note ? ' — ' + c.note : ''), c.kind || '', c.area || '', c.by || '', ST[c.status] || c.status, c.cost ? (c.cost > 0 ? '+' : '−') + inr(Math.abs(c.cost)) : '—', c.days ? (c.days > 0 ? '+' : '') + c.days : '—']),
+          foot: ['', '', 'Approved and done', '', '', '', '', (cost >= 0 ? '+' : '−') + inr(Math.abs(cost)), (days > 0 ? '+' : '') + days] },
+        { kind: 'prose', title: 'Terms', text: 'Only changes marked Approved or Done change the contract value and the timeline. Approved changes are billed with the next payment stage.' }
+      ], [{ name: owner, role: 'For the studio' }, { name: '', role: 'Client' }], Object.assign(meta, { kind: 'Change sheet' }));
+    } else if (kind === 'materials') {
+      title = 'Materials sheet';
+      const rows = this.matResolved(sid);
+      html = this.docHTML(title, rows.length + ' materials for ' + (site.short || site.name), [
+        { kind: 'table', head: ['#', 'Item', 'Specification', 'Trade', 'Qty', 'Unit', 'Status'], num: [4],
+          rows: rows.map((m, i) => [String(i + 1), m.item || '', m.spec || '', TRADE_NAME[m.trade] || m.trade || '', String(+m.qty || 0), m.unit || '', m.status || (m.ordered ? 'Ordered' : 'To be selected')]) },
+        { kind: 'prose', title: 'Selections', text: 'Brands, shades and finishes are confirmed with the client during market visits. Quantities follow the approved drawings and are checked on site before ordering.' }
+      ], [{ name: owner, role: 'For the studio' }, { name: '', role: 'Client approval of selections' }], Object.assign(meta, { kind: 'Materials sheet' }));
+    } else if (kind === 'invoice') {
+      title = 'Tax invoice';
+      const q = site0.fromQuote && this.quotesAll().find(x => x.id === site0.fromQuote);
+      const C = q ? this.quoteCalc(q) : null;
+      const total = C ? C.tc : (+site.budget || 0);
+      const fee = q ? (q.lines || []).filter(l => /^DS-/.test(l[2])).reduce((a, l) => a + (+l[3] || 0) * (+l[5] || 0), 0) : 0;
+      const gst = q && q.gst != null ? +q.gst : 0.18;
+      const F = this.quoteFmt();
+      const stages = String(F.payments || '').split('\n').map(x => x.split('|').map(y => y.trim())).filter(x => x[0]);
+      const bal = Math.max(0, total - fee);
+      const amt = stages.map(x => /design fee/i.test(x[1] || '') ? fee : Math.round(bal * (parseFloat(x[1]) || 0) / 100));
+      const n = (((S.savedDocs || {})[sid]) || []).filter(x => x.kind === 'invoice').length;
+      const k = Math.min(n, Math.max(0, stages.length - 1));
+      const base = amt[k] || 0, tax = Math.round(base * gst);
+      html = this.docHTML(title, (stages[k] ? stages[k][0] : 'Payment stage') + ' · ' + (site.short || site.name), [
+        { kind: 'table', title: 'This invoice', head: ['Description', 'Amount'], num: [1], rows: [[(stages[k] ? stages[k][0] : 'Stage payment') + ' — ' + site.name, inr(base)]] },
+        { kind: 'totals', rows: [['Amount', inr(base)], ['GST ' + Math.round(gst * 100) + '%', inr(tax)], ['Total payable', inr(base + tax), 1]] },
+        { kind: 'table', title: 'Payment schedule', head: ['Stage', 'Basis', 'Amount', 'Status'], num: [2], rows: stages.map((x, i) => [x[0], x[1] || '', inr(amt[i] || 0), i < k ? 'Invoiced' : i === k ? 'This invoice' : 'Upcoming']) },
+        { kind: 'prose', title: 'Payment', text: (F.paymentNote ? F.paymentNote.replace('{total}', inr(total)).replace('{balance}', inr(bal)) + '\n' : '') + 'Please pay within 7 days by bank transfer or UPI in favour of ' + (F.company || this.studioName()) + ', quoting invoice ' + meta.no + '.' }
+      ], [{ name: owner, role: 'Authorised signatory' }], Object.assign(meta, { kind: 'Tax invoice' }));
+    }
+    if (html) this.printHTML(html, { sid: sid, kind: kind, title: title + ' · ' + (site.short || site.name) + ' · ' + meta.no });
+  }
+  // ---- document viewer: every client document opens here, the same on phone, tablet and laptop ----
+  printHTML(html, meta) {
+    const m = meta || {}, S = this.state;
+    const t = (/<title>([^<]*)<\/title>/.exec(html) || [])[1] || 'Document';
+    this.setState({ docv: { html: html, title: m.title || t.replace(/&amp;/g, '&'), sid: m.sid || (S.view === 'site' ? S.siteId : ''), kind: m.kind || '', savedId: m.savedId || '' }, docEditing: false });
+  }
+  docFrame() { return document.querySelector('iframe[data-r="docframe"]'); }
+  docCurrentHTML() { const f = this.docFrame(); try { return '<!DOCTYPE html>' + f.contentDocument.documentElement.outerHTML.replace(/ contenteditable="true"/g, ''); } catch (e) { return (this.state.docv || {}).html || ''; } }
+  docFileName() { const d = this.state.docv || {}; return String(d.title || 'Document').replace(/[^\w\s.-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) + '.pdf'; }
+  async docPdf() {
+    const f = this.docFrame(); if (!f) throw new Error('no document');
+    const w = f.contentWindow, d = f.contentDocument;
+    if (!w.html2pdf) await new Promise((res, rej) => { const sc = d.createElement('script'); sc.src = new URL('tools/contract-desk/vendor/html2pdf.bundle.min.js', location.href).href; sc.onload = res; sc.onerror = () => rej(new Error('PDF maker did not load')); d.head.appendChild(sc); });
+    const ed = d.body.getAttribute('contenteditable'); d.body.removeAttribute('contenteditable');
+    // options are built inside the document's own window: the PDF maker checks arrays from its own realm
+    const opts = w.JSON.parse(JSON.stringify({ margin: [10, 10, 12, 10], filename: this.docFileName(), image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['tr', '.sign', '.party'] } }));
+    try { const out = await w.html2pdf().set(opts).from(d.body).outputPdf('blob'); return new Blob([await out.arrayBuffer()], { type: 'application/pdf' }); }
+    finally { if (ed) d.body.setAttribute('contenteditable', ed); }
+  }
+  async docDownload() {
+    if (this._docBusy) return; this._docBusy = true; this.toast('Making the PDF…');
+    try { const blob = await this.docPdf(); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = this.docFileName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 6000); this.toast('Downloaded ' + this.docFileName()); }
+    catch (e) { this.toast('PDF could not be made here; use Print and choose Save as PDF'); }
+    finally { this._docBusy = false; }
+  }
+  async docShare() {
+    if (this._docBusy) return; this._docBusy = true;
+    try {
+      const blob = await this.docPdf(); const file = new File([blob], this.docFileName(), { type: 'application/pdf' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: (this.state.docv || {}).title || 'Document' }); }
+      else { const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = this.docFileName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 6000); this.toast('PDF downloaded: attach it in WhatsApp or email'); }
+    } catch (e) { if (!(e && e.name === 'AbortError')) this.toast('Could not share; use Download PDF'); }
+    finally { this._docBusy = false; }
+  }
+  docPrint() { const f = this.docFrame(); try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { this.toast('Could not open printing'); } }
+  docEdit() {
+    const f = this.docFrame(); if (!f) return; const on = !this.state.docEditing;
+    try { f.contentDocument.body.setAttribute('contenteditable', on ? 'true' : 'false'); if (on) f.contentDocument.body.focus(); } catch (e) {}
+    this.setState({ docEditing: on }); this.toast(on ? 'Tap any text in the document to change it' : 'Edits kept. Save to project keeps a copy');
+  }
+  docSave() {
+    const d = this.state.docv || {}; const sid = d.sid;
+    if (!sid) { this.toast('Open the document from a project to save it there'); return; }
+    const html = this.docCurrentHTML(); const now = new Date();
+    const id = d.savedId || 'd' + now.getTime().toString(36);
+    this.setState(s => { const list = ((s.savedDocs || {})[sid] || []).filter(x => x.id !== id);
+      return { savedDocs: Object.assign({}, s.savedDocs, { [sid]: [{ id: id, title: d.title, kind: d.kind || '', at: now.toISOString(), by: this.meLabel ? this.meLabel() : '', html: html }].concat(list).slice(0, 40) }), docv: Object.assign({}, d, { savedId: id }) }; });
+    this.toast('Saved to this project · Files › Saved documents');
+  }
   download(name, html) {
     try {
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -12980,16 +13528,6 @@ class Component extends DCLogic {
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       this.toast('Downloaded ' + name);
     } catch (e) { this.toast('Could not download — try Print instead'); }
-  }
-
-  printHTML(html) {
-    try {
-      const w = window.open('', '_blank');
-      if (!w) { this.toast('Allow pop-ups to print, or use Download'); return; }
-      w.document.write(html); w.document.close();
-      setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 350);
-      this.toast('Opened the print view');
-    } catch (e) { this.toast('Could not open the print view'); }
   }
 
   docModel(id) {
@@ -13025,7 +13563,7 @@ class Component extends DCLogic {
     let n = 0;
     return L.procs.reduce((a, pr) => a.concat(pr.steps.map(s => ({
       n: String(++n).padStart(2, '0'), text: s.t, rule: s.rule || '', check: s.chk || '', who: s.who || 'Crew lead', proc: pr.name,
-      d: s.d, r: s.r || null, w: s.w || 0, p: s.p || 0, g: s.g || null, id: s.id || null, dur: libDurLabel(s)
+      d: s.d, r: s.r || null, w: s.w || 0, p: s.p || 0, g: s.g || null, id: s.id || null, dur: libDurLabel(s), ph: s.ph || null
     }))), []);
   }
   writeKb(id, steps) { this.setState(s => ({ plEdits: Object.assign({}, s.plEdits, { [id]: steps.map((x, j) => Object.assign({}, x, { n: String(j + 1).padStart(2, '0'), dur: libDurLabel(x) })) }) })); }
@@ -13148,6 +13686,7 @@ class Component extends DCLogic {
           const gate = (s.g || []).map(g => gateLabel(g)).join(' and ');
           return {
             n: s.n, text: s.text, who: s.who, rule: s.rule, check: s.check, d: s.d, w: s.w || 0,
+            photos: libStepPhotos(s).join(' · '), photosEdit: libStepPhotos(s).join('\n'), onPhotos: e => self.setKbStep(id, i, 'ph', String(e.target.value || '').split('\n').map(x => x.trim()).filter(Boolean)),
             editing: editing, reading: !editing,
             hasRule: !!s.rule, hasCheck: !!s.check, par: !!s.p,
             gate: !!gate, gateLabel: 'waits for ' + gate,
@@ -13174,7 +13713,7 @@ class Component extends DCLogic {
           crit: crit, edited: !!edits[id], optional: !!L.only,
           meta: L.procs.length + (L.procs.length === 1 ? ' process · ' : ' processes · ') + steps.length + ' steps · ' + steps.filter(s => s.rule).length + ' hold points · owner: ' + L.owner,
           daysLabel: inRun ? fmtD(work) + ' of work' : 'not in this project',
-          window: inRun ? dayRange(T.es, T.ef) + ' · spans ' + fmtD(span) : 'commercial fit-outs only',
+          window: inRun ? dayRange(T.es, T.ef) + ' · spans ' + fmtD(span) : (L.onlyLabel || 'commercial fit-outs only'),
           open: open, chev: open ? '−' : '+',
           toggle: () => self.setState({ openKb: open ? null : id, libTab: 'method' }),
           scope: L.scope,
@@ -13243,7 +13782,7 @@ class Component extends DCLogic {
   }
   liveTasks(sid) {
     const idx = this._memo('liveTasks', () => {
-      const del = this.state.deleted, kill = this.state.killedSites || {}, by = Object.create(null);
+      const del = this.state.deleted, kill = this.hiddenSites(), by = Object.create(null);
       const all = (this.state.seeded ? TASKS : []).concat(this.state.newTasks).filter(t => !del[t.id] && !kill[this.taskSite(t)]);
       all.forEach(t => { const k = this.taskSite(t); (by[k] || (by[k] = [])).push(t); });
       return { all: all, by: by, none: [] };
@@ -13345,7 +13884,7 @@ class Component extends DCLogic {
   }
   site() { return this._memo('site', () => this._site()); }
   _site() {
-    const all = SITES.concat(this.state.userSites).filter(s => !this.state.killedSites[s.id]).map(st => this.withEdits(st));
+    const H = this.hiddenSites(); const all = SITES.concat(this.state.userSites).filter(s => !H[s.id]).map(st => this.withEdits(st));
     if (this.state.role === 'client') {
       const c = this.clientList()[0];
       const cid = c && this.state.clientOf[c.key];
@@ -13433,9 +13972,9 @@ class Component extends DCLogic {
   }
   killSite(id) {
     const st = this.liveSites().find(x => x.id === id);
-    if (st && !window.confirm('Remove ' + (st.short || st.name) + ' from your projects? Its quotation stays; you can make it a project again from Quotes.')) return;
+    if (st && !window.confirm('Remove ' + (st.short || st.name) + ' from your projects? Its quotation stays; you can bring it back from Quotes with Restore its project.')) return;
     this.setState(s => {
-      const rest = SITES.concat(s.userSites).filter(x => !s.killedSites[x.id] && x.id !== id);
+      const rest = SITES.concat(s.userSites).filter(x => !s.killedSites[x.id] && !(x.fromQuote && x.status === 'Scoping') && x.id !== id);
       const leaving = s.view === 'site' && s.siteId === id;
       return { killedSites: Object.assign({}, s.killedSites, { [id]: true }),
         quotes: (s.quotes || []).map(q => q.siteId === id ? Object.assign({}, q, { siteId: null, proj: false }) : q),
@@ -14436,7 +14975,7 @@ class Component extends DCLogic {
     const site = this.site();
     const PHONE = this.phone();
     const SEED = !!S.seeded;
-    const ALL_SITES = (SEED ? SITES : []).concat(S.userSites).filter(s => !S.killedSites[s.id]).map(st => self.withEdits(st));
+    const HID = self.hiddenSites(); const ALL_SITES = (SEED ? SITES : []).concat(S.userSites).filter(s => !HID[s.id]).map(st => self.withEdits(st));
     const pct = n => Math.round(n * 100) + '%';
     const TODAY = self.today();
     const seesAllStaff = S.role === 'owner' || S.role === 'pm' || S.role === 'hr';
@@ -14613,7 +15152,7 @@ class Component extends DCLogic {
       ? [['dashboard', 'Home', '◈', ''], ['site', 'My project', '▣', ''], ['docs', 'My documents', '▤', String(docCount)]]
       : S.role === 'hr'
       ? [['dashboard', 'Home', '◈', ''], ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['team', 'Team & access', '◎', String(teamCount)], ['settings', 'Settings', '⚙', ''], ['private', 'My space', '⬤', '']]
-      : [['dashboard', 'Home', '◈', ''], ['projects', 'Projects', '▦', String(self.liveSites().length || '')], ['siteday', 'Site day', '☀', ''], ['generate', 'Generate plan', '✦', ''], ['quote', 'Quotes', '₹', String(self.quotesAll().filter(q => q.status === 'In progress' || q.status === 'Hot').length || '')], ['contracts', 'Contracts & work orders', '§', ''], ['approvals', 'Approvals', '✓', ''], ['network', 'Network', '◉', 'new']].filter(x => (x[0] !== 'generate' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'quote' || ['owner', 'pm', 'proc', 'des'].indexOf(S.role) > -1) && (x[0] !== 'contracts' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'approvals' || ['owner', 'pm', 'des'].indexOf(S.role) > -1)).concat([ ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['docs', 'Contract templates', '▤', String(docCount)], ['kb', 'Process library', '≡', kbCount ? String(kbCount) : ''], ['gw', 'Integrations', '⌸', ''], ['awards', 'Achievements', '★', ''], ['settings', 'Settings', '⚙', ''], ['team', 'Team & access', '◎', String(teamCount)], ['private', 'My space', '⬤', '']]);
+      : [['dashboard', 'Home', '◈', ''], ['projects', 'Projects', '▦', String(self.liveSites().length || '')], ['siteday', 'Site day', '☀', ''], ['generate', 'Generate plan', '✦', ''], ['quote', 'Quotes', '₹', String(self.quotesAll().filter(q => q.status === 'In progress' || q.status === 'Hot').length || '')], ['contracts', 'Contracts & work orders', '§', ''], ['approvals', 'Approvals', '✓', ''], ['network', 'Network', '◉', 'new']].filter(x => (x[0] !== 'generate' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'quote' || ['owner', 'pm', 'proc', 'des'].indexOf(S.role) > -1) && (x[0] !== 'contracts' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'approvals' || ['owner', 'pm', 'des'].indexOf(S.role) > -1)).concat([ ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['kb', 'Process library', '≡', kbCount ? String(kbCount) : ''], ['gw', 'Integrations', '⌸', ''], ['awards', 'Achievements', '★', ''], ['settings', 'Settings', '⚙', ''], ['team', 'Team & access', '◎', String(teamCount)], ['private', 'My space', '⬤', '']]);
 
     const ME = (function () {
       const p = self.person(self.meKey());
@@ -14848,7 +15387,13 @@ class Component extends DCLogic {
               line: i < list.length - 1, dot: st[1],
               canDecide: c.status === 'requested', canDone: c.status === 'approved', canReopen: c.status === 'rejected' || c.status === 'done',
               approve: () => self.chgMove(c.id, 'approved'), reject: () => self.chgMove(c.id, 'rejected'), done: () => self.chgMove(c.id, 'done'), reopen: () => self.chgMove(c.id, 'requested'),
-              del: () => self.chgDel(c.id)
+              del: () => self.chgDel(c.id),
+              canEdit: !isClient, readOnly: !!isClient, showNote: !!c.note && !!isClient,
+              costVal: c.cost == null ? '' : String(c.cost), daysVal: c.days == null ? '' : String(c.days), noteVal: c.note || '',
+              onTitle: e => { const v = String(e.target.value || '').trim(); if (!v) return; self.chgSet(S.siteId, l => l.map(x => x.id === c.id ? Object.assign({}, x, { title: v }) : x)); },
+              onCost: e => { const v = Math.round(+String(e.target.value).replace(/[^0-9.\-]/g, '') || 0); self.chgSet(S.siteId, l => l.map(x => x.id === c.id ? Object.assign({}, x, { cost: v }) : x)); },
+              onDays: e => { const v = Math.round(+String(e.target.value).replace(/[^0-9.\-]/g, '') || 0); self.chgSet(S.siteId, l => l.map(x => x.id === c.id ? Object.assign({}, x, { days: v }) : x)); },
+              onNote: e => { const v = e.target.value; self.chgSet(S.siteId, l => l.map(x => x.id === c.id ? Object.assign({}, x, { note: v }) : x)); }
             };
           })
         };
@@ -15029,7 +15574,7 @@ class Component extends DCLogic {
       })())); },
       get awards() { return 'awards' in __lz ? __lz.awards : (__lz.awards = ((function () {
         // the sample project never counts — badges come from the studio's own work
-        const own = (S.userSites || []).filter(st => !S.killedSites[st.id]).map(st => self.withEdits(st));
+        const own = (S.userSites || []).filter(st => !self.hiddenSites()[st.id]).map(st => self.withEdits(st));
         const ownIds = {}; own.forEach(st => { ownIds[st.id] = true; });
         const isOwn = k => !!ownIds[String(k).split(':')[0]];
         const pick = o => { const r = {}; Object.keys(o || {}).forEach(k => { if (isOwn(k)) r[k] = o[k]; }); return r; };
@@ -16100,14 +16645,14 @@ class Component extends DCLogic {
         { value: '₹1.84L', sub: 'Aug', label: 'Book revenue, owner view only', color: owner ? '#12855c' : 'var(--trk)' }
       ])); },
 
-      get nav() { return 'nav' in __lz ? __lz.nav : (__lz.nav = (navDefs.map(([v, label, icon, count]) => ({
-        key: v, label: label, icon: icon, count: count,
+      get nav() { return 'nav' in __lz ? __lz.nav : (__lz.nav = (navDefs.map(([v, label, icon, count]) => ({ v: v, cur: (AC2 ? 'ac:' + S.acTab : (S.view === 'docs' ? 'contracts' : S.view)) === v })).map(({ v, cur }) => { const d = navDefs.find(x => x[0] === v); const [, label, icon, count] = d; return ({
+        key: v, label: label, icon: icon, count: count, cur: cur,
         bg: (AC2 ? 'ac:' + S.acTab : S.view) === v ? 'var(--act)' : 'transparent',
         fg: (AC2 ? 'ac:' + S.acTab : S.view) === v ? AC : 'var(--tx3)',
         weight: (AC2 ? 'ac:' + S.acTab : S.view) === v ? '600' : '500',
-        on: (AC2 ? 'ac:' + S.acTab : S.view) === v ? '1' : '0',
+        on: cur ? '1' : '0',
         open: () => v.indexOf('ac:') === 0 ? self.setState({ product: 'ac', acTab: v.slice(3) }) : self.go(v)
-      })))); },
+      }); }).map(n => Object.assign(n, { bg: n.cur ? 'var(--act)' : 'transparent', fg: n.cur ? AC : 'var(--tx3)', weight: n.cur ? '600' : '500' })))); },
       get siteList() { return 'siteList' in __lz ? __lz.siteList : (__lz.siteList = (visibleSites.map(siteRow))); },
       get siteCards() { return 'siteCards' in __lz ? __lz.siteCards : (__lz.siteCards = (activeSites.filter(s => !isClient || s.id === CLIENT_SITE).map(siteRow))); },
       goGenerate: () => { if (isClient) return; self.setState({ view: 'generate', wizStep: 0 }); },
@@ -16127,9 +16672,71 @@ class Component extends DCLogic {
       ].map(c => Object.assign({ brd: 'var(--ln)', bg: 'var(--surf)', iconBg: 'var(--acs)', iconFg: 'var(--ac)' }, c)))); },
       loadSample: () => self.seed(),
       toastUndo: !!S.toastUndo,
+      get cdocs() { return 'cdocs' in __lz ? __lz.cdocs : (__lz.cdocs = (function () {
+        if (S.view !== 'site' || isClient || !site) return { show: false, kinds: [], saved: [] };
+        const sid = site.id, saved = ((S.savedDocs || {})[sid] || []);
+        const kinds = [['plan', 'Execution plan', 'Phases, milestones and dates'], ['changes', 'Change sheet', 'Every change, cost and time impact'], ['materials', 'Materials sheet', 'Items, specs and quantities for selections'], ['invoice', 'Invoice', 'Next payment stage with GST'], ['brief', 'Work briefs', 'Trade-by-trade briefs for the crews']];
+        return { show: true,
+          kinds: kinds.map(k => ({ label: k[1], sub: k[2], open: () => k[0] === 'brief' ? self.setState({ siteTab: 'briefs' }) : self.clientDoc(sid, k[0]) })),
+          hasSaved: saved.length > 0,
+          saved: saved.map(d => ({ title: d.title, meta: new Date(d.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + (d.by ? ' · ' + d.by : ''),
+            open: () => self.printHTML(d.html, { sid: sid, kind: d.kind, title: d.title, savedId: d.id }),
+            del: () => { self.setState(st => ({ savedDocs: Object.assign({}, st.savedDocs, { [sid]: ((st.savedDocs || {})[sid] || []).filter(x => x.id !== d.id) }) })); self.toast('Removed · Undo brings it back'); } })) };
+      })()); },
+      get so() { return 'so' in __lz ? __lz.so : (__lz.so = (function () {
+        if (S.view !== 'site' || !site || S.siteTab !== 'signoffs') return { items: [], kinds: [], trades: [], weeks: [], photos: [] };
+        const sid = site.id, f = S.signForm || {}, kind = f.kind || 'trade', can = self.signCanApprove();
+        const trades = []; self.phasesOf(sid).forEach(p => (p.trades || []).forEach(t => { if (trades.indexOf(t) < 0) trades.push(t); }));
+        self.liveTasks(sid).forEach(t => { if (t.trade && trades.indexOf(t.trade) < 0) trades.push(t.trade); });
+        if (f.trade && trades.indexOf(f.trade) < 0) trades.push(f.trade);
+        const trade = f.trade || '';
+        const photos = f.photos || [];
+        const ST = { pending: ['Waiting for approval', 'rgba(183,121,31,.16)', '#b7791f', 'color-mix(in srgb,#b7791f 40%,var(--ln))'], approved: ['Approved', 'rgba(47,154,106,.16)', '#2f9a6a', 'var(--ln)'], returned: ['Sent back', 'rgba(199,62,52,.14)', '#c73e34', 'color-mix(in srgb,#c73e34 35%,var(--ln))'] };
+        const when = d => new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        const list = self.signList(sid);
+        const wk = f.week || 'this', plan = kind === 'week' ? self.signWeekPlan(sid, wk) : [];
+        return {
+          canSend: !isClient, empty: !list.length,
+          kinds: [['trade', 'Trade complete'], ['brief', 'Work brief'], ['week', 'Weekly work plan']].map(k => ({ label: k[1], bg: kind === k[0] ? 'var(--act)' : 'transparent', pick: () => self.signFormSet({ kind: k[0] }) })),
+          showTrade: kind !== 'week', showWeek: kind === 'week',
+          trade: trade, trades: [{ v: '', label: 'Pick the trade…' }].concat(trades.map(t => ({ v: t, label: TRADE_NAME[t] || t }))), onTrade: e => self.signFormSet({ trade: e.target.value }),
+          weeks: [['this', 'This week'], ['next', 'Next week']].map(w => ({ label: w[1], bg: wk === w[0] ? 'var(--act)' : 'transparent', pick: () => self.signFormSet({ week: w[0] }) })),
+          weekLine: plan.length + ' open task' + (plan.length === 1 ? '' : 's') + ' in the plan, with who does them',
+          onPhotos: e => self.signAddPhotos(e), hasPhotos: photos.length > 0,
+          photos: photos.map((u, i) => ({ src: self.imgSrc(u), del: () => self.signFormSet({ photos: photos.filter((x, j) => j !== i) }) })),
+          photoLine: kind === 'trade' ? (photos.length < 2 ? photos.length + ' of 2 photos · at least 2 needed to approve a trade' : photos.length + ' photos added') : photos.length ? photos.length + ' photos added' : 'Photos are optional here',
+          photoFg: kind === 'trade' && photos.length < 2 ? '#b7791f' : 'var(--mut)',
+          libPhotos: trade && LIB[trade] ? (() => { const all = []; self.kbModel(trade).forEach(st => libStepPhotos(st).forEach(x => { if (all.indexOf(x) < 0 && !/^Wide shot/.test(x)) all.push(x); })); return all.length ? 'The process library asks for: ' + all.slice(0, 5).join(' · ') : ''; })() : '',
+          note: f.note || '', onNote: e => self.signFormSet({ note: e.target.value }), send: () => self.signSubmit(sid),
+          items: list.map(r => { const st = ST[r.status] || ST.pending; return {
+            title: r.title, status: st[0], chipBg: st[1], chipFg: st[2], brd: st[3],
+            meta: 'Sent by ' + (r.by || 'site') + ' · ' + when(r.at) + (r.decidedBy ? ' · ' + (r.status === 'approved' ? 'approved' : 'sent back') + ' by ' + r.decidedBy + ' · ' + when(r.decidedAt) : ''),
+            hasPhotos: (r.photos || []).length > 0, photos: (r.photos || []).map(u => self.imgSrc(u)),
+            hasNote: !!r.note, note: r.note ? '“' + r.note + '”' : '', hasComment: !!r.comment, comment: r.comment ? (r.status === 'returned' ? 'To fix: ' : 'Note: ') + r.comment : '',
+            hasPlan: !!(r.plan && r.plan.length), planLine: r.plan ? r.plan.length + ' tasks in this plan · open the sign-off sheet for the list' : '',
+            canDecide: can && r.status === 'pending', dnote: (S.signNote || {})[r.id] || '', onDnote: e => { const v = e.target.value; self.setState(st => ({ signNote: Object.assign({}, st.signNote, { [r.id]: v }) })); },
+            approve: () => self.signDecide(r.id, true), back: () => self.signDecide(r.id, false), doc: () => self.signDoc(r.id) }; })
+        };
+      })()); },
+      ctSeg: { deskBg: S.view === 'contracts' ? 'var(--act)' : 'transparent', tplBg: S.view === 'docs' ? 'var(--act)' : 'transparent', tplLabel: 'Templates' + (DOCS.length ? ' · ' + DOCS.length : ''), desk: () => self.setState({ view: 'contracts' }), tpl: () => self.setState({ view: 'docs' }) },
+      docChanges: () => site && self.clientDoc(site.id, 'changes'), docMaterials: () => site && self.clientDoc(site.id, 'materials'),
+      docv: (function () { const d = S.docv; if (!d) return { open: false };
+        return { open: true, title: d.title, html: d.html, canSave: !!d.sid, editLabel: S.docEditing ? 'Done editing' : 'Edit text', editBg: S.docEditing ? 'var(--acs)' : 'transparent', editBrd: S.docEditing ? 'var(--ac)' : 'var(--ln2)',
+          download: () => self.docDownload(), share: () => self.docShare(), print: () => self.docPrint(), edit: () => self.docEdit(), save: () => self.docSave(),
+          close: () => self.setState({ docv: null, docEditing: false }) }; })(),
       doUndo: () => { const u = self._undo; self._undo = null; clearTimeout(self._tt); self.setState({ toastMsg: '', toastUndo: false }); if (u) u(); },
       shareUpdate: () => self.shareUpdate(),
       copyUpdate: () => self.copyUpdate(),
+      get pstart() { return 'pstart' in __lz ? __lz.pstart : (__lz.pstart = (function () {
+        const can = ['owner', 'pm', 'cofounder'].indexOf(S.role) > -1;
+        const q = site.fromQuote && self.quotesAll().find(x => x.id === site.fromQuote);
+        const agree = q && q.gate && q.gate.agree && q.gate.agree.date || '';
+        const cur = self.projStartOf(site);
+        return { show: !isClient, can: can, ro: !can, val: cur, label: self.niceDate(cur),
+          onChange: e => { if (!can) return; self.setProjectStart(site, e.target.value); },
+          hasAgree: can && !!agree && agree !== cur, agreeLabel: agree ? 'Use the agreement date · ' + self.niceDate(agree) : '',
+          useAgree: () => self.setProjectStart(site, agree) };
+      })()); },
       handover: (function () {
         const st = self.withEdits(site), ms = self.msDefs(site.id), signed = ms.filter((x, i) => self.msDone(site.id, x, i)).length;
         const done = st.status === 'Handed over', can = canEditDoc && st.status !== 'Scoping';
@@ -16529,8 +17136,8 @@ class Component extends DCLogic {
         })
       })); },
 
-      get siteTabs() { return 'siteTabs' in __lz ? __lz.siteTabs : (__lz.siteTabs = ((isClient ? [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['files', 'Files']] : inDesign ? [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['docs', 'Documents'], ['changes', 'Changes'], ['files', 'Files']] : [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['tasks', 'Tasks'], ['gantt', 'Schedule'], ['live', 'Live programme'], ['people', 'Trades & people'], ['kanban', 'Board'], ['materials', 'Materials & cost'], ['cutlist', 'Cutlist'], ['desk', 'Client & site'], ['changes', 'Changes'], ['briefs', 'Work briefs'], ['files', 'Files']].filter(x => (x[0] !== 'gantt' || self.feat('schedule')) && (x[0] !== 'materials' || self.feat('materials')) && (x[0] !== 'briefs' || self.feat('ai')))).map(([k, label]) => ({
-        label: k === 'changes' && ((S.changeLog || {})[S.siteId] || []).length ? label + ' · ' + ((S.changeLog || {})[S.siteId] || []).length : label,
+      get siteTabs() { return 'siteTabs' in __lz ? __lz.siteTabs : (__lz.siteTabs = ((isClient ? [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['files', 'Files']] : inDesign ? [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['docs', 'Documents'], ['changes', 'Changes'], ['signoffs', 'Sign-offs'], ['files', 'Files']] : [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['tasks', 'Tasks'], ['gantt', 'Schedule'], ['live', 'Live programme'], ['people', 'Trades & people'], ['kanban', 'Board'], ['materials', 'Materials & cost'], ['cutlist', 'Cutlist'], ['desk', 'Client & site'], ['changes', 'Changes'], ['signoffs', 'Sign-offs'], ['briefs', 'Work briefs'], ['files', 'Files']].filter(x => (x[0] !== 'gantt' || self.feat('schedule')) && (x[0] !== 'materials' || self.feat('materials')) && (x[0] !== 'briefs' || self.feat('ai')))).map(([k, label]) => ({
+        label: k === 'changes' && ((S.changeLog || {})[S.siteId] || []).length ? label + ' · ' + ((S.changeLog || {})[S.siteId] || []).length : k === 'signoffs' && self.signPending(S.siteId) ? label + ' · ' + self.signPending(S.siteId) : label,
         key: k, fg: S.siteTab === k ? 'var(--ac)' : 'var(--mut)', brd: S.siteTab === k ? 'var(--ac)' : 'transparent', bg: S.siteTab === k ? 'var(--acs)' : 'transparent', fw: S.siteTab === k ? '600' : '500', on: S.siteTab === k ? '1' : '0',
         open: () => self.setState({ siteTab: k, ovSec: '' })
       })))); },
@@ -16545,10 +17152,11 @@ class Component extends DCLogic {
       tabCutlist: S.siteTab === 'cutlist',
       tabDesk: S.siteTab === 'desk',
       tabChanges: S.siteTab === 'changes',
+      tabSignoffs: S.siteTab === 'signoffs',
       // ---- phones: project hub, section bar, home ----
       tabHub: PHONE && S.siteTab === 'hub',
       ovSec: PHONE && S.siteTab === 'overview' ? (S.ovSec || '') : '',
-      get hubLabels() { return 'hubLabels' in __lz ? __lz.hubLabels : (__lz.hubLabels = ({ today: 'Today on site', chat: 'Site chat', ledger: inDesign ? 'Design ledger' : 'Progress', money: 'Money & contract', tasks: 'Tasks', gantt: 'Schedule', live: 'Live programme', people: 'Trades & people', kanban: 'Board', materials: 'Materials & cost', cutlist: 'Cutlist', desk: 'Client & site', changes: 'Changes', briefs: 'Work briefs', gallery: 'Designs & renders', design: 'Design', files: 'Files', docs: 'Documents', overview: 'Overview' })); },
+      get hubLabels() { return 'hubLabels' in __lz ? __lz.hubLabels : (__lz.hubLabels = ({ signoffs: 'Sign-offs', today: 'Today on site', chat: 'Site chat', ledger: inDesign ? 'Design ledger' : 'Progress', money: 'Money & contract', tasks: 'Tasks', gantt: 'Schedule', live: 'Live programme', people: 'Trades & people', kanban: 'Board', materials: 'Materials & cost', cutlist: 'Cutlist', desk: 'Client & site', changes: 'Changes', briefs: 'Work briefs', gallery: 'Designs & renders', design: 'Design', files: 'Files', docs: 'Documents', overview: 'Overview' })); },
       get secBar() { return 'secBar' in __lz ? __lz.secBar : (__lz.secBar = ((function () {
         if (!PHONE || S.view !== 'site' || S.siteTab === 'hub') return { show: false };
         const key = S.siteTab === 'overview' ? (S.ovSec || 'overview') : S.siteTab;
@@ -16582,13 +17190,14 @@ class Component extends DCLogic {
         if (allowed.materials) list.push(T('materials', '₹', 'Materials & cost', mt.lines ? fmt(mt.committed) + ' committed of ' + fmt(mt.budgeted || mo.budget || 0) + ' · ' + n(mt.lines, 'line', 'lines') : 'material sheet and purchase orders', 'materials'));
         if (owner || S.role === 'pm') list.push(T('money', '§', 'Money & contract', mo.budget ? (owner ? out.site.marginPct + ' margin · ' : '') + fmt(Math.max(0, left)) + ' left of ' + fmt(mo.budget) : 'contract value, payments and client details', 'overview', 'money'));
         if (allowed.changes) list.push(T('changes', '↻', 'Changes', changes ? n(changes, 'change logged', 'changes logged') : 'variations and change orders', 'changes', '', changes ? String(changes) : ''));
+        if (allowed.signoffs) { const sp = self.signPending(site.id); list.push(T('signoffs', '✓', 'Sign-offs', sp ? sp + ' waiting for approval' : 'send a trade, brief or week for approval with photos', 'signoffs', '', sp ? String(sp) : '')); }
         if (allowed.briefs) list.push(T('briefs', '▤', 'Work briefs', 'trade briefs AIRA drafts for each crew', 'briefs'));
         if (allowed.gallery) list.push(T('gallery', '▣', 'Designs & renders', imgs ? n(imgs, 'image', 'images') : 'designs, material boards and renders', 'gallery'));
         if (allowed.design) list.push(T('design', '✦', 'Design', out.design && out.design.countLine ? out.design.countLine : 'design stages', 'design'));
         if (allowed.cutlist) list.push(T('cutlist', '⌸', 'Cutlist', 'drawings to panels and the vendor PDF', 'cutlist'));
         if (allowed.desk || !isClient) list.push(T('desk', '⌂', 'Client & site', self.withEdits(site).addr || 'add the site address and contact', 'desk'));
         if (allowed.files) list.push(T('files', '▱', 'Files', files ? n(files, 'file', 'files') : 'drawings, BOQs and photos', 'files', '', ''));
-        const G = [['site', 'On site', ['today', 'chat', 'ledger', 'tasks', 'gantt', 'live', 'kanban', 'people']], ['design', 'Design', ['design', 'gallery', 'cutlist']], ['papers', 'Money & papers', ['materials', 'money', 'changes', 'briefs', 'desk', 'files']]];
+        const G = [['site', 'On site', ['today', 'chat', 'ledger', 'signoffs', 'tasks', 'gantt', 'live', 'kanban', 'people']], ['design', 'Design', ['design', 'gallery', 'cutlist']], ['papers', 'Money & papers', ['materials', 'money', 'changes', 'briefs', 'desk', 'files']]];
         if (inDesign) { const d = G.splice(1, 1)[0]; G.unshift(d); }
         const groups = G.map(g => ({ key: g[0], name: g[1], tiles: g[2].map(k => list.find(t => t.key === k)).filter(Boolean) })).filter(g => g.tiles.length);
         return { tiles: list, groups: groups, bar: taskPct + '%', line: out.site.msLabel + ' · day ' + liveDay + ' of ' + site.days, count: list.length + ' sections' };
@@ -16965,6 +17574,7 @@ class Component extends DCLogic {
       })))); },
       gdBrief: S.briefDoc === 'brief', gdPlan: S.briefDoc === 'plan', gdMpp: S.briefDoc === 'mpp',
       genPrint: () => self.printHTML(S.briefDoc === 'mpp' ? mppDoc() : briefDoc()),
+      briefSign: () => self.setState({ siteTab: 'signoffs', ovSec: '', signForm: { kind: 'brief', trade: bTrade || S.briefTrade } }),
       genMail: () => { const d = S.briefDoc === 'mpp' ? mpp : brief; self.openMail(d.title, d.subline + '\n\nThe full document is attached from AirUP.\n\n' + STUDIO); },
       genDownload: () => S.briefDoc === 'mpp' ? self.download(mpp.code + '.html', mppDoc()) : self.download(brief.code + '.html', briefDoc()),
       gdSectionDoc: S.briefDoc !== 'mpp',
@@ -17273,7 +17883,7 @@ class Component extends DCLogic {
       get team() { return 'team' in __lz ? __lz.team : (__lz.team = ((function () {
         const base = (SEED ? PEOPLE_LIST : PEOPLE_LIST.slice(0, 1)).map(p => [p[0], p[1], p[2], p[3]]);
         const extra = (S.extraPeople || []).filter(p => p && p.name).map(p => [p.key, p.name, p.name.split(' ').map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || '··', p.role, p.email]);
-        const all = (SEED ? SITES : []).concat(S.userSites).filter(x => !S.killedSites[x.id]);
+        const all = (SEED ? SITES : []).concat(S.userSites).filter(x => !self.hiddenSites()[x.id]);
         return base.concat(extra).filter(p => !S.removed[p[0]]).map(p => {
           const key = p[0];
           const name = S.names[key] !== undefined ? S.names[key] : p[1];

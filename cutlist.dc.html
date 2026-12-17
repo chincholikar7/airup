@@ -955,7 +955,7 @@ class Component extends DCLogic {
     const goStep = i => { if (i <= S.maxStep && rows.length || i === 0) self.setState({ step: i }); };
     const steps = STEPS.map((l, i) => {
       const cur = S.step === i, avail = i === 0 || (rows.length && i <= S.maxStep) || (i === 4 && ready);
-      return { label: l, go: () => avail && self.setState({ step: i, maxStep: Math.max(S.maxStep, i) }), cursor: avail ? 'pointer' : 'default', op: avail ? 1 : .45,
+      return { label: l, go: () => { if (cur) return; if (!avail) { self.toast(rows.length ? (i === 4 ? 'Clear every check in Validate first' : 'Finish the step before this one first') : 'Add your drawings in step 1 first'); return; } self.setState({ step: i, maxStep: Math.max(S.maxStep, i) }); }, cursor: avail ? 'pointer' : 'default', op: avail ? 1 : .45,
         bg: cur ? 'var(--act,#1a2a3f)' : 'transparent', fg: cur ? 'var(--tx,#e7edf4)' : 'var(--mut,#8a97a6)', dotBg: cur ? 'var(--ac,#0b6bcb)' : (i < S.step ? '#1f3d2f' : 'var(--s2,#1b222b)'), dotFg: cur ? '#ffffff' : (i < S.step ? '#5fd3a8' : 'var(--mut,#8a97a6)'), mark: i < S.step ? '✓' : String(i + 1) };
     });
 

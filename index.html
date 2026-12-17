@@ -64,6 +64,9 @@ html[data-lite] [data-r="libgrow"]{content-visibility:auto;contain-intrinsic-siz
 [data-r="nwlead"]{padding-left:12px!important;padding-right:12px!important}
 }
 html[data-lite] [data-r="pad"]>*,html[data-lite] [data-r="pad"]>*>*,html[data-lite] [data-g="seg"],html[data-lite] [data-r="pad"] [style*="animation:fadeup"]{animation:none!important}
+/* ticks: 44 px touch targets on phones and tablets (Apple HIG 44 pt, Material 48 dp) */
+@media (pointer:coarse){[data-ms],[data-ds],[data-di]{width:44px!important;height:44px!important;margin:-14px -12px!important}}
+[data-ms]:focus-visible,[data-ds]:focus-visible,[data-di]:focus-visible{outline:2px solid var(--ac);outline-offset:-4px;border-radius:8px}
 </style>
 <link rel="preload" as="image" href="logo.png">
 <script>
@@ -1162,7 +1165,7 @@ body{background:transparent!important}
 <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px">
 <div style="flex:1;min-width:0"><div style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)">Studio pulse</div><div style="font-size:11.5px;color:var(--fnt);margin-top:5px">Drag a card to reorder it · updates live</div></div>
 <button type="button" onClick="{{ pulse.report }}" data-r="tap" style="height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap">Weekly report</button>
-<button type="button" onClick="{{ pulse.hq }}" data-r="tap" style="height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap">Studio HQ ↗</button>
+<sc-if value="{{ adminUi }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ pulse.hq }}" data-r="tap" style="height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap">Studio HQ ↗</button></sc-if>
 </div>
 <div data-r="pulse" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-bottom:22px">
 <sc-for list="{{ pulse.widgets }}" as="w" hint-placeholder-count="5">
@@ -1800,9 +1803,9 @@ body{background:transparent!important}
 </sc-for>
 </div>
 <div style="padding:11px 12px;border-top:1px solid var(--ln);display:flex;gap:8px;align-items:center">
-<input value="{{ composer }}" onChange="{{ onCompose }}" onKeyDown="{{ onComposeKey }}" placeholder="Quick update to the site…" style="flex:1;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;height:31px;padding:0 10px;color:var(--tx);font-family:inherit;font-size:12px;outline:none">
+<input data-composer="1" aria-label="Quick update to the site" value="{{ composer }}" onChange="{{ onCompose }}" onKeyDown="{{ onComposeKey }}" placeholder="Quick update to the site…" style="flex:1;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;height:31px;padding:0 10px;color:var(--tx);font-family:inherit;font-size:12px;outline:none">
 <label title="Photo" aria-label="Add a photo" style="width:31px;height:31px;flex:none;border-radius:7px;border:1px solid var(--ln2);color:var(--mut);display:grid;place-items:center;cursor:pointer;font-size:14px"><input type="file" accept="image/*" capture="environment" multiple onChange="{{ onChatPhoto }}" style="display:none">◉</label>
-<div onClick="{{ sendChat }}" style="width:31px;height:31px;border-radius:7px;background:var(--ac);color:#ffffff;display:grid;place-items:center;cursor:pointer;font-size:13px;white-space:nowrap">↑</div>
+<button type="button" onClick="{{ sendChat }}" aria-label="Send update" title="Send" style="width:31px;height:31px;border:none;border-radius:7px;background:var(--ac);color:#ffffff;display:grid;place-items:center;cursor:pointer;font-size:13px;white-space:nowrap;font-family:inherit">↑</button>
 </div>
 </div>
 <div data-r="ovToday" style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 17px">
@@ -2100,7 +2103,7 @@ body{background:transparent!important}
 <sc-for list="{{ design.stages }}" as="d" hint-placeholder-count="6">
 <div style="border:1px solid {{ d.brd }};background:var(--surf);border-radius:11px;overflow:hidden">
 <div onClick="{{ d.toggle }}" data-r="tap" style="padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer" style-hover="background:var(--s2)">
-<div onClick="{{ d.sign }}" data-r="tap" style="width:20px;height:20px;flex:none;border-radius:6px;border:1px solid {{ d.tickBrd }};background:{{ d.tickBg }};color:#ffffff;display:grid;place-items:center;font-size:10px;font-weight:700;cursor:pointer">{{ d.tick }}</div>
+<div onClick="{{ d.sign }}" data-r="tap" data-ds="{{ d.signState }}" role="checkbox" aria-checked="{{ d.signState }}" title="{{ d.signHint }}" style="flex:none;width:36px;height:36px;margin:-8px -6px -8px -8px;display:grid;place-items:center;cursor:pointer"><div style="width:20px;height:20px;border-radius:6px;border:1.5px solid {{ d.tickBrd }};background:{{ d.tickBg }};color:#ffffff;display:grid;place-items:center;font-size:11px;font-weight:700;transition:background-color .18s,border-color .18s">{{ d.tick }}</div></div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
 <span style="font-size:13.5px;font-weight:600;color:{{ d.fg }}">{{ d.name }}</span>
@@ -2116,7 +2119,7 @@ body{background:transparent!important}
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-for list="{{ d.items }}" as="i" hint-placeholder-count="4">
 <div style="display:flex;gap:10px;align-items:center">
-<div onClick="{{ i.toggle }}" data-r="tap" style="width:15px;height:15px;flex:none;border-radius:4px;border:1px solid {{ i.brd }};background:{{ i.bg }};color:#ffffff;display:grid;place-items:center;font-size:8px;font-weight:700;cursor:pointer">{{ i.tick }}</div>
+<div onClick="{{ i.toggle }}" data-r="tap" data-di="{{ i.done }}" role="checkbox" aria-checked="{{ i.done }}" style="flex:none;width:30px;height:30px;margin:-7px -7px -7px -7px;display:grid;place-items:center;cursor:pointer"><div style="width:16px;height:16px;border-radius:4px;border:1.5px solid {{ i.brd }};background:{{ i.bg }};color:#ffffff;display:grid;place-items:center;font-size:9px;font-weight:700">{{ i.tick }}</div></div>
 <input value="{{ i.title }}" onChange="{{ i.onTitle }}" readOnly="{{ i.locked }}" style="flex:1;min-width:0;background:{{ i.fieldBg }};border:1px solid {{ i.fieldBrd }};border-radius:6px;padding:4px 6px;margin-left:-6px;color:{{ i.fg }};font-family:inherit;font-size:11.5px;text-decoration:{{ i.deco }};outline:none">
 <div onClick="{{ i.del }}" title="Delete" style="flex:none;width:24px;height:24px;border-radius:6px;border:1px solid var(--ln2);color:var(--mut);display:{{ i.editDisplay }};place-items:center;font-size:13px;cursor:pointer" style-hover="border-color:#c73e34;color:#c73e34">×</div>
 </div>
@@ -2150,15 +2153,17 @@ body{background:transparent!important}
 </div>
 <div onClick="{{ docket.act }}" data-r="tap" style="height:34px;border-radius:8px;background:{{ docket.btnBg }};color:{{ docket.btnFg }};border:1px solid {{ docket.btnBrd }};font-size:12px;font-weight:600;display:{{ docket.btnDisplay }};place-items:center;cursor:pointer;white-space:nowrap">{{ docket.btn }}</div>
 <div style="font-size:10.5px;line-height:1.6;color:var(--fnt);margin-top:11px">{{ docket.footnote }}</div>
+<sc-if value="{{ docket.waShow }}" hint-placeholder-val="{{ true }}">
 <div style="margin-top:16px;padding-top:15px;border-top:1px solid var(--ln)">
-<div style="font:600 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:10px">Send for approval on WhatsApp</div>
+<div style="font:600 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:10px">Ask for approval on WhatsApp</div>
 <div style="display:flex;flex-wrap:wrap;gap:6px">
 <sc-for list="{{ docketWa }}" as="w" hint-placeholder-count="5">
 <div onClick="{{ w.send }}" data-r="tap" style="height:28px;padding:0 11px;border-radius:7px;border:1px solid var(--ln2);background:var(--surf);color:var(--tx2);font-size:11px;font-weight:600;display:grid;place-items:center;cursor:pointer;white-space:nowrap;transition:.13s" style-hover="border-color:#25d366;color:#0f7a42">{{ w.label }}</div>
 </sc-for>
 </div>
-<div style="font-size:10.5px;line-height:1.6;color:var(--fnt);margin-top:9px">The docket, milestone by milestone, goes across as a message they can reply to.</div>
+<div style="font-size:10.5px;line-height:1.6;color:var(--fnt);margin-top:9px">Nothing is sent until you tap a name: the docket, stage by stage, opens in WhatsApp as a message they can reply to.</div>
 </div>
+</sc-if>
 </div>
 
 <div style="border:1px solid var(--ln);background:var(--surf);border-radius:12px;padding:16px 18px">
@@ -3201,69 +3206,25 @@ Choose files
 <sc-if value="{{ isGW }}" hint-placeholder-val="{{ false }}">
 <div data-r="pad" style="padding:26px 28px 70px;max-width:960px;animation:fadeup .22s ease">
 <h1 data-r="h1" style="margin:0 0 6px;font-size:24px;font-weight:600;letter-spacing:-.025em">Integrations</h1>
-<div style="font-size:11.5px;color:var(--mut);margin-bottom:22px">Connect the tools your studio already uses.</div>
-
-<div style="border:1px solid var(--ln);background:var(--surf);border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(var(--shadow),.04)">
-<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-<div style="width:42px;height:42px;flex:none;border-radius:10px;background:var(--sunk);border:1px solid var(--ln2);display:grid;place-items:center;font-size:17px;font-weight:700;color:var(--ac)">G</div>
-<div style="flex:1;min-width:180px">
-<div style="display:flex;align-items:center;gap:9px;margin-bottom:4px">
-<span style="font-size:15px;font-weight:600;letter-spacing:-.01em">Google Workspace</span>
-<span style="font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:5px;background:rgba(18,133,92,.11);color:#12855c;white-space:nowrap">Connected</span>
-</div>
-<div style="font-size:11px;color:var(--mut)">{{ gw.account }}</div>
-</div>
-<div onClick="{{ gw.reauth }}" style="flex:none;height:30px;padding:0 13px;border-radius:7px;border:1px solid var(--ln2);color:var(--tx3);font-size:11.5px;font-weight:500;display:grid;place-items:center;cursor:pointer;white-space:nowrap" style-hover="border-color:var(--ac);color:var(--ac)">Manage access</div>
-<div onClick="{{ gw.disconnect }}" data-r="tap" style="flex:none;height:30px;padding:0 13px;border-radius:7px;border:1px solid var(--ln2);color:var(--mut);font-size:11.5px;font-weight:500;display:grid;place-items:center;cursor:pointer;white-space:nowrap" style-hover="border-color:#c73e34;color:#c73e34">Disconnect</div>
-</div>
-<div style="font-size:10.5px;color:var(--fnt);margin-top:13px;padding-top:13px;border-top:1px solid var(--ln)">{{ gw.scopeNote }}</div>
-</div>
-
+<div style="font-size:12px;line-height:1.6;color:var(--mut);margin-bottom:22px">What AirUP works with today, and what is on the way.</div>
+<div style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 2px 10px">Works today</div>
 <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:26px">
-<sc-for list="{{ gwServices }}" as="s" hint-placeholder-count="5">
-<div style="border:1px solid {{ s.brd }};background:var(--surf);border-radius:11px;padding:15px 17px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-<div style="width:34px;height:34px;flex:none;border-radius:9px;background:{{ s.iconBg }};display:grid;place-items:center;font-size:13px;font-weight:700;color:{{ s.iconFg }}">{{ s.glyph }}</div>
-<div style="flex:1;min-width:200px">
-<div style="font-size:13px;font-weight:600;margin-bottom:4px">{{ s.name }}</div>
-<div style="font-size:11px;line-height:1.55;color:var(--mut)">{{ s.what }}</div>
-</div>
-<div style="flex:none;font-size:10.5px;color:var(--fnt);white-space:nowrap">{{ s.status }}</div>
-<div onClick="{{ s.toggle }}" style="flex:none;width:40px;height:22px;border-radius:12px;background:{{ s.trackBg }};position:relative;cursor:pointer;transition:.16s">
-<div style="position:absolute;top:2px;left:{{ s.knobLeft }};width:18px;height:18px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(var(--shadow),.3);transition:.16s"></div>
-</div>
+<sc-for list="{{ gwReal }}" as="g" hint-placeholder-count="5">
+<div style="border:1px solid var(--ln);background:var(--surf);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+<div style="width:36px;height:36px;flex:none;border-radius:10px;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-size:15px;font-weight:700">{{ g.glyph }}</div>
+<div style="flex:1 1 240px;min-width:0"><div style="font-size:13.5px;font-weight:600;color:var(--tx);margin-bottom:3px">{{ g.name }}</div><div style="font-size:11.5px;line-height:1.55;color:var(--mut)">{{ g.what }}</div></div>
+<span style="flex:none;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:6px;background:rgba(18,133,92,.11);color:#12855c;white-space:nowrap">{{ g.how }}</span>
 </div>
 </sc-for>
 </div>
-
-<div data-r="cols2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px">
-<div style="border:1px solid var(--ln);background:var(--surf);border-radius:12px;padding:16px 18px">
-<div style="font:600 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:14px">Recent sync activity</div>
-<div style="display:flex;flex-direction:column;gap:12px">
-<sc-for list="{{ gwLog }}" as="l" hint-placeholder-count="4">
-<div style="display:flex;gap:11px">
-<span style="width:6px;height:6px;border-radius:50%;flex:none;margin-top:5px;background:{{ l.dot }}"></span>
-<div style="flex:1;min-width:0">
-<div style="font-size:12px;line-height:1.5;color:var(--tx2)">{{ l.text }}</div>
-<div style="font-size:10px;color:var(--fnt);margin-top:3px">{{ l.meta }}</div>
-</div>
+<div style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 2px 10px">Coming next</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:9px">
+<sc-for list="{{ gwSoon }}" as="g" hint-placeholder-count="6">
+<div style="border:1px solid var(--ln);background:var(--surf);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div><div style="font-size:13px;font-weight:600;color:var(--tx);margin-bottom:3px">{{ g.name }}</div><div style="font-size:11.5px;line-height:1.5;color:var(--mut)">{{ g.what }}</div></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="flex:1;font-size:10.5px;color:var(--fnt)">{{ g.status }}</span><button type="button" onClick="{{ g.toggle }}" data-r="tap" style="height:30px;padding:0 12px;border-radius:999px;border:1px solid {{ g.brd }};background:transparent;color:{{ g.fg }};font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap">{{ g.label }}</button></div>
 </div>
 </sc-for>
-</div>
-</div>
-<div style="border:1px solid var(--ln);background:var(--surf);border-radius:12px;padding:16px 18px">
-<div style="font:600 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:14px">Other tools</div>
-<div style="display:flex;flex-direction:column;gap:9px">
-<sc-for list="{{ otherTools }}" as="o" hint-placeholder-count="3">
-<div style="display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--ln)">
-<div style="flex:1;min-width:0">
-<div style="font-size:12.5px;color:var(--tx)">{{ o.name }}</div>
-<div style="font-size:10px;color:var(--fnt);margin-top:3px">{{ o.what }}</div>
-</div>
-<span style="flex:none;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:5px;background:{{ o.bg }};color:{{ o.fg }};white-space:nowrap">{{ o.state }}</span>
-</div>
-</sc-for>
-</div>
-</div>
 </div>
 </div>
 </sc-if>
@@ -4043,12 +4004,12 @@ Choose files
 <div style="display:flex;gap:9px;align-items:center;margin-top:12px;flex-wrap:wrap">
 <button type="button" onClick="{{ nw.join }}" data-r="tap" style="height:36px;padding:0 18px;border-radius:999px;border:none;background:var(--ac);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer">Join the early list</button>
 <button type="button" onClick="{{ nw.cancel }}" data-r="tap" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--mut);font-size:12.5px;cursor:pointer">Cancel</button>
-<span style="font-size:11px;color:var(--fnt)">Only Airavarta sees this. No sharing, no spam.</span>
+<span style="font-size:11px;color:var(--fnt)">Only the AirUP team sees this. No sharing, no spam.</span>
 </div>
 </div>
 </sc-if>
 </div>
-<div style="display:flex;align-items:center;gap:8px;border:1px dashed var(--ln2);border-radius:10px;padding:9px 13px;margin-bottom:14px;font-size:11.5px;color:var(--mut)"><span style="color:var(--ac)">◉</span><span style="flex:1">Preview with sample profiles so you can feel how it works. Real, verified vendors with unlocked contact numbers arrive at launch, as an AirUP subscription add-on.</span></div>
+<div style="display:flex;align-items:center;gap:8px;border:1px dashed var(--ln2);border-radius:10px;padding:9px 13px;margin-bottom:14px;font-size:11.5px;color:var(--mut)"><span style="color:var(--ac)">◉</span><span style="flex:1">Preview with sample profiles so you can feel how it works. Real, verified vendors with contact numbers are being onboarded now — apply below to be listed.</span></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
 <input value="{{ nw.q }}" onChange="{{ nw.onQ }}" placeholder="Search a trade, shop, area or skill…" aria-label="Search the network" style="flex:1 1 240px;background:var(--s2);border:1px solid var(--ln2);border-radius:10px;padding:10px 13px;font-size:13px;color:var(--tx)">
 <span style="font-size:10.5px;color:var(--fnt);white-space:nowrap">{{ nw.count }}</span>
@@ -4132,7 +4093,7 @@ Choose files
 <h1 data-r="h1" style="margin:0 0 6px;font-size:26px;font-weight:600;letter-spacing:-.02em">Quotes</h1>
 <div data-r="qintro" style="font-size:12px;line-height:1.7;color:var(--mut);max-width:700px">Every client from first lead to finalised. SketchUp exports and Studio quotations land here, priced from your rate card ({{ qv.cardCount }} items); edit any line, then print the client quotation.</div>
 </div>
-<button type="button" onClick="{{ qv.stToggle }}" data-r="tap" title="Link Airavarta Studio on this computer" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Studio link</button>
+<sc-if value="{{ adminUi }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ qv.stToggle }}" data-r="tap" title="Link Airavarta Studio on this computer" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Studio link</button></sc-if>
 <button type="button" onClick="{{ qv.rc.toggle }}" data-r="tap" style="height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">{{ qv.rc.label }}</button>
 <button type="button" onClick="{{ qv.importFile }}" data-r="tap" style="height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Import SketchUp / Studio file</button>
 <button type="button" onClick="{{ qv.newQuote }}" data-r="tap" style="height:36px;padding:0 16px;border-radius:999px;border:none;background: var(--ac);color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">+ New quote</button>
@@ -4219,7 +4180,7 @@ Choose files
 <button type="button" onClick="{{ qv.rc.importCsv }}" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;cursor:pointer">Import master Sheet CSV</button>
 <button type="button" onClick="{{ qv.rc.fullCsv }}" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;cursor:pointer">Full rate card (.csv)</button>
 <button type="button" onClick="{{ qv.rc.undoAll }}" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--mut);font-size:11.5px;cursor:pointer">Undo changed rates</button>
-<button type="button" onClick="{{ qv.rc.sheet }}" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;cursor:pointer">Master Sheet ↗</button>
+<sc-if value="{{ adminUi }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ qv.rc.sheet }}" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;cursor:pointer">Master Sheet ↗</button></sc-if>
 </div>
 <div style="font-size:10.5px;color:var(--fnt);margin-bottom:6px">{{ qv.rc.shownText }}</div>
 <div style="overflow-x:auto;overflow-y:hidden"><div style="min-width:860px;max-height:560px;overflow-y:auto">
@@ -4240,7 +4201,7 @@ Choose files
 </div>
 </sc-if>
 <div data-r="skdrop" onDragLeave="{{ qv.dragLeave }}" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:{{ qv.dropBorder }};background:{{ qv.dropBg }};border-radius:14px;padding:12px 16px;margin-bottom:14px">
-<div data-r="skhelp" style="flex:1 1 300px;min-width:0;font-size:12px;line-height:1.6;color:var(--tx2)"><b style="color:var(--tx)">From SketchUp.</b> Drop a <span style="color:var(--ac)">_panels.json</span> from Extensions → Airavarta Cutlist, or a saved Studio quotation (.json), anywhere on this page. Name each unit in the model (Master wardrobe, Kitchen base…) and the rules price it: front W × H up to 7 ft, loft above, beds by top area, study tables in rft.</div>
+<div data-r="skhelp" style="flex:1 1 300px;min-width:0;font-size:12px;line-height:1.6;color:var(--tx2)"><b style="color:var(--tx)">From SketchUp.</b> Drop a <span style="color:var(--ac)">_panels.json</span> from your SketchUp cutlist export, or a saved Studio quotation (.json), anywhere on this page. Name each unit in the model (Master wardrobe, Kitchen base…) and the rules price it: front W × H up to 7 ft, loft above, beds by top area, study tables in rft.</div>
 <sc-if value="{{ qv.canWatch }}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{ qv.watchOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:#2f9a6a;white-space:nowrap">● Watching {{ qv.watchName }}</span><button type="button" onClick="{{ qv.watchCheck }}" style="height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;cursor:pointer">Check now</button></sc-if>
 <sc-if value="{{ qv.watchPaused }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ qv.watchResume }}" style="height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--ac);background:transparent;color:var(--ac);font-size:11.5px;font-weight:600;cursor:pointer">Reconnect {{ qv.watchName }}</button></sc-if>
@@ -4383,7 +4344,7 @@ Choose files
 </label>
 </sc-for>
 </div>
-<button type="button" onClick="{{ qv.fmtReset }}" style="margin-top:10px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--mut);font-size:11.5px;cursor:pointer">Back to the Airavarta default</button>
+<button type="button" onClick="{{ qv.fmtReset }}" style="margin-top:10px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--mut);font-size:11.5px;cursor:pointer">Back to the default wording</button>
 </sc-if>
 </div>
 </div>
@@ -4474,11 +4435,11 @@ Choose files
 <div style="display:flex;gap:6px"><button type="button" onClick="{{ q.approve }}" data-r="tap" style="height:30px;padding:0 13px;border-radius:999px;border:none;background: var(--ac);color:#ffffff;font-size:11.5px;font-weight:600;cursor:pointer">Approve to send</button><button type="button" onClick="{{ q.open }}" style="height:30px;padding:0 13px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx3);font-size:11.5px;font-weight:600;cursor:pointer">Open</button></div></div>
 </sc-for>
 </div>
-<div style="border:1px solid var(--ln); background:var(--surf);border-radius:14px;padding:16px">
+<sc-if value="{{ adminUi }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid var(--ln); background:var(--surf);border-radius:14px;padding:16px">
 <div style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:12px">Layouts & quotations board</div>
 <div style="font-size:12px;line-height:1.6;color:var(--mut);margin-bottom:12px">Room layouts and quotations prepared by your AI team wait on the Airavarta Approvals board, where your decisions are saved.</div>
 <button type="button" onClick="{{ ap.board }}" data-r="tap" style="height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;font-weight:600;cursor:pointer">Open the board ↗</button>
-</div>
+</div></sc-if>
 </div>
 </div>
 </sc-if>
@@ -5870,7 +5831,7 @@ const LEADS = { hook: '' };
 // sign-in so the new interface can be reviewed. On airup.space and github.io the
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
-const BUILD = 'v26 · 17 Dec 2026';
+const BUILD = 'v27 · 17 Dec 2026';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -7532,7 +7493,7 @@ const BLOBS = (function () {
 })();
 const SAVE_KEYS = ['cutlists', 'desk', 'autoFired', 'todayOpen', 'product', 'acTab', 'role', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'storeChip', 'bought',
        'skin', 'extraSpaces', 'docId', 'docEdits', 'plEdits', 'taskEdits', 'newTasks', 'deleted',
-       'gw', 'spaceId', 'view', 'siteId', 'siteTab', 'subs', 'taskSt', 'chat', 'signed', 'signedAt', 'roles',
+       'gw', 'gwWant', 'spaceId', 'view', 'siteId', 'siteTab', 'subs', 'taskSt', 'chat', 'signed', 'signedAt', 'roles',
        'shelf', 'combos', 'bookEdits', 'profile', 'domain',
        'setTab', 'plans', 'names', 'removed', 'extraPeople', 'seat',
        'spaceReady', 'spaceName', 'ownerName', 'tourDone', 'aiSource',
@@ -8555,7 +8516,11 @@ class Component extends DCLogic {
   }
 
   // ===== SketchUp → quotation, Studio-style quote editing and the Airavarta print format =====
-  quoteFmt() { const f = Object.assign({}, QFMT_DEF, this.state.quoteFmt || {}), nm = this.studioName(); if (!f.brand) f.brand = nm === 'Your studio' ? 'Your studio' : nm.split(/\s+/)[0]; if (!f.company) f.company = nm; return f; }
+  quoteFmt() {
+    // other studios get the same structure with brand-neutral fittings; their own edits always win
+    const base = this.isAdmin() ? QFMT_DEF : Object.fromEntries(Object.entries(QFMT_DEF).map(([k, v]) => [k, typeof v === 'string' ? v.replace(/Onyx fittings/g, 'branded fittings').replace(/Onyx /g, '') : v]));
+    const f = Object.assign({}, base, this.state.quoteFmt || {}), nm = this.studioName(); if (!f.brand) f.brand = nm === 'Your studio' ? 'Your studio' : nm.split(/\s+/)[0]; if (!f.company) f.company = nm; return f;
+  }
   quoteRooms(q) {
     const seen = {}, out = [];
     (q.rooms || []).forEach(r => { if (!seen[r]) { seen[r] = 1; out.push(r); } });
@@ -8587,7 +8552,7 @@ class Component extends DCLogic {
       const w = window.open('', '_blank');
       if (!w) { this.toast('Allow pop-ups to open the quotation'); return; }
       w.document.write(this.quoteDoc(q)); w.document.close();
-      this.toast('Quotation ' + q.no + ' opened — choose Save as PDF in the print window');
+      this.toast(!this.isAdmin() && !this.state.quoteFmt ? 'Quotation ' + q.no + ' opened — check the warranty and payment terms under Quotation format before you send it' : 'Quotation ' + q.no + ' opened — choose Save as PDF in the print window');
     } catch (e) { this.toast('Could not open the quotation'); }
   }
   quoteStudioFile(q) {
@@ -8943,7 +8908,7 @@ class Component extends DCLogic {
   async aiFillProject(sid) {
     const S = this.state, text = String((S.afText || {})[sid] || '').trim();
     if (!text) { this.toast('Type what you know about the project first'); return; }
-    if (!this.aiReady()) { this.toast('Connect AI under Settings (or Airavarta Studio) to let AIRA fill this in'); return; }
+    if (!this.aiReady()) { this.toast('Connect AI under Settings to let AIRA fill this in'); return; }
     const site = this.withEdits(this.liveSites().find(x => x.id === sid) || {}), sc = this.scopeOf(sid);
     const q = site.fromQuote ? this.quotesAll().find(x => x.id === site.fromQuote) : null;
     const trades = Object.keys(TRADE_NAME).map(k => k + '=' + TRADE_NAME[k]).join(', ');
@@ -9569,7 +9534,7 @@ class Component extends DCLogic {
         }));
         out.qv.newRoom = S.quoteNewRoom || '';
         out.qv.onNewRoom = e => self.setState({ quoteNewRoom: e.target.value });
-        out.qv.addRoom = () => { const n = String(S.quoteNewRoom || '').trim(); if (!n) return; ed(q => { q.rooms = self.quoteRooms(q).concat(self.quoteRooms(q).indexOf(n) < 0 ? [n] : []); }); self.setState({ quoteRoom: n, quoteNewRoom: '' }); };
+        out.qv.addRoom = () => { const n = String(S.quoteNewRoom || '').trim(); if (!n) { self.toast('Type the room name first, then Add room'); try { const el = document.querySelector('input[placeholder*="oom"]'); if (el) el.focus(); } catch (e) {} return; } ed(q => { q.rooms = self.quoteRooms(q).concat(self.quoteRooms(q).indexOf(n) < 0 ? [n] : []); }); self.setState({ quoteRoom: n, quoteNewRoom: '' }); };
         const term = String(S.quoteQ || '').trim().toLowerCase();
         out.qv.search = S.quoteQ || '';
         out.qv.onSearch = e => self.setState({ quoteQ: e.target.value });
@@ -9585,7 +9550,7 @@ class Component extends DCLogic {
           ['payments', 'Payment stages (stage | design fee or %)', 2], ['paymentNote', 'Payment note', 2], ['timeline', 'Timeline', 2], ['terms', 'Terms & conditions', 2]].map(([k, label, kind]) => ({
           label: label, value: F[k] == null ? '' : String(F[k]), ta: kind === 2, line: kind !== 2, span: kind ? '1 / -1' : 'auto',
           on: e => { const v = e.target.value; self.setState(s => ({ quoteFmt: Object.assign({}, s.quoteFmt || {}, { [k]: v }) })); } }));
-        out.qv.fmtReset = () => { self.setState({ quoteFmt: null }); self.toast('Quotation wording back to the Airavarta default'); };
+        out.qv.fmtReset = () => { self.setState({ quoteFmt: null }); self.toast('Quotation wording back to the default'); };
       }
       self.studioVals(out.qv, cur);
     }
@@ -9594,7 +9559,7 @@ class Component extends DCLogic {
     out.tool = { sites: [], picks: [] };
     if (out.isTool) {
       const T = {
-        contracts: ['Contracts & work orders', 'The Airavarta Contract Desk, inside AirUP: contractor, Aadhaar, workers, trade scope, payment milestones and penalties, as a contract and a work order. Pick a project and its name and address are filled in for you.', 'tools/contract-desk/index.html'],
+        contracts: ['Contracts & work orders', 'The Contract Desk, inside AirUP: contractor, Aadhaar, workers, trade scope, payment milestones and penalties, as a contract and a work order. Pick a project and its name and address are filled in for you.', 'tools/contract-desk/index.html'],
         models: ['Contracts & work orders', '', 'tools/contract-desk/index.html']
       }[V];
       out.tool.title = T[0]; out.tool.sub = T[1]; out.tool.src = T[2];
@@ -10147,7 +10112,7 @@ class Component extends DCLogic {
     const viaName = host ? host.by + "'s " + host.device : '';
     const fail = e => self.toast((e && e.message) || String(e));
     qv.st = {
-      show: c.on || !!c.show || !!S.stShow || via, on: c.on && !via, off: !c.on && !via, via: via, viaName: viaName, hide: () => { self.stCfgSet({ show: false }); self.setState({ stShow: false }); }, ok: st === 'ok' || via, down: st === 'down' && !via, checking: st === 'checking' && !via,
+      show: (c.on || !!c.show || !!S.stShow || via) && (self.isAdmin() || c.on || via), on: c.on && !via, off: !c.on && !via, via: via, viaName: viaName, hide: () => { self.stCfgSet({ show: false }); self.setState({ stShow: false }); }, ok: st === 'ok' || via, down: st === 'down' && !via, checking: st === 'checking' && !via,
       viaSync: () => { self.toast('Syncing with Studio through ' + viaName + '…'); self.stAsk('sync', {}, 120000).then(() => { self.cloudPull(); self.toast('Synced with Studio through ' + viaName); }).catch(fail); },
       phoneNote: !c.on && !via ? (seen ? 'Studio was last live through ' + seen.by + "'s " + seen.device + ' at ' + new Date(seen.at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + '. Open AirUP on that computer and this ' + dev + ' can use Studio again.' : 'On a phone or tablet, Studio works through the computer that runs it: open AirUP (airup.space) on that computer with Studio connected, and every device in this space can price models, save quotations and sync from here.') : '',
       url: S.stUrlDraft != null ? S.stUrlDraft : c.url,
@@ -12254,7 +12219,7 @@ class Component extends DCLogic {
     if (!clean) return;
     await this.airaVoicesReady();
     const v = this.airaVoice();
-    if (!v) { if (!this._toldVoice) { this._toldVoice = true; this.toast('This device has no female voice installed, so AIRA replies in text here'); } return; }
+    if (!v) return;
     // few, larger chunks: no gaps between sentences, and no 15-second cut-off in Chrome
     const chunks = []; let cur = '';
     (clean.match(/[^.!?;]+[.!?;]?/g) || [clean]).forEach(p => { if ((cur + p).length > 230 && cur) { chunks.push(cur.trim()); cur = p; } else cur += p; });
@@ -12403,7 +12368,7 @@ class Component extends DCLogic {
     const name = (this.state.auth && this.state.auth.name ? this.state.auth.name.split(' ')[0] : '') || '';
     const say = (name ? name + ', I' : 'I') + '\u2019m AIRA, your studio assistant. I run your studio with you: what needs attention, tasks, team and client updates. I can also talk design, materials and costing, and find interior expos, events and product launches near you. Where do you want to start?';
     this.setState({ airaOpen: true, newsOpen: false, tourStep: -1, tourDone: true });
-    if (!(this.state.airaMsgs || []).length || fromHelp) { this.airaPush({ who: 'aira', text: say, chips: true }); this.airaSpeak(say); }
+    if (!(this.state.airaMsgs || []).length || fromHelp) { this.airaPush({ who: 'aira', text: say, chips: true }); if (fromHelp) this.airaSpeak(say); }
   }
   airaPeople() {
     const S = this.state;
@@ -12479,7 +12444,8 @@ class Component extends DCLogic {
   }
   async airaSend(textIn, extra, silent) {
     const q = String(textIn == null ? this.state.airaDraft : textIn).trim();
-    if (!q || this.state.airaBusy) return;
+    if (!q) { if (textIn == null) this.toast('Ask AIRA something first'); return; }
+    if (this.state.airaBusy) return;
     if (!silent) this.airaPush({ who: 'me', text: q, files: (this._airaAtt || []).map(x => x.name) });
     if (/(stop|revoke|don'?t) .*read.*(my |project )?files?/i.test(q)) { try { localStorage.removeItem('airup:airaFiles'); } catch (e) {} this.airaPush({ who: 'aira', text: 'Done. I will ask before opening any project file again.' }); return; }
     this.setState({ airaDraft: '', airaBusy: true });
@@ -14647,7 +14613,7 @@ class Component extends DCLogic {
       ? [['dashboard', 'Home', '◈', ''], ['site', 'My project', '▣', ''], ['docs', 'My documents', '▤', String(docCount)]]
       : S.role === 'hr'
       ? [['dashboard', 'Home', '◈', ''], ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['team', 'Team & access', '◎', String(teamCount)], ['settings', 'Settings', '⚙', ''], ['private', 'My space', '⬤', '']]
-      : [['dashboard', 'Home', '◈', ''], ['projects', 'Projects', '▦', String(self.liveSites().length || '')], ['siteday', 'Site day', '☀', ''], ['generate', 'Generate plan', '✦', ''], ['quote', 'Quotes', '₹', String(self.quotesAll().filter(q => q.status === 'In progress' || q.status === 'Hot').length || '')], ['contracts', 'Contracts & work orders', '§', ''], ['approvals', 'Approvals', '✓', ''], ['network', 'Network', '◉', 'new']].filter(x => (x[0] !== 'generate' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'quote' || ['owner', 'pm', 'proc', 'des'].indexOf(S.role) > -1) && (x[0] !== 'contracts' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'approvals' || ['owner', 'pm', 'des'].indexOf(S.role) > -1)).concat([ ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['docs', 'Contract templates', '▤', String(docCount)], ['kb', 'Process library', '≡', kbCount ? String(kbCount) : ''], ['gw', 'Integrations', '⌸', String(gwCount)], ['awards', 'Achievements', '★', ''], ['settings', 'Settings', '⚙', ''], ['team', 'Team & access', '◎', String(teamCount)], ['private', 'My space', '⬤', '']]);
+      : [['dashboard', 'Home', '◈', ''], ['projects', 'Projects', '▦', String(self.liveSites().length || '')], ['siteday', 'Site day', '☀', ''], ['generate', 'Generate plan', '✦', ''], ['quote', 'Quotes', '₹', String(self.quotesAll().filter(q => q.status === 'In progress' || q.status === 'Hot').length || '')], ['contracts', 'Contracts & work orders', '§', ''], ['approvals', 'Approvals', '✓', ''], ['network', 'Network', '◉', 'new']].filter(x => (x[0] !== 'generate' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'quote' || ['owner', 'pm', 'proc', 'des'].indexOf(S.role) > -1) && (x[0] !== 'contracts' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'approvals' || ['owner', 'pm', 'des'].indexOf(S.role) > -1)).concat([ ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['docs', 'Contract templates', '▤', String(docCount)], ['kb', 'Process library', '≡', kbCount ? String(kbCount) : ''], ['gw', 'Integrations', '⌸', ''], ['awards', 'Achievements', '★', ''], ['settings', 'Settings', '⚙', ''], ['team', 'Team & access', '◎', String(teamCount)], ['private', 'My space', '⬤', '']]);
 
     const ME = (function () {
       const p = self.person(self.meKey());
@@ -15903,34 +15869,27 @@ class Component extends DCLogic {
         : { label: 'Edit processes', brd: 'var(--ac)', bg: 'var(--acs)', fg: 'var(--ac)' }))); },
       toggleEditKb: () => self.setState(s => ({ editKb: !s.editKb })),
       addClause: () => self.addClause(S.docId),
-      get gw() { return 'gw' in __lz ? __lz.gw : (__lz.gw = ({
-        account: 'studio@yourstudio.in · Google Workspace Business Standard · 15 seats',
-        scopeNote: 'AirUP has access to the studio shared drive, calendar and the studio mailbox. It never reads personal mail or files outside the site folders.',
-        reauth: () => self.toast('Google account picker would open here — scopes stay limited to studio files'),
-        disconnect: () => { self.setState({ gw: { drive: false, gmail: false, calendar: false, sheets: false, contacts: false } }); self.toast('Google Workspace disconnected'); }
-      })); },
-      get gwServices() { return 'gwServices' in __lz ? __lz.gwServices : (__lz.gwServices = (GW_SERVICES.map(g => {
-        const on = !!S.gw[g[0]];
-        return {
-          name: g[1], what: g[2], glyph: g[3],
-          status: on ? g[4] : 'not connected',
-          brd: on ? 'var(--ln)' : 'var(--ln)',
-          iconBg: on ? 'var(--acs)' : 'var(--sunk)', iconFg: on ? 'var(--ac)' : 'var(--fnt)',
-          trackBg: on ? 'var(--ac)' : 'var(--ln3)', knobLeft: on ? '20px' : '2px',
-          toggle: () => self.setState(s => ({ gw: Object.assign({}, s.gw, { [g[0]]: !s.gw[g[0]] }) }))
-        };
+      get gwReal() { return 'gwReal' in __lz ? __lz.gwReal : (__lz.gwReal = ([
+        { glyph: '✆', name: 'WhatsApp', what: 'Share today\u2019s progress, ask for sign-offs, send work briefs and payment reminders — each opens WhatsApp with the message ready.', how: 'Works on every phone and computer' },
+        { glyph: '✉', name: 'Email', what: 'Email the client a project update from any project; quotations print to PDF for attaching.', how: 'Opens your mail app' },
+        { glyph: 'G', name: 'Google sign-in', what: 'Your team signs in with Google; projects open on every device they sign in on.', how: 'On' },
+        { glyph: '⌸', name: 'SketchUp cutlist files', what: 'Drop a _panels.json cutlist export on Quotes and it is priced room by room from your rate card.', how: 'Drag a file onto Quotes' },
+        { glyph: '▤', name: 'Print & PDF', what: 'Quotations, contracts, work orders and briefs print as clean A4 pages or save as PDF.', how: 'Print from any document' }
+      ])); },
+      get gwSoon() { return 'gwSoon' in __lz ? __lz.gwSoon : (__lz.gwSoon = ([
+        ['drive', 'Google Drive', 'Site photos and drawings filed into a folder per project'],
+        ['gmail', 'Gmail sending', 'Send briefs and purchase orders from your studio mailbox'],
+        ['calendar', 'Google Calendar', 'Milestones and site visits on the team calendar'],
+        ['sheets', 'Google Sheets', 'The material sheet mirrored to a spreadsheet'],
+        ['wa', 'WhatsApp Business', 'Daily site updates pushed to crew groups automatically'],
+        ['tally', 'Tally', 'Vendor bills and running accounts exported'],
+        ['keka', 'KEKA', 'Attendance and payroll-linked labour cost']
+      ].map(g => {
+        const on = !!(S.gwWant || {})[g[0]];
+        return { name: g[1], what: g[2], status: on ? 'We\u2019ll tell you when it\u2019s live' : 'Coming soon', label: on ? 'Notified ✓' : 'Notify me',
+          brd: on ? 'var(--ac)' : 'var(--ln2)', fg: on ? 'var(--ac)' : 'var(--tx2)',
+          toggle: () => { self.setState(s => ({ gwWant: Object.assign({}, s.gwWant, { [g[0]]: !on }) })); if (!on) { try { self.vlog('action', 'integration wanted: ' + g[1]); } catch (e) {} } if (!on) self.toast('Noted — you\u2019ll hear from us when ' + g[1] + ' is live'); } };
       }))); },
-      get gwLog() { return 'gwLog' in __lz ? __lz.gwLog : (__lz.gwLog = ([
-        { text: '14 site photos from the supervisor filed into Drive › Ivory 3BHK › 03 Site Photos', meta: 'Drive · 14 min ago', dot: '#12855c' },
-        { text: 'Work brief PRB-P3-CEIL-01 emailed to Gypsum Supplies and Site supervisor', meta: 'Gmail · 2 hrs ago', dot: '#12855c' },
-        { text: 'Milestone "False ceiling boarded" needs a calendar event — Calendar is off', meta: 'Calendar · waiting', dot: '#b45309' },
-        { text: 'Material purchase sheet not mirrored to Sheets — Sheets is off', meta: 'Sheets · waiting', dot: '#b45309' }
-      ])); },
-      get otherTools() { return 'otherTools' in __lz ? __lz.otherTools : (__lz.otherTools = ([
-        { name: 'KEKA', what: 'staff, attendance and payroll-linked labour cost', state: 'On AI + KEKA plan', bg: 'var(--acs)', fg: 'var(--ac)' },
-        { name: 'WhatsApp Business', what: 'push daily site updates to crew groups', state: 'Waitlist', bg: 'var(--chip)', fg: 'var(--mut)' },
-        { name: 'Tally', what: 'export vendor bills and running accounts', state: 'Waitlist', bg: 'var(--chip)', fg: 'var(--mut)' }
-      ])); },
       showSites: !AC2, isAcademy: AC2,
       get reading() { return 'reading' in __lz ? __lz.reading : (__lz.reading = (nowReading.map(bookRow))); },
 
@@ -16404,21 +16363,24 @@ class Component extends DCLogic {
               fg: on ? FAINT : 'var(--tx2)', deco: on ? 'line-through' : 'none',
               locked: !canEditDoc, editDisplay: canEditDoc ? 'grid' : 'none',
               fieldBg: canEditDoc ? 'var(--s2)' : 'transparent', fieldBrd: canEditDoc ? 'var(--ln2)' : 'transparent',
-              toggle: () => self.setState(s => ({ dsSigned: Object.assign({}, s.dsSigned, { [ik]: !on }) })),
+              done: on ? 'true' : 'false',
+              toggle: e => { try { e && e.stopPropagation && e.stopPropagation(); } catch (x) {} if (!canEditTask) { self.toast('Only the studio team can tick deliverables'); return; } if (!on) self.buzz(); self.setState(s => ({ dsSigned: Object.assign({}, s.dsSigned, { [ik]: !on }) })); },
               onTitle: e => { const v = e.target.value; self.setState(s => { const list = (s.dsItems[key] || d.items).slice(); list[j] = v; return { dsItems: Object.assign({}, s.dsItems, { [key]: list }) }; }); },
               del: () => self.setState(s => { const list = (s.dsItems[key] || d.items).slice(); list.splice(j, 1); return { dsItems: Object.assign({}, s.dsItems, { [key]: list }) }; })
             };
           });
           const doneN = items.filter(x => x.tick === '✓').length;
           const active = !signed && i === dsDone;
+          const ready = !signed && items.length > 0 && doneN === items.length;
           return {
+            items: items, ready: ready,
             name: d.name, what: d.what,
             meta: (site.team.length ? self.pname(d.who) : 'unassigned') + ' · ' + d.dur + ' · ' + items.length + ' deliverables',
             tick: signed ? '✓' : '', tickBg: signed ? '#12855c' : 'transparent',
             tickBrd: signed ? '#12855c' : active ? 'var(--ac)' : 'var(--ln3)',
             brd: active ? 'var(--ac)' : 'var(--ln)',
             fg: signed ? 'var(--tx3)' : 'var(--tx)',
-            status: signed ? 'signed off' : active ? 'in progress' : 'not started',
+            status: signed ? 'signed off' : ready ? 'ready to sign' : doneN ? doneN + ' of ' + items.length + ' done' : active ? 'in progress' : 'not started',
             stBg: signed ? 'rgba(18,133,92,.11)' : active ? 'var(--acs)' : 'var(--chip)',
             stFg: signed ? '#12855c' : active ? 'var(--ac)' : 'var(--mut)',
             progress: doneN + '/' + items.length,
@@ -16426,28 +16388,33 @@ class Component extends DCLogic {
             openDisplay: S.dsOpen === d.id ? 'block' : 'none',
             editDisplay: canEditDoc ? 'grid' : 'none',
             toggle: () => self.setState({ dsOpen: S.dsOpen === d.id ? null : d.id }),
-            sign: () => self.setState(s => ({ dsSigned: Object.assign({}, s.dsSigned, { [key]: !signed }) })),
+            signHint: !canSign ? 'Signed off by the owner, PM or designer' : signed ? 'Signed off — tap to reopen' : 'Tap to sign this stage off',
+            signState: signed ? 'true' : 'false',
+            sign: e => { try { e && e.stopPropagation && e.stopPropagation(); } catch (x) {} self.msSign(site.id, { design: key, name: d.name, done: signed }); },
             addItem: () => self.setState(s => ({ dsItems: Object.assign({}, s.dsItems, { [key]: (s.dsItems[key] || d.items).concat(['New deliverable']) }) }))
           };
         })
       })); },
       get docket() { return 'docket' in __lz ? __lz.docket : (__lz.docket = ((function () {
         const all = dsDone === DESIGN_STAGES.length;
+        // a project from a quotation keeps its design phase open until the docket is actually signed
+        const issued = !!S.dockets[site.id] || (site.stage === 'execution' && !site.fromQuote);
         const pct = Math.round(dsDone / DESIGN_STAGES.length * 100) + '%';
         const checks = DESIGN_STAGES.map((d, i) => {
           const k = site.id + ':' + d.id;
           const ok = k in S.dsSigned ? S.dsSigned[k] : i < site.dsDone;
           return { label: d.name, mark: ok ? '✓' : '○', fg: ok ? '#12855c' : 'var(--mut)' };
         });
-        if (!inDesign) return {
+        if (issued) return {
           kicker: 'Design docket · signed', kickerFg: '#12855c',
           brd: '#12855c', bg: 'rgba(18,133,92,.06)', pctFg: '#12855c', barFg: '#12855c',
-          pct: '100%', pctLabel: 'design complete', checks: checks,
-          blurb: 'The docket was signed on ' + (S.dockets[site.id] || site.docketSigned) + '. This project is in execution — the plan, tasks and material sheet are all live.',
+          pct: '100%', pctLabel: 'design complete', checks: checks, waShow: false,
+          blurb: (function () { const d = S.dockets[site.id] || site.docketSigned || ''; return (/\d|today/i.test(d) ? 'The docket was signed ' + (d === 'today' ? 'today' : 'on ' + d) + '. ' : 'This project was set up for execution from its scope of work. ') + 'The plan, tasks and material sheet are live.'; })(),
           btn: '', btnDisplay: 'none', btnBg: 'transparent', btnFg: 'var(--mut)', btnBrd: 'var(--ln2)',
           footnote: 'Reopening a signed docket needs an owner and a written variation.', act: () => {}
         };
         return {
+          waShow: true,
           kicker: 'Design phase · docket not signed', kickerFg: '#b45309',
           brd: all ? 'var(--ac)' : 'var(--ln)', bg: all ? 'color-mix(in srgb,var(--ac) 5%,transparent)' : 'var(--surf)',
           pctFg: 'var(--tx)', barFg: all ? 'var(--ac)' : '#b45309',
@@ -16460,7 +16427,14 @@ class Component extends DCLogic {
           btnBg: all ? 'var(--ac)' : 'transparent', btnFg: all ? '#ffffff' : 'var(--fnt)',
           btnBrd: all ? 'var(--ac)' : 'var(--ln2)',
           footnote: all ? 'Signed by you and the client. Both get a copy in 00 Client & Contract.' : 'Tick a milestone above to sign it off.',
-          act: () => { if (all) self.setState(s => ({ dockets: Object.assign({}, s.dockets, { [site.id]: 'today' }), siteTab: 'gantt' })); }
+          act: () => {
+            if (!all) { self.toast('Sign off every design stage first — ' + (DESIGN_STAGES.length - dsDone) + ' to go'); return; }
+            if (!canSign) { self.toast('The docket is signed by the owner, PM or designer'); return; }
+            const day = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+            self.setState(s => ({ dockets: Object.assign({}, s.dockets, { [site.id]: day }), siteTab: (self.feat('schedule') ? 'gantt' : 'tasks') }));
+            self.feedAdd(site.id, { text: '✓ Design docket signed — execution starts' });
+            self.toast('Docket signed — the project moves into execution');
+          }
         };
       })())); },
       get site() { return 'site' in __lz ? __lz.site : (__lz.site = ({
@@ -16619,6 +16593,7 @@ class Component extends DCLogic {
         const groups = G.map(g => ({ key: g[0], name: g[1], tiles: g[2].map(k => list.find(t => t.key === k)).filter(Boolean) })).filter(g => g.tiles.length);
         return { tiles: list, groups: groups, bar: taskPct + '%', line: out.site.msLabel + ' · day ' + liveDay + ' of ' + site.days, count: list.length + ' sections' };
       })())); },
+      adminUi: self.isAdmin(),
       dashFull: !PHONE,
       dashPhone: PHONE,
       phone: PHONE,
@@ -17352,7 +17327,7 @@ class Component extends DCLogic {
 
   sendMsg() {
     const t = String(this.state.composer || '').trim();
-    if (!t) return;
+    if (!t) { this.toast('Type an update first, then send'); try { const i = document.querySelector('[data-composer]'); if (i) i.focus(); } catch (e) {} return; }
     this.feedAdd(this.state.siteId, { text: t });
     this.setState({ composer: '' });
     // (the old single global chat list is gone: every message belongs to its project)

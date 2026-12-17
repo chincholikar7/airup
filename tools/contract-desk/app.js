@@ -70,13 +70,15 @@ function split(total, weights) {
 }
 
 /* ---------------- Settings ---------------- */
+// inside AirUP the studio's own details come from the app; opened on its own it starts blank
+const HOST = (() => { try { const w = window.parent !== window ? window.parent : window.opener; return w && typeof w.__airupHost === 'function' ? (w.__airupHost() || {}) : {}; } catch (e) { return {}; } })();
 const DEFAULT_SETTINGS = {
-  company: 'Airavarta Architects and Interior Designers', short: 'AIRAVARTA ARCHITECTS',
-  tagline: 'An Airavarta Group Initiative | Interior Design & Execution', place: 'Pimpri-Chinchwad, Maharashtra',
-  signatory: 'Sonali C Chincloikar', signRole: 'Founder or Co-founder', jurisdiction: 'Pune, Maharashtra', city: 'Pune',
+  company: HOST.company || 'Your Studio', short: HOST.short || String(HOST.company || 'Your Studio').toUpperCase(),
+  tagline: HOST.tagline || 'Interior Design & Execution', place: HOST.place || '',
+  signatory: HOST.signatory || '', signRole: HOST.signRole || 'Founder or Co-founder', jurisdiction: HOST.jurisdiction || (HOST.city ? HOST.city : ''), city: HOST.city || '',
   from: '9:00 AM', to: '7:00 PM', lock: '7:15 PM', noisy: '10:00 AM – 1:00 PM and 3:00 PM – 6:00 PM', report: '6:30 PM',
   weeklyOff: 0, holidays: '', buffer: 50, ld: 1, ldCap: 5, penalty: 1000, payDays: 3, termDays: 3,
-  nextContract: 13, nextWO: 1, mask: false, lang: 'Hindi / Marathi',
+  nextContract: HOST.nextContract || 1, nextWO: 1, mask: false, lang: 'Hindi / Marathi',
   cpOnsiteRate: 15, cpFactoryLead: 18, cpInstallRate: 80, cpRates: {},
   sched: clone(L.SCHEDULES)
 };
@@ -538,7 +540,12 @@ async function buildPdf(html, footer) {
 }
 
 /* ---------------- Storage (artifact db, or this browser) ---------------- */
-const LS = { get(k) { try { return JSON.parse(localStorage.getItem('aa_' + k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('aa_' + k, JSON.stringify(v)); } catch (e) {} } };
+const HOSTWIN = (() => { try { if (window.parent !== window && window.parent.__airupDesk) return window.parent; } catch (e) {} try { if (window.opener && window.opener.__airupDesk) return window.opener; } catch (e) {} return null; })();
+const HOSTDB = HOSTWIN ? HOSTWIN.__airupDesk : null;
+const LS = {
+  get(k) { try { if (HOSTDB) { const v = HOSTDB.get(k); if (v != null) return clone(v); } } catch (e) {} try { return JSON.parse(localStorage.getItem('aa_' + k) || 'null'); } catch (e) { return null; } },
+  set(k, v) { try { if (HOSTDB) HOSTDB.set(k, clone(v)); } catch (e) {} try { localStorage.setItem('aa_' + k, JSON.stringify(v)); } catch (e) {} }
+};
 let DB = null;
 const Store = {
   async put(coll, id, obj) { S.reg[coll][id] = obj; if (DB) { try { await DB.collection(coll).doc(id).set(obj); return; } catch (e) { toast('Could not save to shared storage — kept in this browser.'); } } LS.set('reg', S.reg); },
@@ -549,9 +556,10 @@ function setStore(on, txt) { const el = $('#store'); el.classList.toggle('on', o
 async function connect() {
   const lsReg = LS.get('reg'); if (lsReg) S.reg = Object.assign(S.reg, lsReg);
   const lsSet = LS.get('settings'); if (lsSet) S.settings = Object.assign(clone(DEFAULT_SETTINGS), lsSet);
-  setStore(false, 'Saved in this browser'); renderAll();
+  applyTrades(); refreshTradeSelect();
+  setStore(!!HOSTDB, HOSTDB ? 'Synced with your AirUP studio' : 'Saved in this browser'); renderAll();
   let db = null; try { db = await (window.claude?.use ? window.claude.use('db') : null); } catch (e) { db = null; }
-  if (!db) { setStore(false, 'Saved in this browser only'); return; }
+  if (!db) { if (HOSTDB) setStore(true, 'Synced with your AirUP studio'); else setStore(false, 'Saved in this browser only'); return; }
   DB = db; setStore(false, 'Loading register…');
   const timer = setTimeout(() => setStore(false, 'Register not reachable yet'), 10000);
   ['contractors', 'projects', 'issued'].forEach(coll => {
@@ -563,7 +571,7 @@ async function connect() {
   DB.collection('drafts').where('from', '==', 'claude').onSnapshot(snap => { S.inbox = snap.docs.map(x => ({ id: x.id, ...x.data() })); renderInbox(); }, () => {});
   if (!S.hadDraft) { try { const q = await DB.collection('drafts').where('from', '==', 'desk').orderBy('updatedAt', 'desc').limit(1).get(); const x = q.docs[0]?.data(); if (x?.doc?.items) { S.doc = migrate(clone(x.doc)); S.hadDraft = true; renderForm(); render(); toast('Restored your last draft.'); } } catch (e) {} }
   saveDraft();
-  DB.doc('config/settings').onSnapshot(snap => { if (snap.exists) { S.settings = Object.assign(clone(DEFAULT_SETTINGS), clone(snap.data())); renderSettings(); render(); } }, () => {});
+  DB.doc('config/settings').onSnapshot(snap => { if (snap.exists) { S.settings = Object.assign(clone(DEFAULT_SETTINGS), clone(snap.data())); applyTrades(); refreshTradeSelect(); renderSettings(); render(); } }, () => {});
 }
 
 /* ---------------- Issue (number + log) ---------------- */
@@ -642,16 +650,22 @@ function render() {
   $('#kpi').innerHTML = [['Total', INR(c.grand)], ['Starts', dayD(c.startW)], ['Complete by', dayD(c.end)], ['Workers', c.wcount], ['Company deadline', dayD(c.coEnd)], ['Snags closed by', dayD(c.snagEnd)]].map(([a, b]) => `<div><small>${a}</small><b>${esc(b)}</b></div>`).join('');
   $('#checks').innerHTML = (ch.E.length ? `<h3 class="bad">Worth fixing (${ch.E.length}) — you can still download</h3><ul>${ch.E.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<h3 class="okc">Ready to issue</h3>') + (ch.W.length ? `<h3 style="margin-top:10px">Worth checking</h3><ul>${ch.W.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
   const B = S.view === 'contract' ? contractBlocks(c) : woBlocks(c);
-  $('#paper').innerHTML = toHTML(B);
-  $('#status').textContent = d.issued ? `Issued as Contract ${d.contractNo} · WO ${d.woNo}. Edits update the same record when you download again.` : `Draft — will be issued as Contract ${c.contractNo} · WO ${c.woNo} on first download.`;
+  const hand = d.paperEdit && d.paperEdit[S.view];
+  if (!S.editingPaper) $('#paper').innerHTML = hand || toHTML(B);
+  const rb = $('#resetP'); if (rb) rb.hidden = !hand;
+  const eb = $('#editP'); if (eb) eb.textContent = S.editingPaper ? 'Done editing' : 'Edit text';
+  $('#paper').classList.toggle('editing', !!S.editingPaper);
+  $('#status').textContent = (hand ? 'Edited by hand · ' : '') + (d.issued ? `Issued as Contract ${d.contractNo} · WO ${d.woNo}. Edits update the same record when you download again.` : `Draft — will be issued as Contract ${c.contractNo} · WO ${c.woNo} on first download.`) + (hand ? ' Form changes reach this document after Reset to generated.' : '');
   $$('.ptabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.p === S.view)));
 }
 
+function hostSites() { try { const w = window.parent !== window ? window.parent : window.opener; const h = w && w.__airupHost ? w.__airupHost() : null; return (h && h.sites) || []; } catch (e) { return []; } }
 function fillSaved() {
   const cs = Object.entries(S.reg.contractors).sort((a, b) => String(a[1].name).localeCompare(b[1].name));
   $('#savedC').innerHTML = '<option value="">Load saved contractor…</option>' + cs.map(([k, v]) => `<option value="${esc(k)}">${esc(v.name)} — ${esc(fmtId(v.id, true))}</option>`).join('');
   const ps = Object.entries(S.reg.projects).sort((a, b) => String(a[1].name).localeCompare(b[1].name));
-  $('#savedP').innerHTML = '<option value="">Load saved site…</option>' + ps.map(([k, v]) => `<option value="${esc(k)}">${esc(v.name)}</option>`).join('');
+  const hs = hostSites();
+  $('#savedP').innerHTML = '<option value="">' + (hs.length ? 'Pick the site: your AirUP projects or saved sites…' : 'Load saved site…') + '</option>' + (hs.length ? `<optgroup label="Your AirUP projects">${hs.map(v => `<option value="airup:${esc(v.id)}">${esc(v.name)}</option>`).join('')}</optgroup>` : '') + (ps.length ? `<optgroup label="Saved sites">${ps.map(([k, v]) => `<option value="${esc(k)}">${esc(v.name)}</option>`).join('')}</optgroup>` : '');
 }
 
 function renderRegister() {
@@ -680,6 +694,7 @@ function renderSettings() {
     : `<div><label>${esc(lab)}</label><input data-s="${k}" value="${esc(st[k])}" ${ty === 'n' ? 'inputmode="decimal"' : ''}></div>`).join('');
   $('#setSched').innerHTML = ['labour', 'service'].map(ty => `<div><h3>${ty === 'labour' ? 'Labour-only' : 'Service with materials'} <span class="hint" id="sum-${ty}"></span></h3><table class="tbl">${st.sched[ty].map((m, i) => `<tr><td>${esc(m.name)}</td><td style="width:90px"><input data-sc="${ty}" data-i="${i}" value="${esc(m.pct)}" inputmode="numeric" aria-label="${esc(m.name)} percent"></td></tr>`).join('')}</table></div>`).join('');
   sumSched();
+  renderTrades();
 }
 function sumSched() { ['labour', 'service'].forEach(ty => { const s = $$(`[data-sc="${ty}"]`).reduce((a, el) => a + num(el.value), 0); const el = $('#sum-' + ty); if (el) { el.textContent = `total ${s}%`; el.className = s === 100 ? 'hint okc' : 'hint bad'; } }); }
 function renderAll() { renderForm(); render(); renderRegister(); renderSettings(); fillSaved(); }
@@ -736,7 +751,16 @@ function ask(title, body, ta) { return new Promise(res => { $('#mT').textContent
 
 /* ---------------- Events ---------------- */
 $('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; $$('.tabs button').forEach(x => x.setAttribute('aria-selected', String(x === b))); $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + b.dataset.view)); if (b.dataset.view === 'reg') renderRegister(); });
-$('.ptabs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; S.view = b.dataset.p; render(); });
+$('.ptabs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; endEdit(); S.view = b.dataset.p; render(); });
+/* ---------------- Editing the document itself ---------------- */
+function paperHTML(view, c) { const h = S.doc.paperEdit && S.doc.paperEdit[view]; return h || toHTML(view === 'contract' ? contractBlocks(c) : woBlocks(c)); }
+function endEdit() { if (!S.editingPaper) return; const p = $('#paper'); S.doc.paperEdit = Object.assign({}, S.doc.paperEdit, { [S.view]: p.innerHTML }); p.contentEditable = 'false'; S.editingPaper = false; saveDraft(); }
+$('#paper').addEventListener('input', () => { if (!S.editingPaper) return; S.doc.paperEdit = Object.assign({}, S.doc.paperEdit, { [S.view]: $('#paper').innerHTML }); clearTimeout(S._pe); S._pe = setTimeout(saveDraft, 800); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('#editP, #resetP'); if (!b) return;
+  if (b.id === 'editP') { if (S.editingPaper) { endEdit(); render(); toast('Your wording is kept in this document and its PDF.'); return; } S.editingPaper = true; const p = $('#paper'); p.contentEditable = 'true'; render(); p.focus(); toast('Type straight into the document. Done editing keeps it.'); return; }
+  if (b.id === 'resetP') { (async () => { if (await ask('Back to the generated text?', 'Your hand edits to this ' + (S.view === 'contract' ? 'contract' : 'work order') + ' are removed and it is rebuilt from the form.')) { S.editingPaper = false; $('#paper').contentEditable = 'false'; if (S.doc.paperEdit) delete S.doc.paperEdit[S.view]; saveDraft(); render(); } })(); }
+});
 $('#v-gen').addEventListener('input', e => {
   const el = e.target; const d = S.doc;
   if (el.dataset.k) { setK(d, el.dataset.k, el.value); if (el.dataset.k === 'days') d.daysTouched = true; return changed(); }
@@ -755,6 +779,7 @@ $('#v-gen').addEventListener('change', e => {
   if (el.id === 'trade') { d.trade = el.value; d.type = L.TRADES[d.trade].type; d.daysTouched = false; setTradeDefaults(d, true); return changed(true); }
   if (el.id === 'p_bhk') { d.project.bhk = el.value; d.project.rooms = clone(L.BHK[el.value]); rebuildForRooms(d); return changed(true); }
   if (el.id === 'savedC' && el.value) { const v = S.reg.contractors[el.value]; if (v) { d.contractor = { name: v.name || '', firm: v.firm || '', id: v.id || '', phone: v.phone || '', address: v.address || '' }; d.workers = clone(v.workers || []); d.onSite = v.onSite !== false; } el.value = ''; return changed(true); }
+  if (el.id === 'savedP' && /^airup:/.test(el.value)) { const v = hostSites().find(x => 'airup:' + x.id === el.value); if (v) { const bhk = L.BHK[v.bhk] ? v.bhk : d.project.bhk || '2 BHK'; d.project = { name: v.name || '', owner: v.owner || '', loc: v.loc || '', bhk: bhk, rooms: clone(L.BHK[bhk]), airup: v.id }; rebuildForRooms(d); toast('Site filled from your AirUP project ' + v.name + '.'); } el.value = ''; return changed(true); }
   if (el.id === 'savedP' && el.value) { const v = S.reg.projects[el.value]; if (v) { d.project = { name: v.name || '', owner: v.owner || '', loc: v.loc || '', bhk: v.bhk || '2 BHK', rooms: clone(v.rooms || L.BHK['2 BHK']) }; rebuildForRooms(d); } el.value = ''; return changed(true); }
 });
 $('#v-gen').addEventListener('click', async e => {
@@ -780,8 +805,8 @@ $('#v-gen').addEventListener('click', async e => {
     if (known) { d.contractor.address = d.contractor.address || known.address || ''; d.contractor.phone = d.contractor.phone || known.phone || ''; d.contractor.firm = d.contractor.firm || known.firm || ''; }
     toast(`Filled contractor and ${ws.length} worker${ws.length === 1 ? '' : 's'}${known ? ' (address from register)' : ''}.`); return changed(true);
   }
-  if (b.id === 'dlBoth') return busy(b, async () => { const c = await guard(); if (!c) return; const html = toHTML(contractBlocks(c)) + '<div class="pb html2pdf__page-break"></div>' + toHTML(woBlocks(c)); await save(`Contract_${c.contractNo}_WO_${c.woNo}_${(S.doc.contractor.name || '').replace(/[^A-Za-z0-9]+/g, '_')}.pdf`, await buildPdf(html, `${S.settings.short} · Contract ${c.contractNo} · WO ${c.woNo}`)); });
-  if (b.id === 'dlOne') return busy(b, async () => { const c = await guard(); if (!c) return; const isC = S.view === 'contract'; await save(fileBase(c, isC ? 'Contract' : 'WorkOrder') + '.pdf', await buildPdf(toHTML(isC ? contractBlocks(c) : woBlocks(c)), `${S.settings.short} · ${isC ? 'Contract ' + c.contractNo : 'Work Order ' + c.woNo}`)); });
+  if (b.id === 'dlBoth') return busy(b, async () => { const c = await guard(); if (!c) return; const html = paperHTML('contract', c) + '<div class="pb html2pdf__page-break"></div>' + paperHTML('wo', c); await save(`Contract_${c.contractNo}_WO_${c.woNo}_${(S.doc.contractor.name || '').replace(/[^A-Za-z0-9]+/g, '_')}.pdf`, await buildPdf(html, `${S.settings.short} · Contract ${c.contractNo} · WO ${c.woNo}`)); });
+  if (b.id === 'dlOne') return busy(b, async () => { const c = await guard(); if (!c) return; const isC = S.view === 'contract'; await save(fileBase(c, isC ? 'Contract' : 'WorkOrder') + '.pdf', await buildPdf(paperHTML(isC ? 'contract' : 'wo', c), `${S.settings.short} · ${isC ? 'Contract ' + c.contractNo : 'Work Order ' + c.woNo}`)); });
   if (b.id === 'dlDocx') return busy(b, async () => { const c = await guard(); if (!c) return; await save(`Contract_${c.contractNo}_WO_${c.woNo}.docx`, await buildDocx(contractBlocks(c).concat([{ t: 'pb' }], woBlocks(c)))); });
   if (b.id === 'wa') { const t = waText(); try { await navigator.clipboard.writeText(t); toast('WhatsApp summary copied.'); } catch (er) { await ask('Copy this summary', 'Select all and copy.', t); } return; }
   if (b.id === 'newD') { if (await ask('Start a new document?', 'Keeps the site, start date and trade; clears the contractor and workers.')) { S.doc = newDoc({ project: S.doc.project, start: S.doc.start, trade: S.doc.trade }); $('#qp').value = ''; renderForm(); render(); saveDraft(); } return; }
@@ -821,7 +846,79 @@ function migrate(d) {
   if (d.trade === 'CP') d.items.forEach(it => { if (it.furn && ftv(it.wd) > 0 && ftv(it.ht) > 0) it.qty = String(area(it.wd, it.ht)); if (!it.furn && !it.fixed && it.unit === 'Sq.ft') Object.assign(it, { furn: true, tag: it.tag || 'onsite', preset: 'Custom Unit', wd: it.wd || '', ht: it.ht || '', custom: true }); });
   d.project = d.project || {}; d.workers = d.workers || []; return d;
 }
-$('#trade').innerHTML = Object.values(L.TRADES).map(t => `<option value="${t.code}">${esc(t.name)}</option>`).join('');
+/* ---------------- Your own trades (Settings › Trades) ---------------- */
+const BUILTIN = Object.keys(L.TRADES);
+function applyTrades() {
+  const st = S.settings || {};
+  Object.keys(L.TRADES).forEach(k => { if (BUILTIN.indexOf(k) < 0) delete L.TRADES[k]; });
+  Object.entries(st.customTrades || {}).forEach(([k, t]) => { if (t && t.name) { L.TRADES[k] = clone(t); if (t.role) ROLE[k] = t.role; } });
+  Object.entries(st.tradeEdits || {}).forEach(([k, o]) => { if (L.TRADES[k] && o) Object.assign(L.TRADES[k], clone(o)); });
+}
+function refreshTradeSelect() {
+  const sel = $('#trade'); if (!sel) return; const cur = S.doc ? S.doc.trade : sel.value;
+  const own = Object.values(L.TRADES).filter(t => BUILTIN.indexOf(t.code) < 0);
+  sel.innerHTML = Object.values(L.TRADES).filter(t => BUILTIN.indexOf(t.code) > -1).map(t => `<option value="${t.code}">${esc(t.name)}</option>`).join('') + (own.length ? `<optgroup label="Your trades">${own.map(t => `<option value="${t.code}">${esc(t.name)}</option>`).join('')}</optgroup>` : '');
+  if (cur && L.TRADES[cur]) sel.value = cur;
+}
+const TE_LISTS = [['qc', 'Quality checks for audit'], ['instructions', 'Instructions to the contractor'], ['safety', 'Safety & PPE'], ['cleaning', 'Cleaning'], ['precautions', 'Precautions'], ['hidden', 'Photos before covering (hidden work)'], ['before', 'Before this trade starts'], ['notes', 'Notes'], ['materials', 'Materials'], ['tools', 'Tools & equipment'], ['resp', 'Contractor responsibilities']];
+function renderTrades() {
+  const box = $('#setTrades'); if (!box) return; const st = S.settings; const sel = S.tradeEdit || '';
+  const all = Object.values(L.TRADES);
+  box.innerHTML = `<div class="tradelist">${all.map(t => `<button type="button" class="tchip ${t.code === sel ? 'on' : ''}" data-te="${esc(t.code)}">${esc(t.name)}${BUILTIN.indexOf(t.code) < 0 ? ' <span class="hint">· yours</span>' : ''}</button>`).join('')}</div>
+    <div class="cols" style="margin-top:12px"><div><label>New trade name</label><input id="nt_name" placeholder="e.g. Wallpaper & wall panels"></div>
+    <div><label>Start from</label><select id="nt_base">${all.map(t => `<option value="${t.code}">${esc(t.name)}</option>`).join('')}</select></div>
+    <div><label>Main worker role</label><input id="nt_role" placeholder="e.g. Wallpaper fitter"></div>
+    <div><label>Contract type</label><select id="nt_type"><option value="labour">Labour only</option><option value="service">Service with materials</option></select></div></div>
+    <div class="btns"><button class="btn dark" id="nt_add" type="button">Add trade</button></div>
+    ${sel && L.TRADES[sel] ? tradeEditor(L.TRADES[sel]) : '<p class="hint">Pick a trade above to edit its wording, or add a new one. Every list prints into its contracts and work orders.</p>'}`;
+}
+function tradeEditor(t) {
+  const own = BUILTIN.indexOf(t.code) < 0; const ln = a => (a || []).join('\n');
+  const gen = (t.general || []).map(g => '# ' + g.work + '\n' + (g.lines || []).join('\n')).join('\n');
+  const ms = [40, 60, 90, 100].map(k => (t.ms || {})[k] || '').join('\n');
+  const days = ['1 BHK', '2 BHK', '3 BHK', '4 BHK'].map(b => (t.days || {})[b] || '').join(' / ');
+  return `<h3 style="margin-top:18px">${esc(t.name)} ${own ? '<span class="hint">· your trade</span>' : '<span class="hint">· standard trade, your wording is kept separately</span>'}</h3>
+    <div class="cols"><div><label>Trade name</label><input id="te_name" value="${esc(t.name)}"></div><div><label>Working days (1 / 2 / 3 / 4 BHK)</label><input id="te_days" value="${esc(days)}"></div></div>
+    <label>Scope items (a line starting with # is a work item; the lines under it describe it)</label><textarea id="te_general" style="min-height:160px">${esc(gen)}</textarea>
+    <label>Payment milestone evidence (40% / 60% / 90% / 100%, one per line)</label><textarea id="te_ms" style="min-height:90px">${esc(ms)}</textarea>
+    <label>Phases (one per line: phase | share of days %)</label><textarea id="te_phases" style="min-height:90px">${esc((t.phases || []).map(p => p[0] + ' | ' + p[1]).join('\n'))}</textarea>
+    ${TE_LISTS.map(([k, lab]) => `<label>${esc(lab)} (one per line)</label><textarea data-tl="${k}" style="min-height:80px">${esc(typeof t[k] === 'string' ? t[k] : ln(t[k]))}</textarea>`).join('')}
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="te_rooms" ${t.rooms && Object.keys(t.rooms).length ? 'checked' : ''}> Room-by-room scope lines (from the trade it started from)</label>
+    <div class="btns"><button class="btn dark" id="te_save" type="button">Save trade</button>${own ? '<button class="btn ghost" id="te_del" type="button">Delete this trade</button>' : '<button class="btn ghost" id="te_reset" type="button">Back to standard wording</button>'}</div>`;
+}
+function readTradeEditor(t) {
+  const lines = v => String(v || '').split('\n').map(x => x.trim()).filter(Boolean);
+  const o = {};
+  o.name = ($('#te_name').value || t.name).trim();
+  const g = []; lines($('#te_general').value).forEach(x => { if (x.startsWith('#')) g.push({ work: x.replace(/^#+\s*/, ''), w: 5, lines: [] }); else if (g.length) g[g.length - 1].lines.push(x); else g.push({ work: 'General', w: 5, lines: [x] }); });
+  const old = t.general || []; g.forEach(x => { const m = old.find(y => y.work === x.work); if (m && m.w) x.w = m.w; }); o.general = g;
+  const ms = lines($('#te_ms').value); o.ms = Object.assign({}, t.ms); [40, 60, 90, 100].forEach((k, i) => { if (ms[i]) o.ms[k] = ms[i]; });
+  const ph = lines($('#te_phases').value).map(x => { const [a, b] = x.split('|'); return [String(a).trim(), num(b) || 10]; }); if (ph.length) o.phases = ph;
+  const dd = String($('#te_days').value || '').split('/').map(x => num(x)); if (dd.some(Boolean)) { o.days = Object.assign({}, t.days); ['1 BHK', '2 BHK', '3 BHK', '4 BHK'].forEach((b, i) => { if (dd[i]) o.days[b] = dd[i]; }); }
+  $$('[data-tl]').forEach(el => { const k = el.dataset.tl; o[k] = k === 'after' || k === 'sequence' ? el.value.trim() : lines(el.value); });
+  if (!$('#te_rooms').checked) o.rooms = {};
+  return o;
+}
+$('#v-set').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.te) { S.tradeEdit = S.tradeEdit === b.dataset.te ? '' : b.dataset.te; renderTrades(); return; }
+  if (b.id === 'nt_add') {
+    const name = ($('#nt_name').value || '').trim(); if (!name) { toast('Type the new trade name first.'); $('#nt_name').focus(); return; }
+    if (Object.values(L.TRADES).some(t => t.name.toLowerCase() === name.toLowerCase())) { toast('A trade with that name already exists.'); return; }
+    const base = clone(L.TRADES[$('#nt_base').value] || L.TRADES.EL); let code = 'X' + name.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase(); let n = 1; while (L.TRADES[code]) code = 'X' + name.replace(/[^A-Za-z]/g, '').slice(0, 1).toUpperCase() + (n++);
+    const t = Object.assign(base, { code, name, phrase: name.toLowerCase() + ' work', svc: name.toLowerCase(), type: $('#nt_type').value, role: ($('#nt_role').value || '').trim() || ROLE[$('#nt_base').value] || 'Worker' });
+    S.settings.customTrades = Object.assign({}, S.settings.customTrades, { [code]: t }); await Store.saveSettings();
+    applyTrades(); refreshTradeSelect(); S.tradeEdit = code; renderTrades(); toast(name + ' added. Edit its wording below; it is now in the Trade list.'); return;
+  }
+  if (b.id === 'te_save') { const code = S.tradeEdit, t = L.TRADES[code]; if (!t) return; const o = readTradeEditor(t);
+    if (BUILTIN.indexOf(code) < 0) S.settings.customTrades = Object.assign({}, S.settings.customTrades, { [code]: Object.assign(clone(S.settings.customTrades[code] || t), o) });
+    else S.settings.tradeEdits = Object.assign({}, S.settings.tradeEdits, { [code]: o });
+    await Store.saveSettings(); applyTrades(); refreshTradeSelect(); if (S.doc && S.doc.trade === code) { setTradeDefaults(S.doc, true); renderForm(); } render(); renderTrades(); toast('Trade saved. New documents for this trade use it.'); return; }
+  if (b.id === 'te_del') { const code = S.tradeEdit; if (!(await ask('Delete this trade?', 'Issued documents keep their text. New documents can no longer pick it.'))) return; const ct = Object.assign({}, S.settings.customTrades); delete ct[code]; S.settings.customTrades = ct; await Store.saveSettings(); applyTrades(); refreshTradeSelect(); if (S.doc && !L.TRADES[S.doc.trade]) { S.doc.trade = 'EL'; setTradeDefaults(S.doc, true); renderForm(); render(); } S.tradeEdit = ''; renderTrades(); return; }
+  if (b.id === 'te_reset') { const code = S.tradeEdit; const te = Object.assign({}, S.settings.tradeEdits); delete te[code]; S.settings.tradeEdits = te; await Store.saveSettings(); L.TRADES[code] = clone(BASE_TRADES[code]); applyTrades(); renderTrades(); render(); toast('Standard wording restored.'); return; }
+});
+const BASE_TRADES = clone(L.TRADES);
+refreshTradeSelect();
 $('#furnPreset').innerHTML = L.CP_UNITS.map(u => `<option>${esc(u.name)}</option>`).join('');
 $('#p_bhk').innerHTML = Object.keys(L.BHK).map(k => `<option>${k}</option>`).join('');
 const draft = LS.get('draft');

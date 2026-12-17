@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Airavarta Contract Desk</title>
+<title>Contract Desk · AirUP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: an architect's site office — exact, calm, no decoration; documents look like Airavarta's own templates.
+/* VOICE: an architect's site office — exact, calm, no decoration; documents look like a studio's own templates.
    IDEA: a drawing-office desk — form on the left like a brief, the signed paper on the right.
    PICTURE: the live A4 document itself, always visible beside the inputs.
    COLOUR and TYPE: white, black, concrete #d8d8d4 planes, safety yellow only on the main action; Hanken Grotesk UI, Arial on paper.
@@ -70,7 +70,7 @@ input.err{border-color:var(--bad)}
 .ptabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .status{font-size:13px;color:var(--mut);min-height:20px;margin:0 0 10px}
 .paperwrap{overflow-x:auto}
-/* ---------- paper (matches Airavarta templates) ---------- */
+/* ---------- paper (studio template look) ---------- */
 .paper{background:#fff;color:#000;width:794px;max-width:none;margin:0 auto;padding:56px 60px;font:13px/1.45 Arial,Helvetica,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .paper .dt{font-size:22px;font-weight:700;text-align:center;margin:6px 0 4px;letter-spacing:.01em}
 .paper .ds{text-align:center;font-size:11px;color:#444;margin:0 0 16px}
@@ -108,12 +108,19 @@ input.err{border-color:var(--bad)}
 @media(max-width:600px){.top{position:static}.row,.row3{grid-template-columns:minmax(0,1fr)}.item .meta{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}h1{font-size:28px}.tbl{font-size:13px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.paper.editing{outline:2px dashed #0b6bcb;outline-offset:6px;cursor:text}
+.tradelist{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{border:1px solid var(--line,#d5dbe3);background:transparent;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:inherit}
+.tchip.on{background:var(--ink,#101b2d);color:var(--paper,#fff)}
+html.embedded header.top .brand{display:none}
+html.embedded #v-gen h1:first-of-type{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<script>try{if(window.parent!==window)document.documentElement.classList.add('embedded')}catch(e){}</script>
 <header class="top">
-  <div class="brand">Airavarta <span>Contract Desk</span></div>
+  <div class="brand">AirUP <span>Contract Desk</span></div>
   <nav class="tabs" role="tablist">
     <button role="tab" data-view="gen" aria-selected="true">Generate</button>
     <button role="tab" data-view="reg" aria-selected="false">Register</button>
@@ -223,6 +230,8 @@ input.err{border-color:var(--bad)}
       <div class="btns" style="margin:0">
         <button class="btn pri" id="dlBoth" type="button">Download PDF (both)</button>
         <button class="btn" id="dlOne" type="button">PDF of this</button>
+        <button class="btn" id="editP" type="button">Edit text</button>
+        <button class="btn ghost" id="resetP" type="button" hidden>Reset to generated</button>
         <button class="btn" id="dlDocx" type="button">Word (.docx)</button>
         <button class="btn" id="wa" type="button">Copy WhatsApp summary</button>
         <button class="btn ghost" id="newD" type="button">New</button>
@@ -256,6 +265,9 @@ input.err{border-color:var(--bad)}
   <h2>Payment milestones</h2>
   <p class="hint">Percentages from your current contract templates. Each schedule must total 100%.</p>
   <div class="cols" id="setSched"></div>
+  <h2>Trades</h2>
+  <p class="hint">Add your own trades and change the wording of any trade. Contracts and work orders for that trade use it.</p>
+  <div id="setTrades"></div>
   <div class="btns"><button class="btn dark" id="saveSet" type="button">Save settings</button><button class="btn ghost" id="resetSet" type="button">Restore defaults</button></div>
   <p class="status" id="setStatus"></p>
 </div></section>

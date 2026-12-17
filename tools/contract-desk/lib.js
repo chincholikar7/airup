@@ -1,4 +1,4 @@
-/* Airavarta Contract Desk — trade library and standard clauses.
+/* AirUP Contract Desk — trade library and standard clauses.
    Every list here is printed into contracts and work orders. Edit wording here to change the defaults. */
 window.AA_LIB = (function () {
   const ROOMS = {
@@ -107,7 +107,7 @@ window.AA_LIB = (function () {
     safety: ['Chemical-resistant gloves and goggles while mixing and applying.', 'Keep the area ventilated; no smoking or open flame near PU/solvent-based products.', 'Chemicals stored sealed, away from heat and out of reach of others.', 'Wash hands before eating; no food in the work area.'],
     cleaning: ['Empty buckets, containers and mesh offcuts removed daily.', 'Spills cleaned before curing.', 'Tools washed in a designated area, never in drains or traps.', 'Area handed over dry and clean after ponding test.'],
     precautions: ['Plumbing pressure test must be complete and approved before waterproofing.', 'Drains plugged only during ponding test and reopened after.', 'Do not apply in rain or on damp surfaces beyond manufacturer limits.', 'Curing time as per manufacturer before ponding.'],
-    notes: ['Waterproofing must be completed and cured for two days before bathroom tile laying (Airavarta standard).'],
+    notes: ['Waterproofing must be completed and cured for two days before bathroom tile laying (studio standard).'],
     hidden: ['Prepared substrate and coving.', 'Each coat with date and mesh at corners/penetrations.', 'Ponding test water level at start and end with time stamp.'],
     before: ['Plumbing concealed lines laid and pressure-tested.', 'Sunken filling and screed done with slope.'],
     after: 'Tiling (only after ponding test approval).',
@@ -482,7 +482,7 @@ window.AA_LIB = (function () {
     materials: ['Approved cleaning chemicals, machines and consumables.'], tools: ['Scrubbing machine, vacuum, ladders, PPE.']
   };
 
-  /* Payment milestone schedules taken from Airavarta's existing contract templates. */
+  /* Payment milestone schedules taken from standard Indian fit-out contract templates. */
   const SCHEDULES = {
     labour: [
       { key: 'adv', name: 'Advance', pct: 0, at: 0, cond: 'No advance payment will be made.' },

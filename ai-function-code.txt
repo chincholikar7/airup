@@ -10,6 +10,7 @@
 //     laptop), it is tried first with OMNIROUTE_MODEL (a combo name). Only connect providers there whose
 //     terms allow use inside an app; do not route app traffic through personal subscription logins.
 //   • Photos (sign-off checks, PDFs as page images) go only to providers that can see images.
+//   • A provider whose key is wrong or expired is skipped (see the function's logs), so one bad key never stops AIRA.
 //
 // Setup (Supabase › Edge Functions › ai › Secrets), add the keys you have:
 //   GEMINI_API_KEY       free key from aistudio.google.com (no card)            → provider "gemini"
@@ -152,7 +153,8 @@ if (typeof Deno !== "undefined" && Deno.serve) Deno.serve(async (req) => {
   let last: any = null;
   for (const p of tries) {
     try { const r = await p.run(b, big); return json({ text: r.text, sources: r.sources ?? [], via: p.name }); }
-    catch (e) { last = e; const st = (e as any)?.status ?? 0; if (st && st < 500 && st !== 429 && st !== 408 && st !== 404 && st !== 403) break; }
+    // any failure (out of quota, a wrong or expired key, a model that was renamed, a timeout) moves on to the next provider
+    catch (e) { last = e; console.warn(`ai: ${p.name} failed`, (e as any)?.status ?? "", String((e as any)?.message ?? e).slice(0, 160)); }
   }
   const m = String((last as any)?.name === "AbortError" ? "timeout: the AI took too long" : (last as any)?.message ?? last);
   return json({ error: m }, (last as any)?.status === 429 ? 429 : 502);

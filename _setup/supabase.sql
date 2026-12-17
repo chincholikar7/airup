@@ -411,3 +411,21 @@ create policy "buyers read their chapters" on public.book_content for select usi
 --   insert into purchases (payment_id, email, product, source) values ('manual-1', 'buyer@gmail.com', 'exsys', 'manual');
 --   -- see sales:
 --   select at, email, product, bundle, amount from purchases order by at desc;
+
+-- ============ live team sync + shared site photos (Dec 2026) ============
+-- Realtime: a save by one teammate reaches the others within a second.
+alter publication supabase_realtime add table public.spaces;
+
+-- Site photos and file previews: one private bucket, folders named by space id.
+insert into storage.buckets (id, name, public) values ('airup-media', 'airup-media', false)
+on conflict (id) do nothing;
+
+drop policy if exists "space media read"   on storage.objects;
+drop policy if exists "space media write"  on storage.objects;
+drop policy if exists "space media delete" on storage.objects;
+create policy "space media read" on storage.objects for select to authenticated
+  using (bucket_id = 'airup-media' and public.is_member(((storage.foldername(name))[1])::uuid));
+create policy "space media write" on storage.objects for insert to authenticated
+  with check (bucket_id = 'airup-media' and public.is_member(((storage.foldername(name))[1])::uuid));
+create policy "space media delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'airup-media' and public.is_member(((storage.foldername(name))[1])::uuid));

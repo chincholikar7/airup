@@ -426,7 +426,7 @@
     const pseudoClasses = [];
     let hintSize = null;
     for (const { name, value } of [...node.attributes]) {
-      if (name === "sc-name" || name === "data-dc-tpl") continue;
+      if (name === "sc-name" || name === "data-dc-tpl" || name === "sc-memo") continue;
       let key = name;
       if (key.startsWith(CAMEL_ATTR))
         key = kebabToCamel(key.slice(CAMEL_ATTR.length));
@@ -794,9 +794,30 @@
     )
   );
   var NOT_INLINE_SELECTOR = ":not(" + [...INLINE_TEXT_TAGS].join(",") + ")";
+  // AirUP: <tag sc-memo="{{ sig }}"> re-renders its subtree only when sig changes.
+  // The page is one component, so without this every keystroke rebuilt every
+  // element on screen; with it the parts that did not change are skipped by React.
+  var MemoHost = null;
+  function memoHost() {
+    if (MemoHost) return MemoHost;
+    const R = getReact();
+    MemoHost = R.memo(function ScMemo(p) { if (window.__memoStat) window.__memoStat.render++; return p.render(); }, (a, b) => { const same = a.sig === b.sig; if (window.__memoStat) window.__memoStat[same ? 'skip' : 'miss']++; return same; });
+    return MemoHost;
+  }
   function walkElement(el, host) {
     const realTag = RAW_UNWRAP[el.localName] || el.localName;
     const tplId = el.getAttribute("data-dc-tpl");
+    const memoAttr = el.getAttribute("sc-memo");
+    if (memoAttr != null) {
+      const sigGet = compileAttr(memoAttr);
+      el.removeAttribute("sc-memo");
+      const inner = walkElement(el, host);
+      return (vals, ctx, key) => {
+        let sig = sigGet(vals);
+        if (sig && typeof sig === "object") { try { sig = JSON.stringify(sig); } catch (e) { sig = String(Math.random()); } }
+        return h(memoHost(), { key, sig: sig, render: () => inner(vals, ctx, key) });
+      };
+    }
     const inlineOnly = el.childNodes.length > 0 && !NEVER_CONTENT_KEYED.has(realTag) && el.querySelector(NOT_INLINE_SELECTOR) === null;
     const keySuffix = inlineOnly ? "|" + contentKey(el) : "";
     const { propGetters, pseudoClasses } = collectProps(el, "dom", host);
@@ -1092,7 +1113,11 @@
         let vals = userProps;
         let renderErr = r.logicError || this.__ctorError;
         try {
-          vals = { ...userProps, ...this.logic.renderVals() || {} };
+          // AirUP: the logic's values are used as they come, so a key written as a
+          // getter is computed only when the template reads it (a hidden screen reads nothing)
+          const rv = this.logic.renderVals() || {};
+          if (Object.getPrototypeOf(rv) === Object.prototype) Object.setPrototypeOf(rv, userProps);
+          vals = rv;
         } catch (e) {
           console.error(e);
           renderErr = this.__name + ".renderVals(): " + (e instanceof Error && e.message ? e.message : String(e));

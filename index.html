@@ -1682,13 +1682,13 @@ body{background:transparent!important}
 <div style="display:flex;flex-direction:column;gap:0">
 <sc-for list="{{ site.milestones }}" as="m" hint-placeholder-count="10">
 <div data-r="msrow" style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--trk)">
-<div style="width:16px;height:16px;flex:none;border-radius:4px;border:1px solid {{ m.brd }};background:{{ m.bg }};color:#ffffff;display:grid;place-items:center;font:600 9px/1 'Plus Jakarta Sans',sans-serif;margin-top:1px">{{ m.tick }}</div>
+<div onClick="{{ m.toggle }}" data-r="tap" data-ms="{{ m.done }}" title="{{ m.tickHint }}" role="checkbox" aria-checked="{{ m.done }}" style="flex:none;width:30px;height:30px;margin:-7px -7px -7px -7px;display:grid;place-items:center;cursor:{{ m.cursor }}"><div style="width:16px;height:16px;border-radius:4px;border:1.5px solid {{ m.brd }};background:{{ m.bg }};color:#ffffff;display:grid;place-items:center;font:700 10px/1 'Plus Jakarta Sans',sans-serif;transition:background-color .18s,border-color .18s">{{ m.tick }}</div></div>
 <div style="flex:1;min-width:0">
 <input value="{{ m.name }}" onChange="{{ m.onName }}" readOnly="{{ m.locked }}" style="width:100%;background:{{ m.fieldBg }};border:1px solid {{ m.fieldBrd }};border-radius:6px;padding:4px 6px;margin-left:-6px;color:{{ m.fg }};font-family:inherit;font-size:12.5px;outline:none">
 <div style="font-size:9.5px;color:var(--fnt);margin-top:3px">{{ m.meta }}</div>
 </div>
 <div style="flex:none;font-size:10px;color:var(--fnt);white-space:nowrap">Day {{ m.day }}</div>
-<div onClick="{{ m.wa }}" title="Send this sign-off on WhatsApp" style="flex:none;height:22px;padding:0 8px;border-radius:5px;border:1px solid var(--ln2);color:var(--fnt);display:{{ m.waDisplay }};place-items:center;font-size:9.5px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="border-color:#25d366;color:#0f7a42">Sign-off</div>
+<div onClick="{{ m.wa }}" title="{{ m.waHint }}" style="flex:none;height:22px;padding:0 8px;border-radius:5px;border:1px solid var(--ln2);color:var(--fnt);display:{{ m.waDisplay }};place-items:center;font-size:9.5px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="border-color:#25d366;color:#0f7a42">{{ m.waLabel }}</div>
 <div onClick="{{ m.del }}" title="Delete milestone" style="flex:none;width:22px;height:22px;border-radius:5px;color:var(--fnt);display:{{ m.editDisplay }};place-items:center;font-size:12px;cursor:pointer" style-hover="background:rgba(199,62,52,.12);color:#c73e34">×</div>
 </div>
 </sc-for>
@@ -3276,6 +3276,33 @@ Choose files
 <div onClick="{{ diag.copy }}" title="Tap to copy" style="font:400 10.5px/1.5 'Plus Jakarta Sans',sans-serif;color:var(--fnt);cursor:pointer">{{ diag.line }}</div>
 <button type="button" onClick="{{ diag.reload }}" style="height:24px;padding:0 10px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx3);font-size:10.5px;font-weight:600;cursor:pointer">Reload app</button>
 </div>
+<sc-if value="{{ devSync.show }}" hint-placeholder-val="{{ false }}">
+<div data-r="synccard" style="border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:14px 16px;margin-bottom:18px">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+<span style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);flex:1">Sync across your devices</span>
+<button type="button" onClick="{{ devSync.now }}" data-r="tap" style="height:32px;padding:0 14px;border-radius:999px;border:none;background:var(--ac);color:#fff;font-size:12px;font-weight:600;cursor:pointer">Sync now</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 18px;font-size:12px;line-height:1.5;color:var(--tx2)">
+<div><span style="color:var(--fnt)">Account</span><br><b style="font-weight:600;color:var(--tx)">{{ devSync.email }}</b></div>
+<div><span style="color:var(--fnt)">Studio on this device</span><br><b style="font-weight:600;color:var(--tx)">{{ devSync.space }}</b> <span style="color:var(--fnt)">· {{ devSync.spaceId }}</span></div>
+<div><span style="color:var(--fnt)">Connection</span><br><span style="color:{{ devSync.modeFg }};font-weight:600">{{ devSync.mode }}</span></div>
+<div><span style="color:var(--fnt)">Last saved from here · last change received</span><br>{{ devSync.saved }} · {{ devSync.got }}</div>
+</div>
+<sc-if value="{{ devSync.hasErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;padding:8px 11px;border-radius:9px;background:rgba(199,62,52,.1);color:#c73e34;font-size:12px;line-height:1.5">Last problem: {{ devSync.err }}</div></sc-if>
+<sc-if value="{{ devSync.multi }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--trk)">
+<div style="font-size:12px;line-height:1.55;color:#b45309;font-weight:600;margin-bottom:8px">{{ devSync.spacesLine }}</div>
+<sc-for list="{{ devSync.spaces }}" as="x" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--trk)">
+<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;color:var(--tx)">{{ x.name }} <span style="font-weight:400;color:var(--fnt);font-size:11px">· {{ x.idShort }} · {{ x.role }}</span></div><div style="font-size:11px;color:var(--mut)">last saved {{ x.when }}</div></div>
+<sc-if value="{{ x.current }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;color:#12855c">This device</span></sc-if>
+<sc-if value="{{ x.notCurrent }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ x.use }}" data-r="tap" style="height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--ac);background:transparent;color:var(--ac);font-size:11.5px;font-weight:600;cursor:pointer">Use this one</button></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
 
 <div data-r="tabs" style="display:flex;gap:2px;padding:3px;background:var(--sunk);border-radius:9px;margin-bottom:20px">
 <sc-for list="{{ setTabs }}" as="s" hint-placeholder-count="5">
@@ -5843,7 +5870,7 @@ const LEADS = { hook: '' };
 // sign-in so the new interface can be reviewed. On airup.space and github.io the
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
-const BUILD = 'v25 · 17 Dec 2026';
+const BUILD = 'v26 · 17 Dec 2026';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -7505,7 +7532,7 @@ const BLOBS = (function () {
 })();
 const SAVE_KEYS = ['cutlists', 'desk', 'autoFired', 'todayOpen', 'product', 'acTab', 'role', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'storeChip', 'bought',
        'skin', 'extraSpaces', 'docId', 'docEdits', 'plEdits', 'taskEdits', 'newTasks', 'deleted',
-       'gw', 'spaceId', 'view', 'siteId', 'siteTab', 'subs', 'taskSt', 'chat', 'signed', 'roles',
+       'gw', 'spaceId', 'view', 'siteId', 'siteTab', 'subs', 'taskSt', 'chat', 'signed', 'signedAt', 'roles',
        'shelf', 'combos', 'bookEdits', 'profile', 'domain',
        'setTab', 'plans', 'names', 'removed', 'extraPeople', 'seat',
        'spaceReady', 'spaceName', 'ownerName', 'tourDone', 'aiSource',
@@ -7730,14 +7757,14 @@ const SHARED_KEYS = ['names', 'roles', 'removed', 'extraPeople', 'invites', 'tea
   'taskSt', 'taskEdits', 'taskKilled', 'taskExtra', 'taskWho', 'taskDay', 'phaseEdits',
   'msEdits', 'msKilled', 'msExtra', 'trEdits', 'trKilled', 'trExtra', 'costNames',
   'matRows', 'matEdits', 'docEdits', 'briefEdits', 'planEdits', 'mppEdits', 'plEdits', 'quotes', 'liveDelay', 'liveShared', 'quoteFmt', 'rateCard',
-  'dsItems', 'dsSigned', 'signed', 'dockets', 'feed', 'siteFiles', 'siteImgs',
+  'dsItems', 'dsSigned', 'signed', 'signedAt', 'dockets', 'feed', 'siteFiles', 'siteImgs',
   'punches', 'rates', 'leaves', 'holidays', 'events', 'claims', 'cutlists', 'desk', 'autoFired', 'seeded'];
 const TRACK_KEYS_EXTRA = ['spaceName', 'seeded'];
 // what gets stored in spaces.state — the same set localStorage keeps, minus
 // anything device- or session-specific
 const CLOUD_KEYS = ['product', 'acTab', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'bought',
   'extraSpaces', 'docEdits', 'plEdits', 'taskEdits', 'newTasks', 'deleted', 'gw', 'spaceId',
-  'siteId', 'subs', 'taskSt', 'chat', 'signed', 'roles', 'shelf', 'combos', 'bookEdits',
+  'siteId', 'subs', 'taskSt', 'chat', 'signed', 'signedAt', 'roles', 'shelf', 'combos', 'bookEdits',
   'profile', 'domain', 'plans', 'names', 'removed', 'extraPeople', 'spaceReady', 'spaceName',
   'ownerName', 'aiSource', 'tier', 'account', 'money', 'clientOf', 'feed', 'siteScope', 'seeded',
   'userSites', 'killedSites', 'dsItems', 'dsSigned', 'dockets', 'sendTo', 'taskWho', 'taskDay',
@@ -7747,10 +7774,12 @@ const CLOUD_KEYS = ['product', 'acTab', 'bookId', 'chapter', 'readerSize', 'book
   'phones', 'claims', 'stamps', 'joinedAt', 'siteEdits', 'doneAt', 'celebrated', 'userNotes', 'changeLog',
   'quotes', 'quoteGone', 'rateCard', 'quoteFmt', 'siteStart', 'liveDelay', 'liveCrew', 'liveShared',
   'nwReviews', 'nwWait', 'nwSuggest'];
+// keys that belong to this device, never taken from another device's copy
+const PERSONAL_KEYS = ['auth', 'cloudId', 'authReady', 'role', 'seat', 'view', 'siteTab', 'setTab', 'notesOpen', 'noteDraft', 'product', 'acTab', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'siteId', 'skin', 'tint', 'trueRole', 'sessionEmail', 'spaceId', 'ovSec', 'navStack'];
 const UNDO_KEYS = ['names', 'roles', 'removed', 'taskSt', 'taskEdits', 'taskKilled', 'taskExtra', 'taskWho', 'taskDay',
   'userNotes', 'events', 'leaves', 'holidays', 'punches', 'rates', 'matRows', 'matEdits', 'msEdits', 'msKilled', 'msExtra',
   'trEdits', 'trKilled', 'trExtra', 'costNames', 'docEdits', 'briefEdits', 'planEdits', 'mppEdits', 'plEdits',
-  'siteFiles', 'siteImgs', 'clientInfo', 'claims', 'userSites', 'killedSites', 'dsItems', 'dsSigned', 'signed',
+  'siteFiles', 'siteImgs', 'clientInfo', 'claims', 'userSites', 'killedSites', 'dsItems', 'dsSigned', 'signed', 'signedAt',
   'money', 'clientOf', 'feed', 'phaseEdits', 'extraPeople', 'extraSpaces', 'teamRows', 'scopeFiles', 'siteScope', 'invites'];
 const TRACK_KEYS = UNDO_KEYS.concat(SHARED_KEYS.filter(k => UNDO_KEYS.indexOf(k) < 0)).concat(TRACK_KEYS_EXTRA.filter(k => UNDO_KEYS.indexOf(k) < 0 && SHARED_KEYS.indexOf(k) < 0));
 const WIN_ART = {
@@ -9919,7 +9948,16 @@ class Component extends DCLogic {
     if ((tries || 0) % 3 === 1) { try { this.cloudPull(); } catch (e) {} }
     setTimeout(() => this.stOpenWhen(id, (tries || 0) + 1), 1000);
   }
-  meLabel() { const S = this.state; return (S.profile && S.profile.name) || S.ownerName || (S.auth && S.auth.email ? String(S.auth.email).split('@')[0] : 'Someone'); }
+  // the person signed in on this device (the studio profile is shared by every device in the space, so it is not used here)
+  meLabel() {
+    const S = this.state, a = S.auth || {};
+    if (a.name) return String(a.name).split(/\s+/)[0];
+    const em = String(a.email || '').toLowerCase();
+    try { const p = (S.extraPeople || []).find(x => String(x.email || '').toLowerCase() === em); if (p && p.name) return String(p.name).split(/\s+/)[0]; } catch (e) {}
+    const own = String((S.account && S.account.email) || (S.profile && S.profile.email) || '').toLowerCase();
+    if (em && own && em === own && S.profile && S.profile.name) return String(S.profile.name).split(/\s+/)[0];
+    return em ? em.split('@')[0] : ((S.profile && S.profile.name) || 'Someone');
+  }
   deviceLabel() { const u = navigator.userAgent || ''; return /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? (/Mobile/.test(u) ? 'Android phone' : 'Android tablet') : /Macintosh/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows PC' : 'computer'; }
 
   // ---- the shared rate card (Studio data/ratecard.json ⇄ master Sheet) ----
@@ -10255,7 +10293,11 @@ class Component extends DCLogic {
     this.phoneInit();
     setTimeout(() => { try { this.migrateBlobs(); } catch (e) {} }, 1500);
     // edits are written when the browser is idle; leaving the page writes them at once
-    this._saveFlush = () => { try { this.saveNow(); } catch (e) {} };
+    this._saveFlush = () => {
+      try { this.saveNow(); } catch (e) {}
+      // a phone is often closed a second after a tick: send it now rather than when the debounce ends
+      try { if (this._cloudT) { clearTimeout(this._cloudT); this._cloudT = null; this.cloudPush(); } } catch (e) {}
+    };
     window.addEventListener('pagehide', this._saveFlush);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') this._saveFlush(); });
     if (!this.state.joinedAt) this.setState({ joinedAt: this.today() });
@@ -10541,6 +10583,7 @@ class Component extends DCLogic {
     try {
       const S = this.state, n = ((S.feed || {})[S.siteId] || []).length, key = S.siteId + ':' + S.ovSec + ':' + n;
       if (S.view === 'site' && S.siteTab === 'overview' && S.ovSec === 'chat' && this._chatKey !== key) { this._chatKey = key; setTimeout(() => { const el = document.querySelector('[data-r="chatlog"]'); if (el) el.scrollTop = el.scrollHeight; }, 60); }
+      if (S.view === 'settings' && S.auth && Date.now() - (this._spTry || 0) > 60000) { this._spTry = Date.now(); this.loadSpaces(true); }
       const sec = S.view === 'site' && S.siteTab === 'overview' && this.phone() ? (S.ovSec || '') : '';
       if (document.documentElement.dataset.sec !== sec) { if (sec) document.documentElement.dataset.sec = sec; else delete document.documentElement.dataset.sec; }
     } catch (e) {}
@@ -11374,6 +11417,37 @@ class Component extends DCLogic {
       + '\n\n' + this.studioName();
     this.openMail(site.name + ' — progress update', body, cl.map(c => c.email).filter(Boolean));
   }
+  // Ticking a milestone box signs it off; ticking a signed one reopens it. Open tasks in that phase are
+  // pointed out first. Execution milestones live in `signed` (and `signedAt`), design stages in `dsSigned`.
+  msSign(sid, o) {
+    const S = this.state;
+    if (['owner', 'pm', 'des'].indexOf(S.role) < 0) { this.toast('Milestones are signed off by the owner, PM or designer'); return; }
+    const day = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    if (o.design) {
+      this.setState(s => ({ dsSigned: Object.assign({}, s.dsSigned, { [o.design]: !o.done }) }));
+      if (!o.done) { this.buzz(); this.feedAdd(sid, { text: '✓ Signed off: ' + o.name }); }
+      this.toast((o.done ? 'Reopened: ' : 'Signed off: ') + o.name);
+      return;
+    }
+    if (!o.done) {
+      const open = o.ph ? this.liveTasks(sid).filter(t => t.ph === o.ph && this.taskStatus(t) !== 'done').length : 0;
+      if (open && !window.confirm(open + ' task' + (open === 1 ? ' is' : 's are') + ' still open in this phase. Sign off "' + o.name + '" anyway?')) return;
+      this.buzz();
+      this.setState(s => ({ signed: Object.assign({}, s.signed, { [o.mk]: true }), signedAt: Object.assign({}, s.signedAt, { [o.mk]: day + ' · ' + this.meLabel() }) }));
+      this.feedAdd(sid, { text: '✓ Signed off: ' + o.name });
+      this.toast('Signed off: ' + o.name);
+    } else {
+      // reopen: an explicit "not signed" only when the phase would otherwise tick itself
+      const full = o.ph ? this.phasePct(o.ph, sid) >= 100 : false;
+      this.setState(s => {
+        const sg = Object.assign({}, s.signed), at = Object.assign({}, s.signedAt);
+        if (full) sg[o.mk] = false; else delete sg[o.mk];
+        delete at[o.mk];
+        return { signed: sg, signedAt: at };
+      });
+      this.toast('Reopened: ' + o.name);
+    }
+  }
   msDone(sid, x, i) {
     const S = this.state, mk = sid + ':ms' + x.i;
     if (mk in S.signed) return S.signed[mk];
@@ -11550,18 +11624,26 @@ class Component extends DCLogic {
           else setTimeout(() => this.toast('This invite was sent to a different email. Sign in with the invited Google account.'), 1200);
         }
         const { data: sp } = await c.from('spaces').select('id, name, state, updated_at').eq('id', pick.space_id).single();
-        if (sp && localDirty && (!localOwner || localOwner === email)) {
-          // this device holds edits the account never received — send them up
-          this._cloudAt = sp.updated_at;
+        let dirtyFor = ''; try { dirtyFor = localStorage.getItem('airup:dirtySpace') || ''; } catch (e) {}
+        if (sp && localDirty && (!localOwner || localOwner === email) && (!dirtyFor || dirtyFor === sp.id)) {
+          // this device holds edits the account never received. Merge them with what the team saved
+          // meanwhile (3-way, against the copy this device last agreed on), then send the result up.
+          const saved = await this.cloudBaseLoad(sp.id);
+          this._baseId = sp.id;
+          this._cloudBase = saved ? saved.state : {};
           this.setState({ cloudId: sp.id, cloudState: 'syncing' });
+          await new Promise(r => setTimeout(r, 0));
+          this.cloudApply(sp.state, sp.updated_at, this._cloudBase);
+          await new Promise(r => setTimeout(r, 0));
           await this.cloudPush();
-          this.toast('Changes made offline are now saved to your account');
+          this.toast('Changes made on this device are merged into your account');
           this.startCloudPoll();
           return;
         }
         if (sp) {
           this._cloudAt = sp.updated_at;
-          this.cloudBase(sp.state);
+          this.cloudBase(sp.state, sp.id);
+          this._gotAt = Date.now();
           const patch = Object.assign({}, sp.state || {});
           delete patch.auth; delete patch.cloudId; delete patch.authReady;
           patch.cloudId = sp.id;
@@ -11693,7 +11775,7 @@ class Component extends DCLogic {
   cloudQueue() {
     if (!this.cloudOn() || !this.state.auth) return;
     this._cloudDirty = true;
-    try { localStorage.setItem('airup:dirty', '1'); } catch (e) {}
+    try { localStorage.setItem('airup:dirty', '1'); if (this.state.cloudId) localStorage.setItem('airup:dirtySpace', this.state.cloudId); } catch (e) {}
     clearTimeout(this._cloudT);
     this._cloudT = setTimeout(() => { this._cloudT = null; this.cloudPush(); }, 1400);
   }
@@ -11730,21 +11812,48 @@ class Component extends DCLogic {
     }
     return l;
   }
-  cloudBase(state) { try { this._cloudBase = JSON.parse(JSON.stringify(state || {})); } catch (e) { this._cloudBase = null; } }
+  cloudBase(state, id) {
+    try { this._cloudBase = JSON.parse(JSON.stringify(state || {})); } catch (e) { this._cloudBase = null; }
+    if (id) this._baseId = id;
+    // the copy both sides last agreed on is kept on this device too: after a reload (or a phone that was
+    // closed mid-save) the next sync is still a true 3-way merge, never "this device's copy wins everything"
+    clearTimeout(this._baseT);
+    this._baseT = setTimeout(() => {
+      try { const sid = this._baseId || this.state.cloudId; if (sid && this._cloudBase && BLOBS.ok()) BLOBS.put('sync-base:' + sid, { at: this._cloudAt || '', state: this._cloudBase }).catch(() => {}); } catch (e) {}
+    }, 500);
+  }
+  async cloudBaseLoad(id) {
+    try { if (!id || !BLOBS.ok()) return null; const v = await BLOBS.get('sync-base:' + id); return v && v.state ? v : null; } catch (e) { return null; }
+  }
+  // Merge a copy of the space read from the server into this device: every key three ways against the last
+  // agreed copy. A change on either side survives; only the same field changed on both sides is decided by
+  // this device. Returns whether this device still holds changes the server does not have.
+  cloudApply(remote, updatedAt, base) {
+    const S = this.state, local = this.cloudPayload(), patch = {};
+    remote = remote || {};
+    base = base || this._cloudBase || {};
+    let mine = false;
+    CLOUD_KEYS.forEach(k => {
+      if (PERSONAL_KEYS.indexOf(k) > -1) return;
+      const v = this.merge3(base[k], local[k], remote[k]);
+      const J = x => JSON.stringify(x === undefined ? null : x);
+      if (J(v) !== J(local[k])) patch[k] = v;
+      if (J(v) !== J(remote[k])) mine = true;
+    });
+    this._cloudAt = updatedAt;
+    this.cloudBase(remote);
+    this._pulledAt = Date.now();
+    if (Object.keys(patch).length) { this._cloudSkip = true; this.setState(patch); }
+    return { changed: Object.keys(patch).length, mine: mine };
+  }
+  // a write's timestamp is always later than the copy it replaces, whatever this device's clock says
+  cloudStamp() { const prev = Date.parse(this._cloudAt || 0) || 0; return new Date(Math.max(Date.now(), prev + 1)).toISOString(); }
   async cloudMergeRemote() {
     const c = this.sb(), S = this.state;
     const { data } = await c.from('spaces').select('state, updated_at').eq('id', S.cloudId).single();
     if (!data) return false;
-    const remote = data.state || {}, base = this._cloudBase || remote, local = this.cloudPayload(), patch = {};
-    const personal = ['product', 'acTab', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'siteId', 'skin', 'tint', 'trueRole', 'sessionEmail'];
-    CLOUD_KEYS.forEach(k => {
-      if (personal.indexOf(k) > -1) return;
-      const v = this.merge3(base[k], local[k], remote[k]);
-      if (JSON.stringify(v) !== JSON.stringify(local[k])) patch[k] = v;
-    });
-    this._cloudAt = data.updated_at;
-    this.cloudBase(remote);
-    if (Object.keys(patch).length) { this._cloudSkip = true; this.setState(patch); await new Promise(r => setTimeout(r, 0)); }
+    this.cloudApply(data.state, data.updated_at);
+    await new Promise(r => setTimeout(r, 0));
     return true;
   }
   async cloudPush() {
@@ -11757,7 +11866,7 @@ class Component extends DCLogic {
       let data = null;
       for (let attempt = 0; attempt < 3 && !data; attempt++) {
         let q = this.sb().from('spaces')
-          .update({ name: this.studioName(), state: this.cloudPayload(), updated_at: new Date().toISOString() })
+          .update({ name: this.studioName(), state: this.cloudPayload(), updated_at: this.cloudStamp() })
           .eq('id', this.state.cloudId);
         // only overwrite the copy we last saw; if a teammate saved since, merge first
         if (this._cloudAt) q = q.eq('updated_at', this._cloudAt);
@@ -11771,6 +11880,7 @@ class Component extends DCLogic {
       this.cloudBase(data.state);
       this._cloudDirty = false;
       this._cloudFails = 0;
+      this._pushedAt = Date.now(); this._syncErr = '';
       try { localStorage.removeItem('airup:dirty'); } catch (e) {}
       // keep the firm name on the contact record current if they rename the studio
       const nm = this.studioName();
@@ -11781,8 +11891,10 @@ class Component extends DCLogic {
       if (this.state.cloudState !== 'live') this.setState({ cloudState: 'live' });
       this._pushing = false;
       if (this._pushAgain) { this._pushAgain = false; this.cloudPush(); }
+      else if (this._pullAgain) { this._pullAgain = false; setTimeout(() => this.cloudPull(), 60); }
     } catch (e) {
       this._pushing = false; this._pushAgain = false;
+      this._syncErr = String((e && (e.message || e.code)) || e || 'save failed').slice(0, 160); this._syncErrAt = Date.now();
       // Never leave the dirty flag latched: cloudPull() skips while it is set,
       // so one failed write would stop this device receiving anything again.
       this._cloudDirty = false;
@@ -11796,11 +11908,49 @@ class Component extends DCLogic {
       }
     }
   }
+  // every studio this account belongs to, so a device on the wrong one is visible at a glance
+  async loadSpaces(quiet) {
+    const c = this.sb(), S = this.state;
+    if (!c || !S.auth) return;
+    try {
+      const { data: mem } = await c.from('space_members').select('space_id, role').eq('user_id', S.auth.id);
+      const ids = Array.from(new Set((mem || []).map(m => m.space_id))).filter(Boolean);
+      let rows = [];
+      if (ids.length) { const r = await c.from('spaces').select('id, name, updated_at').in('id', ids); rows = r.data || []; }
+      const list = rows.map(r => ({ id: r.id, name: r.name || 'Studio', at: r.updated_at, role: ((mem || []).find(m => m.space_id === r.id) || {}).role || '' }))
+        .sort((a, b) => String(b.at).localeCompare(String(a.at)));
+      this._undoing = true;
+      this.setState({ mySpaces: list, mySpacesAt: Date.now() });
+      if (!quiet && list.length > 1 && !this._multiTold) {
+        this._multiTold = true;
+        const cur = list.find(x => x.id === S.cloudId);
+        this.toast('Your account has ' + list.length + ' studios — this device is on ' + ((cur && cur.name) || 'one of them') + '. Settings › Sync shows them all.');
+      }
+    } catch (e) {}
+  }
+  async useSpace(id) {
+    if (!id || id === this.state.cloudId) return;
+    try { if (this._cloudT || this._cloudDirty) { clearTimeout(this._cloudT); this._cloudT = null; await this.cloudPush(); } } catch (e) {}
+    try { localStorage.setItem('airup:space', id); localStorage.removeItem('airup:dirty'); localStorage.removeItem('airup:dirtySpace'); } catch (e) {}
+    this.toast('Opening that studio…');
+    setTimeout(() => location.reload(), 300);
+  }
+  async syncNow() {
+    if (!this.state.cloudId) { this.toast('Sign in to sync'); return; }
+    this.toast('Syncing…');
+    try { if (this._cloudT) { clearTimeout(this._cloudT); this._cloudT = null; } await this.cloudPush(); } catch (e) {}
+    this._cloudAt = this._cloudAt || '';
+    await this.cloudPull();
+    this.loadSpaces(true);
+    this.setState({ syncTick: Date.now() });
+    this.toast(this._syncErr ? 'Sync problem: ' + this._syncErr : 'In sync with your account');
+  }
   startCloudPoll() {
     clearInterval(this._cloudP);
     if (!this.cloudOn()) return;
     this._cloudP = setInterval(() => { this.cloudPull(); this.reconcileMembers(); }, this._rtOn ? 45000 : 15000);
     setTimeout(() => this.reconcileMembers(true), 2500);
+    setTimeout(() => this.loadSpaces(), 4000);
     this.cloudLive();
   }
   // ---- Live team sync -----------------------------------------------------
@@ -11832,19 +11982,25 @@ class Component extends DCLogic {
   // last write wins: only take the remote copy when it is newer than ours
   async cloudPull() {
     const c = this.sb(), S = this.state;
-    if (!c || !S.auth || !S.cloudId || this._cloudDirty) return;
+    if (!c || !S.auth || !S.cloudId) return;
+    // a save is on its way: read again the moment it lands, so a teammate's change is never left waiting for the next poll
+    if (this._pushing || this._pulling) { this._pullAgain = true; return; }
+    this._pulling = true;
     try {
-      const { data } = await c.from('spaces').select('state, updated_at').eq('id', S.cloudId).single();
-      if (!data || !data.updated_at || data.updated_at === this._cloudAt) return;
-      if (this._cloudAt && new Date(data.updated_at) <= new Date(this._cloudAt)) return;
-      this._cloudAt = data.updated_at;
-      this.cloudBase(data.state);
-      const patch = Object.assign({}, data.state || {});
-      ['auth', 'cloudId', 'authReady', 'role', 'seat', 'view', 'siteTab', 'setTab', 'notesOpen', 'noteDraft', 'product', 'acTab', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'siteId', 'skin', 'tint', 'trueRole', 'sessionEmail'].forEach(k => { delete patch[k]; });
-      this._cloudSkip = true;
-      this.setState(patch);
-      if (Date.now() - (this._pullToastAt || 0) > 60000) { this._pullToastAt = Date.now(); this.toast('Updated from your team'); }
-    } catch (e) {}
+      const { data, error } = await c.from('spaces').select('state, updated_at').eq('id', S.cloudId).single();
+      if (error) throw error;
+      this._pulledAt = Date.now();
+      // equality, not "is it newer": two devices' clocks never agree exactly, and a merge of an old copy is harmless
+      if (!data || !data.updated_at || data.updated_at === this._cloudAt) { this._pulling = false; return; }
+      const r = this.cloudApply(data.state, data.updated_at);
+      this._gotAt = Date.now(); this._syncErr = '';
+      // this device had edits the server has not seen yet: send the merged copy up
+      if (r.mine) this.cloudQueue();
+      if (r.changed && Date.now() - (this._pullToastAt || 0) > 60000) { this._pullToastAt = Date.now(); this.toast('Updated from your team'); }
+      this._pulling = false;
+      if (this._pullAgain && !this._pushing) { this._pullAgain = false; setTimeout(() => this.cloudPull(), 60); }
+      return;
+    } catch (e) { this._pulling = false; this._syncErr = String((e && (e.message || e.code)) || e || 'could not read the space').slice(0, 160); this._syncErrAt = Date.now(); }
   }
   async cloudSignOut() {
     try { if (this.sb()) await this.sb().auth.signOut(); } catch (e) {}
@@ -14371,6 +14527,7 @@ class Component extends DCLogic {
     const canEditDoc = S.role === 'owner' || S.role === 'pm';
     const canApproveLeave = S.role === 'owner' || S.role === 'pm' || S.role === 'hr';
     const canEditTask = S.role === 'owner' || S.role === 'pm' || S.role === 'sup' || S.role === 'des';
+    const canSign = S.role === 'owner' || S.role === 'pm' || S.role === 'des';
     const docEditing = canEditDoc && S.editDoc;
     const kbEditing = S.role === 'owner' && S.editKb;
 
@@ -15149,6 +15306,24 @@ class Component extends DCLogic {
         }
         if (S.view === 'quote' && S.quoteId) { const q = self.quotesAll().find(x => x.id === S.quoteId); return q ? (q.client || q.no || 'Quotation') : 'Quotes'; }
         return self.navLabel({ view: S.view });
+      })())); },
+      get devSync() { return 'devSync' in __lz ? __lz.devSync : (__lz.devSync = ((function () {
+        const on = self.cloudOn() && !!S.auth && !!S.cloudId;
+        const ago = t => { if (!t) return 'not yet'; const d = Math.max(0, Math.round((Date.now() - t) / 1000)); return d < 5 ? 'just now' : d < 60 ? d + ' s ago' : d < 3600 ? Math.round(d / 60) + ' min ago' : new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+        const list = (S.mySpaces || []).map(x => ({ name: x.name, idShort: String(x.id).slice(0, 8), role: x.role || 'member', when: x.at ? new Date(x.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—',
+          current: x.id === S.cloudId, notCurrent: x.id !== S.cloudId, use: () => self.useSpace(x.id) }));
+        const cur = (S.mySpaces || []).find(x => x.id === S.cloudId);
+        return {
+          show: on, off: !on,
+          email: (S.auth && S.auth.email) || '',
+          space: (cur && cur.name) || self.studioName(), spaceId: String(S.cloudId || '').slice(0, 8),
+          mode: self._rtOn ? 'Live — changes arrive within seconds' : 'Checking every 15 s (live channel not connected)',
+          modeFg: self._rtOn ? '#12855c' : '#b45309',
+          saved: ago(self._pushedAt), got: ago(self._gotAt), checked: ago(self._pulledAt),
+          err: self._syncErr || '', hasErr: !!self._syncErr,
+          spaces: list, multi: list.length > 1, spacesLine: list.length > 1 ? 'Your account has ' + list.length + ' studios. Every device must be on the same one to see the same projects.' : '',
+          now: () => self.syncNow(), refresh: () => self.loadSpaces(true)
+        };
       })())); },
       diag: (function () {
         const pane = typeof document !== 'undefined' ? document.querySelector('[data-r="pane"]') : null, shell = typeof document !== 'undefined' ? document.querySelector('[data-r="shell"]') : null;
@@ -16317,7 +16492,10 @@ class Component extends DCLogic {
             fg: signed ? 'var(--tx3)' : active ? TXT : DIM,
             meta: (function () { const who = site.team.length ? self.pname(d.who) : 'nobody assigned yet'; return signed ? 'signed off · ' + who : active ? 'in progress · ' + who : 'not started'; })(),
             locked: true, editDisplay: 'none', fieldBg: 'transparent', fieldBrd: 'transparent',
-            waDisplay: 'grid',
+            done: signed ? 'true' : 'false', cursor: canSign ? 'pointer' : 'default',
+            tickHint: !canSign ? 'Signed off by the owner, PM or designer' : signed ? 'Signed off — tap to reopen' : 'Tap to sign this off',
+            toggle: () => self.msSign(site.id, { design: k, name: d.name, done: signed }),
+            waDisplay: 'grid', waLabel: signed ? 'Share' : 'Ask', waHint: signed ? 'Tell the team on WhatsApp that this is signed off' : 'Ask for this sign-off on WhatsApp',
             wa: () => self.waSend(ROLE_KEY[S.role] === 'rm' ? 'as' : 'rm',
               site.name + '\n' + d.name + '\n\n' + (signed ? 'Signed off.' : 'This design stage is ready for your sign-off. Please confirm.')),
             onName: () => {}, del: () => {}
@@ -16328,7 +16506,8 @@ class Component extends DCLogic {
           const phasePct = m[3] ? self.phasePct(m[3]) : 0;
           const active = !done && (m[3] ? phasePct > 0 : ix === site.done);
           const b = self.box(done, '#12855c');
-          const auto = m[3] ? (done ? 'phase complete — signed off automatically' : phasePct > 0 ? 'phase ' + phasePct + '% done · fills in as tasks close' : m[2]) : null;
+          const explicit = mk in S.signed;
+          const auto = m[3] ? (done ? (explicit ? 'signed off' + (S.signedAt && S.signedAt[mk] ? ' · ' + S.signedAt[mk] : '') : 'phase complete — signed off automatically') : phasePct > 0 ? 'phase ' + phasePct + '% done · ticks itself when the phase closes, or tick to sign off' : String(m[2]).replace('fills in as it is signed', 'tick the box to sign it off').replace('fills in as the phase closes', 'ticks itself when the phase closes')) : null;
           return {
             name: S.msEdits[mk] !== undefined ? S.msEdits[mk] : m[0],
             day: m[1], tick: b.tick, bg: b.bg,
@@ -16338,7 +16517,10 @@ class Component extends DCLogic {
             locked: !canEditDoc, editDisplay: canEditDoc ? 'grid' : 'none',
             fieldBg: canEditDoc ? 'var(--s2)' : 'transparent', fieldBrd: canEditDoc ? 'var(--ln2)' : 'transparent',
             onName: e => { const v = e.target.value; self.setState(s => ({ msEdits: Object.assign({}, s.msEdits, { [mk]: v }) })); },
-            waDisplay: 'grid',
+            done: done ? 'true' : 'false', cursor: canSign ? 'pointer' : 'default',
+            tickHint: !canSign ? 'Signed off by the owner, PM or designer' : done ? 'Signed off — tap to reopen' : 'Tap to sign this off',
+            toggle: () => self.msSign(site.id, { mk: mk, ph: m[3] || 0, name: S.msEdits[mk] !== undefined ? S.msEdits[mk] : m[0], done: done }),
+            waDisplay: 'grid', waLabel: done ? 'Share' : 'Ask', waHint: done ? 'Tell the team on WhatsApp that this is signed off' : 'Ask for this sign-off on WhatsApp',
             wa: () => {
               const nm = S.msEdits[mk] !== undefined ? S.msEdits[mk] : m[0];
               self.waSend(ROLE_KEY[S.role] === 'rm' ? 'as' : 'rm',

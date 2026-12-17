@@ -313,6 +313,14 @@ input,textarea{-webkit-border-radius:6px}
   [data-r="shell"]{height:100vh!important;height:100dvh!important;min-height:0!important}
   [data-r="main"],[data-r="pane"]{min-height:0!important}
   [data-r="rail"]{position:static!important}
+  /* a phone on its side: no bottom tab bar (the drawer has everything), a shorter project header */
+  [data-r="tabbar"]{display:none!important}
+  [data-r="pane"]{padding-bottom:0!important}
+  [data-r="pad"]{padding-bottom:28px!important}
+  [data-r="sitehead"]{margin-bottom:6px!important;gap:8px!important}
+  [data-r="sitehead"] [data-r="h1"]{font-size:18px!important}
+  [data-r="sitestats"]{gap:14px!important}
+  [data-r="airafab"]{bottom:14px!important}
   [data-r="notedock"]{bottom:calc(10px + env(safe-area-inset-bottom))!important}
   [data-r="notepanel"]{max-height:62vh!important}
 }
@@ -458,8 +466,88 @@ input,textarea,select{transition:border-color .2s,box-shadow .2s,background-colo
   [data-r="notedock"]{right:12px!important}
   [data-r="newspanel"]{width:100vw!important}
 }
+/* line icons for the phone hub and home: one CSS mask per key, drawn in currentColor */
+[data-ico]{display:inline-block;width:16px;height:16px;background:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;flex:none}
+[data-ico="today"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4'/%3E%3C/svg%3E")}
+[data-ico="chat"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z'/%3E%3C/svg%3E")}
+[data-ico="ledger"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h12M9 12h12M9 18h12M3 6l1.5 1.5L7.5 4.5M3 12l1.5 1.5 3-3M3 18l1.5 1.5 3-3'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h12M9 12h12M9 18h12M3 6l1.5 1.5L7.5 4.5M3 12l1.5 1.5 3-3M3 18l1.5 1.5 3-3'/%3E%3C/svg%3E")}
+[data-ico="tasks"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E")}
+[data-ico="gantt"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E")}
+[data-ico="live"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'/%3E%3C/svg%3E")}
+[data-ico="kanban"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='5' height='18' rx='1'/%3E%3Crect x='9.5' y='3' width='5' height='12' rx='1'/%3E%3Crect x='16' y='3' width='5' height='8' rx='1'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='5' height='18' rx='1'/%3E%3Crect x='9.5' y='3' width='5' height='12' rx='1'/%3E%3Crect x='16' y='3' width='5' height='8' rx='1'/%3E%3C/svg%3E")}
+[data-ico="people"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'/%3E%3C/svg%3E")}
+[data-ico="materials"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7l8.7 5 8.7-5M12 22V12'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7l8.7 5 8.7-5M12 22V12'/%3E%3C/svg%3E")}
+[data-ico="money"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12M6 8h12M6 13l8.5 8M6 13h3M9 13c6.7 0 6.7-10 0-10'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12M6 8h12M6 13l8.5 8M6 13h3M9 13c6.7 0 6.7-10 0-10'/%3E%3C/svg%3E")}
+[data-ico="changes"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16'/%3E%3C/svg%3E")}
+[data-ico="briefs"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8'/%3E%3C/svg%3E")}
+[data-ico="gallery"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3C/svg%3E")}
+[data-ico="design"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.6 7.6'/%3E%3Ccircle cx='11' cy='11' r='2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.6 7.6'/%3E%3Ccircle cx='11' cy='11' r='2'/%3E%3C/svg%3E")}
+[data-ico="cutlist"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0zM14.5 12.5l2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0zM14.5 12.5l2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2'/%3E%3C/svg%3E")}
+[data-ico="desk"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6'/%3E%3C/svg%3E")}
+[data-ico="files"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z'/%3E%3C/svg%3E")}
+[data-ico="docs"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3Cpath d='M9 12h6M9 16h6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3Cpath d='M9 12h6M9 16h6'/%3E%3C/svg%3E")}
+[data-ico="generate"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z'/%3E%3C/svg%3E")}
+[data-ico="contracts"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 17c1.5-2 3-2 3 0s1.5 2 3 0M8 13h4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 17c1.5-2 3-2 3 0s1.5 2 3 0M8 13h4'/%3E%3C/svg%3E")}
+[data-ico="approvals"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8.5 12l2.5 2.5 5-5.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8.5 12l2.5 2.5 5-5.5'/%3E%3C/svg%3E")}
+[data-ico="network"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z'/%3E%3C/svg%3E")}
+[data-ico="attend"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+[data-ico="kb"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E")}
+[data-ico="gw"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-5M9 8V2M15 8V2M18 8H6v5a6 6 0 0 0 12 0z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-5M9 8V2M15 8V2M18 8H6v5a6 6 0 0 0 12 0z'/%3E%3C/svg%3E")}
+[data-ico="awards"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z'/%3E%3C/svg%3E")}
+[data-ico="settings"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'/%3E%3C/svg%3E")}
+[data-ico="team"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'/%3E%3C/svg%3E")}
+[data-ico="private"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
+[data-ico="quote"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2v20l2-1.5 2 1.5 2-1.5 2 1.5 2-1.5 2 1.5 2-1.5 2 1.5V2l-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5zM8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2v20l2-1.5 2 1.5 2-1.5 2 1.5 2-1.5 2 1.5 2-1.5 2 1.5V2l-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5zM8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E")}
+[data-ico="siteday"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4'/%3E%3C/svg%3E")}
+[data-ico="projects"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E")}
+[data-ico="dashboard"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6'/%3E%3C/svg%3E")}
+[data-ico="site"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M3 9h18M9 21V9'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M3 9h18M9 21V9'/%3E%3C/svg%3E")}
+[data-ico="overview"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h12M9 12h12M9 18h12M3 6l1.5 1.5L7.5 4.5M3 12l1.5 1.5 3-3M3 18l1.5 1.5 3-3'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h12M9 12h12M9 18h12M3 6l1.5 1.5L7.5 4.5M3 12l1.5 1.5 3-3M3 18l1.5 1.5 3-3'/%3E%3C/svg%3E")}
+[data-ico="notes"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E")}
+[data-ico="tasksnav"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E")}
 /* phones: keep the last button on every screen clear of the bottom tab bar */
 @media (max-width:620px){[data-r="pad"]{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}}
+/* --- phones: one thing per screen. A project opens on its hub (name, progress, one tile per section);
+   a tile opens that section as its own screen with a slim bar back to the hub. The laptop header and
+   tab row are not shown at all: on a phone they filled most of the screen and left a small window to scroll. --- */
+@media (max-width:620px){
+  [data-r="siteheadwrap"]{display:none!important}
+  [data-r="pad"][data-sec]{padding-top:14px!important}
+  /* the Overview's blocks become sections of their own */
+  [data-r="pad"][data-sec="ledger"] :is([data-r="ovAira"],[data-r="ovClient"],[data-r="ovMoney"],[data-r="ovChat"],[data-r="ovToday"]),
+  [data-r="pad"][data-sec="chat"] :is([data-r="ovAira"],[data-r="ovLedger"],[data-r="ovTrades"],[data-r="ovClient"],[data-r="ovMoney"],[data-r="ovToday"]),
+  [data-r="pad"][data-sec="today"] :is([data-r="ovAira"],[data-r="ovLedger"],[data-r="ovTrades"],[data-r="ovClient"],[data-r="ovMoney"],[data-r="ovChat"]),
+  [data-r="pad"][data-sec="money"] :is([data-r="ovAira"],[data-r="ovLedger"],[data-r="ovTrades"],[data-r="ovChat"],[data-r="ovToday"]){display:none!important}
+  [data-r="pad"][data-sec="chat"] [data-r="ovChat"]{height:calc(var(--app-h,100dvh) - 196px - env(safe-area-inset-bottom))!important;min-height:380px}
+  [data-r="pad"][data-sec="chat"] [data-r="ovChat"] [data-r="chatlog"]{overflow-y:auto!important}
+  [data-r="pad"][data-sec] [data-r="split"]{gap:12px!important}
+  [data-r="hub"] [data-r="h1"]{font-size:21px!important}
+  html[data-sec="chat"] [data-r="airafab"]{display:none!important}
+  /* Quotes on a phone: the list, not the desktop explainers (drag-and-drop and the SketchUp watch folder need a computer) */
+  [data-r="qintro"],[data-r="skdrop"]{display:none!important}
+  /* milestone rows: the name gets the whole first line, day · sign-off · delete sit under it */
+  [data-r="msrow"]{flex-wrap:wrap;row-gap:6px}
+  [data-r="msrow"]>div:nth-child(2){flex:1 1 calc(100% - 28px)!important}
+  [data-r="msrow"]>div:nth-child(3){margin-left:28px}
+  [data-r="hubgrid"]>div{transition:transform .13s cubic-bezier(.2,.8,.2,1)}
+  [data-r="secbar"]{position:sticky;top:-14px;z-index:4;background:var(--bg);padding:10px 0 8px;margin-top:-14px!important}
+}
+@media (max-width:360px){
+  [data-r="hubgrid"],[data-r="homegrid"],[data-r="homepulse"]{gap:7px!important}
+  [data-r="hubgrid"]>div{min-height:88px!important;padding:10px 10px 9px!important}
+}
+/* a phone on its side: the bottom tab bar goes (this rule has to come after the tablet rule that shows it) */
+@media (orientation:landscape) and (max-height:460px){
+  [data-r="tabbar"]{display:none!important}
+  [data-r="pane"]{padding-bottom:0!important}
+  [data-r="pad"]{padding-bottom:28px!important}
+}
+/* tablets and unfolded phones (621–900px): the big project header scrolls away, only the tab row stays */
+@media (min-width:621px) and (max-width:900px){
+  [data-r="siteheadwrap"]{display:contents}
+  [data-r="sitehead"]{padding:18px 20px 0!important;margin-bottom:12px!important}
+  [data-r="siteheadwrap"] [data-r="tabs"]{position:sticky!important;top:0;z-index:5;background:var(--bg);padding:6px 20px 8px!important;margin:0;border-bottom:1px solid var(--ln)}
+}
 /* touch screens: inputs at 16px so iPhone does not zoom and jump, taps fire at once */
 @media (pointer:coarse){
   input,select,textarea{font-size:16px!important}
@@ -759,6 +847,18 @@ body{background:transparent!important}
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ phone }}" hint-placeholder-val="{{ false }}">
+<div data-r="sidetools" style="margin:4px 8px 0;padding:12px 8px 8px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:9px">
+<sc-if value="{{ canSwitchRole }}" hint-placeholder-val="{{ false }}">
+<label style="display:flex;align-items:center;gap:9px;font:500 11px/1 'Plus Jakarta Sans',sans-serif;color:var(--fnt)">View as<select value="{{ roleSel.value }}" onChange="{{ roleSel.change }}" aria-label="View the studio as" style="flex:1;min-width:0;height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--ln2);background:var(--act);color:var(--tx);font:600 12px/1 'Plus Jakarta Sans',sans-serif;outline:none"><sc-for list="{{ roles }}" as="r" hint-placeholder-count="0"><option value="{{ r.id }}">{{ r.label }}</option></sc-for></select></label>
+</sc-if>
+<div style="display:flex;gap:6px">
+<div onClick="{{ toggleTheme }}" data-r="tap" style="flex:1;height:34px;border-radius:8px;border:1px solid var(--ln2);color:var(--tx3);display:flex;align-items:center;justify-content:center;gap:6px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap"><span>{{ themeIcon }}</span>Theme</div>
+<div onClick="{{ news.show }}" data-r="tap" style="flex:1;height:34px;border-radius:8px;border:1px solid var(--ln2);color:{{ news.iconFg }};display:flex;align-items:center;justify-content:center;gap:6px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap"><span>✦</span>What’s new</div>
+<div onClick="{{ startTour }}" data-r="tap" style="flex:1;height:34px;border-radius:8px;border:1px solid var(--ln2);color:var(--tx3);display:flex;align-items:center;justify-content:center;gap:6px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap"><span>?</span>Help</div>
+</div>
+</div>
+</sc-if>
 
 <sc-if value="{{ showSites }}" hint-placeholder-val="{{ true }}">
 <div style="padding:14px 16px 6px;display:flex;align-items:center;justify-content:space-between">
@@ -981,6 +1081,60 @@ body{background:transparent!important}
 
 <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
 <div data-r="pad" style="padding:26px 28px 60px;animation:fadeup .22s ease">
+<sc-if value="{{ dashPhone }}" hint-placeholder-val="{{ false }}">
+<div data-r="home" style="animation:fadeup .2s ease">
+<div style="margin:0 2px 14px">
+<h1 data-r="h1" style="margin:0 0 4px;font-size:22px;font-weight:600;letter-spacing:-.025em">{{ greeting }}</h1>
+<div style="font-size:12px;line-height:1.5;color:var(--mut)">{{ dashLine }}</div>
+</div>
+<sc-if value="{{ home.hasPulse }}" hint-placeholder-val="{{ false }}">
+<div data-r="homepulse" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px">
+<sc-for list="{{ home.pulse }}" as="w" hint-placeholder-count="4">
+<div onClick="{{ w.open }}" data-r="tap" style="border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:11px 12px;cursor:pointer;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><span style="width:6px;height:6px;border-radius:50%;background:{{ w.dot }};flex:none"></span><span style="font:600 9.5px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ w.title }}</span></div>
+<div style="font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--tx);line-height:1.1">{{ w.value }}</div>
+<div style="font-size:10.5px;line-height:1.4;color:var(--mut);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ w.sub }}</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ myday.show }}" hint-placeholder-val="{{ true }}">
+<div style="border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:12px 14px;margin-bottom:14px">
+<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px"><span style="flex:1;font-size:13px;font-weight:600;color:var(--tx)">My day</span><span style="font-size:10.5px;color:var(--fnt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%">{{ home.tasksLine }}</span></div>
+<sc-if value="{{ myday.noTasks }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--fnt);padding:2px 0">Nothing due. Good day to get ahead.</div></sc-if>
+<sc-for list="{{ home.tasks }}" as="t" hint-placeholder-count="2">
+<div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--trk)">
+<span onClick="{{ t.tick }}" data-r="tap" style="flex:none;width:20px;height:20px;margin-top:1px;border-radius:6px;border:1.5px solid var(--ln4);cursor:pointer"></span>
+<div onClick="{{ t.open }}" style="flex:1;min-width:0;cursor:pointer"><div style="font-size:13px;line-height:1.4;color:var(--tx)">{{ t.t }}</div><div style="font-size:10.5px;color:{{ t.subC }};margin-top:2px">{{ t.sub }}</div></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px"><span style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)">Projects</span><span onClick="{{ home.openProjects }}" data-r="tap" style="font-size:11px;font-weight:600;color:var(--ac);cursor:pointer">All projects ›</span></div>
+<div data-r="homeprojects" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+<sc-for list="{{ home.projects }}" as="s" hint-placeholder-count="2">
+<div onClick="{{ s.open }}" data-r="tap" style="display:flex;align-items:center;gap:11px;border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:11px 13px;cursor:pointer">
+<div style="position:relative;width:38px;height:38px;flex:none;border-radius:50%;background:conic-gradient({{ s.dot }} {{ s.pct }},var(--trk) 0);display:grid;place-items:center"><span style="width:28px;height:28px;border-radius:50%;background:var(--surf);display:grid;place-items:center;font:600 9.5px/1 'Plus Jakarta Sans',sans-serif;color:var(--tx)">{{ s.pct }}</span></div>
+<div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ s.short }}</div><div style="font-size:10.5px;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ s.nowPhase }} · {{ s.msLabel }}</div></div>
+<span style="flex:none;font-size:9px;font-weight:600;padding:4px 7px;border-radius:4px;background:{{ s.statusBg }};color:{{ s.statusFg }};text-transform:uppercase;letter-spacing:.06em;white-space:nowrap">{{ s.status }}</span>
+</div>
+</sc-for>
+<sc-if value="{{ home.proposalsLine }}" hint-placeholder-val="{{ false }}"><div onClick="{{ home.openProjects }}" data-r="tap" style="font-size:11.5px;color:var(--mut);padding:2px 4px;cursor:pointer">{{ home.proposalsLine }} ›</div></sc-if>
+<div onClick="{{ home.newProject }}" data-r="tap" style="display:flex;align-items:center;gap:10px;border:1px dashed var(--ln3);border-radius:14px;padding:11px 13px;cursor:pointer;color:var(--tx3)"><span style="width:28px;height:28px;border-radius:9px;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-size:16px;flex:none">+</span><span style="font-size:13px;font-weight:600">New project</span></div>
+</div>
+<div style="margin:0 2px 8px;font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)">Studio</div>
+<div data-r="homegrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px">
+<sc-for list="{{ home.sections }}" as="n" hint-placeholder-count="8">
+<div onClick="{{ n.open }}" data-r="tap" style="display:flex;align-items:center;gap:10px;border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:11px 12px;cursor:pointer;min-width:0">
+<span style="width:32px;height:32px;border-radius:9px;background:var(--acs);color:var(--ac);display:grid;place-items:center;flex:none"><span data-ico="{{ n.key }}"></span></span>
+<span style="flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--tx);line-height:1.25">{{ n.label }}</span>
+<span style="flex:none;font:400 10.5px/1 'Plus Jakarta Sans',sans-serif;color:var(--fnt)">{{ n.count }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ dashFull }}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ news.pin.show }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;align-items:center;gap:14px;border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:14px 16px;margin-bottom:20px;box-shadow:0 1px 2px rgba(var(--shadow),.05)">
 <span style="flex:none;font:700 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 8px;border-radius:5px;background:{{ news.pin.tagBg }};color:{{ news.pin.tagFg }}">{{ news.pin.tag }}</span>
@@ -1372,12 +1526,13 @@ body{background:transparent!important}
 </div>
 </sc-if>
 </div>
+</sc-if>
 </div>
 </sc-if>
 
 <sc-if value="{{ isSite }}" hint-placeholder-val="{{ false }}">
 <div>
-<div style="padding:20px 28px 0;border-bottom:1px solid var(--ln);background:var(--bg);position:sticky;top:0;z-index:5">
+<div data-r="siteheadwrap" style="padding:20px 28px 0;border-bottom:1px solid var(--ln);background:var(--bg);position:sticky;top:0;z-index:5">
 <div data-r="sitehead" style="display:flex;align-items:flex-start;gap:18px;margin-bottom:16px;flex-wrap:wrap">
 <div style="flex:1 1 320px;min-width:0">
 <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px">
@@ -1433,7 +1588,61 @@ body{background:transparent!important}
 </div>
 </div>
 
-<div data-r="pad" style="padding:22px 28px 70px">
+<div data-r="pad" data-sec="{{ ovSec }}" style="padding:22px 28px 70px">
+
+<sc-if value="{{ secBar.show }}" hint-placeholder-val="{{ false }}">
+<div data-r="secbar" style="display:flex;align-items:center;gap:8px;margin:-6px 0 14px">
+<span style="flex:1;min-width:0;font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b style="color:var(--tx2);font-weight:600">{{ secBar.project }}</b> · {{ secBar.stage }} · {{ secBar.status }}</span>
+<span onClick="{{ secBar.toHub }}" data-r="tap" style="flex:none;height:28px;padding:0 10px 0 8px;border-radius:999px;border:1px solid var(--ln2);color:var(--tx3);display:flex;align-items:center;gap:5px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap"><span style="font-size:14px;line-height:1">‹</span>All sections</span>
+</div>
+</sc-if>
+<sc-if value="{{ tabHub }}" hint-placeholder-val="{{ false }}">
+<div data-r="hub" style="animation:fadeup .2s ease">
+<div data-r="hubhead" style="border:1px solid var(--ln);background:var(--surf);border-radius:16px;padding:16px 16px 14px;margin-bottom:14px">
+<input data-r="h1" value="{{ site.name }}" onChange="{{ siteEdit.name }}" aria-label="Project name" style="display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:600 21px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:var(--tx);background:transparent;border:1px solid transparent;border-radius:6px;padding:2px 4px;outline:none">
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+<span style="font-size:9px;font-weight:600;padding:4px 7px;border-radius:4px;background:{{ site.stageBg }};color:{{ site.stageFg }};text-transform:uppercase;letter-spacing:.08em">{{ site.stageLabel }}</span>
+<span style="font-size:9px;font-weight:600;padding:4px 7px;border-radius:4px;background:{{ site.statusBg }};color:{{ site.statusFg }};text-transform:uppercase;letter-spacing:.08em">{{ site.status }}</span>
+<span style="flex:1;min-width:0;font-size:11px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right">{{ site.meta }}</span>
+</div>
+<div style="height:6px;border-radius:3px;background:var(--trk);overflow:hidden;margin-bottom:7px"><div style="height:100%;width:{{ hub.bar }};background:var(--ac);border-radius:3px;transition:width .3s"></div></div>
+<div style="display:flex;align-items:baseline;gap:8px;font-size:11.5px;color:var(--mut)"><span style="font:600 15px/1 'Plus Jakarta Sans',sans-serif;color:var(--tx)">{{ site.pct }}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ hub.line }}</span></div>
+<div style="display:flex;gap:8px;margin-top:13px">
+<div onClick="{{ shareUpdate }}" data-aira="share_update" data-r="tap" style="flex:1 1 auto;height:38px;border-radius:10px;background:var(--ac);color:#ffffff;display:flex;align-items:center;justify-content:center;gap:7px;font:600 12.5px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap"><span>↗</span>Share update</div>
+<div onClick="{{ copyUpdate }}" data-r="tap" style="flex:none;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--ln2);color:var(--tx3);display:flex;align-items:center;font:600 12px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer">Copy</div>
+<sc-if value="{{ notClientView }}" hint-placeholder-val="{{ true }}"><div onClick="{{ mailClient }}" data-r="tap" title="Email the client" style="flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--ln2);color:var(--tx3);display:grid;place-items:center;font-size:14px;cursor:pointer">✉</div></sc-if>
+</div>
+</div>
+<sc-if value="{{ af.show }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ af.toggle }}" data-r="tap" style="display:flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--ln));background:var(--surf);border-radius:14px;padding:12px 14px;margin-bottom:14px;cursor:pointer">
+<span style="color:var(--ac);font-size:14px">✦</span><span style="flex:1;font-size:13px;font-weight:600;color:var(--tx)">Tell AIRA about this project</span><span style="color:var(--fnt);font-size:12px">{{ af.arrow }}</span>
+</div>
+<sc-if value="{{ af.open }}" hint-placeholder-val="{{ false }}">
+<div style="border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:12px 14px;margin:-6px 0 14px">
+<div style="font-size:11.5px;line-height:1.6;color:var(--mut);margin-bottom:8px">Type or paste anything: address, site contact, start date, society rules, the client's wishes, who is on the team. AIRA files it into the right places.</div>
+<textarea value="{{ af.text }}" onChange="{{ af.onText }}" rows="4" placeholder="Notes about this project…" style="width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--ln2);border-radius:9px;padding:9px 10px;font:400 13px/1.5 'Plus Jakarta Sans',sans-serif;color:var(--tx);resize:vertical"></textarea>
+<div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap">
+<sc-if value="{{ af.idle }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ af.go }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:none;background:var(--ac);color:#fff;font-size:12px;font-weight:600;cursor:pointer">Fill the project in</button></sc-if>
+<sc-if value="{{ af.busy }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--ac)">AIRA is reading your notes…</span></sc-if>
+<sc-if value="{{ af.hasDone }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--tx3)">{{ af.done }}</span></sc-if>
+</div>
+</div>
+</sc-if>
+</sc-if>
+<sc-for list="{{ hub.groups }}" as="g" hint-placeholder-count="3">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 8px"><span style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)">{{ g.name }}</span></div>
+<div data-r="hubgrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px">
+<sc-for list="{{ g.tiles }}" as="h" hint-placeholder-count="4">
+<div onClick="{{ h.open }}" data-r="tap" data-hub="{{ h.key }}" style="position:relative;display:flex;flex-direction:column;gap:7px;min-height:96px;padding:12px 12px 11px;border:1px solid var(--ln);border-radius:14px;background:var(--surf);cursor:pointer;box-shadow:0 1px 2px rgba(var(--shadow),.05)">
+<div style="display:flex;align-items:center;gap:8px"><span style="width:30px;height:30px;border-radius:9px;background:var(--acs);color:var(--ac);display:grid;place-items:center;flex:none"><span data-ico="{{ h.key }}"></span></span><span style="flex:1"></span><sc-if value="{{ h.badge }}" hint-placeholder-val="{{ false }}"><span style="min-width:18px;height:18px;padding:0 6px;border-radius:9px;background:var(--acs);color:var(--ac);font:600 10px/18px 'Plus Jakarta Sans',sans-serif;text-align:center">{{ h.badge }}</span></sc-if></div>
+<div style="font-size:13px;font-weight:600;color:var(--tx);letter-spacing:-.01em">{{ h.label }}</div>
+<div style="font-size:10.5px;line-height:1.45;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ h.sub }}</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
 
 <sc-if value="{{ journey.show }}" hint-placeholder-val="{{ false }}">
 <div style="border:1px solid var(--ln); background:var(--surf);border-radius:16px;padding:16px 18px;margin-bottom:14px">
@@ -1452,7 +1661,7 @@ body{background:transparent!important}
 </sc-if>
 
 <sc-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ af.show }}" hint-placeholder-val="{{ false }}">
-<div style="border:1px solid color-mix(in srgb,var(--ac) 35%,var(--ln));background:var(--surf);border-radius:12px;padding:12px 16px;margin-bottom:14px">
+<div data-r="ovAira" style="border:1px solid color-mix(in srgb,var(--ac) 35%,var(--ln));background:var(--surf);border-radius:12px;padding:12px 16px;margin-bottom:14px">
 <button type="button" onClick="{{ af.toggle }}" style="display:flex;align-items:center;gap:8px;width:100%;border:none;background:transparent;padding:0;cursor:pointer;color:var(--tx);text-align:left"><span style="color:var(--ac)">✦</span><span style="flex:1;font-size:12.5px;font-weight:600">Tell AIRA about this project</span><span style="font-size:11px;color:var(--mut)">{{ af.arrow }}</span></button>
 <sc-if value="{{ af.open }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;line-height:1.6;color:var(--mut);margin:8px 0">Type or paste anything: address, site contact, start date, society rules, the client's wishes, who is on the team, extra work. AIRA fills the project details, adds tasks and material lines, and posts the rest as notes.</div>
@@ -1468,7 +1677,7 @@ body{background:transparent!important}
 <sc-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}">
 <div data-r="split" style="display:grid;grid-template-columns:1.45fr 1fr;gap:14px;animation:fadeup .2s ease">
 <div style="display:flex;flex-direction:column;gap:14px">
-<div style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 18px">
+<div data-r="ovLedger" style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 18px">
 <div style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:15px">{{ site.ledgerTitle }}</div>
 <div style="display:flex;flex-direction:column;gap:0">
 <sc-for list="{{ site.milestones }}" as="m" hint-placeholder-count="10">
@@ -1495,7 +1704,7 @@ body{background:transparent!important}
 </div>
 </div>
 </div>
-<div style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 18px">
+<div data-r="ovTrades" style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 18px">
 <div style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:14px">Trade progress</div>
 <div style="display:flex;flex-direction:column;gap:11px">
 <sc-for list="{{ site.tradeRows }}" as="t" hint-placeholder-count="8">
@@ -1510,7 +1719,7 @@ body{background:transparent!important}
 <div onClick="{{ site.addTrade }}" data-r="tap" style="border:1px dashed var(--ln3);border-radius:8px;padding:9px;text-align:center;font-size:11.5px;font-weight:600;color:var(--mut);cursor:pointer;margin-top:12px;display:{{ site.editDisplay }};place-items:center" style-hover="border-color:var(--ac);color:var(--ac)">+ Add trade</div>
 </div>
 </div>
-<div style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 18px">
+<div data-r="ovClient" style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 18px">
 <div style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:14px">Client &amp; contract</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-bottom:12px">
 <sc-for list="{{ cinfo.rows }}" as="c" hint-placeholder-count="4">
@@ -1537,7 +1746,7 @@ body{background:transparent!important}
 </div>
 
 <sc-if value="{{ siteMoney.show }}" hint-placeholder-val="{{ false }}">
-<div style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 18px">
+<div data-r="ovMoney" style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 18px">
 <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
 <span style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)">Contract &amp; spend · owner only</span>
 <div style="flex:1"></div>
@@ -1574,12 +1783,12 @@ body{background:transparent!important}
 </sc-if>
 </div>
 <div style="display:flex;flex-direction:column;gap:14px">
-<div style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;display:flex;flex-direction:column;height:400px;overflow:hidden">
+<div data-r="ovChat" style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;display:flex;flex-direction:column;height:400px;overflow:hidden">
 <div style="padding:14px 16px;border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between">
 <span style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)">Site chat</span>
 <span style="display:flex;align-items:center;gap:5px;font:400 9.5px/1 'Plus Jakarta Sans',sans-serif;color:var(--ac)"><span style="width:5px;height:5px;border-radius:50%;background:var(--ac);animation:pulse 2s infinite"></span>4 on site</span>
 </div>
-<div style="flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+<div data-r="chatlog" style="flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
 <sc-for list="{{ chat }}" as="c" hint-placeholder-count="4">
 <div style="display:flex;gap:9px;flex-direction:{{ c.dir }}">
 <div style="width:22px;height:22px;flex:none;border-radius:50%;background:var(--chip);border:1px solid var(--ln4);display:grid;place-items:center;font:500 9px/1 'Plus Jakarta Sans',sans-serif;color:var(--mut)">{{ c.initials }}</div>
@@ -1596,8 +1805,8 @@ body{background:transparent!important}
 <div onClick="{{ sendChat }}" style="width:31px;height:31px;border-radius:7px;background:var(--ac);color:#ffffff;display:grid;place-items:center;cursor:pointer;font-size:13px;white-space:nowrap">↑</div>
 </div>
 </div>
-<div style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 17px">
-<div style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:13px">Today on site</div>
+<div data-r="ovToday" style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 17px">
+<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:13px"><span style="flex:1;font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)">Today on site</span><sc-if value="{{ phone }}" hint-placeholder-val="{{ false }}"><span onClick="{{ openTasksTab }}" data-r="tap" style="font-size:11px;font-weight:600;color:var(--ac);cursor:pointer">All tasks ›</span></sc-if></div>
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-for list="{{ site.todayTasks }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.toggle }}" style="display:flex;gap:9px;align-items:flex-start;cursor:pointer">
@@ -1973,6 +2182,25 @@ body{background:transparent!important}
 
 <sc-if value="{{ tabDesk }}" hint-placeholder-val="{{ false }}">
 <div style="animation:fadeup .2s ease">
+<sc-if value="{{ phone }}" hint-placeholder-val="{{ false }}">
+<div data-r="siteinfo" style="border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:14px 14px 12px;margin-bottom:14px">
+<div style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px">Site details</div>
+<input value="{{ site.meta }}" onChange="{{ siteEdit.meta }}" aria-label="Project description" placeholder="Type · area · value · handover" style="display:block;width:100%;box-sizing:border-box;font:400 13px/1.4 'Plus Jakarta Sans',sans-serif;color:var(--tx);background:var(--s2);border:1px solid var(--ln);border-radius:9px;padding:9px 10px;outline:none;margin-bottom:8px">
+<div style="display:flex;gap:8px;margin-bottom:8px">
+<input data-aira="address" value="{{ siteEdit.addr }}" onChange="{{ siteEdit.setAddr }}" placeholder="Site address" aria-label="Site address" style="flex:1;min-width:0;font:400 13px/1.4 'Plus Jakarta Sans',sans-serif;color:var(--tx);background:var(--s2);border:1px solid var(--ln);border-radius:9px;padding:9px 10px;outline:none">
+<sc-if value="{{ siteEdit.hasAddr }}" hint-placeholder-val="{{ false }}"><div onClick="{{ siteEdit.nav }}" data-r="tap" style="flex:none;height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--ln2);color:var(--tx3);display:flex;align-items:center;font:600 12px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer">Navigate</div></sc-if>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:8px">
+<input value="{{ siteEdit.phone }}" onChange="{{ siteEdit.setPhone }}" inputmode="tel" placeholder="Site contact number" aria-label="Site contact number" style="flex:1;min-width:0;font:400 13px/1.4 'Plus Jakarta Sans',sans-serif;color:var(--tx);background:var(--s2);border:1px solid var(--ln);border-radius:9px;padding:9px 10px;outline:none">
+<sc-if value="{{ siteEdit.hasPhone }}" hint-placeholder-val="{{ false }}"><div onClick="{{ siteEdit.call }}" data-r="tap" style="flex:none;height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--ln2);color:var(--tx3);display:flex;align-items:center;font:600 12px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer">Call</div></sc-if>
+</div>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<label style="display:flex;align-items:center;gap:7px;font:400 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--mut)">Length<input value="{{ siteEdit.days }}" onChange="{{ siteEdit.setDays }}" inputmode="numeric" aria-label="Project length in days" style="width:56px;font:600 13px/1 'Plus Jakarta Sans',sans-serif;color:var(--tx);background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:8px 6px;outline:none;text-align:center">days</label>
+<span style="flex:1"></span>
+<sc-if value="{{ notClientView }}" hint-placeholder-val="{{ true }}"><div onClick="{{ mailClient }}" data-r="tap" style="height:36px;padding:0 13px;border-radius:9px;border:1px solid var(--ln2);color:var(--tx3);font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap">✉ Email the client</div></sc-if>
+</div>
+</div>
+</sc-if>
 <dc-import name="site-desk" site-key="{{ deskP.key }}" site-name="{{ deskP.name }}" saved="{{ deskP.saved }}" on-save="{{ deskP.save }}" budget="{{ deskP.budget }}" day="{{ deskP.day }}" studio="{{ deskP.studio }}" people="{{ deskP.people }}" trades="{{ deskP.trades }}" fired="{{ deskP.fired }}" ai="{{ deskP.ai }}" hint-size="100%,520px"></dc-import>
 </div>
 </sc-if>
@@ -3875,7 +4103,7 @@ Choose files
 <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px">
 <div style="flex:1 1 360px;min-width:0">
 <h1 data-r="h1" style="margin:0 0 6px;font-size:26px;font-weight:600;letter-spacing:-.02em">Quotes</h1>
-<div style="font-size:12px;line-height:1.7;color:var(--mut);max-width:700px">Every client from first lead to finalised. SketchUp exports and Studio quotations land here, priced from your rate card ({{ qv.cardCount }} items); edit any line, then print the client quotation.</div>
+<div data-r="qintro" style="font-size:12px;line-height:1.7;color:var(--mut);max-width:700px">Every client from first lead to finalised. SketchUp exports and Studio quotations land here, priced from your rate card ({{ qv.cardCount }} items); edit any line, then print the client quotation.</div>
 </div>
 <button type="button" onClick="{{ qv.stToggle }}" data-r="tap" title="Link Airavarta Studio on this computer" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Studio link</button>
 <button type="button" onClick="{{ qv.rc.toggle }}" data-r="tap" style="height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">{{ qv.rc.label }}</button>
@@ -3984,7 +4212,7 @@ Choose files
 </div></div>
 </div>
 </sc-if>
-<div onDragLeave="{{ qv.dragLeave }}" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:{{ qv.dropBorder }};background:{{ qv.dropBg }};border-radius:14px;padding:12px 16px;margin-bottom:14px">
+<div data-r="skdrop" onDragLeave="{{ qv.dragLeave }}" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:{{ qv.dropBorder }};background:{{ qv.dropBg }};border-radius:14px;padding:12px 16px;margin-bottom:14px">
 <div data-r="skhelp" style="flex:1 1 300px;min-width:0;font-size:12px;line-height:1.6;color:var(--tx2)"><b style="color:var(--tx)">From SketchUp.</b> Drop a <span style="color:var(--ac)">_panels.json</span> from Extensions → Airavarta Cutlist, or a saved Studio quotation (.json), anywhere on this page. Name each unit in the model (Master wardrobe, Kitchen base…) and the rules price it: front W × H up to 7 ft, loft above, beds by top area, study tables in rft.</div>
 <sc-if value="{{ qv.canWatch }}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{ qv.watchOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:#2f9a6a;white-space:nowrap">● Watching {{ qv.watchName }}</span><button type="button" onClick="{{ qv.watchCheck }}" style="height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;cursor:pointer">Check now</button></sc-if>
@@ -5615,7 +5843,7 @@ const LEADS = { hook: '' };
 // sign-in so the new interface can be reviewed. On airup.space and github.io the
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
-const BUILD = 'v24 · 17 Dec 2026';
+const BUILD = 'v25 · 17 Dec 2026';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -7881,8 +8109,9 @@ class Component extends DCLogic {
   setState(update, cb) {
     if (!this._fxOn || typeof update === 'function' && !this._fxOn) return super.setState(update, cb);
     const prev = this.state;
-    const patch = typeof update === 'function' ? update(prev) : update;
+    let patch = typeof update === 'function' ? update(prev) : update;
     if (!patch || typeof patch !== 'object') return super.setState(patch, cb);
+    patch = this.phoneHubPatch(prev, patch);
     const NAV = ['product', 'view', 'siteId', 'siteTab', 'acTab', 'setTab', 'bookId'];
     const moved = NAV.filter(k => k in patch && patch[k] !== prev[k]);
     // only real screen changes animate; a second tap during a move just lands
@@ -7941,8 +8170,34 @@ class Component extends DCLogic {
     const i = order.indexOf(S.view);
     return i < 0 ? 50 : i;
   }
+  // ---- phones: one thing per screen ----
+  // A phone opens a project on its hub (name, progress, and one tile per section); each tile opens that
+  // section as its own screen, and Back returns to the hub. Laptops and tablets keep the header and tab row.
+  phone() { try { return window.matchMedia('(max-width:620px)').matches; } catch (e) { return false; } }
+  phoneHubPatch(prev, patch) {
+    try {
+      if (patch.view !== 'site' || !this.phone()) return patch;
+      const entering = prev.view !== 'site' || (patch.siteId && patch.siteId !== prev.siteId);
+      if (entering && (!('siteTab' in patch) || patch.siteTab === 'overview')) return Object.assign({}, patch, { siteTab: 'hub', ovSec: '' });
+    } catch (e) {}
+    return patch;
+  }
+  phoneInit() {
+    try {
+      this._phMQ = window.matchMedia('(max-width:620px)');
+      const onPh = () => {
+        const ph = this._phMQ.matches, S = this.state;
+        if (S.view === 'site' && ph && S.siteTab === 'overview' && !S.ovSec) this.setState({ siteTab: 'hub' });
+        else if (S.view === 'site' && !ph && S.siteTab === 'hub') this.setState({ siteTab: 'overview', ovSec: '' });
+        else this.forceUpdate();
+      };
+      if (this._phMQ.addEventListener) this._phMQ.addEventListener('change', onPh); else this._phMQ.addListener(onPh);
+      // a project restored on a phone opens on its hub
+      setTimeout(() => { const S = this.state; if (this.phone() && S.view === 'site' && S.siteTab === 'overview' && !S.ovSec) this.setState({ siteTab: 'hub' }); }, 0);
+    } catch (e) {}
+  }
   fxTabRank(S) {
-    const site = ['overview', 'design', 'gallery', 'tasks', 'gantt', 'live', 'kanban', 'materials', 'cutlist', 'desk', 'docs', 'changes', 'briefs', 'files'];
+    const site = ['hub', 'overview', 'design', 'gallery', 'tasks', 'gantt', 'live', 'people', 'kanban', 'materials', 'cutlist', 'desk', 'docs', 'changes', 'briefs', 'files'];
     const set = SET_TABS.map(t => t[0]);
     return S.view === 'settings' ? set.indexOf(S.setTab) : site.indexOf(S.siteTab);
   }
@@ -9997,6 +10252,7 @@ class Component extends DCLogic {
     this.load();
     this.fxInit();
     try { this.fitShellInit(); } catch (e) {}
+    this.phoneInit();
     setTimeout(() => { try { this.migrateBlobs(); } catch (e) {} }, 1500);
     // edits are written when the browser is idle; leaving the page writes them at once
     this._saveFlush = () => { try { this.saveNow(); } catch (e) {} };
@@ -10191,7 +10447,13 @@ class Component extends DCLogic {
   }
   goBack() {
     // on a phone an open quotation is its own screen: back closes it first
-    if (this.state.view === 'quote' && this.state.quoteId && window.matchMedia && matchMedia('(max-width:620px)').matches) { this.setState({ quoteId: null }); return; }
+    if (this.state.view === 'quote' && this.state.quoteId && this.phone()) { this.setState({ quoteId: null }); return; }
+    // ...and a project section goes back to the project's hub
+    if (this.state.view === 'site' && this.state.siteTab !== 'hub' && this.phone()) {
+      const st = (this.state.navStack || []).slice();
+      while (st.length && st[st.length - 1].view === 'site' && st[st.length - 1].siteId === this.state.siteId) st.pop();
+      this._navBack = true; this.setState({ siteTab: 'hub', ovSec: '', navStack: st }); return;
+    }
     const st = (this.state.navStack || []).slice();
     const to = st.pop();
     if (!to) return;
@@ -10276,6 +10538,12 @@ class Component extends DCLogic {
   componentDidUpdate() {
     this.fxInd();
     this.scrollGuard();
+    try {
+      const S = this.state, n = ((S.feed || {})[S.siteId] || []).length, key = S.siteId + ':' + S.ovSec + ':' + n;
+      if (S.view === 'site' && S.siteTab === 'overview' && S.ovSec === 'chat' && this._chatKey !== key) { this._chatKey = key; setTimeout(() => { const el = document.querySelector('[data-r="chatlog"]'); if (el) el.scrollTop = el.scrollHeight; }, 60); }
+      const sec = S.view === 'site' && S.siteTab === 'overview' && this.phone() ? (S.ovSec || '') : '';
+      if (document.documentElement.dataset.sec !== sec) { if (sec) document.documentElement.dataset.sec = sec; else delete document.documentElement.dataset.sec; }
+    } catch (e) {}
     this.autoWatch();
     this.winWatch();
     // the project screen must be showing the project that was asked for
@@ -14044,6 +14312,7 @@ class Component extends DCLogic {
     const S = this.state, self = this;
     const STUDIO = this.studioName();
     const site = this.site();
+    const PHONE = this.phone();
     const SEED = !!S.seeded;
     const ALL_SITES = (SEED ? SITES : []).concat(S.userSites).filter(s => !S.killedSites[s.id]).map(st => self.withEdits(st));
     const pct = n => Math.round(n * 100) + '%';
@@ -14872,12 +15141,15 @@ class Component extends DCLogic {
       })())); },
       isOwner_: owner,
       // the phone top bar shows where you are; root screens (the tab bar's own) show no back arrow
-      screenTitle: (function () {
+      get screenTitle() { return 'screenTitle' in __lz ? __lz.screenTitle : (__lz.screenTitle = ((function () {
         if (AC2) return self.navLabel({ product: 'ac', acTab: S.acTab });
-        if (S.view === 'site') return (site && (site.short || site.name)) || 'Project';
+        if (S.view === 'site') {
+          if (PHONE && S.siteTab !== 'hub') { const key = S.siteTab === 'overview' ? (S.ovSec || 'overview') : S.siteTab; return out.hubLabels[key] || 'Project'; }
+          return (site && (site.short || site.name)) || 'Project';
+        }
         if (S.view === 'quote' && S.quoteId) { const q = self.quotesAll().find(x => x.id === S.quoteId); return q ? (q.client || q.no || 'Quotation') : 'Quotes'; }
         return self.navLabel({ view: S.view });
-      })(),
+      })())); },
       diag: (function () {
         const pane = typeof document !== 'undefined' ? document.querySelector('[data-r="pane"]') : null, shell = typeof document !== 'undefined' ? document.querySelector('[data-r="shell"]') : null;
         const line = 'AirUP ' + BUILD + ' · ' + (typeof window !== 'undefined' ? window.innerWidth + '×' + window.innerHeight : '') + (shell ? ' · shell ' + shell.offsetHeight : '') + (pane ? ' · page ' + pane.clientHeight + '/' + pane.scrollHeight + (pane.scrollHeight > pane.clientHeight + 4 ? ' scrolls' : ' fits') : '') + (self.isStandalone() ? ' · installed' : ' · browser');
@@ -14918,6 +15190,7 @@ class Component extends DCLogic {
       setVisitorsDisplay: S.setTab === 'visitors' && self.isAdmin() ? 'block' : 'none',
       isAdmin: self.isAdmin(),
       roleTabsDisplay: self.canSwitchRole() ? 'flex' : 'none',
+      canSwitchRole: self.canSwitchRole(),
       visitorsBody: S.vState === 'live' || S.vState === 'empty' ? 'block' : 'none',
       // the waiting list, as a list of people you can actually ring
       get nwLeads() { return 'nwLeads' in __lz ? __lz.nwLeads : (__lz.nwLeads = ((function () {
@@ -15694,7 +15967,7 @@ class Component extends DCLogic {
       ])); },
 
       get nav() { return 'nav' in __lz ? __lz.nav : (__lz.nav = (navDefs.map(([v, label, icon, count]) => ({
-        label: label, icon: icon, count: count,
+        key: v, label: label, icon: icon, count: count,
         bg: (AC2 ? 'ac:' + S.acTab : S.view) === v ? 'var(--act)' : 'transparent',
         fg: (AC2 ? 'ac:' + S.acTab : S.view) === v ? AC : 'var(--tx3)',
         weight: (AC2 ? 'ac:' + S.acTab : S.view) === v ? '600' : '500',
@@ -16102,20 +16375,89 @@ class Component extends DCLogic {
 
       get siteTabs() { return 'siteTabs' in __lz ? __lz.siteTabs : (__lz.siteTabs = ((isClient ? [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['files', 'Files']] : inDesign ? [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['docs', 'Documents'], ['changes', 'Changes'], ['files', 'Files']] : [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['tasks', 'Tasks'], ['gantt', 'Schedule'], ['live', 'Live programme'], ['people', 'Trades & people'], ['kanban', 'Board'], ['materials', 'Materials & cost'], ['cutlist', 'Cutlist'], ['desk', 'Client & site'], ['changes', 'Changes'], ['briefs', 'Work briefs'], ['files', 'Files']].filter(x => (x[0] !== 'gantt' || self.feat('schedule')) && (x[0] !== 'materials' || self.feat('materials')) && (x[0] !== 'briefs' || self.feat('ai')))).map(([k, label]) => ({
         label: k === 'changes' && ((S.changeLog || {})[S.siteId] || []).length ? label + ' · ' + ((S.changeLog || {})[S.siteId] || []).length : label,
-        fg: S.siteTab === k ? 'var(--ac)' : 'var(--mut)', brd: S.siteTab === k ? 'var(--ac)' : 'transparent', bg: S.siteTab === k ? 'var(--acs)' : 'transparent', fw: S.siteTab === k ? '600' : '500', on: S.siteTab === k ? '1' : '0',
-        open: () => self.setState({ siteTab: k })
+        key: k, fg: S.siteTab === k ? 'var(--ac)' : 'var(--mut)', brd: S.siteTab === k ? 'var(--ac)' : 'transparent', bg: S.siteTab === k ? 'var(--acs)' : 'transparent', fw: S.siteTab === k ? '600' : '500', on: S.siteTab === k ? '1' : '0',
+        open: () => self.setState({ siteTab: k, ovSec: '' })
       })))); },
       sbToggle: () => self.sbToggle(), sbClose: () => self.sbSet(false),
       sbOpenAttr: S.sbOpen ? 'true' : 'false', sbLabel: S.sbOpen ? 'Close the menu' : 'Open the menu',
       sbBar1: S.sbOpen ? 'translateY(4.7px) rotate(45deg)' : 'none',
       sbBar2: S.sbOpen ? '0' : '1',
       sbBar3: S.sbOpen ? 'translateY(-4.6px) rotate(-45deg)' : 'none',
-      tabOverview: S.siteTab === 'overview', tabTasks: S.siteTab === 'tasks', tabGantt: S.siteTab === 'gantt', tabPeople: S.siteTab === 'people',
+      tabOverview: S.siteTab === 'overview' || (S.siteTab === 'hub' && !PHONE), tabTasks: S.siteTab === 'tasks', tabGantt: S.siteTab === 'gantt', tabPeople: S.siteTab === 'people',
       tabKanban: S.siteTab === 'kanban', tabFiles: S.siteTab === 'files', tabBriefs: S.siteTab === 'briefs',
       tabMaterials: S.siteTab === 'materials',
       tabCutlist: S.siteTab === 'cutlist',
       tabDesk: S.siteTab === 'desk',
       tabChanges: S.siteTab === 'changes',
+      // ---- phones: project hub, section bar, home ----
+      tabHub: PHONE && S.siteTab === 'hub',
+      ovSec: PHONE && S.siteTab === 'overview' ? (S.ovSec || '') : '',
+      get hubLabels() { return 'hubLabels' in __lz ? __lz.hubLabels : (__lz.hubLabels = ({ today: 'Today on site', chat: 'Site chat', ledger: inDesign ? 'Design ledger' : 'Progress', money: 'Money & contract', tasks: 'Tasks', gantt: 'Schedule', live: 'Live programme', people: 'Trades & people', kanban: 'Board', materials: 'Materials & cost', cutlist: 'Cutlist', desk: 'Client & site', changes: 'Changes', briefs: 'Work briefs', gallery: 'Designs & renders', design: 'Design', files: 'Files', docs: 'Documents', overview: 'Overview' })); },
+      get secBar() { return 'secBar' in __lz ? __lz.secBar : (__lz.secBar = ((function () {
+        if (!PHONE || S.view !== 'site' || S.siteTab === 'hub') return { show: false };
+        const key = S.siteTab === 'overview' ? (S.ovSec || 'overview') : S.siteTab;
+        return { show: true, label: out.hubLabels[key] || 'Project', project: site.short || site.name, stage: (inDesign || qDesign) ? 'Design phase' : 'Execution', status: site.status, toHub: () => self.goBack() };
+      })())); },
+      get hub() { return 'hub' in __lz ? __lz.hub : (__lz.hub = ((function () {
+        if (!PHONE || S.siteTab !== 'hub') return { tiles: [] };
+        const ms = self.msDefs(site.id), msN = ms.filter((x, ix) => self.msDone(site.id, x, ix)).length;
+        const openT = tasks.filter(t => t.status !== 'done'), blocked = tasks.filter(t => t.status === 'blocked').length, overdue = openT.filter(t => self.taskDayOf(t) < liveDay).length;
+        const doing = tasks.filter(t => t.status === 'doing').length;
+        const rows = (S.feed || {})[site.id] || [], last = rows[rows.length - 1];
+        const imgs = IMG_CATS.reduce((a, c) => a + self.imgList(site.id, c[0]).length, 0);
+        const files = self.fileList(site.id).length;
+        const changes = ((S.changeLog || {})[site.id] || []).length;
+        const mt = self.matTotals(site.id), mo = self.moneyOf(site);
+        const crew = Array.from(new Set(self.liveTasks(site.id).map(t => self.taskWhoOf(t)).filter(Boolean)));
+        const people = (crew.length ? crew : site.team || []).length, trades = new Set(tasks.map(t => t.trade)).size;
+        const left = mo.budget ? mo.budget - mo.spent - mo.committed : 0;
+        const n = (k, one, many) => k + ' ' + (k === 1 ? one : many);
+        const allowed = {}; (out.siteTabs || []).forEach(t => { allowed[t.key] = true; });
+        const T = (key, icon, label, sub, tab, sec, badge) => ({ key: key, icon: icon, label: label, sub: sub, badge: badge || '', open: () => self.setState(Object.assign({ siteTab: tab, ovSec: sec || '' }, tab === 'overview' && sec === 'chat' ? { composer: S.composer } : {})) });
+        const list = [];
+        if (!isClient) list.push(T('today', '☀', 'Today on site', openT.length ? Math.min(5, openT.length) + ' lined up · ' + n(blocked, 'blocked', 'blocked') : 'nothing open today', 'overview', 'today', openT.length ? String(Math.min(5, openT.length)) : ''));
+        list.push(T('chat', '✎', 'Site chat', last ? ((last.who === self.meKey() ? 'You' : self.person(last.who).name) + ': ' + (last.text || 'photo')).slice(0, 60) : 'post a note or a photo for the team', 'overview', 'chat', rows.length ? String(rows.length) : ''));
+        list.push(T('ledger', '◔', inDesign ? 'Design ledger' : 'Progress', inDesign ? dsDone + ' of ' + DESIGN_STAGES.length + ' design milestones signed' : msN + '/' + ms.length + ' milestones · ' + taskPct + '% of tasks done', 'overview', 'ledger'));
+        if (allowed.tasks) list.push(T('tasks', '✓', 'Tasks', n(openT.length, 'open', 'open') + (overdue ? ' · ' + overdue + ' past their day' : '') + (doing ? ' · ' + doing + ' doing' : ''), 'tasks', '', overdue ? String(overdue) : ''));
+        if (allowed.gantt) list.push(T('gantt', '▥', 'Schedule', 'Day ' + liveDay + ' of ' + site.days + (site.phase ? ' · ' + site.phase : ''), 'gantt'));
+        if (allowed.live) list.push(T('live', '◉', 'Live programme', 'crew on site, delays and today’s plan', 'live'));
+        if (allowed.kanban) list.push(T('kanban', '▦', 'Board', tasks.length ? (tasks.length - openT.length) + ' done · ' + doing + ' doing · ' + (openT.length - doing) + ' to do' : 'tasks by column', 'kanban'));
+        if (allowed.people) list.push(T('people', '◎', 'Trades & people', n(people, 'person', 'people') + ' · ' + n(trades, 'trade', 'trades'), 'people'));
+        if (allowed.materials) list.push(T('materials', '₹', 'Materials & cost', mt.lines ? fmt(mt.committed) + ' committed of ' + fmt(mt.budgeted || mo.budget || 0) + ' · ' + n(mt.lines, 'line', 'lines') : 'material sheet and purchase orders', 'materials'));
+        if (owner || S.role === 'pm') list.push(T('money', '§', 'Money & contract', mo.budget ? (owner ? out.site.marginPct + ' margin · ' : '') + fmt(Math.max(0, left)) + ' left of ' + fmt(mo.budget) : 'contract value, payments and client details', 'overview', 'money'));
+        if (allowed.changes) list.push(T('changes', '↻', 'Changes', changes ? n(changes, 'change logged', 'changes logged') : 'variations and change orders', 'changes', '', changes ? String(changes) : ''));
+        if (allowed.briefs) list.push(T('briefs', '▤', 'Work briefs', 'trade briefs AIRA drafts for each crew', 'briefs'));
+        if (allowed.gallery) list.push(T('gallery', '▣', 'Designs & renders', imgs ? n(imgs, 'image', 'images') : 'designs, material boards and renders', 'gallery'));
+        if (allowed.design) list.push(T('design', '✦', 'Design', out.design && out.design.countLine ? out.design.countLine : 'design stages', 'design'));
+        if (allowed.cutlist) list.push(T('cutlist', '⌸', 'Cutlist', 'drawings to panels and the vendor PDF', 'cutlist'));
+        if (allowed.desk || !isClient) list.push(T('desk', '⌂', 'Client & site', self.withEdits(site).addr || 'add the site address and contact', 'desk'));
+        if (allowed.files) list.push(T('files', '▱', 'Files', files ? n(files, 'file', 'files') : 'drawings, BOQs and photos', 'files', '', ''));
+        const G = [['site', 'On site', ['today', 'chat', 'ledger', 'tasks', 'gantt', 'live', 'kanban', 'people']], ['design', 'Design', ['design', 'gallery', 'cutlist']], ['papers', 'Money & papers', ['materials', 'money', 'changes', 'briefs', 'desk', 'files']]];
+        if (inDesign) { const d = G.splice(1, 1)[0]; G.unshift(d); }
+        const groups = G.map(g => ({ key: g[0], name: g[1], tiles: g[2].map(k => list.find(t => t.key === k)).filter(Boolean) })).filter(g => g.tiles.length);
+        return { tiles: list, groups: groups, bar: taskPct + '%', line: out.site.msLabel + ' · day ' + liveDay + ' of ' + site.days, count: list.length + ' sections' };
+      })())); },
+      dashFull: !PHONE,
+      dashPhone: PHONE,
+      phone: PHONE,
+      openTasksTab: () => self.setState({ siteTab: 'tasks', ovSec: '' }),
+      get home() { return 'home' in __lz ? __lz.home : (__lz.home = ((function () {
+        if (!PHONE || S.view !== 'dashboard') return { pulse: [], projects: [], sections: [], tasks: [] };
+        const P = (out.pulse && out.pulse.widgets) || [];
+        const running = ALL_SITES.filter(s => s.status !== 'Scoping' && s.status !== 'Handed over'), proposals = ALL_SITES.filter(s => s.status === 'Scoping');
+        const skip = { dashboard: 1, projects: 1, siteday: 1, quote: 1 };
+        return {
+          pulse: P.slice(0, 4).map(w => ({ key: w.key, title: w.title, value: w.value, sub: w.sub, dot: w.dot, open: w.open || (() => {}) })),
+          hasPulse: P.length > 0,
+          projects: running.map(siteRow),
+          hasProjects: running.length > 0,
+          proposalsLine: proposals.length ? proposals.length + ' proposal' + (proposals.length === 1 ? '' : 's') + ' waiting in Projects' : '',
+          tasks: ((out.myday && out.myday.tasks) || []).slice(0, 3),
+          tasksLine: out.myday ? out.myday.line : '',
+          sections: (out.nav || []).filter(n => !skip[n.key]).map(n => ({ key: n.key, icon: n.icon, label: n.label, count: n.count, open: n.open, on: n.on })),
+          openProjects: () => self.go('projects'), newProject: () => self.go('generate')
+        };
+      })())); },
       get deskP() { return 'deskP' in __lz ? __lz.deskP : (__lz.deskP = ((function () {
         if (S.siteTab !== 'desk' || !site) return {};
         const m = self.moneyOf(site);

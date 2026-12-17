@@ -186,7 +186,10 @@ a{color:var(--ac);text-decoration:none}a:hover{color:var(--tx)}
 @media (max-width:900px){
   /* the sidebar slides over the page instead of taking its width */
   [data-r="side"]{position:fixed!important;left:0;top:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:410;width:min(290px,84vw)!important;border-right:1px solid var(--ln)!important;border-radius:0 18px 18px 0!important;
-    transform:translate3d(-102%,0,0);transition:transform .3s cubic-bezier(.2,.8,.2,1);will-change:transform;box-shadow:0 20px 60px -20px rgba(var(--shadow),.55)}
+    transform:translate3d(-102%,0,0);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 60px -20px rgba(var(--shadow),.55);
+    overflow-y:scroll!important;overscroll-behavior-y:contain;padding-bottom:calc(36px + env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 58px - env(safe-area-inset-bottom))}
+  /* the drawer scrolls by finger on iPhone and Android: the page behind it is held still while it is open */
+  html[data-sb="1"] [data-r="pane"]{overflow:hidden!important;touch-action:none}
   html[data-sb="1"] [data-r="side"]{transform:translate3d(0,0,0)}
   [data-r="sbscrim"]{position:fixed;inset:0;z-index:405;background:rgba(6,9,16,.5);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;-webkit-tap-highlight-color:transparent}
   html[data-sb="1"] [data-r="sbscrim"]{opacity:1;visibility:visible}
@@ -6367,7 +6370,7 @@ const LEADS = { hook: '' };
 // sign-in so the new interface can be reviewed. On airup.space and github.io the
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
-const BUILD = 'v33 · 17 Dec 2026';
+const BUILD = 'v33.1 · 17 Dec 2026';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -8424,7 +8427,7 @@ const DEMO_FILES = [
   { demo: true, ext: 'PDF', name: 'Fenix Windows — PO 0142 signed.pdf', folder: '04 Procurement', by: 'Procurement lead', size: '74 KB', date: '28 Jul' }
 ];
 const ROLE_KEY = { owner: 'rm', pm: 'as', des: 'sn', hr: 'hr', proc: 'dg', sup: 'vk' };
-const SHARED_KEYS = ['units', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'names', 'roles', 'removed', 'extraPeople', 'invites', 'teamRows', 'spaceName',
+const SHARED_KEYS = ['ownerName', 'units', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'names', 'roles', 'removed', 'extraPeople', 'invites', 'teamRows', 'spaceName',
   'userSites', 'killedSites', 'money', 'clientOf', 'clientInfo', 'siteScope',
   'taskSt', 'taskEdits', 'taskKilled', 'taskExtra', 'taskWho', 'taskDay', 'phaseEdits',
   'msEdits', 'msKilled', 'msExtra', 'trEdits', 'trKilled', 'trExtra', 'costNames',
@@ -12407,8 +12410,31 @@ class Component extends DCLogic {
       let want = ''; try { want = sessionStorage.getItem('airup:join') || localStorage.getItem('airup:joinHold') || ''; localStorage.removeItem('airup:joinHold'); } catch (e) {}
       if (rows.length) {
         let lastSp = ''; try { lastSp = localStorage.getItem('airup:space') || ''; } catch (e) {}
-        const pick = rows.find(r => r.space_id === want) || rows.find(r => r.space_id === lastSp) || rows.find(r => String(r.role || '').toLowerCase() === 'owner') || rows[0];
+        // One studio for the whole account. The choice lives on the account (not on the device), so a phone and a
+        // laptop signed in with the same Google account always open the same studio and see the same projects.
+        let acct = String(meta.airup_space || '');
+        try { const fu = await c.auth.getUser(); const um = (fu && fu.data && fu.data.user && fu.data.user.user_metadata) || {}; acct = String(um.airup_space || ''); } catch (e) {}
+        let pick = rows.find(r => r.space_id === want) || rows.find(r => r.space_id === acct) || null;
+        // no choice saved yet and more than one studio: take the one that holds the real work (quotes, projects)
+        if (!pick && rows.length > 1) pick = await this.bestSpace(rows, lastSp);
+        pick = pick || rows.find(r => r.space_id === lastSp) || rows.find(r => String(r.role || '').toLowerCase() === 'owner') || rows[0];
+        let dirtyOld = ''; try { dirtyOld = localStorage.getItem('airup:dirtySpace') || ''; } catch (e) {}
+        // this device was on a different studio: open the chosen one from a clean slate, so nothing from the old
+        // studio is carried into it. Edits on this device that never reached the old studio keep it there for now.
+        if (lastSp && pick.space_id !== lastSp && !want && rows.some(r => r.space_id === lastSp)) {
+          let recent = 0; try { recent = +sessionStorage.getItem('airup:switched') || 0; } catch (e) {}
+          if (localDirty && dirtyOld === lastSp) pick = rows.find(r => r.space_id === lastSp);
+          else if (Date.now() - recent > 20000) {
+            try { sessionStorage.setItem('airup:switched', String(Date.now())); localStorage.setItem('airup:space', pick.space_id); } catch (e) {}
+            if (acct !== pick.space_id) await this.rememberSpace(pick.space_id);
+            this._noSave = true; this.clearLocalSpace();
+            try { localStorage.removeItem('airup:dirtySpace'); } catch (e) {}
+            location.reload();
+            return;
+          }
+        }
         try { localStorage.setItem('airup:space', pick.space_id); } catch (e) {}
+        if (acct !== pick.space_id) this.rememberSpace(pick.space_id);
         if (want) {
           try { sessionStorage.removeItem('airup:join'); } catch (e) {}
           if (pick.space_id === want) setTimeout(() => this.toast('You joined as ' + (pick.role || 'a member') + ' — welcome in'), 1200);
@@ -12722,9 +12748,28 @@ class Component extends DCLogic {
   async useSpace(id) {
     if (!id || id === this.state.cloudId) return;
     try { if (this._cloudT || this._cloudDirty) { clearTimeout(this._cloudT); this._cloudT = null; await this.cloudPush(); } } catch (e) {}
-    try { localStorage.setItem('airup:space', id); localStorage.removeItem('airup:dirty'); localStorage.removeItem('airup:dirtySpace'); } catch (e) {}
-    this.toast('Opening that studio…');
+    try { localStorage.setItem('airup:space', id); localStorage.removeItem('airup:dirty'); localStorage.removeItem('airup:dirtySpace'); sessionStorage.setItem('airup:switched', String(Date.now())); } catch (e) {}
+    // the choice is kept on the account, so every other device opens this studio too
+    await this.rememberSpace(id);
+    this.toast('Opening that studio on all your devices…');
+    // start clean: nothing from the studio this device was on is carried over
+    this._noSave = true; this.clearLocalSpace();
     setTimeout(() => location.reload(), 300);
+  }
+  // the account's studio, kept in the account's own settings at Supabase so every device follows it
+  async rememberSpace(id) {
+    try { const c = this.sb(); if (c && id) await c.auth.updateUser({ data: { airup_space: id } }); } catch (e) {}
+  }
+  // with several studios and no choice saved yet, the one that holds the real work: quotations count most, then projects
+  async bestSpace(rows, lastSp) {
+    try {
+      const ids = rows.map(r => r.space_id);
+      const { data } = await this.sb().from('spaces').select('id, updated_at, q:state->quotes, u:state->userSites, k:state->killedSites').in('id', ids);
+      const n = v => Array.isArray(v) ? v.length : (v && typeof v === 'object' ? Object.keys(v).length : 0);
+      const list = (data || []).map(x => ({ id: x.id, sc: n(x.q) * 3 + Math.max(0, n(x.u) - n(x.k)), at: String(x.updated_at || '') }));
+      list.sort((a, b) => (b.sc - a.sc) || ((b.id === lastSp) - (a.id === lastSp)) || b.at.localeCompare(a.at));
+      return list.length ? rows.find(r => r.space_id === list[0].id) || null : null;
+    } catch (e) { return null; }
   }
   async syncNow() {
     if (!this.state.cloudId) { this.toast('Sign in to sync'); return; }
@@ -16392,7 +16437,7 @@ class Component extends DCLogic {
 
     const ME = (function () {
       const p = self.person(self.meKey());
-      const nm = (S.role === 'owner' ? (S.ownerName || (S.account && S.account.name) || p.name) : p.name) || 'You';
+      const nm = (S.role === 'owner' ? (S.ownerName || (S.profile && S.profile.name) || (S.account && S.account.name) || (S.auth && S.auth.name) || p.name) : p.name) || 'You';
       return [nm, nm.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || '—', p.role];
     })();
     const ALL_SPACES = SPACES
@@ -16531,7 +16576,7 @@ class Component extends DCLogic {
       spaceKind: AC2 ? 'Publisher account' : (ALL_SPACES.find(s => s.id === S.spaceId) || ALL_SPACES[0]).kind,
       get spaceMeta() { return 'spaceMeta' in __lz ? __lz.spaceMeta : (__lz.spaceMeta = (AC2
         ? (SEED ? '3 manuals · 8 field guides · 4 bundles' : '3 manuals · 8 field guides · free samples open')
-        : (S.spaceId === 'studio' || !SEED)
+        : (S.spaceId === 'studio' || !SEED || /^sp\d/.test(String(S.spaceId)))
           ? (visibleSites.length
               ? visibleSites.length + (visibleSites.length === 1 ? ' project · ' : ' projects · ') + teamCount + (teamCount === 1 ? ' member' : ' members')
               : 'no projects yet')
@@ -17195,9 +17240,9 @@ class Component extends DCLogic {
           refresh: () => self.loadVisitors()
         };
       })())); },
-      profile: { initials: ME[1], name: (S.profile.name !== undefined ? S.profile.name : ME[0]), roleLabel: (ROLE_LABEL[SEAT] || ROLE_LABEL[S.role]) + ' · ' + STUDIO },
+      profile: { initials: ME[1], name: ME[0], roleLabel: (ROLE_LABEL[SEAT] || ROLE_LABEL[S.role]) + ' · ' + STUDIO },
       get profileFields() { return 'profileFields' in __lz ? __lz.profileFields : (__lz.profileFields = ([
-        ['name', 'Full name', S.profile.name !== undefined ? S.profile.name : ME[0], false],
+        ['name', 'Full name', S.role === 'owner' ? (S.ownerName || (S.profile.name !== undefined ? S.profile.name : ME[0])) : ((S.names || {})[self.meKey()] !== undefined ? S.names[self.meKey()] : ME[0]), false],
         ['email', 'Email', S.profile.email !== undefined ? S.profile.email : ROLE_KEY[S.role] + '@yourstudio.in', false],
         ['phone', 'Phone', S.profile.phone !== undefined ? S.profile.phone : '+91 98200 00000', false],
         ['studio', 'Studio name', STUDIO, false]
@@ -17206,6 +17251,8 @@ class Component extends DCLogic {
         onChange: e => {
           const v = e.target.value;
           if (f[0] === 'studio') { self.setState(s => ({ spaceName: v, profile: Object.assign({}, s.profile, { studio: v }) })); return; }
+          // your name is yours: kept against you in the team list (so every device and teammate sees it), and as the owner's name
+          if (f[0] === 'name') { const k = self.meKey(); self.setState(s => Object.assign({ names: Object.assign({}, s.names, { [k]: v }) }, s.role === 'owner' ? { ownerName: v, profile: Object.assign({}, s.profile, { name: v }) } : {})); return; }
           self.setState(s => ({ profile: Object.assign({}, s.profile, { [f[0]]: v }) }));
         }
       })))); },

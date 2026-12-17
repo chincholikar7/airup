@@ -5,7 +5,7 @@
 //  • Book pages, covers, icons and the React/Supabase/font libraries: cache first,
 //    so they download once and the app opens fast and offline after that.
 // Bump VERSION whenever you want every installed copy to drop its old cache.
-const VERSION = 'airup-v29';
+const VERSION = 'airup-v33';
 const SHELL = ['./', './index.html', './support.js', './cutlist.dc.html', './site-desk.dc.html', './manifest.webmanifest', './logo.png', './icon-192.png', './icon-512.png', './vendor/react.production.min.js', './vendor/react-dom.production.min.js', './vendor/supabase.js'];
 const LIBS = ['unpkg.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -40,8 +40,8 @@ self.addEventListener('fetch', e => {
   if (/\.(png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname)) { e.respondWith(cacheFirst(req)); return; }
 
   if (/\/vendor\//.test(url.pathname)) { e.respondWith(cacheFirst(req)); return; }
-  // only the app's own page is served from the saved copy: tools opened in a frame (Contract Desk) load themselves
-  const nav = req.mode === 'navigate' && req.destination !== 'iframe' && !/\/tools\//.test(url.pathname);
+  // only the app's own page is served from the saved copy: tools opened in a frame (Contract Desk) and the client portal load themselves
+  const nav = req.mode === 'navigate' && req.destination !== 'iframe' && !/\/tools\//.test(url.pathname) && !/\/portal\.html$/.test(url.pathname);
   const key = nav ? './index.html' : req;
   // the app page and support.js: saved copy now, fresh copy in the background
   if ((nav && !url.search) || /\/support\.js$/.test(url.pathname)) {

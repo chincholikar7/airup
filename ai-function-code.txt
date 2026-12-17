@@ -1,17 +1,30 @@
-// AirUP · AI proxy  →  Supabase Edge Function named "ai"
+// AirUP · AI proxy v2  →  Supabase Edge Function named "ai"
 //
-// Holds the Anthropic key on the server, so it is never in the public website
-// (a key inside index.html gets found by scanners and switched off by Anthropic).
-// Only signed-in AirUP users can call it.
+// What changed in v2 (December 2026):
+//   • Free first. Each request tries the providers in AI_ROUTE, in order, and moves on when one is out of
+//     quota or down. Put free tiers first (Gemini API free tier, Groq, OpenRouter ":free" models) and keep
+//     Anthropic last (or leave its key out) so testing costs nothing.
+//   • A daily allowance per person (AI_DAILY_LIMIT, default 40 requests). Emails in AI_UNLIMITED_EMAILS
+//     (yours) have no limit. The count lives in Supabase (table ai_usage, from airup-v33-ai.sql).
+//   • Optional OmniRoute: if OMNIROUTE_URL is set (an OmniRoute gateway you host on a server, not your
+//     laptop), it is tried first with OMNIROUTE_MODEL (a combo name). Only connect providers there whose
+//     terms allow use inside an app; do not route app traffic through personal subscription logins.
+//   • Photos (sign-off checks, PDFs as page images) go only to providers that can see images.
 //
-// Setup
-//   • Edge Functions → Secrets → add ANTHROPIC_API_KEY  (your sk-ant-... key)
-//   • Leave "Verify JWT" ON for this function.
-//   SUPABASE_URL and SUPABASE_ANON_KEY are provided automatically.
+// Setup (Supabase › Edge Functions › ai › Secrets), add the keys you have:
+//   GEMINI_API_KEY       free key from aistudio.google.com (no card)            → provider "gemini"
+//   GROQ_API_KEY         free key from console.groq.com                         → provider "groq"
+//   OPENROUTER_API_KEY   free key from openrouter.ai (":free" models)           → provider "openrouter"
+//   ANTHROPIC_API_KEY    paid; leave out during the free testing phase          → provider "anthropic"
+//   AI_ROUTE             e.g. gemini,groq,openrouter            (anthropic last, or not at all)
+//   AI_DAILY_LIMIT       e.g. 40
+//   AI_UNLIMITED_EMAILS  your sign-in email(s), comma separated
+//   optional: GEMINI_MODEL, GEMINI_LITE_MODEL, GROQ_MODEL, OPENROUTER_MODEL, OMNIROUTE_URL, OMNIROUTE_KEY, OMNIROUTE_MODEL
+// Leave "Verify JWT" ON. SUPABASE_URL and SUPABASE_ANON_KEY are provided automatically.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-const KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
+const env = (k: string, d = "") => (Deno.env.get(k) ?? d).trim();
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
@@ -20,54 +33,127 @@ const CORS = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, "content-type": "application/json" } });
 
-const MODELS = ["claude-sonnet-4-5", "claude-haiku-4-5", "claude-opus-4-1"];
+const ANTHROPIC_MODELS = ["claude-sonnet-4-5", "claude-haiku-4-5", "claude-opus-4-1"];
 
-Deno.serve(async (req) => {
+// ---- message conversion: the app speaks Anthropic's format; OpenAI-compatible providers get it translated ----
+export function hasImages(messages: any[]): boolean {
+  return (messages || []).some((m) => Array.isArray(m.content) && m.content.some((c: any) => c?.type === "image"));
+}
+export function toOpenAI(system: string | undefined, messages: any[]) {
+  const out: any[] = [];
+  if (system) out.push({ role: "system", content: String(system) });
+  for (const m of messages || []) {
+    if (typeof m.content === "string") { out.push({ role: m.role, content: m.content }); continue; }
+    const parts: any[] = [];
+    for (const c of m.content || []) {
+      if (c?.type === "text") parts.push({ type: "text", text: c.text });
+      else if (c?.type === "image" && c.source?.type === "base64") parts.push({ type: "image_url", image_url: { url: `data:${c.source.media_type};base64,${c.source.data}` } });
+      else if (c?.type === "document") parts.push({ type: "text", text: "[a PDF was attached but this model cannot read PDFs]" });
+    }
+    const onlyText = parts.every((p) => p.type === "text");
+    out.push({ role: m.role, content: onlyText ? parts.map((p) => p.text).join("\n\n") : parts });
+  }
+  return out;
+}
+
+type Attempt = { name: string; vision: boolean; run: (b: any, big: boolean) => Promise<{ text: string; sources?: any[] }> };
+
+function openAICompatible(name: string, url: string, key: string, model: (big: boolean) => string, vision: boolean, extraHeaders: Record<string, string> = {}): Attempt {
+  return {
+    name, vision,
+    run: async (b, big) => {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 90000);
+      try {
+        const res = await fetch(url, {
+          method: "POST", signal: ctl.signal,
+          headers: { "content-type": "application/json", authorization: `Bearer ${key}`, ...extraHeaders },
+          body: JSON.stringify({ model: model(big), max_tokens: Math.min(Number(b.max_tokens) || 4000, 8000), messages: toOpenAI(b.system, b.messages) }),
+        });
+        const j: any = await res.json().catch(() => ({}));
+        if (!res.ok) throw Object.assign(new Error(j?.error?.message ?? `${name} ${res.status}`), { status: res.status });
+        const text = j?.choices?.[0]?.message?.content ?? "";
+        if (!text) throw Object.assign(new Error(`${name} returned nothing`), { status: 502 });
+        return { text: typeof text === "string" ? text : JSON.stringify(text) };
+      } finally { clearTimeout(t); }
+    },
+  };
+}
+
+function anthropic(key: string): Attempt {
+  return {
+    name: "anthropic", vision: true,
+    run: async (b) => {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 140000);
+      try {
+        const res = await fetch("https://api.anthropic.com/v1/messages", {
+          signal: ctl.signal, method: "POST",
+          headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
+          body: JSON.stringify({
+            model: ANTHROPIC_MODELS.includes(b.model) ? b.model : "claude-haiku-4-5",
+            max_tokens: Math.min(Number(b.max_tokens) || 4000, 16000), system: b.system, messages: b.messages,
+            ...(Array.isArray(b.tools) && b.tools.every((x: any) => x?.type === "web_search_20250305")
+              ? { tools: b.tools.map((x: any) => ({ type: "web_search_20250305", name: "web_search", max_uses: Math.min(Number(x.max_uses) || 3, 5), ...(x.user_location ? { user_location: x.user_location } : {}) })) } : {}),
+          }),
+        });
+        const j: any = await res.json().catch(() => ({}));
+        if (!res.ok) throw Object.assign(new Error(j?.error?.message ?? `anthropic ${res.status}`), { status: res.status });
+        const blocks = j.content ?? [];
+        const sources: { url: string; title: string }[] = [];
+        blocks.forEach((c: any) => (c.citations ?? []).forEach((x: any) => { if (x.url && !sources.find((s) => s.url === x.url)) sources.push({ url: x.url, title: x.title ?? x.url }); }));
+        return { text: blocks.filter((c: any) => c.type === "text").map((c: any) => c.text).join(""), sources: sources.slice(0, 6) };
+      } finally { clearTimeout(t); }
+    },
+  };
+}
+
+export function providers(): Attempt[] {
+  const list: Attempt[] = [];
+  const route = env("AI_ROUTE", "gemini,groq,openrouter,anthropic").split(",").map((s) => s.trim()).filter(Boolean);
+  if (env("OMNIROUTE_URL")) list.push(openAICompatible("omniroute", env("OMNIROUTE_URL").replace(/\/$/, "") + "/chat/completions", env("OMNIROUTE_KEY", "none"), () => env("OMNIROUTE_MODEL", "auto"), true));
+  for (const p of route) {
+    if (p === "gemini" && env("GEMINI_API_KEY")) list.push(openAICompatible("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", env("GEMINI_API_KEY"), (big) => big ? env("GEMINI_MODEL", "gemini-3.8-flash") : env("GEMINI_LITE_MODEL", "gemini-3.5-flash-lite"), true));
+    if (p === "groq" && env("GROQ_API_KEY")) list.push(openAICompatible("groq", "https://api.groq.com/openai/v1/chat/completions", env("GROQ_API_KEY"), () => env("GROQ_MODEL", "openai/gpt-oss-120b"), false));
+    if (p === "openrouter" && env("OPENROUTER_API_KEY")) list.push(openAICompatible("openrouter", "https://openrouter.ai/api/v1/chat/completions", env("OPENROUTER_API_KEY"), () => env("OPENROUTER_MODEL", "openrouter/free"), true, { "HTTP-Referer": "https://airup.space", "X-Title": "AirUP" }));
+    if (p === "anthropic" && env("ANTHROPIC_API_KEY")) list.push(anthropic(env("ANTHROPIC_API_KEY")));
+  }
+  return list;
+}
+
+if (typeof Deno !== "undefined" && Deno.serve) Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
-  if (req.method === "GET") return json({ ok: true, key_set: !!KEY });
+  const list = providers();
+  if (req.method === "GET") return json({ ok: true, providers: list.map((p) => p.name), key_set: list.length > 0 });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
-  if (!KEY) return json({ error: "ANTHROPIC_API_KEY is not set in Supabase secrets" }, 500);
+  if (!list.length) return json({ error: "No AI provider key is set in Supabase secrets (GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY or ANTHROPIC_API_KEY)" }, 500);
 
   // must be a signed-in AirUP user
   const auth = req.headers.get("authorization") ?? "";
-  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
-    global: { headers: { Authorization: auth } },
-  });
+  const sb = createClient(env("SUPABASE_URL"), env("SUPABASE_ANON_KEY"), { global: { headers: { Authorization: auth } } });
   const { data: u } = await sb.auth.getUser();
   if (!u?.user) return json({ error: "sign in to use the AI agent" }, 401);
 
+  // a daily allowance per person, so a busy launch cannot run up a bill
+  const unlimited = env("AI_UNLIMITED_EMAILS").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean).includes(String(u.user.email ?? "").toLowerCase());
+  if (!unlimited) {
+    const lim = Math.max(0, parseInt(env("AI_DAILY_LIMIT", "40"), 10) || 40);
+    const { data: q, error: qe } = await sb.rpc("ai_take", { lim });
+    if (!qe && q && q.ok === false) return json({ error: `Today's AI allowance is used up (${q.used} of ${q.limit}). It starts again at midnight.`, quota: q }, 429);
+  }
+
   let b: any;
   try { b = await req.json(); } catch { return json({ error: "bad json or request too large" }, 400); }
+  const vision = hasImages(b.messages), wantsSearch = Array.isArray(b.tools) && b.tools.length > 0;
+  const hasPdf = (b.messages || []).some((m: any) => Array.isArray(m.content) && m.content.some((c: any) => c?.type === "document"));
+  const big = vision || (Number(b.max_tokens) || 0) > 2500 || JSON.stringify(b.messages || []).length > 12000;
+  let tries = list.filter((p) => !vision || p.vision);
+  if (wantsSearch || hasPdf) tries = tries.filter((p) => p.name === "anthropic").concat(tries.filter((p) => p.name !== "anthropic"));
+  if (!tries.length) return json({ error: vision ? "No AI provider that can see photos is set up (add GEMINI_API_KEY)" : "No AI provider is available" }, 503);
 
-  try {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 140000);
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    signal: ctl.signal,
-    method: "POST",
-    headers: { "content-type": "application/json", "x-api-key": KEY, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({
-      model: MODELS.includes(b.model) ? b.model : "claude-sonnet-4-5",
-      max_tokens: Math.min(Number(b.max_tokens) || 8000, 16000),
-      system: b.system,
-      messages: b.messages,
-      // AIRA may search the web for live interior news, events and product launches
-      ...(Array.isArray(b.tools) && b.tools.every((t: any) => t?.type === "web_search_20250305")
-        ? { tools: b.tools.map((t: any) => ({ type: "web_search_20250305", name: "web_search", max_uses: Math.min(Number(t.max_uses) || 3, 5), ...(t.user_location ? { user_location: t.user_location } : {}) })) }
-        : {}),
-    }),
-  });
-  clearTimeout(timer);
-  const j = await res.json().catch(() => ({}));
-  if (!res.ok) return json({ error: j?.error?.message ?? "AI request failed" }, res.status);
-  const blocks = j.content ?? [];
-  const text = blocks.filter((c: any) => c.type === "text").map((c: any) => c.text).join("");
-  // source links from web search, so AIRA can show "Register" / "Read more" buttons
-  const sources: { url: string; title: string }[] = [];
-  blocks.forEach((c: any) => (c.citations ?? []).forEach((x: any) => { if (x.url && !sources.find(s => s.url === x.url)) sources.push({ url: x.url, title: x.title ?? x.url }); }));
-  return json({ text, sources: sources.slice(0, 6) });
-  } catch (e) {
-    const m = String((e as any)?.name === "AbortError" ? "timeout: the file took too long to read" : (e as any)?.message ?? e);
-    return json({ error: m }, 504);
+  let last: any = null;
+  for (const p of tries) {
+    try { const r = await p.run(b, big); return json({ text: r.text, sources: r.sources ?? [], via: p.name }); }
+    catch (e) { last = e; const st = (e as any)?.status ?? 0; if (st && st < 500 && st !== 429 && st !== 408 && st !== 404 && st !== 403) break; }
   }
+  const m = String((last as any)?.name === "AbortError" ? "timeout: the AI took too long" : (last as any)?.message ?? last);
+  return json({ error: m }, (last as any)?.status === 429 ? 429 : 502);
 });

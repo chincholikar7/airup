@@ -1,7 +1,7 @@
 {
   "name": "AirUP · interior project management",
   "short_name": "AirUP",
-  "description": "Run interior fit-out projects end to end: scope to plan, materials, attendance, documents and client updates.",
+  "description": "Run interior fit-out projects end to end: quotes, plans, site work, sign-offs with photos, materials, money and client documents.",
   "id": "/",
   "start_url": "./",
   "scope": "./",
@@ -47,6 +47,66 @@
           "sizes": "192x192"
         }
       ]
+    },
+    {
+      "name": "Quotes",
+      "url": "./?go=quotes",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Site day",
+      "url": "./?go=siteday",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
-  ]
+  ],
+  "screenshots": [
+    {
+      "src": "screens/phone-home.webp",
+      "sizes": "1080x1920",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Home: handovers, blocked work and today's sites"
+    },
+    {
+      "src": "screens/phone-project.webp",
+      "sizes": "1080x1920",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "A project: site work, chat, progress and sign-offs"
+    },
+    {
+      "src": "screens/phone-library.webp",
+      "sizes": "1080x1920",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Process library: 32 trades with timed steps and photo checklists"
+    },
+    {
+      "src": "screens/wide-home.webp",
+      "sizes": "1920x1080",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Home on a laptop"
+    },
+    {
+      "src": "screens/wide-project.webp",
+      "sizes": "1920x1080",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Project overview on a laptop"
+    }
+  ],
+  "lang": "en-IN",
+  "dir": "ltr",
+  "prefer_related_applications": false
 }

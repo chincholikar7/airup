@@ -105,7 +105,7 @@ window.__resources=Object.assign(window.__resources||{},{'https://unpkg.com/reac
 /* the entrance: a floor plan draws itself, the AirUP mark settles in, then flies to its place in the app */
 (function(){try{
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-try{if(sessionStorage.getItem('airup:intro'))return;sessionStorage.setItem('airup:intro','1');}catch(e){}
+try{if(sessionStorage.getItem('airup:intro')||localStorage.getItem('airup:intro-seen'))return;sessionStorage.setItem('airup:intro','1');localStorage.setItem('airup:intro-seen','1');}catch(e){}
 var o=document.createElement('div');o.id='air-intro';o.setAttribute('aria-hidden','true');
 var light=false;try{light=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches;}catch(e){}
 if(light)o.className='ai-light';
@@ -145,7 +145,7 @@ setTimeout(finish,7000);
 </head>
 <body>
 <x-dc>
-<helmet data-dc-atomics=""><title>AirUP · interior project management</title><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="AirUP"><meta name="application-name" content="AirUP"><link rel="canonical" href="https://airup.space/"><meta name="description" content="AirUP runs interior fit-out projects end to end: scope to execution plan, materials, attendance, documents and client updates."><meta property="og:site_name" content="AirUP"><meta property="og:title" content="AirUP · interior project management"><meta property="og:description" content="Scope to execution plan, materials, attendance, documents and client updates — in one studio space."><meta property="og:url" content="https://airup.space/"><meta property="og:type" content="website"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>
+<helmet data-dc-atomics=""><title>AirUP · interior project management</title><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="AirUP"><meta name="application-name" content="AirUP"><link rel="canonical" href="https://airup.space/"><meta name="description" content="AirUP runs interior fit-out projects end to end: scope to execution plan, materials, attendance, documents and client updates."><meta property="og:site_name" content="AirUP"><meta property="og:title" content="AirUP · interior project management"><meta property="og:description" content="Scope to execution plan, materials, attendance, documents and client updates — in one studio space."><meta property="og:url" content="https://airup.space/"><meta property="og:type" content="website"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>
 :root{--ac:#0b6bcb;--acs:rgba(11,107,203,.10);--bg:#eff3f8;--surf:#ffffff;--s2:#f7fafd;--s3:#f4f7fb;--sunk:#eef2f7;--act:#e8eff8;--chip:#e9eef5;--trk:#e6ecf3;--infb:#e2edfb;--ln:#e3e9f0;--ln2:#d4dde7;--ln3:#cbd6e2;--ln4:#bccada;--ln5:#9fb0c2;--tx:#101b2d;--tx2:#1e2a3d;--tx3:#475569;--mut:#64748b;--fnt:#94a3b8;--rail:#101b2d;--railln:#101b2d;--shadow:15,27,45}
 [data-theme="dark"]{--acs:rgba(11,107,203,.20);--bg:#0c1016;--surf:#151b23;--s2:#1b222b;--s3:#191f27;--sunk:#11161d;--act:#1a2a3f;--chip:#1e2530;--trk:#252d38;--infb:#17293d;--ln:#232b36;--ln2:#2c3540;--ln3:#353f4c;--ln4:#3f4a58;--ln5:#4d5967;--tx:#e8eef6;--tx2:#cfdae7;--tx3:#a3b2c4;--mut:#8496a9;--fnt:#6d7f93;--rail:#080b10;--railln:#1c232c;--shadow:0,0,0}
 [data-theme="sand"]{--bg:#f4f0e8;--surf:#fffdf8;--s2:#faf7f1;--s3:#f7f3ec;--sunk:#efe9df;--act:#ece4d6;--chip:#ece6db;--trk:#e7e0d3;--infb:#efe6d6;--ln:#e6dfd2;--ln2:#dbd2c2;--ln3:#cfc5b3;--ln4:#bfb39f;--ln5:#a2957f;--tx:#221c14;--tx2:#2f271d;--tx3:#574c3d;--mut:#716454;--fnt:#968a7c;--rail:#221c14;--railln:#221c14;--shadow:40,30,15}
@@ -1542,7 +1542,7 @@ body{background:transparent!important}
 <div data-r="sitehead" style="display:flex;align-items:flex-start;gap:18px;margin-bottom:16px;flex-wrap:wrap">
 <div style="flex:1 1 320px;min-width:0">
 <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px">
-<input data-r="h1" value="{{ site.name }}" onChange="{{ siteEdit.name }}" title="Rename this project" aria-label="Project name" style="margin:0;min-width:0;flex:1 1 220px;max-width:100%;font:600 22px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:var(--tx);background:transparent;border:1px solid transparent;border-radius:7px;padding:3px 6px;margin-left:-7px;outline:none" style-hover="border-color:var(--ln2)" style-focus="border-color:var(--ac);background:var(--s2)"></input>
+<input data-r="h1" value="{{ site.name }}" onChange="{{ siteEdit.name }}" title="Rename this project" aria-label="Project name" style="margin:0;min-width:0;flex:1 1 220px;max-width:100%;text-overflow:ellipsis;font:600 22px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:var(--tx);background:transparent;border:1px solid transparent;border-radius:7px;padding:3px 6px;margin-left:-7px;outline:none" style-hover="border-color:var(--ln2)" style-focus="border-color:var(--ac);background:var(--s2)"></input>
 <span style="flex:none;font-size:9px;font-weight:600;padding:4px 7px;border-radius:4px;background:{{ site.stageBg }};color:{{ site.stageFg }};text-transform:uppercase;letter-spacing:.08em;white-space:nowrap">{{ site.stageLabel }}</span>
 <span style="flex:none;font-size:9px;font-weight:600;padding:4px 7px;border-radius:4px;background:{{ site.statusBg }};color:{{ site.statusFg }};text-transform:uppercase;letter-spacing:.08em;white-space:nowrap">{{ site.status }}</span>
 <div style="display:flex;gap:6px;flex:none">
@@ -5967,7 +5967,7 @@ const LEADS = { hook: '' };
 // sign-in so the new interface can be reviewed. On airup.space and github.io the
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
-const BUILD = 'v28 · 17 Dec 2026';
+const BUILD = 'v29 · 17 Dec 2026';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -5981,7 +5981,25 @@ const VISITS = { on: true, idleMin: 30 };
 // AirAcademy readers and publishing, developer connectors). Must match is_admin()
 // in supabase.sql. The database enforces it too, so hiding here is not the only lock.
 const AIRA_KB = "INDUSTRY REFERENCE (India; use as working knowledge, adjust to the drawing or client):\nSIZES mm — Kitchen: base carcass 680-720 on 100-150 plinth, counter 820-900 total; base depth 560-600; wall units 300-350 deep, 600-900 high, 600-750 above counter; chimney 650-750 above hob; tall unit 2100-2250; work triangle sides 1200-2700, total under 7900; aisle in front 1000-1200, island gap 1000-1200. Wardrobe: depth 550-600 (sliding 650); long hanging rod 1700-1800, short 1000; shelf pitch 300-350; drawer 150-200; loft 450-600. Beds: king 1830x1980, queen 1520x1980, single 900x1980; walk-around 600 min. Seating: dining table 750, chair seat 450; sofa seat 400-450, depth 550-600; coffee table 400-450. Desk 750 high, 600 deep. TV: centre at eye height ~1000-1100 seated, distance 1.5-2.5x diagonal. Doors: main 1000x2100, bedroom 800-900, bath 700-750. Bath: basin 800-850, WC centre 400-450 from side wall, mirror centre ~1600, shower area 900x900 min.\nBOARDS — IS 303 MR (dry areas), IS 710 BWP/marine (kitchens, wet zones, sink units), IS 5509 fire retardant; calibrated ply for shutters; HDHMR/HDF for shutters and CNC; MDF for paint/PU; pre-lam particle board only for budget dry carcass. Thickness 6/9/12/16/18/19/25. Laminates 0.8-1.0 mm decorative, 0.6-0.8 inner liner; balance both sides to stop warping. Edge band 0.8 internal, 2 mm exposed, PUR glue in wet zones. Finishes: laminate < membrane < acrylic < PU/duco < veneer + PU < glass/aluminium profile.\nHARDWARE — hinges: 0 crank full overlay, 8 half overlay, 15-18 inset; 110 deg standard, 165 for corner/tall; soft close. Channels: telescopic vs tandem (concealed) 270-550 by depth, 30-70 kg; lift-ups by shutter weight (Blum Aventos HF/HK/HL/HS, Hettich Free). Corners: blind corner, magic corner, LeMans, carousel. Tall: pantry pull-out. Handles: gola/profile, J-profile, knobs. Brands: Blum, Hettich, Hafele, Grass, Ebco, Hettich-Ebco tiers by budget.\nLIGHT — living 150-300 lux, kitchen task 500, study 500, bath vanity 300-500; 2700-3000K living/bedroom, 4000K kitchen/study; CRI 90+; layer ambient, task, accent; profile and under-cabinet strips for kitchens.\nVASTU (tradition, follow client wish) — entrance N/E/NE, kitchen SE (cook facing east), master bedroom SW, pooja NE, toilets W/NW, heavy storage S/W.\nEXECUTION ORDER — civil and demolition, electrical and plumbing points (fix appliance, hob, sink, chimney, geyser points before modular), false ceiling, tiling and stone, primer, modular install, painting final, hardware fix, deep clean, snag. Modular factory lead 21-35 days after final site measure; 2BHK full fit-out 60-90 days.\nCOMMON MISTAKES — ordering before site measurement; ignoring wall plumb and ceiling level; no filler allowance (20-75 mm) at walls and columns; MR ply under sinks; hinges or lift-ups clashing with lights or beams; no ventilation behind fridge; skipping laminate balancing; electrical points behind tall units.\nMONEY (indicative, always tell the user to verify locally) — GST on interior works contracts is generally 18%; typical stages 10% booking, 40-50% at design sign-off/order, 30-40% on delivery, 10% handover; studio margin on execution 15-30%.";
-const ADMIN_EMAILS = ['chincholikar7@gmail.com'];
+function sha256hex(str) {
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const bytes = Array.from(new TextEncoder().encode(str)), l = bytes.length * 8;
+  bytes.push(0x80); while (bytes.length % 64 !== 56) bytes.push(0);
+  for (let i = 7; i >= 0; i--) bytes.push(i >= 4 ? 0 : (l >>> (i * 8)) & 0xff);
+  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const r = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < bytes.length; o += 64) {
+    const w = new Array(64);
+    for (let i = 0; i < 16; i++) w[i] = (bytes[o + 4 * i] << 24) | (bytes[o + 4 * i + 1] << 16) | (bytes[o + 4 * i + 2] << 8) | bytes[o + 4 * i + 3];
+    for (let i = 16; i < 64; i++) { const s0 = r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ (w[i - 15] >>> 3), s1 = r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ (w[i - 2] >>> 10); w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0; }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) { const S1 = r(e, 6) ^ r(e, 11) ^ r(e, 25), ch = (e & f) ^ (~e & g), t1 = (h + S1 + ch + K[i] + w[i]) | 0, S0 = r(a, 2) ^ r(a, 13) ^ r(a, 22), mj = (a & b) ^ (a & c) ^ (b & c), t2 = (S0 + mj) | 0; h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0; }
+    H = [H[0] + a, H[1] + b, H[2] + c, H[3] + d, H[4] + e, H[5] + f, H[6] + g, H[7] + h].map(x => x | 0);
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+// owner of AirUP itself: kept as a SHA-256 of the sign-in email, so no address is in the page
+const ADMIN_HASHES = ['6219133088fcbe630fd303ee8d0d5426905d5b205c1715e1ffce3a3de4cff10c'];
 const ROLE_FROM_LABEL = {
   'Owner': 'owner', 'Co-founder': 'owner', 'Project manager': 'pm', 'Designer': 'des',
   'HR': 'hr', 'Procurement': 'proc', 'Site supervisor': 'sup', 'Client': 'client'
@@ -10421,7 +10439,7 @@ class Component extends DCLogic {
     const S = this.state; if (this._pcDone) return;
     if (!S.auth || !S.auth.email || S.cloudState !== 'live') return;
     this._pcDone = true;
-    if (ADMIN_EMAILS.indexOf(String(S.auth.email).toLowerCase()) > -1) return;
+    if (this.isAdmin()) return;
     if (!(this.trueRole && this.trueRole() === 'owner')) return;
     const ids = ['q-jp', 'q-dn', 'q-hs', 'q-sy', 'q-fe'], sids = ids.map(i => 'qp-' + i);
     const qs = (S.quotes || []).filter(q => ids.indexOf(q.id) < 0);
@@ -10695,8 +10713,12 @@ class Component extends DCLogic {
     } catch (e) {}
     // home-screen shortcut: long-press the app icon -> New project
     try {
-      if (new URLSearchParams(location.search).get('go') === 'generate') {
+      const go = new URLSearchParams(location.search).get('go');
+      if (go === 'generate') {
         this.setState({ product: 'up', view: 'generate', wizStep: 0 });
+        history.replaceState(null, '', location.pathname);
+      } else if (go === 'quotes' || go === 'siteday') {
+        this.setState({ product: 'up', view: go === 'quotes' ? 'quote' : go, quoteId: null });
         history.replaceState(null, '', location.pathname);
       }
     } catch (e) {}
@@ -10759,6 +10781,8 @@ class Component extends DCLogic {
   //   metaPixelId Meta pixel id      - builds the audience you can retarget
   // Nothing loads and nothing is sent until an id is supplied.
   initAnalytics() {
+    // the tag scripts download after the app is up, so they never compete with it; events queue meanwhile
+    const later = fn => { const go = () => setTimeout(fn, 1500); if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true }); };
     const ga = String(this.props.gaId || ANALYTICS.ga || '').trim();
     const px = String(this.props.metaPixelId || ANALYTICS.pixel || '').trim();
     if (ga && !window.__airupGA) {
@@ -10770,7 +10794,7 @@ class Component extends DCLogic {
       const t = document.createElement('script');
       t.async = true;
       t.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga);
-      document.head.appendChild(t);
+      later(() => document.head.appendChild(t));
     }
     if (px && !window.__airupPX) {
       window.__airupPX = true;
@@ -10780,7 +10804,7 @@ class Component extends DCLogic {
       const t = document.createElement('script');
       t.async = true;
       t.src = 'https://connect.facebook.net/en_US/fbevents.js';
-      document.head.appendChild(t);
+      later(() => document.head.appendChild(t));
       window.fbq('init', px);
       window.fbq('track', 'PageView');
     }
@@ -13017,8 +13041,10 @@ class Component extends DCLogic {
     try { await navigator.clipboard.writeText(txt); this.toast('Change log copied — paste it in WhatsApp or email'); } catch (e) { this.toast('Could not copy'); }
   }
   isAdmin() {
-    const S = this.state, em = String((S.auth && S.auth.email) || '').toLowerCase();
-    return !!em && ADMIN_EMAILS.map(x => String(x).toLowerCase()).indexOf(em) > -1;
+    const S = this.state, em = String((S.auth && S.auth.email) || '').trim().toLowerCase();
+    if (!em) return false;
+    if (this._admEm !== em) { this._admEm = em; this._admOk = ADMIN_HASHES.indexOf(sha256hex(em)) > -1; }
+    return this._admOk;
   }
   // The role this person really holds. Only a true owner (or the sample studio
   // with nobody signed in) may switch the view to another role.

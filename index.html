@@ -1051,6 +1051,50 @@ body{background:transparent!important}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{ isPerf }}" hint-placeholder-val="{{ false }}">
+<div data-r="pad" style="padding:26px 28px 90px;animation:fadeup .22s ease">
+<div data-r="perf" style="display:flex;flex-direction:column;gap:16px;max-width:1100px">
+<div><h1 data-r="h1" style="margin:0 0 6px;font-size:26px;font-weight:600;letter-spacing:-.025em">Team performance</h1><div style="font-size:12px;color:var(--mut);max-width:720px;line-height:1.6">Who is delivering, measured from the work already in AirUP: tasks assigned to each person and finished on their planned day, trades and projects completed, clients converted by the salesperson on each quotation, and design stages signed on time by the project's designer. Each person gets a score out of 100 and a tier. Only the owner and co-founders see this page.</div></div>
+<sc-if value="{{ pf.cant }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--mut);border:1px dashed var(--ln2);border-radius:12px;padding:12px 14px">Team performance is for the owner and co-founders.</div></sc-if>
+<sc-if value="{{ pf.show }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+<sc-for list="{{ pf.periods }}" as="p" hint-placeholder-count="4"><button type="button" onClick="{{ p.pick }}" data-r="tap" style="height:30px;padding:0 13px;border-radius:999px;border:1px solid var(--ln2);background:{{ p.bg }};color:{{ p.fg }};font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap">{{ p.label }}</button></sc-for>
+<div style="flex:1"></div>
+<label style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut)">Sales conversion target<input type="number" min="5" max="90" value="{{ pf.target }}" onChange="{{ pf.onTarget }}" aria-label="Sales conversion target, percent" style="width:58px;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--tx)">%</label>
+<button type="button" onClick="{{ pf.csv }}" data-r="tap" style="height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;font-weight:600;cursor:pointer">Download CSV</button>
+</div>
+<div style="font-size:11px;color:var(--fnt);margin-top:-8px">{{ pf.range }}</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px">
+<sc-for list="{{ pf.kpis }}" as="k" hint-placeholder-count="4">
+<div style="border:1px solid var(--ln);background:var(--surf);border-radius:12px;padding:12px 14px;min-width:0"><div style="font:600 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)">{{ k.k }}</div><div style="font-size:21px;font-weight:600;letter-spacing:-.02em;margin-top:8px;color:var(--tx)">{{ k.v }}</div><div style="font-size:10.5px;color:var(--fnt);margin-top:4px;line-height:1.4">{{ k.s }}</div></div>
+</sc-for>
+</div>
+<sc-if value="{{ pf.hasUnassigned }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.6;color:#b45309;border:1px solid color-mix(in srgb,#b45309 35%,transparent);background:color-mix(in srgb,#b45309 7%,transparent);border-radius:12px;padding:10px 14px">{{ pf.unassignedLine }}</div></sc-if>
+<div data-r="perfcards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px">
+<sc-for list="{{ pf.rows }}" as="r" hint-placeholder-count="3">
+<div data-r="perfcard" style="border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;min-width:0">
+<div style="display:flex;align-items:center;gap:10px"><div style="width:38px;height:38px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--tx2);flex:none">{{ r.initials }}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</div><div style="font-size:11px;color:var(--mut)">{{ r.role }}</div></div><div style="text-align:right;flex:none"><div style="font-size:24px;font-weight:600;color:{{ r.fg }};line-height:1">{{ r.score }}</div><div style="font-size:9.5px;color:var(--fnt);margin-top:2px">of 100</div></div></div>
+<div style="height:6px;border-radius:3px;background:var(--trk);overflow:hidden"><div style="height:100%;width:{{ r.bar }};background:{{ r.fg }};border-radius:3px"></div></div>
+<div><span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.tierLabel }}</span></div>
+<div style="font-size:11.5px;color:var(--tx3);line-height:1.5">{{ r.advice }}</div>
+<sc-for list="{{ r.lines }}" as="l" hint-placeholder-count="2"><div style="font-size:12px;line-height:1.5;color:var(--tx2)"><div style="font:600 9px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--fnt)">{{ l.k }}</div>{{ l.v }}</div></sc-for>
+<sc-if value="{{ r.hasWeak }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;line-height:1.5;color:#d07a3c;border-top:1px solid var(--trk);padding-top:8px">Work on: {{ r.weak }}</div></sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ pf.none }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;line-height:1.6;color:var(--mut);border:1px dashed var(--ln2);border-radius:12px;padding:14px 16px">Nobody has assigned work in this period yet. Pick a name against tasks, a salesperson on each quotation and a designer on each project; scores appear as the work is ticked off.</div></sc-if>
+<sc-if value="{{ pf.hasIdle }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;line-height:1.6;color:var(--mut)">Nothing assigned in this period ({{ pf.idleN }}): {{ pf.idle }}</div></sc-if>
+<div data-r="perftiers" style="border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:14px 16px">
+<div style="font-size:13px;font-weight:600;color:var(--tx);margin-bottom:10px">Tiers</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px">
+<sc-for list="{{ pf.tiers }}" as="t" hint-placeholder-count="5"><div style="min-width:0"><div style="font-size:12px;font-weight:600;color:{{ t.fg }}">{{ t.label }}</div><div style="font-size:10.5px;color:var(--fnt)">score {{ t.range }}</div><div style="font-size:11.5px;color:var(--tx3);line-height:1.45;margin-top:3px">{{ t.note }}</div></div></sc-for>
+</div>
+<div style="font-size:11.5px;line-height:1.6;color:var(--mut);margin-top:12px">How the score is made: site work = 55% tasks done of those due + 45% finished on or before their planned day. Sales = clients finalised against your conversion target (each client counts once, revisions included). Design = 50% stages signed of those due + 50% signed by their planned date. A person doing more than one kind of work gets a blend, weighted by how much of each they did. A tier is shown only with enough work to be fair; a score is only as true as the ticking, so keep tasks, stages and quotation stages up to date.</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ isReports }}" hint-placeholder-val="{{ false }}">
 <div data-r="pad" style="padding:26px 28px 90px;animation:fadeup .22s ease">
 <div data-r="reports" style="display:flex;flex-direction:column;gap:16px;max-width:1100px">
@@ -2248,6 +2292,7 @@ body{background:transparent!important}
 <div style="flex:1"></div>
 <span style="font-size:10.5px;color:var(--fnt);white-space:nowrap">{{ design.countLine }}</span>
 </div>
+<label data-r="dswho" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:-4px 0 12px">Designer on this project<select value="{{ design.whoV }}" onChange="{{ design.onWho }}" aria-label="Designer on this project" style="background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:6px 9px;font-size:12px;color:var(--tx);max-width:100%"><sc-for list="{{ design.whoOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><span style="font-size:10.5px;color:var(--fnt)">2D, 3D, renders and material selections count towards their performance</span></label>
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-for list="{{ design.stages }}" as="d" hint-placeholder-count="6">
 <div style="border:1px solid {{ d.brd }};background:var(--surf);border-radius:11px;overflow:hidden">
@@ -4579,6 +4624,13 @@ Choose files
 <button type="button" onClick="{{ qv.newQuote }}" data-r="tap" style="height:36px;padding:0 16px;border-radius:999px;border:none;background: var(--ac);color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">+ New quote</button>
 </div>
 
+<sc-if value="{{ qv.conv.show }}" hint-placeholder-val="{{ false }}">
+<div data-r="qconv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin-bottom:14px">
+<sc-for list="{{ qv.conv.kpis }}" as="k" hint-placeholder-count="4">
+<div style="border:1px solid var(--ln);background:var(--surf);border-radius:12px;padding:12px 14px;min-width:0"><div style="font:600 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)">{{ k.k }}</div><div style="font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:8px;color:{{ k.fg }}">{{ k.v }}</div><div style="font-size:10.5px;color:var(--fnt);margin-top:4px;line-height:1.4">{{ k.s }}</div></div>
+</sc-for>
+</div>
+</sc-if>
 <sc-if value="{{ qv.st.show }}" hint-placeholder-val="{{ false }}">
 <div style="border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:12px 16px;margin-bottom:12px">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -4709,9 +4761,9 @@ Choose files
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-bottom:20px">
 <sc-for list="{{ qv.list }}" as="q" hint-placeholder-count="2">
 <div sc-memo="{{ q.sig }}" onClick="{{ q.open }}" style="border:1px solid var(--ln); background:var(--surf);border-radius:14px;padding:14px 16px;cursor:pointer;outline:{{ q.outline }}">
-<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:10.5px;color:var(--fnt);flex:1">{{ q.no }}</span><sc-if value="{{ q.hasProj }}" hint-placeholder-val="{{ false }}"><span onClick="{{ q.openProj }}" data-r="tap" title="Open the project" style="font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid var(--ln2);color:var(--tx2);cursor:pointer;white-space:nowrap">{{ q.projLabel }} ↗</span></sc-if><span style="font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;background:{{ q.stBg }};color:{{ q.stFg }}">{{ q.status }}</span></div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:10.5px;color:var(--fnt);flex:1">{{ q.no }}</span><sc-if value="{{ q.hasProj }}" hint-placeholder-val="{{ false }}"><span onClick="{{ q.openProj }}" data-r="tap" title="Open the project" style="font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid var(--ln2);color:var(--tx2);cursor:pointer;white-space:nowrap">{{ q.projLabel }} ↗</span></sc-if><span style="font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;background:{{ q.stBg }};color:{{ q.stFg }}">{{ q.status }}</span><sc-if value="{{ q.canDel }}" hint-placeholder-val="{{ false }}"><span onClick="{{ q.del }}" data-r="tap" role="button" title="Delete this quotation" aria-label="Delete quotation" style="width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:var(--fnt);font-size:15px;line-height:1;cursor:pointer;flex:none">×</span></sc-if></div>
 <div style="font-size:15px;font-weight:600;color:var(--tx)">{{ q.client }}</div>
-<div style="font-size:11px;color:var(--mut);margin-top:2px">{{ q.site }}<sc-if value="{{ q.hasSrc }}" hint-placeholder-val="{{ false }}"> · {{ q.src }}</sc-if></div>
+<div style="font-size:11px;color:var(--mut);margin-top:2px">{{ q.site }}<sc-if value="{{ q.hasSrc }}" hint-placeholder-val="{{ false }}"> · {{ q.src }}</sc-if><sc-if value="{{ q.hasSales }}" hint-placeholder-val="{{ false }}"> · sales: {{ q.sales }}</sc-if></div>
 <div style="display:flex;gap:16px;margin-top:12px"><div><div style="font-size:18px;font-weight:500;color:var(--tx)">{{ q.total }}</div><div style="font-size:10px;color:var(--fnt)">client, excl. GST</div></div><div><div style="font-size:18px;font-weight:500;color:#2f9a6a">{{ q.pct }}</div><div style="font-size:10px;color:var(--fnt)">gross profit</div></div></div>
 </div>
 </sc-for>
@@ -4735,6 +4787,7 @@ Choose files
 <label style="font-size:10px;color:var(--fnt)">Valid (days)<input type="number" value="{{ qv.valid }}" onChange="{{ qv.onValid }}" style="display:block;width:100%;margin-top:4px;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--tx)"></label>
 <label style="font-size:10px;color:var(--fnt)">Carpet area (sqft)<input type="number" value="{{ qv.area }}" onChange="{{ qv.onArea }}" style="display:block;width:100%;margin-top:4px;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--tx)"></label>
 <label style="font-size:10px;color:var(--fnt)">Prepared by<input value="{{ qv.by }}" onChange="{{ qv.onBy }}" placeholder="Your name" style="display:block;width:100%;margin-top:4px;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--tx)"></label>
+<label style="font-size:10px;color:var(--fnt)">Sales (owns this client)<select value="{{ qv.salesV }}" onChange="{{ qv.onSales }}" aria-label="Salesperson" style="display:block;width:100%;margin-top:4px;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--tx)"><sc-for list="{{ qv.salesOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
 <label style="font-size:10px;color:var(--fnt)">Margin on cost (%)<input type="number" value="{{ qv.marginPct }}" onChange="{{ qv.onMargin }}" style="display:block;width:100%;margin-top:4px;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--tx)"></label>
 <label style="font-size:10px;color:var(--fnt)">Discount (%)<input type="number" value="{{ qv.discPct }}" onChange="{{ qv.onDisc }}" style="display:block;width:100%;margin-top:4px;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--tx)"></label>
 <label style="font-size:10px;color:var(--fnt)">GST (%)<input type="number" value="{{ qv.gstPct }}" onChange="{{ qv.onGst }}" style="display:block;width:100%;margin-top:4px;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--tx)"></label>
@@ -4790,6 +4843,7 @@ Choose files
 <button type="button" onClick="{{ qv.csv }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">Internal cost sheet (.csv)</button>
 <button type="button" onClick="{{ qv.studioFile }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">Save for Studio (.json)</button>
 <button type="button" onClick="{{ qv.dup }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">New revision</button>
+<sc-if value="{{ qv.canDel }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ qv.del }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid color-mix(in srgb,#c73e34 45%,transparent);background:transparent;color:#c73e34;font-size:12px;font-weight:600;cursor:pointer">Delete quotation</button></sc-if>
 <sc-if value="{{ qv.stCanLink }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ qv.stLink }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">Save in Studio</button></sc-if>
 <sc-if value="{{ qv.canReprice }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ qv.reprice }}" data-r="tap" title="Fetch the model Studio has now and price it again; lines you added by hand stay" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">Re-price from SketchUp</button></sc-if>
 <sc-if value="{{ qv.started }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ qv.toProject }}" data-r="tap" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;cursor:pointer">{{ qv.projectLabel }}</button></sc-if>
@@ -6370,7 +6424,7 @@ const LEADS = { hook: '' };
 // sign-in so the new interface can be reviewed. On airup.space and github.io the
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
-const BUILD = 'v33.1 · 17 Dec 2026';
+const BUILD = 'v34 · 18 Dec 2026';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -8205,7 +8259,7 @@ const BLOBS = (function () {
     toDataUrl: blob => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result || '')); fr.onerror = () => res(''); fr.readAsDataURL(blob); })
   };
 })();
-const SAVE_KEYS = ['units', 'smLang', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'cutlists', 'desk', 'autoFired', 'todayOpen', 'product', 'acTab', 'role', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'storeChip', 'bought',
+const SAVE_KEYS = ['perfPeriod', 'quoteDel', 'dsSignedAt', 'dsWho', 'perfCfg', 'units', 'smLang', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'cutlists', 'desk', 'autoFired', 'todayOpen', 'product', 'acTab', 'role', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'storeChip', 'bought',
        'skin', 'extraSpaces', 'docId', 'docEdits', 'plEdits', 'taskEdits', 'newTasks', 'deleted',
        'gw', 'gwWant', 'spaceId', 'view', 'siteId', 'siteTab', 'subs', 'taskSt', 'chat', 'signed', 'signedAt', 'roles',
        'shelf', 'combos', 'bookEdits', 'profile', 'domain',
@@ -8427,7 +8481,7 @@ const DEMO_FILES = [
   { demo: true, ext: 'PDF', name: 'Fenix Windows — PO 0142 signed.pdf', folder: '04 Procurement', by: 'Procurement lead', size: '74 KB', date: '28 Jul' }
 ];
 const ROLE_KEY = { owner: 'rm', pm: 'as', des: 'sn', hr: 'hr', proc: 'dg', sup: 'vk' };
-const SHARED_KEYS = ['ownerName', 'units', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'names', 'roles', 'removed', 'extraPeople', 'invites', 'teamRows', 'spaceName',
+const SHARED_KEYS = ['quoteDel', 'dsSignedAt', 'dsWho', 'perfCfg', 'ownerName', 'units', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'names', 'roles', 'removed', 'extraPeople', 'invites', 'teamRows', 'spaceName',
   'userSites', 'killedSites', 'money', 'clientOf', 'clientInfo', 'siteScope',
   'taskSt', 'taskEdits', 'taskKilled', 'taskExtra', 'taskWho', 'taskDay', 'phaseEdits',
   'msEdits', 'msKilled', 'msExtra', 'trEdits', 'trKilled', 'trExtra', 'costNames',
@@ -8437,7 +8491,7 @@ const SHARED_KEYS = ['ownerName', 'units', 'portals', 'portalInbox', 'pos', 'inv
 const TRACK_KEYS_EXTRA = ['spaceName', 'seeded'];
 // what gets stored in spaces.state — the same set localStorage keeps, minus
 // anything device- or session-specific
-const CLOUD_KEYS = ['units', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'product', 'acTab', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'bought',
+const CLOUD_KEYS = ['quoteDel', 'dsSignedAt', 'dsWho', 'perfCfg', 'units', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'product', 'acTab', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'bought',
   'extraSpaces', 'docEdits', 'plEdits', 'taskEdits', 'newTasks', 'deleted', 'gw', 'spaceId',
   'siteId', 'subs', 'taskSt', 'chat', 'signed', 'signedAt', 'roles', 'shelf', 'combos', 'bookEdits',
   'profile', 'domain', 'plans', 'names', 'removed', 'extraPeople', 'spaceReady', 'spaceName',
@@ -8514,7 +8568,7 @@ class Component extends DCLogic {
     tz: '', clock: Date.now(),
     mailPick: null, apiKey: '', canUndo: false, mailHook: '',
     syncUrl: '', syncWs: '', syncState: 'off', syncAt: '', presence: [], stamps: {},
-    joinedAt: '', doneAt: {}, celebrated: {}, win: null, winQ: []
+    joinedAt: '', doneAt: {}, celebrated: {}, win: null, winQ: [], quoteDel: {}, dsSignedAt: {}, dsWho: {}, perfCfg: {}, perfPeriod: '90'
   };
 
   guardClient() {
@@ -10223,6 +10277,16 @@ class Component extends DCLogic {
         label: n + ' · ' + c, bg: filt === n ? 'var(--tx)' : 'transparent', fg: filt === n ? 'var(--bg)' : 'var(--tx2)', pick: () => self.setState({ quoteFilter: n }) }));
       out.qv.list = qs.map(q => { const C = this.quoteCalc(q), t = tone(q.status), ps = this.quoteSiteOf(q); return { sig: [q.id, q.no, q.client, q.site, q.area, q.status, C.tc, C.pct, C.noCost, cur && cur.id === q.id, q.from, ps ? ps.id : ''].join('\u001f'), hasProj: !!ps, projLabel: ps ? (ps.status === 'Scoping' ? 'Proposal' : ps.status === 'Handed over' ? 'Handed over' : 'Project') : '', openProj: e => { if (e && e.stopPropagation) e.stopPropagation(); if (ps) self.setState({ view: 'site', siteId: ps.id, siteTab: 'overview' }); }, no: q.no, client: q.client, site: (q.site || '') + (q.area ? ' · ' + q.area + ' sqft' : ''), total: fmtINR(C.tc), pct: C.noCost ? 'BOQ' : Math.round(C.pct * 100) + '%', status: q.status, stBg: t[0], stFg: t[1], outline: cur && cur.id === q.id ? '1.5px solid var(--ac)' : 'none', src: q.from === 'sketchup' ? 'SketchUp' : q.from === 'studio' ? 'Studio' : '', hasSrc: !!q.from, open: () => self.setState({ quoteId: q.id, quoteRoom: this.quoteRooms(q)[0] || 'Living Room' }) }; });
       out.qv.empty = !qs.length;
+      (function () {
+        const C = self.quoteConversion(all), L = v => v >= 1e7 ? '\u20b9' + (v / 1e7).toFixed(2) + ' Cr' : v >= 1e5 ? '\u20b9' + (v / 1e5).toFixed(1) + 'L' : '\u20b9' + NF_IN.format(Math.round(v || 0)), P = x => Math.round(x * 100) + '%';
+        out.qv.conv = { show: C.n > 0, kpis: [
+          { k: 'Conversion', v: P(C.pct), s: C.won + ' of ' + C.n + ' client' + (C.n === 1 ? '' : 's') + ' finalised', fg: C.pct >= 0.3 ? '#2f9a6a' : 'var(--tx)' },
+          { k: 'By value', v: P(C.valPct), s: L(C.wonVal) + ' finalised of ' + L(C.val) + ' quoted', fg: 'var(--tx)' },
+          { k: 'Win rate, decided', v: C.won + C.lost ? P(C.winPct) : '\u2014', s: C.won + ' finalised \u00b7 ' + C.lost + ' not finalised', fg: 'var(--tx)' },
+          { k: 'Still to decide', v: String(C.open), s: 'client' + (C.open === 1 ? '' : 's') + ' with an open quotation', fg: C.open ? '#c99a2e' : 'var(--tx)' }] };
+      })();
+      const canDel = self.quoteCanDelete();
+      out.qv.list.forEach((row, i) => { const q = qs[i]; row.canDel = canDel; row.del = e => { if (e && e.stopPropagation) e.stopPropagation(); self.quoteDelete(q.id); }; row.sales = q.salesBy ? self.pname(q.salesBy) : ''; row.hasSales = !!q.salesBy; row.sig += '\u001f' + (q.salesBy || '') + '\u001f' + (canDel ? 1 : 0); });
       out.qv.openAttr = cur ? '1' : '0';
       if (cur) {
         const C = this.quoteCalc(cur), ed = fn => self.quoteEdit(cur.id, fn);
@@ -10235,6 +10299,10 @@ class Component extends DCLogic {
         out.qv.date = cur.date || ''; out.qv.valid = String(cur.valid == null ? 30 : cur.valid); out.qv.area = String(cur.area || ''); out.qv.by = cur.by || '';
         const setF = k => e => { const v = e.target.value; ed(q => { q[k] = v; }); };
         out.qv.onClient = setF('client'); out.qv.onSite = setF('site'); out.qv.onNo = setF('no'); out.qv.onDate = setF('date'); out.qv.onBy = setF('by');
+        // the salesperson who owns this client: their conversions count in Team performance
+        out.qv.salesV = cur.salesBy || ''; out.qv.salesOpts = [{ v: '', l: 'Not assigned' }].concat(self.staff().map(p => ({ v: p.key, l: p.name + (p.role ? ' \u00b7 ' + p.role : '') })));
+        out.qv.onSales = e => { const v = e.target.value; ed(q => { q.salesBy = v; }); };
+        out.qv.canDel = self.quoteCanDelete(); out.qv.del = () => self.quoteDelete(cur.id);
         out.qv.onValid = e => { const v = Math.max(0, +e.target.value || 0); ed(q => { q.valid = v; }); };
         out.qv.onArea = e => { const v = Math.max(0, +e.target.value || 0); ed(q => { q.area = v; q.lines.forEach(l => { if (l[2] === 'DS-01') { l[3] = v; l[6] = v ? NF_IN.format(Math.round(v)) + ' sqft carpet' : l[6]; } }); }); };
         out.qv.onMargin = e => { const v = Math.max(0, Math.min(200, +e.target.value || 0)) / 100; ed(q => { q.margin = v; q.lines.forEach(l => { if (l.length > 7 && l[7] != null && !/^DS-/.test(l[2])) l[7] = null; }); }); };
@@ -10497,10 +10565,16 @@ class Component extends DCLogic {
       if (gf) { try { const g = await this.stFetch('/api/sketchup/file?f=' + encodeURIComponent(gf)); const r = await this.stFetch('/api/jobs/layout-import', { name: gf.replace(/\.json$/i, ''), data: typeof g === 'string' ? g : JSON.stringify(g) }); if (r && r.ok) rooms = r.project; } catch (e) {} }
       const prev = this.quotesAll().find(q => q.model === name || (q.studioExtra && q.studioExtra.source && q.studioExtra.source.name === name));
       const q = this.quoteFromRows(d, name, rooms, prev, set);
-      q.studioExtra = Object.assign({}, q.studioExtra || {}, { source: { name: name, sk: pf, geo: gf, at: new Date().toISOString() } });
+      const pit = items.find(x => x.name === name && x.kind === 'panels') || {}, pushedAt = pit.at || new Date().toISOString();
+      // the same SketchUp export priced on two devices (or twice) gives the same quotation, never a second copy
+      if (!prev) q.id = 'qsk-' + String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) + '-' + (Date.parse(pushedAt) || Date.now()).toString(36);
+      q.studioExtra = Object.assign({}, q.studioExtra || {}, { source: { name: name, sk: pf, geo: gf, at: pushedAt } });
+      if (!prev && this.quotesAll().some(x => x.id === q.id)) { this.setState({ stBusyName: null }); return q; }
       this.setState(s => Object.assign({ quotes: prev ? this.quotesAll().map(x => x.id === q.id ? q : x) : [q].concat(this.quotesAll()), stBusyName: null }, quiet ? {} : { quoteId: q.id, quoteRoom: (q.rooms || [])[1] || (q.rooms || [])[0], view: 'quote' }));
       this.toast((prev ? 'SketchUp update for ' : 'From SketchUp: ') + (q.client !== 'New client' ? q.client : name) + ' · ' + this.inr0(this.quoteCalc(q).tc) + ' · ' + q.lines.filter(l => l[10]).length + ' lines priced room-wise');
-      this.stPushSoon(q.id, 300);
+      // a fresh "New client" quotation goes to Studio once you name the client or edit it: Studio's own
+      // Estimator prices the same export, and two untouched copies of one client is how duplicates started
+      if (prev || this.quoteClientKey(q)) this.stPushSoon(q.id, 300);
       return q;
     } finally { if (this.state.stBusyName) this.setState({ stBusyName: null }); }
   }
@@ -10543,10 +10617,15 @@ class Component extends DCLogic {
   async stPullQuotes() {
     const j = await this.stFetch('/api/quotes'); const items = (j && j.items) || [];
     const all = this.quotesAll(); let added = 0, updated = 0; const next = all.slice();
+    const gone = this.state.quoteDel || {};
     for (const it of items) {
       if (this._stPushing && this._stPushing[it.id]) continue;
+      // deleted in AirUP: keep it out, and clear it from Studio's list too
+      if (gone[it.id]) { this.stFetch('/api/quotes/' + encodeURIComponent(it.id) + '/delete', {}).catch(() => {}); continue; }
       let k = next.findIndex(q => q.studioId === it.id);
       if (k < 0 && it.no) k = next.findIndex(q => !q.studioId && q.no === it.no); // same quotation already here (imported earlier): link it, no duplicate
+      // the same SketchUp export priced here too, never touched: Studio's copy takes its place
+      if (k < 0 && it.model) { const t = Date.parse(it.updatedAt || 0) || Date.now(); k = next.findIndex(q => !q.studioId && q.from === 'sketchup' && !this.quoteClientKey(q) && q.model === it.model && Math.abs((+q.editedAt || 0) - t) < 6 * 3600e3); }
       const cur = k > -1 ? next[k] : null;
       if (cur && cur.studioId && String(cur.studioAt || '') >= String(it.updatedAt || '')) continue;
       if (cur && cur.studioId && (+cur.editedAt || 0) > Date.parse(it.updatedAt || 0)) continue; // newer here: it goes up on the next save
@@ -10561,6 +10640,167 @@ class Component extends DCLogic {
       if (added) this.toast(added + ' quotation' + (added === 1 ? '' : 's') + ' from Studio' + (updated ? ', ' + updated + ' updated' : ''));
       else this.toast(updated + ' quotation' + (updated === 1 ? '' : 's') + ' updated from Studio');
     }
+  }
+  // ===== v34 · quotations: one quotation per client, delete, sales owner, conversion =====
+  // the client a quotation belongs to, for counting each client once (revisions and copies share a client)
+  quoteClientKey(q) { const n = String((q && q.client) || '').toLowerCase().replace(/^(mr|mrs|ms|miss|dr|shri|smt)\.?\s+/i, '').replace(/[^a-z0-9]+/g, ' ').trim(); return n && n !== 'new client' ? n : ''; }
+  // conversion from the stage tags: finalised clients out of every client quoted; each client counts once
+  quoteConversion(list) {
+    const by = {};
+    (list || this.quotesAll()).forEach(q => {
+      const k = this.quoteClientKey(q); if (!k || q.status === 'Lead') return;
+      const tc = this.quoteCalc(q).tc || 0, c = by[k] || (by[k] = { won: 0, lost: 0, open: 0, val: 0, wonVal: 0, sales: {}, at: '' });
+      if (q.status === 'Finalised') { c.won++; c.wonVal = Math.max(c.wonVal, tc); } else if (q.status === 'Not finalised') c.lost++; else c.open++;
+      c.val = Math.max(c.val, tc); if (q.salesBy) c.sales[q.salesBy] = 1; c.at = String(q.date || '') > c.at ? String(q.date || '') : c.at;
+    });
+    const cl = Object.keys(by).map(k => Object.assign({ key: k }, by[k], { state: by[k].won ? 'won' : by[k].open ? 'open' : 'lost' }));
+    const won = cl.filter(c => c.state === 'won'), lost = cl.filter(c => c.state === 'lost'), open = cl.filter(c => c.state === 'open');
+    const val = cl.reduce((a, c) => a + c.val, 0), wonVal = won.reduce((a, c) => a + c.wonVal, 0);
+    return { clients: cl, n: cl.length, won: won.length, lost: lost.length, open: open.length, pct: cl.length ? won.length / cl.length : 0,
+      winPct: won.length + lost.length ? won.length / (won.length + lost.length) : 0, val: val, wonVal: wonVal, valPct: val ? wonVal / val : 0 };
+  }
+  quoteCanDelete() { return this.state.role === 'owner'; }
+  quoteDelete(id) {
+    if (!this.quoteCanDelete()) { this.toast('Only the owner or a co-founder can delete a quotation'); return; }
+    const q = this.quotesAll().find(x => x.id === id); if (!q) return;
+    const ps = this.quoteSiteOf ? this.quoteSiteOf(q) : null;
+    const msg = 'Delete quotation ' + (q.no || '') + ' for ' + (q.client || 'this client') + '?' + (ps ? '\n\nIts project stays; only the quotation goes.' : '') + (q.studioId ? '\n\nIt is also moved to Studio\u2019s deleted folder, so it does not come back.' : '') + '\n\nYou can undo this for a few seconds.';
+    if (!window.confirm(msg)) return;
+    const keep = this.quotesAll(), dead = q.studioId ? { [q.studioId]: new Date().toISOString() } : {};
+    this.setState(s => ({ quotes: keep.filter(x => x.id !== id), quoteId: s.quoteId === id ? null : s.quoteId, quoteDel: Object.assign({}, s.quoteDel, dead) }));
+    if (q.studioId && this.stCfg().on) this.stFetch('/api/quotes/' + encodeURIComponent(q.studioId) + '/delete', {}).catch(() => {});
+    this.toast('Deleted ' + (q.no || 'the quotation') + ' · ' + (q.client || ''), () => {
+      this.setState(s => { const d = Object.assign({}, s.quoteDel); if (q.studioId) delete d[q.studioId]; return { quotes: [q].concat(this.quotesAll().filter(x => x.id !== q.id)), quoteDel: d }; });
+      if (q.studioId) this.stPushSoon(q.id, 400);
+    });
+  }
+  // the same quotation more than once (two devices or Studio and AirUP both priced one SketchUp export): keep one
+  quoteDedupe(list) {
+    const all = list || this.state.quotes || [];
+    const real = q => !!this.quoteClientKey(q);
+    const score = q => (q.siteId || q.started ? 16 : 0) + (real(q) ? 8 : 0) + (q.status && q.status !== 'In progress' ? 4 : 0) + (q.from === 'studio' ? 1 : 0) + Math.min(0.99, (+q.editedAt || 0) / 1e13);
+    const drop = {}, dead = {};
+    const groups = keyOf => { const g = {}; all.forEach(q => { if (drop[q.id]) return; const k = keyOf(q); if (k) (g[k] = g[k] || []).push(q); }); return Object.values(g).filter(x => x.length > 1); };
+    // one Studio file shown twice
+    groups(q => q.studioId || '').forEach(g => { g.sort((a, b) => score(b) - score(a)); g.slice(1).forEach(q => { drop[q.id] = 1; }); });
+    // same number, same SketchUp model: the untouched "New client" copies go, a real client is never removed
+    groups(q => q.no && q.model ? q.no + '|' + q.model : '').forEach(g => {
+      g.sort((a, b) => score(b) - score(a)); const keep = g[0];
+      g.slice(1).forEach(q => { if (!real(q) && !q.siteId && !q.started) { drop[q.id] = 1; if (q.studioId && q.studioId !== keep.studioId) dead[q.studioId] = new Date().toISOString(); } });
+    });
+    const n = Object.keys(drop).length;
+    return n ? { quotes: all.filter(q => !drop[q.id]), dead: dead, n: n } : null;
+  }
+  quoteDedupeSoon() {
+    clearTimeout(this._qdT);
+    this._qdT = setTimeout(() => {
+      const r = this.quoteDedupe(); if (!r) return;
+      this._undoing = true;
+      this.setState(s => ({ quotes: r.quotes, quoteDel: Object.assign({}, s.quoteDel, r.dead), quoteId: r.quotes.some(q => q.id === s.quoteId) ? s.quoteId : null }));
+      if (this.stCfg().on) Object.keys(r.dead).forEach(id => this.stFetch('/api/quotes/' + encodeURIComponent(id) + '/delete', {}).catch(() => {}));
+      this.toast(r.n + ' duplicate quotation' + (r.n === 1 ? '' : 's') + ' removed (the same client priced twice)');
+    }, 1200);
+  }
+  // a quotation's stage change is dated, so conversion time and sales performance can be measured
+  trackQuotes(prev, cur) {
+    if (prev.quotes === cur.quotes) return;
+    const before = {}; (prev.quotes || []).forEach(q => { before[q.id] = q.status; });
+    const stamp = {}; (cur.quotes || []).forEach(q => { if (before[q.id] !== undefined && before[q.id] !== q.status && !(q.statusAt && q.statusFor === q.status)) stamp[q.id] = q.status; });
+    if (Object.keys(stamp).length) { const day = this.today(); this._undoing = true; this.setState(s => ({ quotes: (s.quotes || []).map(q => stamp[q.id] ? Object.assign({}, q, { statusAt: day, statusFor: q.status }) : q) })); }
+    this.quoteDedupeSoon();
+  }
+  // a design stage signed off is dated (and credited to whoever signed), so design on-time can be measured
+  trackDesign(prev, cur) {
+    if (prev.dsSigned === cur.dsSigned) return;
+    const a = prev.dsSigned || {}, b = cur.dsSigned || {}, add = {};
+    Object.keys(b).forEach(k => { if (/^[^:]+:[^:]+$/.test(k) && b[k] && !a[k] && !(cur.dsSignedAt || {})[k]) add[k] = this.today(); });
+    if (Object.keys(add).length) this.setState(s => ({ dsSignedAt: Object.assign({}, s.dsSignedAt, add) }));
+  }
+
+  // ===== v34 · team performance: tasks, trades, projects, sales conversion, design on time → a score and a tier =====
+  perfDayDate(site, day) {
+    const start = this.parseD(this.projStartOf(site)), d = new Date(start); let n = Math.max(1, +day || 1) - 1;
+    while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) n--; }
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  perfTiers() { return [[85, 'Tier 1', 'Star', '#12855c', 'Top of the team: a raise or more responsibility is earned.'], [70, 'Tier 2', 'Strong', '#2f7fd0', 'Reliable: keep them growing.'], [55, 'Tier 3', 'Steady', '#c99a2e', 'Meets the bar: coach the weak spot below.'], [40, 'Tier 4', 'Needs coaching', '#d07a3c', 'Behind the team: agree a 30-day plan.'], [0, 'Tier 5', 'Review', '#c73e34', 'Well below the bar: a formal review before any decision.']]; }
+  perfTierOf(score) { return this.perfTiers().find(t => score >= t[0]); }
+  perfDesigner(sid) {
+    const w = (this.state.dsWho || {})[sid]; if (w) return w;
+    const d = this.staff().find(p => /design/i.test(String(p.role))); return d ? d.key : '';
+  }
+  perfData(period) {
+    const S = this.state, today = this.today(), cfg = Object.assign({ target: 30 }, S.perfCfg || {});
+    const days = period === 'all' ? 36500 : +period || 90, from = (() => { const d = this.parseD(today); d.setDate(d.getDate() - days); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+    const inP = d => d && d >= from && d <= today;
+    const staff = this.staff(), P = {};
+    staff.forEach(p => { P[p.key] = { key: p.key, name: p.name || 'Teammate', role: String(p.role || ''), due: 0, done: 0, onTime: 0, timed: 0, overdue: 0, doneInP: 0, trades: {}, sites: {}, sitesDone: {}, q: 0, won: 0, lost: 0, open: 0, wonVal: 0, dsDue: 0, dsDone: 0, dsOnTime: 0, dsTimed: 0, dsLate: 0, renders: 0 }; });
+    const firstName = n => String(n || '').trim().split(/\s+/)[0].toLowerCase();
+    const sites = this.liveSites(); let unassigned = 0;
+    sites.forEach(site0 => {
+      const site = this.withEdits ? this.withEdits(site0) : site0, sid = site0.id, tasks = this.liveTasks(sid);
+      const byTrade = {}; tasks.forEach(t => { (byTrade[t.trade] = byTrade[t.trade] || []).push(t); });
+      const sitePct = this.workPct ? +((this.workPct(site0) || {}).pct || 0) : 0;
+      tasks.forEach(t => {
+        const who = this.taskWhoOf(t), st = this.taskStatus(t), plan = this.perfDayDate(site, this.taskDayOf(t)), doneOn = (S.doneAt || {})[t.id] || '';
+        if (!who || !P[who]) { if (st !== 'done') unassigned++; return; }
+        const p = P[who]; p.sites[sid] = 1; if (sitePct >= 100) p.sitesDone[sid] = 1;
+        if (plan >= from && plan <= today) { p.due++; if (st === 'done') p.done++; else p.overdue++; }
+        if (st === 'done' && inP(doneOn)) { p.doneInP++; p.timed++; if (doneOn <= plan) p.onTime++; }
+        if (t.trade && (byTrade[t.trade] || []).every(x => this.taskStatus(x) === 'done')) p.trades[sid + ':' + t.trade] = 1;
+      });
+      // design stages: measurements to the supervisor's name on the stage, the design part to the project's designer
+      const des = this.perfDesigner(sid); let acc = 0;
+      DESIGN_STAGES.forEach((d, i) => {
+        acc += parseInt(d.dur, 10) || 2; const k = sid + ':' + d.id;
+        if (['2d', '3d', 'ren', 'mat'].indexOf(d.id) < 0 || !des || !P[des]) return;
+        const p = P[des], planEnd = this.perfDayDate(site, acc), signed = k in (S.dsSigned || {}) ? !!S.dsSigned[k] : i < (site0.dsDone || 0), at = (S.dsSignedAt || {})[k] || '';
+        p.sites[sid] = 1;
+        if (planEnd >= from && planEnd <= today) { p.dsDue++; if (signed) p.dsDone++; else p.dsLate++; }
+        if (signed && at && inP(at)) { p.dsTimed++; if (at <= planEnd) p.dsOnTime++; }
+        if (signed && d.id === 'ren' && (!at || inP(at))) p.renders++;
+      });
+    });
+    // trade sign-offs approved for the person who sent them
+    Object.values(S.signReqs || {}).forEach(r => {
+      if (!r || r.kind !== 'trade' || r.status !== 'approved' || !inP(String(r.decidedAt || '').slice(0, 10))) return;
+      const k = r.byKey && P[r.byKey] ? r.byKey : (staff.find(p => firstName(p.name) === firstName(r.by)) || {}).key;
+      if (k && P[k]) P[k].trades[r.sid + ':' + r.ref] = 1;
+    });
+    // sales: each client counts once, for the salesperson on its quotation
+    const conv = this.quoteConversion(this.quotesAll().filter(q => !q.date || q.date >= from));
+    conv.clients.forEach(c => Object.keys(c.sales).forEach(k => { const p = P[k]; if (!p) return; p.q++; if (c.state === 'won') { p.won++; p.wonVal += c.wonVal; } else if (c.state === 'lost') p.lost++; else p.open++; }));
+    const rows = Object.values(P).map(p => {
+      const parts = [], rate = (a, b) => b ? a / b : null;
+      const comp = rate(p.done, p.due), ont = rate(p.onTime, p.timed);
+      if (p.due >= 3) parts.push({ w: p.due, s: 100 * (ont == null ? comp : 0.55 * comp + 0.45 * ont), k: 'site' });
+      const decided = p.won + p.lost, cv = rate(p.won, p.q);
+      if (p.q >= 3) parts.push({ w: p.q * 3, s: Math.min(100, 100 * cv / Math.max(0.05, cfg.target / 100)), k: 'sales' });
+      const dc = rate(p.dsDone, p.dsDue), dot = rate(p.dsOnTime, p.dsTimed);
+      if (p.dsDue >= 2) parts.push({ w: p.dsDue * 3, s: 100 * (dot == null ? dc : 0.5 * dc + 0.5 * dot), k: 'design' });
+      const W = parts.reduce((a, x) => a + x.w, 0), score = W ? Math.round(parts.reduce((a, x) => a + x.w * x.s, 0) / W) : null;
+      const tier = score == null ? null : this.perfTierOf(score);
+      const trades = Object.keys(p.trades).length, projects = Object.keys(p.sites).length, projectsDone = Object.keys(p.sitesDone).length;
+      const any = p.due || p.doneInP || p.q || p.dsDue || trades;
+      // the one thing to work on: the weakest measured part
+      let weak = '';
+      if (score != null) {
+        const w = parts.slice().sort((a, b) => a.s - b.s)[0];
+        weak = w.k === 'site' ? (p.overdue ? p.overdue + ' assigned task' + (p.overdue === 1 ? ' is' : 's are') + ' past their day' : ont != null && ont < 0.7 ? 'Finishes work after the planned day' : '')
+          : w.k === 'sales' ? (p.open ? p.open + ' client' + (p.open === 1 ? '' : 's') + ' still undecided: follow up' : 'Conversion below the ' + cfg.target + '% target')
+          : (p.dsLate ? p.dsLate + ' design stage' + (p.dsLate === 1 ? '' : 's') + ' past the planned date' : 'Design stages signed late');
+      }
+      return Object.assign({}, p, { comp: comp, ont: ont, cv: cv, decided: decided, dc: dc, dot: dot, score: score, tier: tier, trades: trades, projects: projects, projectsDone: projectsDone, any: !!any, weak: weak, parts: parts.map(x => x.k) });
+    });
+    rows.sort((a, b) => (b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score) || String(a.name).localeCompare(String(b.name)));
+    return { rows: rows, from: from, today: today, unassigned: unassigned, cfg: cfg, conv: conv };
+  }
+  perfCSV(period) {
+    const D = this.perfData(period), pc = x => x == null ? '' : Math.round(x * 100) + '%';
+    const head = ['Name', 'Role', 'Score', 'Tier', 'Tasks due', 'Done', 'Completion', 'On time', 'Past their day', 'Trades completed', 'Projects', 'Projects completed', 'Clients (sales)', 'Finalised', 'Not finalised', 'Conversion', 'Value finalised', 'Design stages due', 'Signed', 'Design on time', 'Renders signed', 'Work on'];
+    const rows = D.rows.filter(r => r.any).map(r => [r.name, r.role, r.score == null ? '' : r.score, r.tier ? r.tier[1] + ' ' + r.tier[2] : 'Not enough data', r.due, r.done, pc(r.comp), pc(r.ont), r.overdue, r.trades, r.projects, r.projectsDone, r.q, r.won, r.lost, pc(r.cv), Math.round(r.wonVal), r.dsDue, r.dsDone, pc(r.dot), r.renders, r.weak]);
+    const csv = [head].concat(rows).map(r => r.map(v => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n');
+    this.dlFile('Team performance ' + D.from + ' to ' + D.today + '.csv', csv, 'text/csv');
   }
   stFromDoc(doc, cur) {
     const Q = doc.quote, base = this.quoteFromStudio({ quote: Q, fmt: doc.fmt }, Q.client);
@@ -11274,7 +11514,7 @@ class Component extends DCLogic {
     if (n.view === 'site') return 'Project';
     return { dashboard: 'Home', generate: 'New project', docs: 'Contracts', gw: 'Integrations', kb: 'Process library',
       team: 'Team', private: 'My space', tasks: 'My tasks', notes: 'Notes', settings: 'Settings',
-      attend: 'Attendance', awards: 'Achievements', quote: 'Quotes', contracts: 'Contracts', approvals: 'Approvals', sitemode: 'Site mode', reports: 'Money & reports', network: 'Network', siteday: 'Site day', projects: 'Projects' }[n.view] || 'Home';
+      attend: 'Attendance', awards: 'Achievements', quote: 'Quotes', contracts: 'Contracts', approvals: 'Approvals', sitemode: 'Site mode', reports: 'Money & reports', perf: 'Team performance', network: 'Network', siteday: 'Site day', projects: 'Projects' }[n.view] || 'Home';
   }
   goBack() {
     // on a phone an open quotation is its own screen: back closes it first
@@ -11411,6 +11651,8 @@ class Component extends DCLogic {
     if (!changed.length) return;
     this.syncLocal(changed, prev, cur, applied);
     this.trackDone(prev, cur);
+    this.trackQuotes(prev, cur);
+    this.trackDesign(prev, cur);
     this.checkWins(prev, cur);
     const keys = changed.filter(k => UNDO_KEYS.indexOf(k) > -1 && !(applied && applied[k]));
     if (!keys.length || undoing) return;
@@ -14641,7 +14883,7 @@ class Component extends DCLogic {
     if (kind === 'trade' && (f.photos || []).length < 2) { this.toast('Add at least 2 photos of the finished work: approval needs them'); return; }
     const label = kind === 'trade' ? (TRADE_NAME[ref] || ref) + ' complete' : kind === 'brief' ? 'Work brief · ' + (TRADE_NAME[ref] || ref) : (ref === 'next' ? 'Next week' : 'This week') + '\u2019s work plan';
     const id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const r = { id: id, sid: sid, kind: kind, ref: ref, title: label, photos: f.photos || [], note: String(f.note || '').trim(), by: this.meLabel(), byRole: S.role, at: new Date().toISOString(), status: 'pending' };
+    const r = { id: id, sid: sid, kind: kind, ref: ref, title: label, photos: f.photos || [], note: String(f.note || '').trim(), by: this.meLabel(), byKey: this.meKey(), byRole: S.role, at: new Date().toISOString(), status: 'pending' };
     if (kind === 'week') r.plan = this.signWeekPlan(sid, ref);
     this.setState(s => ({ signReqs: Object.assign({}, s.signReqs, { [id]: r }), signForm: { kind: kind } }));
     this.feedAdd(sid, { text: 'Sent for approval: ' + label + (r.photos.length ? ' · ' + r.photos.length + ' photos' : '') });
@@ -16433,7 +16675,7 @@ class Component extends DCLogic {
       ? [['dashboard', 'Home', '◈', ''], ['site', 'My project', '▣', ''], ['docs', 'My documents', '▤', String(docCount)]]
       : S.role === 'hr'
       ? [['dashboard', 'Home', '◈', ''], ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['team', 'Team & access', '◎', String(teamCount)], ['settings', 'Settings', '⚙', ''], ['private', 'My space', '⬤', '']]
-      : [['dashboard', 'Home', '◈', ''], ['projects', 'Projects', '▦', String(self.liveSites().length || '')], ['siteday', 'Site day', '☀', ''], ['generate', 'Generate plan', '✦', ''], ['quote', 'Quotes', '₹', String(self.quotesAll().filter(q => q.status === 'In progress' || q.status === 'Hot').length || '')], ['contracts', 'Contracts & work orders', '§', ''], ['sitemode', 'Site mode', '⚒', ''], ['approvals', 'Approvals', '✓', ''], ['reports', 'Money & reports', '◔', ''], ['network', 'Network', '◉', 'new']].filter(x => (x[0] !== 'reports' || S.role === 'owner') && (x[0] !== 'sitemode' || ['owner', 'pm', 'sup'].indexOf(S.role) > -1) && (x[0] !== 'generate' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'quote' || ['owner', 'pm', 'proc', 'des'].indexOf(S.role) > -1) && (x[0] !== 'contracts' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'approvals' || ['owner', 'pm', 'des'].indexOf(S.role) > -1)).concat([ ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['kb', 'Process library', '≡', kbCount ? String(kbCount) : ''], ['gw', 'Integrations', '⌸', ''], ['awards', 'Achievements', '★', ''], ['settings', 'Settings', '⚙', ''], ['team', 'Team & access', '◎', String(teamCount)], ['private', 'My space', '⬤', '']]);
+      : [['dashboard', 'Home', '◈', ''], ['projects', 'Projects', '▦', String(self.liveSites().length || '')], ['siteday', 'Site day', '☀', ''], ['generate', 'Generate plan', '✦', ''], ['quote', 'Quotes', '₹', String(self.quotesAll().filter(q => q.status === 'In progress' || q.status === 'Hot').length || '')], ['contracts', 'Contracts & work orders', '§', ''], ['sitemode', 'Site mode', '⚒', ''], ['approvals', 'Approvals', '✓', ''], ['reports', 'Money & reports', '◔', ''], ['network', 'Network', '◉', 'new']].filter(x => (x[0] !== 'reports' || S.role === 'owner') && (x[0] !== 'sitemode' || ['owner', 'pm', 'sup'].indexOf(S.role) > -1) && (x[0] !== 'generate' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'quote' || ['owner', 'pm', 'proc', 'des'].indexOf(S.role) > -1) && (x[0] !== 'contracts' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'approvals' || ['owner', 'pm', 'des'].indexOf(S.role) > -1)).concat([ ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['kb', 'Process library', '≡', kbCount ? String(kbCount) : ''], ['gw', 'Integrations', '⌸', ''], ['awards', 'Achievements', '★', ''], ['settings', 'Settings', '⚙', ''], ['team', 'Team & access', '◎', String(teamCount)]].concat(S.role === 'owner' ? [['perf', 'Team performance', '◭', '']] : []).concat([['private', 'My space', '⬤', '']]));
 
     const ME = (function () {
       const p = self.person(self.meKey());
@@ -18141,6 +18383,40 @@ class Component extends DCLogic {
               send: () => self.poSend(po.id), doc: () => self.poDoc(po.id), deliver: e => self.poDeliver(po.id, e), pay: () => self.poPay(po.id), cancel: () => self.poCancel(po.id) }; })
         };
       })()); },
+      get pf() { return 'pf' in __lz ? __lz.pf : (__lz.pf = (function () {
+        const empty = { show: false, cant: false, rows: [], periods: [], tiers: [], kpis: [], has: false, none: false, hasIdle: false, hasUnassigned: false };
+        if (S.view !== 'perf') return empty;
+        if (S.role !== 'owner') return Object.assign({}, empty, { cant: true });
+        const per = S.perfPeriod || '90', D = self.perfData(per), pc = x => x == null ? '\u2014' : Math.round(x * 100) + '%';
+        const L = v => v >= 1e7 ? '\u20b9' + (v / 1e7).toFixed(2) + ' Cr' : v >= 1e5 ? '\u20b9' + (v / 1e5).toFixed(1) + 'L' : '\u20b9' + NF_IN.format(Math.round(v || 0));
+        const rated = D.rows.filter(r => r.score != null), early = D.rows.filter(r => r.score == null && r.any), idle = D.rows.filter(r => !r.any);
+        const card = r => {
+          const t = r.tier, col = t ? t[3] : '#8a93a6', lines = [];
+          if (r.due || r.doneInP) lines.push({ k: 'Site work', v: r.done + ' of ' + r.due + ' due task' + (r.due === 1 ? '' : 's') + ' done (' + pc(r.comp) + ') \u00b7 on time ' + pc(r.ont) + (r.overdue ? ' \u00b7 ' + r.overdue + ' past their day' : '') });
+          if (r.trades || r.projects) lines.push({ k: 'Trades and projects', v: r.trades + ' trade' + (r.trades === 1 ? '' : 's') + ' completed \u00b7 ' + r.projects + ' project' + (r.projects === 1 ? '' : 's') + (r.projectsDone ? ' \u00b7 ' + r.projectsDone + ' at 100%' : '') });
+          if (r.q) lines.push({ k: 'Sales', v: r.q + ' client' + (r.q === 1 ? '' : 's') + ' \u00b7 ' + r.won + ' finalised \u00b7 ' + r.lost + ' not finalised \u00b7 conversion ' + pc(r.cv) + (r.wonVal ? ' \u00b7 ' + L(r.wonVal) + ' won' : '') });
+          if (r.dsDue || r.dsDone || r.renders) lines.push({ k: 'Design', v: r.dsDone + ' of ' + r.dsDue + ' stage' + (r.dsDue === 1 ? '' : 's') + ' signed \u00b7 on time ' + pc(r.dot) + (r.renders ? ' \u00b7 renders signed' : '') + (r.dsLate ? ' \u00b7 ' + r.dsLate + ' late' : '') });
+          return { name: r.name, role: r.role || 'Team', initials: String(r.name || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(),
+            score: r.score == null ? '\u2014' : String(r.score), tierLabel: t ? t[1] + ' \u00b7 ' + t[2] : 'Too early to rate', fg: col, bg: 'color-mix(in srgb,' + col + ' 14%,transparent)',
+            advice: t ? t[4] : 'Needs at least 3 due tasks, 3 clients or 2 design stages in this period before a tier is fair.', weak: r.weak, hasWeak: !!r.weak, lines: lines, bar: (r.score || 0) + '%' };
+        };
+        const all = D.rows.reduce((a, r) => ({ due: a.due + r.due, done: a.done + r.done, on: a.on + r.onTime, timed: a.timed + r.timed }), { due: 0, done: 0, on: 0, timed: 0 });
+        const stars = rated.filter(r => r.score >= 85).length, review = rated.filter(r => r.score < 40).length;
+        return { show: true, cant: false,
+          periods: [['30', '30 days'], ['90', '90 days'], ['365', '12 months'], ['all', 'All time']].map(([k, l]) => ({ label: l, bg: per === k ? 'var(--tx)' : 'transparent', fg: per === k ? 'var(--bg)' : 'var(--tx2)', pick: () => self.setState({ perfPeriod: k }) })),
+          kpis: [
+            { k: 'People rated', v: String(rated.length), s: early.length + ' too early \u00b7 ' + idle.length + ' with nothing assigned' },
+            { k: 'Tasks done on time', v: all.timed ? Math.round(all.on / all.timed * 100) + '%' : '\u2014', s: all.done + ' of ' + all.due + ' due tasks done across the team' },
+            { k: 'Client conversion', v: Math.round(D.conv.pct * 100) + '%', s: D.conv.won + ' of ' + D.conv.n + ' clients finalised in this period' },
+            { k: 'Stars \u00b7 to review', v: stars + ' \u00b7 ' + review, s: 'Tier 1 and Tier 5 right now' }],
+          rows: rated.concat(early).map(card), has: rated.length + early.length > 0, none: !(rated.length + early.length),
+          idle: (function () { const c = {}; idle.forEach(r => { c[r.name] = (c[r.name] || 0) + 1; }); return Object.keys(c).map(n => c[n] > 1 ? n + ' \u00d7' + c[n] : n).join(', '); })(), hasIdle: idle.length > 0, idleN: String(idle.length),
+          hasUnassigned: D.unassigned > 0, unassignedLine: D.unassigned + ' open task' + (D.unassigned === 1 ? '' : 's') + ' have nobody assigned. Only assigned work counts towards a person\u2019s score: pick a name against each task, a salesperson on each quotation and a designer on each project.',
+          tiers: self.perfTiers().map(t => ({ label: t[1] + ' \u00b7 ' + t[2], range: t[0] ? t[0] + ' and above' : 'below 40', fg: t[3], note: t[4] })),
+          target: String(D.cfg.target), onTarget: e => { const v = Math.max(5, Math.min(90, Math.round(+e.target.value) || 30)); self.setState(s => ({ perfCfg: Object.assign({}, s.perfCfg, { target: v }) })); },
+          csv: () => self.perfCSV(per), range: 'From ' + D.from + ' to ' + D.today
+        };
+      })()); },
       get rep() { return 'rep' in __lz ? __lz.rep : (__lz.rep = (function () {
         if (S.view !== 'reports') return { show: false, kpis: [], margins: [], delays: [], months: [], recv: [] };
         const R = self.reportData(), inr = n => '₹' + NF_IN.format(Math.round(+n || 0)), L = v => v >= 1e7 ? '₹' + (v / 1e7).toFixed(2) + ' Cr' : v >= 1e5 ? '₹' + (v / 1e5).toFixed(1) + ' L' : inr(v);
@@ -18458,6 +18734,8 @@ class Component extends DCLogic {
 
       get design() { return 'design' in __lz ? __lz.design : (__lz.design = ({
         countLine: dsDone + ' of ' + DESIGN_STAGES.length + ' signed off',
+        whoV: (S.dsWho || {})[site.id] || '', whoOpts: [{ v: '', l: (function () { const k = self.perfDesigner(site.id); return k ? 'Automatic: ' + self.pname(k) : 'Not assigned'; })() }].concat(self.staff().map(p => ({ v: p.key, l: p.name + (p.role ? ' \u00b7 ' + p.role : '') }))),
+        onWho: e => { const v = e.target.value; self.setState(s => ({ dsWho: Object.assign({}, s.dsWho, { [site.id]: v }) })); },
         team: (site.team.length ? [['rm', 'material selections, docket'], ['as', 'validation, client sign-offs'], ['sn', '2D, 3D and renders'], ['vk', 'onsite measurements']] : []).map(x => ({
           initials: self.person(x[0]).initials, name: self.pname(x[0]), on: x[1]
         })),
@@ -18659,6 +18937,7 @@ class Component extends DCLogic {
       tabMoney: S.siteTab === 'money',
       tabUnits: S.siteTab === 'units',
       isReports: S.product !== 'ac' && S.view === 'reports',
+      isPerf: S.product !== 'ac' && S.view === 'perf',
       // ---- phones: project hub, section bar, home ----
       tabHub: PHONE && S.siteTab === 'hub',
       ovSec: PHONE && S.siteTab === 'overview' ? (S.ovSec || '') : '',

@@ -522,6 +522,8 @@ input,textarea,select{transition:border-color .2s,box-shadow .2s,background-colo
 @media (max-width:620px){
   [data-r="siteheadwrap"]{display:none!important}
   [data-r="pad"][data-sec]{padding-top:14px!important}
+  [data-r="ftable"] [data-c]{display:none!important}
+  [data-r="ftable"] > div{padding-left:12px!important;padding-right:10px!important;gap:8px!important}
   /* the Overview's blocks become sections of their own */
   [data-r="pad"][data-sec="ledger"] :is([data-r="ovAira"],[data-r="ovClient"],[data-r="ovMoney"],[data-r="ovChat"],[data-r="ovToday"]),
   [data-r="pad"][data-sec="chat"] :is([data-r="ovAira"],[data-r="ovLedger"],[data-r="ovTrades"],[data-r="ovClient"],[data-r="ovMoney"],[data-r="ovToday"]),
@@ -2581,7 +2583,9 @@ Add photos or videos
 <div style="flex:1;min-width:0">
 <div style="font-size:11.5px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.name }}</div>
 <div style="font:400 9.5px/1.4 'Plus Jakarta Sans',sans-serif;color:var(--fnt);margin-top:3px">{{ g.meta }}</div>
+<sc-if value="{{ g.fromFiles }}" hint-placeholder-val="{{ false }}"><div style="font:400 9.5px/1.4 'Plus Jakarta Sans',sans-serif;color:var(--fnt);margin-top:2px">{{ g.fileLine }}</div></sc-if>
 <sc-if value="{{ g.hasRoom }}" hint-placeholder-val="{{ false }}"><select value="{{ g.roomV }}" onChange="{{ g.onRoom }}" aria-label="Room" style="margin-top:6px;width:100%;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:4px 6px;font-size:11px;color:var(--tx)"><sc-for list="{{ g.roomOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></sc-if>
+<select value="{{ g.catV }}" onChange="{{ g.onCat }}" aria-label="Gallery section" style="margin-top:6px;width:100%;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:4px 6px;font-size:11px;color:var(--tx)"><sc-for list="{{ g.catOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
 </div>
 <div onClick="{{ g.del }}" title="Remove" style="flex:none;width:24px;height:24px;border-radius:6px;border:1px solid var(--ln2);color:var(--fnt);display:grid;place-items:center;font-size:13px;cursor:pointer" style-hover="color:#c73e34;border-color:#c73e34">×</div>
 </div>
@@ -2958,19 +2962,34 @@ Add photos or videos
 </div>
 </sc-for>
 </div>
-<div style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;overflow:hidden">
+<sc-if value="{{ filesIsBusy }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;color:var(--ac);margin:-4px 0 12px">{{ filesBusy }}</div></sc-if>
+<sc-if value="{{ fmedia.show }}" hint-placeholder-val="{{ false }}">
+<div data-r="filesmedia" style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:12px 14px;margin-bottom:14px">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+<span style="font-size:12.5px;font-weight:600;color:var(--tx)">{{ fmedia.count }}</span>
+<span style="font-size:11px;color:var(--mut)">Tap one to see it full size, swipe for the next</span>
+<div style="flex:1"></div>
+<sc-if value="{{ fmedia.hasGal }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ fmedia.toGallery }}" style="height:26px;padding:0 11px;border-radius:7px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11px;cursor:pointer">{{ fmedia.galLine }}</button></sc-if>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px">
+<sc-for list="{{ fmedia.tiles }}" as="t" hint-placeholder-count="0"><div style="border-radius:8px;overflow:hidden;background:var(--sunk)">{{ t.el }}</div></sc-for>
+</div>
+<sc-if value="{{ fmedia.hasMore }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px;color:var(--mut);margin-top:8px">{{ fmedia.more }}</div></sc-if>
+</div>
+</sc-if>
+<div data-r="ftable" style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;overflow:hidden">
 <div style="display:flex;gap:12px;padding:9px 16px;border-bottom:1px solid var(--ln);font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fnt)">
-<span style="flex:1">Name</span><span style="width:130px">Folder</span><span style="width:110px">Uploaded by</span><span style="width:80px">Size</span><span style="width:90px">Date</span>
+<span style="flex:1">Name</span><span data-c="folder" style="width:130px">Folder</span><span data-c="by" style="width:110px">Uploaded by</span><span style="width:80px">Size</span><span style="width:90px">Date</span>
 </div>
 <sc-for list="{{ files }}" as="f" hint-placeholder-count="6">
 <div style="display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--sunk);transition:.12s" style-hover="background:var(--s2)">
 <div style="flex:1;display:flex;align-items:center;gap:9px;min-width:0">
 {{ f.thumbEl }}
 <span style="font:400 11px/1 'Plus Jakarta Sans',sans-serif;color:{{ f.extFg }};width:30px;flex:none">{{ f.ext }}</span>
-<span style="font-size:12px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ f.name }}</span>
+<span onClick="{{ f.open }}" title="{{ f.tip }}" style="font-size:12px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:{{ f.cur }}">{{ f.name }}</span>
 </div>
-<span style="width:130px;font:400 10px/1 'Plus Jakarta Sans',sans-serif;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ f.folder }}</span>
-<span style="width:110px;font-size:11px;color:var(--mut)">{{ f.by }}</span>
+<span data-c="folder" style="width:130px;font:400 10px/1 'Plus Jakarta Sans',sans-serif;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ f.folder }}</span>
+<span data-c="by" style="width:110px;font-size:11px;color:var(--mut)">{{ f.by }}</span>
 <span style="width:80px;font:400 10px/1 'Plus Jakarta Sans',sans-serif;color:var(--fnt)">{{ f.size }}</span>
 <span style="width:70px;font:400 10px/1 'Plus Jakarta Sans',sans-serif;color:var(--fnt)">{{ f.date }}</span>
 <div onClick="{{ f.del }}" title="Remove" style="flex:none;width:22px;height:22px;border-radius:5px;color:var(--fnt);display:{{ f.delShow }};place-items:center;font-size:13px;cursor:pointer" style-hover="color:#c73e34">×</div>
@@ -6459,7 +6478,7 @@ const LEADS = { hook: '' };
 // sign-in so the new interface can be reviewed. On airup.space and github.io the
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
-const BUILD = 'v35 · 21 Dec 2026';
+const BUILD = 'v35.1 · 21 Dec 2026';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -10094,6 +10113,7 @@ class Component extends DCLogic {
     try { this.perfWatch(); } catch (e) {}
     try { this.sbInit(); } catch (e) {}
     try { this.mediaInit(); } catch (e) {}
+    try { if (!this._mediaSyncT) { this._mediaSyncT = setInterval(() => { try { this.syncLocalMedia(); } catch (e) {} }, 60000); setTimeout(() => { try { this.syncLocalMedia(); } catch (e) {} }, 8000); window.addEventListener('online', () => { try { this.syncLocalMedia(); } catch (e) {} }); } } catch (e) {}
   }
   toolFrameLoad(e, kind) {
     // match the embedded tool to AirUP's light or dark look, and prefill it from the open project
@@ -11983,21 +12003,32 @@ class Component extends DCLogic {
       try {
         const blob = typeof v === 'string' ? await BLOBS.get(id) : v;
         const path = sp + '/' + id + '.' + (ext || 'jpg');
-        const r = await c.storage.from(MEDIA_BUCKET).upload(path, blob, { contentType: (blob && blob.type) || (ext && ext !== 'jpg' ? 'video/' + (ext === 'mov' ? 'quicktime' : ext) : 'image/jpeg'), upsert: false });
+        const r = await c.storage.from(MEDIA_BUCKET).upload(path, blob, { contentType: (blob && blob.type) || this.mimeOfExt(ext || 'jpg'), upsert: false });
         if (!r.error) { this._blobUrls = this._blobUrls || {}; this._blobUrls['sb:' + path] = URL.createObjectURL(blob); return 'sb:' + path; }
       } catch (e) {}
     }
     return 'idb:' + id;
   }
+  mimeOfExt(ext) {
+    const e = String(ext || '').toLowerCase();
+    if (/^(jpe?g|png|webp|gif|heic|heif)$/.test(e)) return 'image/' + (e === 'jpg' ? 'jpeg' : e);
+    if (/^(mp4|m4v|webm|3gp|3g2|mkv|avi)$/.test(e)) return 'video/' + (e === 'm4v' ? 'mp4' : e);
+    if (e === 'mov') return 'video/quicktime';
+    return { pdf: 'application/pdf', csv: 'text/csv', txt: 'text/plain', json: 'application/json', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', zip: 'application/zip' }[e] || 'application/octet-stream';
+  }
   // a media reference that lives on the account resolves to a short-lived signed URL, cached for the session
   sbMediaUrl(ref) {
-    const c = this.sb(); if (!c) return '';
-    const path = ref.slice(3), k = this._blobUrls || (this._blobUrls = {}), at = this._blobAt || (this._blobAt = {});
-    const fresh = k[ref] !== undefined && (k[ref] === 1 || Date.now() - (at[ref] || 0) < 11 * 3600e3);
-    if (fresh) return k[ref] === 1 ? BLANK_PX : k[ref];
-    const prev = typeof k[ref] === 'string' ? k[ref] : BLANK_PX;
+    const c = this.sb(); if (!c) return BLANK_PX;
+    const path = ref.slice(3), k = this._blobUrls || (this._blobUrls = {}), at = this._blobAt || (this._blobAt = {}), er = this._blobErr || (this._blobErr = {});
+    const cur = k[ref];
+    if (cur === 1) return BLANK_PX;
+    if (typeof cur === 'string' && cur && (cur.indexOf('blob:') === 0 || Date.now() - (at[ref] || 0) < 11 * 3600e3)) return cur;
+    // a signing that failed (no session yet, offline) is tried again after a short wait, never left blank for the day
+    if (er[ref] && Date.now() - er[ref] < 15000) return typeof cur === 'string' && cur ? cur : BLANK_PX;
+    const prev = typeof cur === 'string' && cur ? cur : BLANK_PX;
     k[ref] = 1;
-    c.storage.from(MEDIA_BUCKET).createSignedUrl(path, 12 * 3600).then(r => { k[ref] = r && r.data && r.data.signedUrl ? r.data.signedUrl : ''; at[ref] = Date.now(); this.forceUpdate(); }, () => { k[ref] = ''; at[ref] = Date.now(); });
+    const fail = () => { if (k[ref] === 1) delete k[ref]; er[ref] = Date.now(); clearTimeout(this._blobRetryT); this._blobRetryT = setTimeout(() => { try { this.forceUpdate(); } catch (e) {} }, 16000); };
+    c.storage.from(MEDIA_BUCKET).createSignedUrl(path, 12 * 3600).then(r => { const u = r && r.data && r.data.signedUrl; if (u) { k[ref] = u; at[ref] = Date.now(); delete er[ref]; this.forceUpdate(); } else fail(); }, fail);
     return prev;
   }
   // what to put in an <img src>: a data URL as it is, an idb: reference through
@@ -12070,28 +12101,153 @@ class Component extends DCLogic {
     return base + (this.state.siteFiles[sid] || []).filter(f => f.folder === name).length;
   }
   async onSiteFiles(ev, sid) {
-    const list = Array.from((ev.target && ev.target.files) || []);
+    const list = Array.from((ev && ev.target && ev.target.files) || []);
+    try { ev.target.value = ''; } catch (e) {}
     if (!list.length) return;
     const folder = this.state.folder || '02 Scope & Plans';
-    const by = this.person(this.meKey()).name;
-    const recs = [];
+    const by = this.person(this.meKey()).name, MAX = 50 * 1048576, recs = [], bad = [], big = [];
+    this.setState({ mediaBusy: 'Adding ' + list.length + (list.length === 1 ? ' file' : ' files') + '\u2026' });
     for (const f of list) {
-      const rec = { name: f.name, ext: (f.name.split('.').pop() || 'FILE').toUpperCase().slice(0, 4), folder: folder, by: by, size: this.kbSize(f.size), date: this.stamp() };
-      if (/^image\//.test(f.type)) rec.url = await this.blobRef(await this.shrink(f, 1000));
-      else { try { const r = await this.readAny(f); if (r.kind === 'PDF') rec.text = (await this.pdfText(await f.arrayBuffer(), 40)).slice(0, 30000); else if (r.text) rec.text = r.text.slice(0, 30000); } catch (e) {} }
+      const fx = ((f.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin').slice(0, 5);
+      const rec = { id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: f.name, ext: (f.name.split('.').pop() || 'FILE').toUpperCase().slice(0, 4), folder: folder, by: by, size: this.kbSize(f.size), date: this.stamp(), at: this.today() };
+      try {
+        if (this.isVideoFile(f)) {
+          if (f.size > MAX) { big.push(f.name); continue; }
+          const t = await this.videoThumb(f);
+          rec.url = await this.blobRef(f, fx); if (!rec.url) { bad.push(f.name); continue; }
+          rec.kind = 'video'; rec.thumb = t.thumb ? await this.blobRef(t.thumb) : ''; rec.dur = Math.round(t.dur || 0);
+        } else if (/^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name)) {
+          const p = await this.photoRefs(f); if (!p) { bad.push(f.name); continue; }
+          rec.kind = 'image'; rec.url = p.url; rec.thumb = p.thumb;
+        } else {
+          // every document is kept as it is, so it can be opened again; its text is read for AIRA too
+          if (f.size <= MAX) { const u = await this.blobRef(f, fx); if (u) { rec.url = u; rec.kind = 'file'; } } else big.push(f.name);
+          try { const r = await this.readAny(f); if (r.kind === 'PDF') rec.text = (await this.pdfText(await f.arrayBuffer(), 40)).slice(0, 30000); else if (r.text) rec.text = r.text.slice(0, 30000); } catch (e) {}
+        }
+      } catch (e) { bad.push(f.name); continue; }
       recs.push(rec);
     }
-    this.setState(s => ({ siteFiles: Object.assign({}, s.siteFiles, { [sid]: recs.concat(s.siteFiles[sid] || []) }) }));
-    try { ev.target.value = ''; } catch (e) {}
-    this.toast(recs.length + (recs.length === 1 ? ' file' : ' files') + ' added to ' + folder);
+    this.setState(s => ({ mediaBusy: '', siteFiles: Object.assign({}, s.siteFiles, { [sid]: recs.concat(s.siteFiles[sid] || []) }) }));
+    const extra = (big.length ? ' \u00b7 ' + big.length + ' over 50 MB not stored' : '') + (bad.length ? ' \u00b7 ' + bad.length + ' could not be read' : '');
+    this.toast(recs.length ? recs.length + (recs.length === 1 ? ' file' : ' files') + ' added to ' + folder + extra : 'Nothing added' + extra);
   }
-  delFile(sid, name) {
-    const gone = (this.state.siteFiles[sid] || []).find(f => f.name === name);
-    if (gone && gone.url && gone.url.indexOf('idb:') === 0) BLOBS.del(gone.url.slice(4));
-    this.setState(s => ({ siteFiles: Object.assign({}, s.siteFiles, { [sid]: (s.siteFiles[sid] || []).filter(f => f.name !== name) }) }));
+  // a photo as the app keeps it: 1800 px plus a 480 px preview; a photo this browser cannot draw (an iPhone HEIC in Chrome) is kept as it is
+  async photoRefs(f) {
+    const full = await this.shrink(f, 1800);
+    if (full) {
+      const url = await this.blobRef(full); if (!url) return null;
+      let thumb = ''; try { thumb = await this.blobRef(await this.shrink(await (await fetch(full)).blob(), 480)); } catch (e) {}
+      return { url: url, thumb: thumb };
+    }
+    const ext = ((f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg').slice(0, 5);
+    const url = await this.blobRef(f, ext);
+    return url ? { url: url, thumb: '', raw: true } : null;
   }
-
-  imgList(sid, cat) { return (this.state.siteImgs[sid] || []).filter(i => i.cat === cat); }
+  fileKey(f) { return f ? (f.id || f.url || f.name) : ''; }
+  delFile(sid, name, key) {
+    const all = this.state.siteFiles[sid] || [], gone = all.find(f => key ? this.fileKey(f) === key : f.name === name);
+    if (!gone) return;
+    const k = this.fileKey(gone), ix = all.indexOf(gone);
+    this.setState(s => ({ siteFiles: Object.assign({}, s.siteFiles, { [sid]: (s.siteFiles[sid] || []).filter(f => this.fileKey(f) !== k) }) }));
+    // the stored copy stays until the undo window has passed
+    this.toast('Removed ' + gone.name, () => this.setState(s => { const cur = (s.siteFiles[sid] || []).slice(); cur.splice(Math.min(ix, cur.length), 0, gone); return { siteFiles: Object.assign({}, s.siteFiles, { [sid]: cur }) }; }));
+  }
+  // open a project file: photos and videos in the viewer (with the rest of the folder), documents in a new tab
+  async fileOpen(sid, f, list) {
+    if (!f) return;
+    const k = this.fileKind(f);
+    if (k === 'image' || k === 'video') {
+      const items = (list || [f]).filter(x => { const kk = this.fileKind(x); return kk === 'image' || kk === 'video'; });
+      this.mediaOpen(items.map(x => this.mediaItem({ kind: this.fileKind(x) === 'video' ? 'video' : 'image', url: x.url, thumb: x.thumb, name: x.name, by: x.by, date: x.date, room: x.room, dur: x.dur })), Math.max(0, items.indexOf(f)));
+      return;
+    }
+    if (!f.url) { this.toast(f.text ? 'Only the text of this file was kept (added before files were stored). Upload it again to open it.' : 'This file was not stored. Upload it again to open it.'); return; }
+    const u = await this.mediaUrl(f.url);
+    if (!u) { this.toast('Could not open ' + f.name + ' right now'); return; }
+    let w = null; try { w = window.open(u, '_blank', 'noopener'); } catch (e) {}
+    if (!w) { try { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {} }
+  }
+  imgList(sid, cat) { return this.mediaAll(sid).filter(i => i.cat === cat); }
+  // ===== v35.1 · one media library: what the Gallery, the chat and the project Files hold, seen in one place =====
+  // a project file's kind: files from before v35.1 kept a stored copy only when they were photos
+  fileKind(f) { return !f || !f.url ? '' : f.kind || 'image'; }
+  // '19 Dec' (how older files were dated) as a date, in the latest year that is not in the future
+  stampDay(st) {
+    const m = /^(\d{1,2})\s+([A-Za-z]{3})/.exec(String(st || '')); if (!m) return '';
+    const mi = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(m[2].toLowerCase()); if (mi < 0) return '';
+    const t = this.parseD(this.today()); let y = t.getFullYear(); if (new Date(y, mi, +m[1]) > t) y--;
+    return y + '-' + String(mi + 1).padStart(2, '0') + '-' + String(+m[1]).padStart(2, '0');
+  }
+  // the day site work began: the first task ticked done ('' while nothing is done)
+  workStartOf(sid) {
+    let first = ''; const dn = this.state.doneAt || {};
+    try { (this.liveTasks(sid) || []).forEach(t => { if (this.taskStatus(t) === 'done') { const d = dn[t.id] || '0000-00-00'; if (!first || d < first) first = d; } }); } catch (e) {}
+    return first;
+  }
+  // where a photo kept in Files shows in the Gallery: 03 Site Photos is the condition survey before work starts, then site progress
+  fileMediaCat(sid, f) {
+    if (f.cat) return f.cat;
+    const fd = String(f.folder || '');
+    if (/^03\b/.test(fd)) { const ws = this.workStartOf(sid), day = f.at || this.stampDay(f.date); return !ws || (day && day <= ws) ? 'before' : 'site'; }
+    if (/^07\b/.test(fd)) return 'handover';
+    if (/^01\b/.test(fd)) return 'design';
+    return '';
+  }
+  mediaAll(sid) {
+    const S = this.state, own = (S.siteImgs || {})[sid] || [], files = (S.siteFiles || {})[sid] || [];
+    const memo = this._mediaMemo || (this._mediaMemo = {}), c = memo[sid];
+    if (c && c[0] === own && c[1] === files && c[2] === S.doneAt && c[3] === S.taskSt) return c[4];
+    const seen = {}; own.forEach(i => { if (i && i.url) seen[i.url] = 1; });
+    const fromFiles = [];
+    files.forEach(f => {
+      const k = this.fileKind(f); if ((k !== 'image' && k !== 'video') || seen[f.url]) return;
+      const cat = this.fileMediaCat(sid, f); if (!cat) return;
+      seen[f.url] = 1;
+      const m = { id: 'f:' + this.fileKey(f), cat: cat, name: String(f.name || '').replace(/\.[^.]+$/, ''), url: f.url, thumb: f.thumb || '', size: f.size, by: f.by, date: f.date, at: f.at || '', room: f.room || '', file: true, folder: f.folder };
+      if (k === 'video') { m.kind = 'video'; m.dur = f.dur || 0; }
+      fromFiles.push(m);
+    });
+    const out = fromFiles.length ? own.concat(fromFiles) : own;
+    memo[sid] = [own, files, S.doneAt, S.taskSt, out];
+    return out;
+  }
+  fileMediaEdit(sid, id, patch) {
+    const key = String(id).slice(2);
+    this.setState(s => ({ siteFiles: Object.assign({}, s.siteFiles, { [sid]: (s.siteFiles[sid] || []).map(f => this.fileKey(f) === key ? Object.assign({}, f, patch) : f) }) }));
+  }
+  setImgCat(sid, id, cat) {
+    if (!cat) return;
+    if (String(id).indexOf('f:') === 0) this.fileMediaEdit(sid, id, { cat: cat });
+    else this.setState(s => ({ siteImgs: Object.assign({}, s.siteImgs, { [sid]: (s.siteImgs[sid] || []).map(i => i.id === id ? Object.assign({}, i, { cat: cat }) : i) }) }));
+    const l = (IMG_CATS.find(c => c[0] === cat) || [])[1]; if (l) this.toast('Moved to ' + l);
+  }
+  // photos added on a device while it could not reach the account are sent up as soon as it can, so every device sees them
+  async syncLocalMedia() {
+    if (this._mediaSyncing) return;
+    const S = this.state, c = this.sb(), sp = S.cloudId;
+    if (!c || !sp || !S.auth || !BLOBS.ok()) return;
+    try { if (navigator.onLine === false) return; } catch (e) {}
+    const KEYS = ['siteImgs', 'siteFiles', 'feed', 'pos', 'signReqs'];
+    const ids = [];
+    KEYS.forEach(k => { const txt = JSON.stringify(S[k] || {}); const re = /"idb:([A-Za-z0-9_-]+)"/g; let m; while ((m = re.exec(txt)) && ids.length < 400) if (ids.indexOf(m[1]) < 0 && !(this._mediaSyncMiss || {})[m[1]]) ids.push(m[1]); });
+    if (!ids.length) return;
+    this._mediaSyncing = true;
+    const map = {};
+    try {
+      for (const id of ids.slice(0, 12)) {
+        const b = await BLOBS.get(id);
+        if (!b) { (this._mediaSyncMiss = this._mediaSyncMiss || {})[id] = 1; continue; }
+        const t = String(b.type || ''), ext = /video\/quicktime/.test(t) ? 'mov' : /video\/(\w+)/.test(t) ? RegExp.$1 : /png/.test(t) ? 'png' : /webp/.test(t) ? 'webp' : /pdf/.test(t) ? 'pdf' : /image/.test(t) ? 'jpg' : 'bin';
+        const path = sp + '/' + id + '.' + ext;
+        const r = await c.storage.from(MEDIA_BUCKET).upload(path, b, { contentType: t || this.mimeOfExt(ext), upsert: true });
+        if (r && !r.error) { map['idb:' + id] = 'sb:' + path; this._blobUrls = this._blobUrls || {}; try { this._blobUrls['sb:' + path] = URL.createObjectURL(b); } catch (e) {} }
+      }
+    } catch (e) {}
+    this._mediaSyncing = false;
+    const from = Object.keys(map); if (!from.length) return;
+    const swap = v => { if (!v || typeof v !== 'object') return v; let t = JSON.stringify(v), hit = false; from.forEach(a => { if (t.indexOf('"' + a + '"') > -1) { t = t.split('"' + a + '"').join('"' + map[a] + '"'); hit = true; } }); return hit ? JSON.parse(t) : v; };
+    this.setState(s => { const patch = {}; KEYS.forEach(k => { const cur = s[k]; if (!cur || typeof cur !== 'object') return; let changed = false; const next = Array.isArray(cur) ? cur.slice() : Object.assign({}, cur); Object.keys(next).forEach(x => { const nv = swap(next[x]); if (nv !== next[x]) { next[x] = nv; changed = true; } }); if (changed) patch[k] = next; }); return patch; });
+  }
   // ===== v35 · media: before-work photos and videos, and one viewer for every picture and video =====
   isVideoFile(f) { return /^video\//.test((f && f.type) || '') || /\.(mp4|mov|m4v|webm|3gp|3g2|avi|mkv)$/i.test((f && f.name) || ''); }
   // a stored reference (sb:, idb:, data:, http) as a URL the browser can show or play
@@ -12127,7 +12283,7 @@ class Component extends DCLogic {
   async onImgs(ev, sid, cat, room) {
     const all = Array.from((ev && ev.target && ev.target.files) || (Array.isArray(ev) ? ev : []));
     try { if (ev && ev.target) ev.target.value = ''; } catch (e) {}
-    const list = all.filter(f => /^image\//.test(f.type) || this.isVideoFile(f) || /\.(jpe?g|png|webp)$/i.test(f.name));
+    const list = all.filter(f => /^image\//.test(f.type) || this.isVideoFile(f) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
     if (!list.length) { this.toast('Pick photos or videos'); return; }
     const MAXV = 50 * 1048576, tooBig = list.filter(f => this.isVideoFile(f) && f.size > MAXV), go = list.filter(f => tooBig.indexOf(f) < 0);
     const by = this.person(this.meKey()).name, recs = [], bad = [];
@@ -12142,10 +12298,8 @@ class Component extends DCLogic {
           const thumb = t.thumb ? await this.blobRef(t.thumb) : '';
           recs.push({ id, cat, kind: 'video', name, url, thumb, dur: Math.round(t.dur || 0), size: this.kbSize(f.size), by, date: this.stamp(), at: this.today(), room: room || '' });
         } else {
-          const full = await this.shrink(f, 1800); if (!full) { bad.push(f.name); continue; }
-          const url = await this.blobRef(full); if (!url) { bad.push(f.name); continue; }
-          let thumb = ''; try { thumb = await this.blobRef(await this.shrink(await (await fetch(full)).blob(), 480)); } catch (e) {}
-          recs.push({ id, cat, name, url, thumb, by, date: this.stamp(), at: this.today(), room: room || '' });
+          const ph = await this.photoRefs(f); if (!ph) { bad.push(f.name); continue; }
+          recs.push({ id, cat, name, url: ph.url, thumb: ph.thumb, by, date: this.stamp(), at: this.today(), room: room || '' });
         }
       } catch (e) { bad.push(f.name); }
     }
@@ -12155,7 +12309,7 @@ class Component extends DCLogic {
     if (recs.length) this.toast(parts + ' added' + (tooBig.length ? ' · ' + tooBig.length + ' video' + (tooBig.length === 1 ? ' is' : 's are') + ' over 50 MB: trim on the phone and add again' : '') + (bad.length ? ' · ' + bad.length + ' could not be read' : ''));
     else this.toast(tooBig.length ? 'Videos must be under 50 MB (about a minute from a phone): trim it and add again' : 'Those files could not be read: use JPG, PNG or MP4');
   }
-  setImgRoom(sid, id, room) { this.setState(s => ({ siteImgs: Object.assign({}, s.siteImgs, { [sid]: (s.siteImgs[sid] || []).map(i => i.id === id ? Object.assign({}, i, { room: room }) : i) }) })); }
+  setImgRoom(sid, id, room) { if (String(id).indexOf('f:') === 0) return this.fileMediaEdit(sid, id, { room: room }); this.setState(s => ({ siteImgs: Object.assign({}, s.siteImgs, { [sid]: (s.siteImgs[sid] || []).map(i => i.id === id ? Object.assign({}, i, { room: room }) : i) }) })); }
   // the rooms a project has (from its quotation), for tagging before and progress photos
   siteRooms(sid) {
     const st = this.liveSites().find(x => x.id === sid) || {};
@@ -12170,7 +12324,7 @@ class Component extends DCLogic {
   // a gallery tile: the small preview, a play mark and length on videos; tap opens the viewer
   mediaThumbEl(i, h, onOpen) {
     const R = React.createElement, vid = i.kind === 'video';
-    const img = R('img', { src: this.imgSrc(i.thumb || (vid ? '' : i.url)) || BLANK_PX, alt: i.name || '', loading: 'lazy', decoding: 'async', style: { display: 'block', width: '100%', height: h, objectFit: 'cover', background: '#1b2230' } });
+    const img = R('img', { src: this.imgSrc(i.thumb || (vid ? '' : i.url)) || BLANK_PX, alt: '', loading: 'lazy', decoding: 'async', onError: e => { try { if (e.target.src !== BLANK_PX) e.target.src = BLANK_PX; } catch (x) {} }, style: { display: 'block', width: '100%', height: h, objectFit: 'cover', background: '#1b2230' } });
     const kids = [img];
     if (vid) kids.push(R('span', { key: 'p', 'aria-hidden': 'true', style: { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 42, height: 42, borderRadius: '50%', background: 'rgba(0,0,0,.55)', color: '#fff', display: 'grid', placeItems: 'center', fontSize: 16, pointerEvents: 'none' } }, '\u25b6'));
     if (vid && i.dur) kids.push(R('span', { key: 'd', style: { position: 'absolute', right: 6, bottom: 6, padding: '2px 6px', borderRadius: 6, background: 'rgba(0,0,0,.6)', color: '#fff', fontSize: 10.5, fontWeight: 600, pointerEvents: 'none' } }, this.mediaDur(i.dur)));
@@ -12179,7 +12333,7 @@ class Component extends DCLogic {
   }
   // before and now, room by room: the first before photo and the latest progress photo of the same room
   beforeAfter(sid) {
-    const all = (this.state.siteImgs || {})[sid] || [], pairs = [];
+    const all = this.mediaAll(sid), pairs = [];
     const isPic = i => i && i.kind !== 'video' && i.room;
     const rooms = []; all.filter(i => i.cat === 'before' && isPic(i)).forEach(i => { if (rooms.indexOf(i.room) < 0) rooms.push(i.room); });
     rooms.forEach(r => { const b = all.find(i => i.cat === 'before' && isPic(i) && i.room === r), later = all.filter(i => (i.cat === 'site' || i.cat === 'handover') && isPic(i) && i.room === r); if (b && later.length) pairs.push({ room: r, before: b, after: later[later.length - 1] }); });
@@ -12249,6 +12403,7 @@ class Component extends DCLogic {
         v.onerror = () => { if (my === tok && !stage.querySelector('[data-verr]')) { const m = d.createElement('div'); m.setAttribute('data-verr', '1'); m.style.cssText = 'position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;opacity:.8;background:rgba(0,0,0,.5);padding:6px 10px;border-radius:8px'; m.textContent = 'This phone cannot play this video format; use Download to open it.'; stage.appendChild(m); } };
       } else {
         const im = d.createElement('img'); im.setAttribute('data-zoom', '1'); im.alt = it.name || ''; im.draggable = false;
+        im.onerror = () => { if (my !== tok || !im.getAttribute('data-full') || stage.querySelector('[data-verr]')) return; im.style.display = 'none'; const m = d.createElement('div'); m.setAttribute('data-verr', '1'); m.style.cssText = 'font-size:13px;opacity:.8;padding:20px;text-align:center;max-width:320px;line-height:1.5'; m.textContent = 'This browser cannot show this photo\u2019s format (an iPhone HEIC, say). Use Download to open it, or view it in Safari.'; stage.appendChild(m); };
         im.style.cssText = 'max-width:100%;max-height:100%;object-fit:contain;transition:transform .18s ease;transform-origin:center center;will-change:transform';
         stage.appendChild(im);
         if (it.src) im.src = it.src; else if (it.thumb) self.mediaUrl(it.thumb).then(u => { if (my === tok && u && !im.getAttribute('data-full')) im.src = u; });
@@ -12311,6 +12466,7 @@ class Component extends DCLogic {
     this.toast(ts.length + ' ' + (TRADE_NAME[trade] || trade) + ' task' + (ts.length === 1 ? '' : 's') + ' assigned to ' + this.pname(who), () => this.setState({ taskWho: prev }));
   }
   delImg(sid, id) {
+    if (String(id).indexOf('f:') === 0) { this.delFile(sid, '', String(id).slice(2)); return; }
     const gone = (this.state.siteImgs[sid] || []).find(i => i.id === id);
     if (gone && gone.url && gone.url.indexOf('idb:') === 0) BLOBS.del(gone.url.slice(4));
     if (gone && gone.url && gone.url.indexOf('sb:') === 0 && this.sb()) { try { this.sb().storage.from(MEDIA_BUCKET).remove([gone.url.slice(3)]); } catch (e) {} }
@@ -13698,8 +13854,8 @@ class Component extends DCLogic {
   // project files AIRA may read (with permission)
   airaFileRec(sid, name) { return (this.state.siteFiles[sid] || []).find(f => f.name === name) || (this.state.siteFiles[sid] || []).find(f => f.name.toLowerCase().indexOf(String(name || '').toLowerCase()) > -1); }
   airaFileBlocks(sid, rec) {
-    const url = rec.url && rec.url.indexOf('idb:') === 0 ? (this._airaImg || {})[rec.url] : rec.url;
-    if (rec.url && rec.url.indexOf('idb:') === 0 && !url) return rec.text ? [{ type: 'text', text: 'Project file "' + rec.name + '" (' + rec.folder + '):\n' + rec.text }] : [];
+    const url = rec.url && /^(idb|sb):/.test(rec.url) ? (this._airaImg || {})[rec.url] : rec.url;
+    if (rec.url && /^(idb|sb):/.test(rec.url) && !url) return rec.text ? [{ type: 'text', text: 'Project file "' + rec.name + '" (' + rec.folder + '):\n' + rec.text }] : [];
     if (url && /^data:image/.test(url)) return [{ type: 'image', source: { type: 'base64', media_type: url.slice(5, url.indexOf(';')), data: url.split(',')[1] } }, { type: 'text', text: 'Project file "' + rec.name + '" (' + rec.folder + ')' }];
     if (rec.text) return [{ type: 'text', text: 'Project file "' + rec.name + '" (' + rec.folder + '):\n' + rec.text }];
     return [];
@@ -13881,7 +14037,7 @@ class Component extends DCLogic {
     if (msgId) this.setState(s => ({ airaMsgs: s.airaMsgs.map(x => x.id === msgId ? Object.assign({}, x, { askRead: null, outcome: 'Allowed to read ' + reads.length + (reads.length === 1 ? ' file' : ' files') }) : x) }));
     const blocks = [];
     this._airaImg = this._airaImg || {};
-    for (const r of reads) { const rec = this.airaFileRec(r.site, r.name); if (rec && rec.url && rec.url.indexOf('idb:') === 0 && !this._airaImg[rec.url]) { try { this._airaImg[rec.url] = await this.imgData(rec.url); } catch (e) {} } }
+    for (const r of reads) { const rec = this.airaFileRec(r.site, r.name); if (rec && rec.url && /^(idb|sb):/.test(rec.url) && this.fileKind(rec) === 'image' && !this._airaImg[rec.url]) { try { this._airaImg[rec.url] = await this.imgData(rec.url); } catch (e) {} } }
     reads.forEach(r => { const rec = this.airaFileRec(r.site, r.name); if (rec) { const b = this.airaFileBlocks(r.site, rec); if (b.length) blocks.push({ name: rec.name, kind: 'project file', blocks: b }); } });
     if (!blocks.length) { this.airaPush({ who: 'aira', text: 'Those files were uploaded before I could read files. Upload them again in Files, or attach them here.' }); return; }
     this.setState({ airaBusy: false }, () => this.airaSend(q, blocks, true));
@@ -14618,7 +14774,7 @@ class Component extends DCLogic {
         if (signs.length && this.signCanApprove()) add('✓', signs.length + ' sign-off' + (signs.length === 1 ? '' : 's') + ' waiting for you', signs.slice(0, 2).map(r => r.title).join(' · '), go({ view: 'site', siteId: signs[0].sid, siteTab: 'signoffs' }), 'warn');
         late.slice(0, 2).forEach(x => add('↻', (x.s.short || x.s.name) + ': ' + x.late + ' task' + (x.late === 1 ? '' : 's') + ' behind plan', 'up to ' + x.by + ' working day' + (x.by === 1 ? '' : 's') + ' late · reschedule from today', go({ view: 'site', siteId: x.s.id, siteTab: 'gantt' }), 'bad'));
         // before-work photos: the reference for disputes and for the handover, taken before anything starts
-        const noBefore = sites.filter(s => !((S.siteImgs || {})[s.id] || []).some(x => x.cat === 'before') && (this.workDayNow ? (this.workDayNow(s) || 0) : 0) <= 30);
+        const noBefore = sites.filter(s => !this.mediaAll(s.id).some(x => x.cat === 'before') && (this.workDayNow ? (this.workDayNow(s) || 0) : 0) <= 30);
         if (noBefore.length) add('\u25eb', 'Take before-work photos' + (noBefore.length > 1 ? ' on ' + noBefore.length + ' projects' : ''), noBefore.slice(0, 3).map(s => s.short || s.name).join(' \u00b7 ') + ' \u00b7 every room as found', go({ view: 'site', siteId: noBefore[0].id, siteTab: 'overview', ovSec: this.phone() ? 'before' : '' }));
         // work with nobody on it does not get done, and does not count for anyone's performance
         const una = sites.map(s => ({ s: s, n: this.liveTasks(s.id).filter(t => this.taskStatus(t) !== 'done' && !this.taskWhoOf(t)).length })).filter(x => x.n >= 5).sort((a, b) => b.n - a.n);
@@ -19484,7 +19640,7 @@ class Component extends DCLogic {
       })))); },
 
       get bw() { return 'bw' in __lz ? __lz.bw : (__lz.bw = ((function () {
-        const all = ((S.siteImgs || {})[site.id] || []), items = all.filter(i => i.cat === 'before');
+        const all = self.mediaAll(site.id), items = all.filter(i => i.cat === 'before');
         const can = ['owner', 'pm', 'sup', 'des', 'proc'].indexOf(S.role) > -1, rooms = self.siteRooms(site.id), pairs = self.beforeAfter(site.id);
         const nv = items.filter(i => i.kind === 'video').length, np = items.length - nv;
         const roomsDone = []; items.forEach(i => { if (i.room && roomsDone.indexOf(i.room) < 0) roomsDone.push(i.room); });
@@ -19542,6 +19698,8 @@ class Component extends DCLogic {
           thumbEl: self.mediaThumbEl(i, 160, () => self.mediaOpenCat(site.id, S.imgCat, i.id)), name: i.name, meta: [i.by, i.date, i.kind === 'video' ? 'video' + (i.size ? ' \u00b7 ' + i.size : '') : ''].filter(Boolean).join(' \u00b7 '),
           hasRoom: roomy, roomV: i.room || '', roomOpts: [{ v: '', l: 'Room\u2026' }].concat(rooms.concat(i.room && rooms.indexOf(i.room) < 0 ? [i.room] : []).map(r => ({ v: r, l: r }))),
           onRoom: e => self.setImgRoom(site.id, i.id, e.target.value),
+          catV: i.cat, catOpts: IMG_CATS.map(c => ({ v: c[0], l: c[1] })), onCat: e => self.setImgCat(site.id, i.id, e.target.value),
+          fromFiles: !!i.file, fileLine: i.file ? 'from Files \u00b7 ' + (i.folder || '') : '',
           del: () => self.delImg(site.id, i.id)
         }));
       })())); },
@@ -19636,14 +19794,41 @@ class Component extends DCLogic {
       get filesEmptyLine() { return 'filesEmptyLine' in __lz ? __lz.filesEmptyLine : (__lz.filesEmptyLine = (S.folder
         ? 'Nothing in ' + S.folder + ' yet. Upload drawings, bills or photos and they land here.'
         : 'No files on ' + site.short + ' yet. The folder tree is ready — upload into any folder above.')); },
-      get files() { return 'files' in __lz ? __lz.files : (__lz.files = (self.fileList(site.id).filter(f => !S.folder || f.folder === S.folder).map(f => ({
-        ext: f.ext,
-        extFg: /PDF/.test(f.ext) ? RED : /(JPG|JPEG|PNG|HEIC)/.test(f.ext) ? '#12855c' : /(DWG|DXF|SKP)/.test(f.ext) ? '#1f6fb2' : /(XLS|CSV)/.test(f.ext) ? '#12855c' : 'var(--mut)',
-        name: f.name, folder: f.folder, by: f.by, size: f.size, date: f.date,
-        thumbEl: f.url ? React.createElement('img', { src: self.imgSrc(f.url), alt: '', loading: 'lazy', decoding: 'async', style: { display: 'block', width: 28, height: 28, flex: 'none', borderRadius: 5, objectFit: 'cover', background: 'var(--sunk)' } }) : null,
-        delShow: f.demo ? 'none' : 'grid',
-        del: () => self.delFile(site.id, f.name)
-      })))); },
+      get files() { return 'files' in __lz ? __lz.files : (__lz.files = ((function () {
+        const list = self.fileList(site.id).filter(f => !S.folder || f.folder === S.folder);
+        return list.map(f => {
+          const k = self.fileKind(f), media = k === 'image' || k === 'video', canOpen = media || !!f.url || !!f.text;
+          const R = React.createElement, open = () => self.fileOpen(site.id, f, list);
+          const thumbEl = media ? R('div', { role: 'button', tabIndex: 0, 'data-nomedia': '1', 'aria-label': (k === 'video' ? 'Play ' : 'Open ') + f.name, onClick: e => { if (e && e.stopPropagation) e.stopPropagation(); open(); }, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }, style: { position: 'relative', width: 40, height: 40, flex: 'none', borderRadius: 6, overflow: 'hidden', cursor: 'zoom-in', background: 'var(--sunk)' } },
+            R('img', { src: self.imgSrc(f.thumb || (k === 'video' ? '' : f.url)) || BLANK_PX, alt: '', loading: 'lazy', decoding: 'async', onError: e => { try { if (e.target.src !== BLANK_PX) e.target.src = BLANK_PX; } catch (x) {} }, style: { display: 'block', width: 40, height: 40, objectFit: 'cover' } }),
+            k === 'video' ? R('span', { 'aria-hidden': 'true', style: { position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', color: '#fff', fontSize: 12, textShadow: '0 1px 3px rgba(0,0,0,.8)' } }, '\u25b6') : null) : null;
+          return {
+            ext: f.ext,
+            extFg: /PDF/.test(f.ext) ? RED : /(JPG|JPEG|PNG|HEIC)/.test(f.ext) ? '#12855c' : /(DWG|DXF|SKP)/.test(f.ext) ? '#1f6fb2' : /(XLS|CSV)/.test(f.ext) ? '#12855c' : 'var(--mut)',
+            name: f.name, folder: f.folder, by: f.by, size: f.size, date: f.date,
+            thumbEl: thumbEl,
+            open: canOpen ? open : () => {}, cur: canOpen ? 'pointer' : 'default', tip: media ? 'Open in the viewer' : f.url ? 'Open the file' : f.text ? 'Only the text of this file was kept' : '',
+            delShow: f.demo ? 'none' : 'grid',
+            del: () => self.delFile(site.id, f.name, self.fileKey(f))
+          };
+        });
+      })())); },
+      // the photos and videos of the open folder, as tiles that open the viewer
+      get fmedia() { return 'fmedia' in __lz ? __lz.fmedia : (__lz.fmedia = ((function () {
+        const list = self.fileList(site.id).filter(f => !S.folder || f.folder === S.folder), media = list.filter(f => { const k = self.fileKind(f); return k === 'image' || k === 'video'; });
+        if (!media.length) return { show: false, tiles: [] };
+        const nv = media.filter(f => self.fileKind(f) === 'video').length, np = media.length - nv;
+        const cats = []; media.forEach(f => { const c = self.fileMediaCat(site.id, f); if (c && cats.indexOf(c) < 0) cats.push(c); });
+        const cat = cats[0] || '', catL = (IMG_CATS.find(c => c[0] === cat) || [])[1] || '';
+        return {
+          show: true,
+          count: [np ? np + (np === 1 ? ' photo' : ' photos') : '', nv ? nv + (nv === 1 ? ' video' : ' videos') : ''].filter(Boolean).join(' \u00b7 '),
+          tiles: media.slice(0, 60).map(f => ({ el: self.mediaThumbEl({ kind: self.fileKind(f) === 'video' ? 'video' : undefined, url: f.url, thumb: f.thumb, name: f.name, dur: f.dur, room: f.room }, 104, () => self.fileOpen(site.id, f, media)) })),
+          hasMore: media.length > 60, more: '+' + Math.max(0, media.length - 60) + ' more: open any photo and swipe',
+          hasGal: !!cat, galLine: catL ? 'Also in Gallery \u00b7 ' + catL : '', toGallery: () => self.setState({ siteTab: 'gallery', imgCat: cat || S.imgCat })
+        };
+      })())); },
+      filesBusy: S.mediaBusy || '', filesIsBusy: !!S.mediaBusy && S.siteTab === 'files',
 
       // a project planned from a quotation shows only the trades in its scope
       get briefTrades() { return 'briefTrades' in __lz ? __lz.briefTrades : (__lz.briefTrades = (TRADES.filter(([id]) => { const sc = self.scopeOf(site.id); return !(sc && sc.tradePlan && sc.tradePlan.length) || sc.tradePlan.some(t => t.id === id); }).map(([id, name, color]) => ({

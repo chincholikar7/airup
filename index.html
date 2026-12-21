@@ -526,7 +526,9 @@ input,textarea,select{transition:border-color .2s,box-shadow .2s,background-colo
   [data-r="pad"][data-sec="ledger"] :is([data-r="ovAira"],[data-r="ovClient"],[data-r="ovMoney"],[data-r="ovChat"],[data-r="ovToday"]),
   [data-r="pad"][data-sec="chat"] :is([data-r="ovAira"],[data-r="ovLedger"],[data-r="ovTrades"],[data-r="ovClient"],[data-r="ovMoney"],[data-r="ovToday"]),
   [data-r="pad"][data-sec="today"] :is([data-r="ovAira"],[data-r="ovLedger"],[data-r="ovTrades"],[data-r="ovClient"],[data-r="ovMoney"],[data-r="ovChat"]),
-  [data-r="pad"][data-sec="money"] :is([data-r="ovAira"],[data-r="ovLedger"],[data-r="ovTrades"],[data-r="ovChat"],[data-r="ovToday"]){display:none!important}
+  [data-r="pad"][data-sec="money"] :is([data-r="ovAira"],[data-r="ovLedger"],[data-r="ovTrades"],[data-r="ovChat"],[data-r="ovToday"]),
+  [data-r="pad"][data-sec="before"] :is([data-r="ovAira"],[data-r="ovLedger"],[data-r="ovTrades"],[data-r="ovClient"],[data-r="ovMoney"],[data-r="ovChat"],[data-r="ovToday"]),
+  [data-r="pad"][data-sec]:not([data-sec="before"]) [data-r="beforecard"]{display:none!important}
   [data-r="pad"][data-sec="chat"] [data-r="ovChat"]{height:calc(var(--app-h,100dvh) - 196px - env(safe-area-inset-bottom))!important;min-height:380px}
   [data-r="pad"][data-sec="chat"] [data-r="ovChat"] [data-r="chatlog"]{overflow-y:auto!important}
   [data-r="pad"][data-sec] [data-r="split"]{gap:12px!important}
@@ -1851,6 +1853,29 @@ body{background:transparent!important}
 </div>
 </sc-if></sc-if>
 <sc-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}">
+<div data-r="beforecard" style="border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:14px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<div style="flex:1 1 220px;min-width:0"><div style="font-size:14px;font-weight:600;color:var(--tx)">Site before work</div><sc-if value="{{ bw.has }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;color:var(--mut);margin-top:2px">{{ bw.count }}</div></sc-if></div>
+<sc-if value="{{ bw.hasPairs }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ bw.compare }}" data-r="tap" title="{{ bw.pairsLine }}" style="height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;font-weight:600;cursor:pointer">Before and now</button></sc-if>
+<sc-if value="{{ bw.has }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ bw.openAll }}" data-r="tap" style="height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font-size:11.5px;font-weight:600;cursor:pointer">All in Gallery</button></sc-if>
+</div>
+<sc-if value="{{ bw.none }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;line-height:1.6;color:var(--tx3);max-width:680px">Photograph and film every room before anything starts: walls, ceiling, floor, windows, the electrical board and each plumbing point. It is your reference when something is disputed later, and the "before" for the handover photos.</div></sc-if>
+<sc-if value="{{ bw.has }}" hint-placeholder-val="{{ false }}">
+<div data-r="bwstrip" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin">
+<sc-for list="{{ bw.thumbs }}" as="t" hint-placeholder-count="3"><div style="flex:none;width:104px;height:78px;border-radius:9px;overflow:hidden;border:1px solid var(--ln2);background:var(--sunk)">{{ t.el }}</div></sc-for>
+<sc-if value="{{ bw.hasMore }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ bw.openAll }}" style="flex:none;width:104px;height:78px;border-radius:9px;border:1px dashed var(--ln3);background:transparent;color:var(--tx3);font-size:12px;font-weight:600;cursor:pointer">{{ bw.more }}</button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ bw.can }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<select value="{{ bw.roomV }}" onChange="{{ bw.onRoom }}" aria-label="Room for these photos" style="background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:7px 9px;font-size:12px;color:var(--tx);max-width:100%"><sc-for list="{{ bw.roomOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+<label data-r="tap" style="display:inline-grid;place-items:center;height:34px;padding:0 15px;border-radius:999px;background:var(--ac);color:#ffffff;font-weight:600;font-size:12px;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden">{{ bw.addLabel }}<input type="file" accept="image/*,video/*" multiple="{{ true }}" onChange="{{ bw.onFiles }}" aria-label="Add before-work photos or videos" style="position:absolute;inset:0;opacity:0;cursor:pointer" /></label>
+<sc-if value="{{ bw.isBusy }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--ac)">{{ bw.busy }}</span></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ pstart.show }}" hint-placeholder-val="{{ true }}"><div data-r="pstart" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--tx3)">
 <span style="font-weight:600;color:var(--tx2)">Project start</span>
 <input type="date" value="{{ pstart.val }}" onChange="{{ pstart.onChange }}" readOnly="{{ pstart.ro }}" aria-label="Project start date" title="Day 1 of the project; the schedule moves with it" style="height:30px;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:0 8px;color:var(--tx);font-family:inherit;font-size:12px">
@@ -1975,7 +2000,7 @@ body{background:transparent!important}
 <div style="display:flex;gap:9px;flex-direction:{{ c.dir }}">
 <div style="width:22px;height:22px;flex:none;border-radius:50%;background:var(--chip);border:1px solid var(--ln4);display:grid;place-items:center;font:500 9px/1 'Plus Jakarta Sans',sans-serif;color:var(--mut)">{{ c.initials }}</div>
 <div style="max-width:78%">
-<div style="background:{{ c.bubble }};border:1px solid {{ c.brd }};border-radius:9px;padding:8px 10px;font-size:12px;line-height:1.5;color:var(--tx2)"><sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ c.img }}" alt="" loading="lazy" style="display:block;width:100%;max-width:260px;border-radius:7px;margin-bottom:6px;background:var(--sunk)"></sc-if>{{ c.text }}</div>
+<div style="background:{{ c.bubble }};border:1px solid {{ c.brd }};border-radius:9px;padding:8px 10px;font-size:12px;line-height:1.5;color:var(--tx2)"><sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ c.img }}" data-mref="{{ c.vref }}" data-mkind="{{ c.mkind }}" alt="" loading="lazy" style="display:block;width:100%;max-width:260px;min-height:60px;border-radius:7px;margin-bottom:6px;background:var(--sunk);cursor:zoom-in"><sc-if value="{{ c.isVid }}" hint-placeholder-val="{{ false }}"><div style="font-size:10.5px;font-weight:600;color:var(--tx3);margin:-2px 0 6px">{{ c.vlen }}</div></sc-if></sc-if>{{ c.text }}</div>
 <div style="font:400 9px/1 'Plus Jakarta Sans',sans-serif;color:var(--fnt);margin-top:4px">{{ c.meta }}</div>
 </div>
 </div>
@@ -1983,7 +2008,7 @@ body{background:transparent!important}
 </div>
 <div style="padding:11px 12px;border-top:1px solid var(--ln);display:flex;gap:8px;align-items:center">
 <input data-composer="1" aria-label="Quick update to the site" value="{{ composer }}" onChange="{{ onCompose }}" onKeyDown="{{ onComposeKey }}" placeholder="Quick update to the site…" style="flex:1;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;height:31px;padding:0 10px;color:var(--tx);font-family:inherit;font-size:12px;outline:none">
-<label title="Photo" aria-label="Add a photo" style="width:31px;height:31px;flex:none;border-radius:7px;border:1px solid var(--ln2);color:var(--mut);display:grid;place-items:center;cursor:pointer;font-size:14px"><input type="file" accept="image/*" capture="environment" multiple onChange="{{ onChatPhoto }}" style="display:none">◉</label>
+<label title="Photo" aria-label="Add a photo" style="width:31px;height:31px;flex:none;border-radius:7px;border:1px solid var(--ln2);color:var(--mut);display:grid;place-items:center;cursor:pointer;font-size:14px"><input type="file" accept="image/*,video/*" capture="environment" multiple="{{ true }}" onChange="{{ onChatPhoto }}" style="display:none">◉</label>
 <button type="button" onClick="{{ sendChat }}" aria-label="Send update" title="Send" style="width:31px;height:31px;border:none;border-radius:7px;background:var(--ac);color:#ffffff;display:grid;place-items:center;cursor:pointer;font-size:13px;white-space:nowrap;font-family:inherit">↑</button>
 </div>
 </div>
@@ -2013,6 +2038,14 @@ body{background:transparent!important}
 </div>
 </sc-if>
 
+<sc-if value="{{ ba.show }}" hint-placeholder-val="{{ false }}">
+<div data-r="bulkassign" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--ln);background:var(--surf);border-radius:12px;padding:10px 13px;margin-bottom:14px">
+<div style="flex:1 1 200px;min-width:0;font-size:12px;line-height:1.5;color:var(--tx2)"><b style="color:var(--tx);font-weight:600">{{ ba.line }}.</b> Give a whole trade to one person at once.</div>
+<select value="{{ ba.tradeV }}" onChange="{{ ba.onTrade }}" aria-label="Trade to assign" style="background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:7px 9px;font-size:12px;color:var(--tx);max-width:100%"><sc-for list="{{ ba.tradeOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+<select value="{{ ba.whoV }}" onChange="{{ ba.onWho }}" aria-label="Assign to" style="background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:7px 9px;font-size:12px;color:var(--tx);max-width:100%"><sc-for list="{{ ba.whoOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+<button type="button" onClick="{{ ba.go }}" data-r="tap" style="height:32px;padding:0 14px;border-radius:999px;border:none;background:var(--ac);color:#fff;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap">{{ ba.goLabel }}</button>
+</div>
+</sc-if>
 <div style="animation:fadeup .2s ease">
 <div data-r="taskbar" style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
 <sc-for list="{{ taskFilters }}" as="f" hint-placeholder-count="4">
@@ -2529,10 +2562,11 @@ body{background:transparent!important}
 </div>
 <div style="flex:1"></div>
 <label style="display:inline-grid;place-items:center;height:30px;padding:0 14px;border-radius:8px;background:var(--ac);color:#ffffff;font-weight:600;font-size:11.5px;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden">
-Add images
-<input type="file" accept="image/jpeg,image/png,image/webp" multiple="{{ true }}" onChange="{{ onGalFiles }}" style="position:absolute;inset:0;opacity:0;cursor:pointer" />
+Add photos or videos
+<input type="file" accept="image/*,video/*" multiple="{{ true }}" onChange="{{ onGalFiles }}" style="position:absolute;inset:0;opacity:0;cursor:pointer" />
 </label>
 </div>
+<sc-if value="{{ galIsBusy }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--ac);margin:-6px 0 12px">{{ galBusy }}</div></sc-if>
 <sc-if value="{{ galEmpty }}" hint-placeholder-val="{{ true }}">
 <div style="border:1px dashed var(--ln3);border-radius:12px;padding:38px 24px;text-align:center">
 <div style="font-size:13px;color:var(--tx2);margin-bottom:6px">{{ galLabel }}</div>
@@ -2547,6 +2581,7 @@ Add images
 <div style="flex:1;min-width:0">
 <div style="font-size:11.5px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.name }}</div>
 <div style="font:400 9.5px/1.4 'Plus Jakarta Sans',sans-serif;color:var(--fnt);margin-top:3px">{{ g.meta }}</div>
+<sc-if value="{{ g.hasRoom }}" hint-placeholder-val="{{ false }}"><select value="{{ g.roomV }}" onChange="{{ g.onRoom }}" aria-label="Room" style="margin-top:6px;width:100%;background:var(--s2);border:1px solid var(--ln2);border-radius:7px;padding:4px 6px;font-size:11px;color:var(--tx)"><sc-for list="{{ g.roomOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></sc-if>
 </div>
 <div onClick="{{ g.del }}" title="Remove" style="flex:none;width:24px;height:24px;border-radius:6px;border:1px solid var(--ln2);color:var(--fnt);display:grid;place-items:center;font-size:13px;cursor:pointer" style-hover="color:#c73e34;border-color:#c73e34">×</div>
 </div>
@@ -6424,7 +6459,7 @@ const LEADS = { hook: '' };
 // sign-in so the new interface can be reviewed. On airup.space and github.io the
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
-const BUILD = 'v34 · 18 Dec 2026';
+const BUILD = 'v35 · 21 Dec 2026';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -8523,7 +8558,7 @@ const WIN_ART = {
 const KEY_ROLE = { rm: 'owner', as: 'pm', vk: 'sup', ip: 'sup', sn: 'des', dg: 'proc', hr: 'hr', kt: 'client' };
 const SIGN_ROLES = [['owner', 'Owner'], ['pm', 'Project manager'], ['hr', 'HR'], ['des', 'Designer'], ['sup', 'Supervisor']];
 const APPROVERS = [['pm', 'Project manager'], ['owner', 'Owner'], ['hr', 'HR']];
-const IMG_CATS = [['design', 'Designs'], ['mat', 'Material selections'], ['render', 'Renders']];
+const IMG_CATS = [['before', 'Before work'], ['site', 'Site progress'], ['design', 'Designs'], ['mat', 'Material selections'], ['render', 'Renders'], ['handover', 'Handover']];
 
 // The studio AI key lives on the server (Supabase Edge Function "ai"), never in this file.
 const AIRUP_KEYS = [];
@@ -8563,7 +8598,7 @@ class Component extends DCLogic {
     taskFilter: 'all', openTask: null, subs: {}, taskSt: {}, taskWho: {}, taskDay: {}, phaseEdits: {},
     wizStep: 0, wizOff: { hvac: true }, openPhase: 3, briefTrade: 'ceil',
     openKb: 'wp', askOpen: false, composer: '', chat: [], signed: {}, folder: null,
-    siteFiles: {}, siteImgs: {}, imgCat: 'design', clientInfo: {}, phones: {},
+    siteFiles: {}, siteImgs: {}, imgCat: 'before', mediaBusy: '', bwRoom: '', baTrade: '', baWho: '', clientInfo: {}, phones: {},
     claims: [], claimForm: {}, claimOpen: false, claimTab: 'mine',
     tz: '', clock: Date.now(),
     mailPick: null, apiKey: '', canUndo: false, mailHook: '',
@@ -8936,7 +8971,7 @@ class Component extends DCLogic {
     try {
       if (patch.view !== 'site' || !this.phone()) return patch;
       const entering = prev.view !== 'site' || (patch.siteId && patch.siteId !== prev.siteId);
-      if (entering && (!('siteTab' in patch) || patch.siteTab === 'overview')) return Object.assign({}, patch, { siteTab: 'hub', ovSec: '' });
+      if (entering && (!('siteTab' in patch) || (patch.siteTab === 'overview' && !patch.ovSec))) return Object.assign({}, patch, { siteTab: 'hub', ovSec: '' });
     } catch (e) {}
     return patch;
   }
@@ -10058,6 +10093,7 @@ class Component extends DCLogic {
     try { if (window.__airIntro) window.__airIntro(); } catch (e) {}
     try { this.perfWatch(); } catch (e) {}
     try { this.sbInit(); } catch (e) {}
+    try { this.mediaInit(); } catch (e) {}
   }
   toolFrameLoad(e, kind) {
     // match the embedded tool to AirUP's light or dark look, and prefill it from the open project
@@ -11937,7 +11973,7 @@ class Component extends DCLogic {
   kbSize(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
   // store a data URL (or Blob) and hand back the reference the record keeps:
   // 'sb:<path>' when the studio is on an account (teammates can see it), else 'idb:<id>' on this device
-  async blobRef(v) {
+  async blobRef(v, ext) {
     if (!v) return '';
     if (!BLOBS.ok()) return typeof v === 'string' ? v : '';
     const id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -11946,8 +11982,8 @@ class Component extends DCLogic {
     if (c && sp && this.state.auth) {
       try {
         const blob = typeof v === 'string' ? await BLOBS.get(id) : v;
-        const path = sp + '/' + id + '.jpg';
-        const r = await c.storage.from(MEDIA_BUCKET).upload(path, blob, { contentType: (blob && blob.type) || 'image/jpeg', upsert: false });
+        const path = sp + '/' + id + '.' + (ext || 'jpg');
+        const r = await c.storage.from(MEDIA_BUCKET).upload(path, blob, { contentType: (blob && blob.type) || (ext && ext !== 'jpg' ? 'video/' + (ext === 'mov' ? 'quicktime' : ext) : 'image/jpeg'), upsert: false });
         if (!r.error) { this._blobUrls = this._blobUrls || {}; this._blobUrls['sb:' + path] = URL.createObjectURL(blob); return 'sb:' + path; }
       } catch (e) {}
     }
@@ -12056,18 +12092,223 @@ class Component extends DCLogic {
   }
 
   imgList(sid, cat) { return (this.state.siteImgs[sid] || []).filter(i => i.cat === cat); }
-  async onImgs(ev, sid, cat) {
-    const list = Array.from((ev.target && ev.target.files) || []).filter(f => /^image\//.test(f.type));
-    if (!list.length) { this.toast('Pick JPG or PNG images'); return; }
-    const by = this.person(this.meKey()).name;
-    const recs = [];
-    for (const f of list) {
-      const url = await this.blobRef(await this.shrink(f, 1000));
-      if (url) recs.push({ id: 'i' + Date.now().toString(36) + recs.length, cat: cat, name: f.name.replace(/\.[^.]+$/, ''), url: url, by: by, date: this.stamp() });
+  // ===== v35 · media: before-work photos and videos, and one viewer for every picture and video =====
+  isVideoFile(f) { return /^video\//.test((f && f.type) || '') || /\.(mp4|mov|m4v|webm|3gp|3g2|avi|mkv)$/i.test((f && f.name) || ''); }
+  // a stored reference (sb:, idb:, data:, http) as a URL the browser can show or play
+  async mediaUrl(ref) {
+    if (!ref) return '';
+    if (/^(data:|blob:|https?:)/.test(ref)) return ref;
+    const k = this._blobUrls || (this._blobUrls = {}), at = this._blobAt || (this._blobAt = {});
+    if (ref.indexOf('sb:') === 0) {
+      const cur = k[ref];
+      if (typeof cur === 'string' && cur && (cur.indexOf('blob:') === 0 || Date.now() - (at[ref] || 0) < 11 * 3600e3)) return cur;
+      try { const c = this.sb(); if (!c) return ''; const r = await c.storage.from(MEDIA_BUCKET).createSignedUrl(ref.slice(3), 12 * 3600); const u = (r && r.data && r.data.signedUrl) || ''; if (u) { k[ref] = u; at[ref] = Date.now(); } return u; } catch (e) { return ''; }
     }
-    this.setState(s => ({ siteImgs: Object.assign({}, s.siteImgs, { [sid]: (s.siteImgs[sid] || []).concat(recs) }) }));
-    try { ev.target.value = ''; } catch (e) {}
-    if (recs.length) this.toast(recs.length + (recs.length === 1 ? ' image' : ' images') + ' added');
+    if (ref.indexOf('idb:') === 0) {
+      const id = ref.slice(4); if (typeof k[id] === 'string' && k[id]) return k[id];
+      try { const b = await BLOBS.get(id); const u = b ? URL.createObjectURL(b) : ''; if (u) k[id] = u; return u; } catch (e) { return ''; }
+    }
+    return ref;
+  }
+  // a frame from about a third of the way in, as the video's poster, and its length
+  videoThumb(file) {
+    return new Promise(res => {
+      let done = false; const url = URL.createObjectURL(file), v = document.createElement('video');
+      const fin = (d, dur) => { if (done) return; done = true; try { v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url); } catch (e) {} res({ thumb: d || '', dur: isFinite(dur) ? dur : 0 }); };
+      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.crossOrigin = 'anonymous';
+      v.onloadeddata = () => { try { v.currentTime = Math.min(1.2, (v.duration || 3) / 3); } catch (e) { fin('', v.duration); } };
+      v.onseeked = () => { try { const w = v.videoWidth, h = v.videoHeight; if (!w || !h) return fin('', v.duration); const k = Math.min(1, 640 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); fin(c.toDataURL('image/jpeg', 0.74), v.duration); } catch (e) { fin('', v.duration); } };
+      v.onerror = () => fin('', 0); setTimeout(() => fin('', v.duration || 0), 9000);
+      v.src = url;
+    });
+  }
+  mediaDur(s) { s = Math.round(+s || 0); return s ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : ''; }
+  // photos and videos into a project's gallery (any section), with a small preview for the grid
+  async onImgs(ev, sid, cat, room) {
+    const all = Array.from((ev && ev.target && ev.target.files) || (Array.isArray(ev) ? ev : []));
+    try { if (ev && ev.target) ev.target.value = ''; } catch (e) {}
+    const list = all.filter(f => /^image\//.test(f.type) || this.isVideoFile(f) || /\.(jpe?g|png|webp)$/i.test(f.name));
+    if (!list.length) { this.toast('Pick photos or videos'); return; }
+    const MAXV = 50 * 1048576, tooBig = list.filter(f => this.isVideoFile(f) && f.size > MAXV), go = list.filter(f => tooBig.indexOf(f) < 0);
+    const by = this.person(this.meKey()).name, recs = [], bad = [];
+    this.setState({ mediaBusy: (go.length === 1 ? 'Adding 1 file' : 'Adding ' + go.length + ' files') + '…' });
+    for (const f of go) {
+      const id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name = f.name.replace(/\.[^.]+$/, '');
+      try {
+        if (this.isVideoFile(f)) {
+          const t = await this.videoThumb(f);
+          const ext = ((f.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4').slice(0, 5);
+          const url = await this.blobRef(f, ext); if (!url) { bad.push(f.name); continue; }
+          const thumb = t.thumb ? await this.blobRef(t.thumb) : '';
+          recs.push({ id, cat, kind: 'video', name, url, thumb, dur: Math.round(t.dur || 0), size: this.kbSize(f.size), by, date: this.stamp(), at: this.today(), room: room || '' });
+        } else {
+          const full = await this.shrink(f, 1800); if (!full) { bad.push(f.name); continue; }
+          const url = await this.blobRef(full); if (!url) { bad.push(f.name); continue; }
+          let thumb = ''; try { thumb = await this.blobRef(await this.shrink(await (await fetch(full)).blob(), 480)); } catch (e) {}
+          recs.push({ id, cat, name, url, thumb, by, date: this.stamp(), at: this.today(), room: room || '' });
+        }
+      } catch (e) { bad.push(f.name); }
+    }
+    this.setState(s => ({ mediaBusy: '', siteImgs: Object.assign({}, s.siteImgs, { [sid]: (s.siteImgs[sid] || []).concat(recs) }) }));
+    const v = recs.filter(r => r.kind === 'video').length, p = recs.length - v;
+    const parts = [p ? p + (p === 1 ? ' photo' : ' photos') : '', v ? v + (v === 1 ? ' video' : ' videos') : ''].filter(Boolean).join(' and ');
+    if (recs.length) this.toast(parts + ' added' + (tooBig.length ? ' · ' + tooBig.length + ' video' + (tooBig.length === 1 ? ' is' : 's are') + ' over 50 MB: trim on the phone and add again' : '') + (bad.length ? ' · ' + bad.length + ' could not be read' : ''));
+    else this.toast(tooBig.length ? 'Videos must be under 50 MB (about a minute from a phone): trim it and add again' : 'Those files could not be read: use JPG, PNG or MP4');
+  }
+  setImgRoom(sid, id, room) { this.setState(s => ({ siteImgs: Object.assign({}, s.siteImgs, { [sid]: (s.siteImgs[sid] || []).map(i => i.id === id ? Object.assign({}, i, { room: room }) : i) }) })); }
+  // the rooms a project has (from its quotation), for tagging before and progress photos
+  siteRooms(sid) {
+    const st = this.liveSites().find(x => x.id === sid) || {};
+    const q = this.quotesAll().find(x => x.id === st.fromQuote) || this.quotesAll().find(x => x.siteId === sid);
+    const fromQ = q && this.quoteRooms ? this.quoteRooms(q).filter(r => r && !/design|drawing|site work|general|misc|electrical|painting|paint|civil|plumbing|false ceiling|services|demolition|common/i.test(r)) : [];
+    const base = ['Living room', 'Dining', 'Kitchen', 'Master bedroom', 'Bedroom 2', 'Bedroom 3', 'Kids room', 'Bathroom', 'Balcony', 'Foyer', 'Utility', 'Pooja'];
+    const out = []; fromQ.concat(base).forEach(r => { if (!out.some(x => x.toLowerCase() === String(r).toLowerCase())) out.push(r); });
+    return out.slice(0, 30);
+  }
+  mediaItem(i, label) { return { ref: i.url, thumb: i.thumb || (i.kind === 'video' ? '' : i.url), kind: i.kind || 'image', name: i.name || label || '', meta: [i.room, i.by, i.date].filter(Boolean).join(' \u00b7 ') + (i.kind === 'video' && i.dur ? ' \u00b7 ' + this.mediaDur(i.dur) : '') }; }
+  mediaOpenCat(sid, cat, id) { const list = this.imgList(sid, cat); this.mediaOpen(list.map(i => this.mediaItem(i)), Math.max(0, list.findIndex(i => i.id === id))); }
+  // a gallery tile: the small preview, a play mark and length on videos; tap opens the viewer
+  mediaThumbEl(i, h, onOpen) {
+    const R = React.createElement, vid = i.kind === 'video';
+    const img = R('img', { src: this.imgSrc(i.thumb || (vid ? '' : i.url)) || BLANK_PX, alt: i.name || '', loading: 'lazy', decoding: 'async', style: { display: 'block', width: '100%', height: h, objectFit: 'cover', background: '#1b2230' } });
+    const kids = [img];
+    if (vid) kids.push(R('span', { key: 'p', 'aria-hidden': 'true', style: { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 42, height: 42, borderRadius: '50%', background: 'rgba(0,0,0,.55)', color: '#fff', display: 'grid', placeItems: 'center', fontSize: 16, pointerEvents: 'none' } }, '\u25b6'));
+    if (vid && i.dur) kids.push(R('span', { key: 'd', style: { position: 'absolute', right: 6, bottom: 6, padding: '2px 6px', borderRadius: 6, background: 'rgba(0,0,0,.6)', color: '#fff', fontSize: 10.5, fontWeight: 600, pointerEvents: 'none' } }, this.mediaDur(i.dur)));
+    if (i.room) kids.push(R('span', { key: 'r', style: { position: 'absolute', left: 6, bottom: 6, maxWidth: '70%', padding: '2px 7px', borderRadius: 6, background: 'rgba(0,0,0,.55)', color: '#fff', fontSize: 10, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', pointerEvents: 'none' } }, i.room));
+    return R('div', { role: 'button', tabIndex: 0, 'aria-label': (vid ? 'Play video ' : 'Open photo ') + (i.name || ''), 'data-nomedia': '1', onClick: e => { if (e && e.stopPropagation) e.stopPropagation(); onOpen(); }, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(); } }, style: { position: 'relative', cursor: 'zoom-in', width: '100%', height: h, overflow: 'hidden' } }, kids);
+  }
+  // before and now, room by room: the first before photo and the latest progress photo of the same room
+  beforeAfter(sid) {
+    const all = (this.state.siteImgs || {})[sid] || [], pairs = [];
+    const isPic = i => i && i.kind !== 'video' && i.room;
+    const rooms = []; all.filter(i => i.cat === 'before' && isPic(i)).forEach(i => { if (rooms.indexOf(i.room) < 0) rooms.push(i.room); });
+    rooms.forEach(r => { const b = all.find(i => i.cat === 'before' && isPic(i) && i.room === r), later = all.filter(i => (i.cat === 'site' || i.cat === 'handover') && isPic(i) && i.room === r); if (b && later.length) pairs.push({ room: r, before: b, after: later[later.length - 1] }); });
+    return pairs;
+  }
+  mediaCompare(pairs, start) {
+    this.mediaOpen((pairs || []).map(p => ({ kind: 'compare', name: p.room + ' \u00b7 before and now', meta: 'Before ' + (p.before.date || '') + ' \u00b7 now ' + (p.after.date || '') + ' \u00b7 drag the line', before: p.before.url, after: p.after.url, ref: p.after.url, thumb: p.after.thumb || p.after.url })), start || 0);
+  }
+  // one viewer for every picture and video in AirUP: swipe or arrows, double-tap to zoom, download, Esc to close
+  mediaClose() {
+    const r = this._mv; if (!r) return; this._mv = null;
+    try { r.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} }); } catch (e) {}
+    try { r.remove(); } catch (e) {}
+    document.removeEventListener('keydown', this._mvKey, true);
+    try { document.documentElement.style.overflow = this._mvOv || ''; } catch (e) {}
+  }
+  mediaOpen(items, start) {
+    items = (items || []).filter(x => x && (x.ref || x.src || x.before)); if (!items.length) return;
+    this.mediaClose();
+    const self = this, d = document, root = d.createElement('div');
+    let i = Math.max(0, Math.min(items.length - 1, +start || 0)), z = 1, px = 0, py = 0, tok = 0;
+    root.setAttribute('data-r', 'mview'); root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Photo and video viewer');
+    root.style.cssText = 'position:fixed;inset:0;z-index:9600;background:#05080e;display:flex;flex-direction:column;color:#fff;font-family:inherit;-webkit-user-select:none;user-select:none';
+    const btn = 'border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;cursor:pointer;display:grid;place-items:center;flex:none;text-decoration:none';
+    root.innerHTML = '<div style="display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px">'
+      + '<div style="flex:1;min-width:0"><div data-m="name" style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><div data-m="meta" style="font-size:11.5px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px"></div></div>'
+      + '<span data-m="count" style="font-size:12px;opacity:.75;white-space:nowrap"></span>'
+      + '<a data-m="dl" href="#" target="_blank" rel="noopener" aria-label="Download" title="Download" style="' + btn + ';width:38px;height:38px;font-size:16px">\u2193</a>'
+      + '<button type="button" data-m="close" aria-label="Close" title="Close (Esc)" style="' + btn + ';width:38px;height:38px;font-size:20px">\u00d7</button></div>'
+      + '<div data-m="stage" style="flex:1;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none"></div>'
+      + '<button type="button" data-m="prev" aria-label="Previous" style="' + btn + ';position:absolute;left:12px;top:50%;width:44px;height:44px;font-size:22px;transform:translateY(-50%)">\u2039</button>'
+      + '<button type="button" data-m="next" aria-label="Next" style="' + btn + ';position:absolute;right:12px;top:50%;width:44px;height:44px;font-size:22px;transform:translateY(-50%)">\u203a</button>'
+      + '<div data-m="strip" style="display:flex;gap:6px;overflow-x:auto;padding:8px 14px calc(10px + env(safe-area-inset-bottom));scrollbar-width:none"></div>';
+    const $ = k => root.querySelector('[data-m="' + k + '"]'), stage = $('stage');
+    const apply = el => { if (el) el.style.transform = 'translate(' + px + 'px,' + py + 'px) scale(' + z + ')'; };
+    const media = () => stage.querySelector('[data-zoom]');
+    const show = () => {
+      const it = items[i], my = ++tok; z = 1; px = 0; py = 0;
+      $('name').textContent = it.name || ''; $('meta').textContent = it.meta || ''; $('count').textContent = items.length > 1 ? (i + 1) + ' / ' + items.length : '';
+      $('prev').style.display = items.length > 1 ? 'grid' : 'none'; $('next').style.display = items.length > 1 ? 'grid' : 'none';
+      stage.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} });
+      stage.innerHTML = '';
+      const dl = $('dl'); dl.style.display = 'none';
+      if (it.kind === 'compare') {
+        const wrap = d.createElement('div'); wrap.style.cssText = 'position:relative;max-width:100%;max-height:100%;touch-action:none;cursor:ew-resize';
+        const a = d.createElement('img'), b = d.createElement('img'), line = d.createElement('div'), tagA = d.createElement('span'), tagB = d.createElement('span');
+        a.style.cssText = 'display:block;max-width:100vw;max-height:calc(100vh - 170px);object-fit:contain'; b.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:inset(0 0 0 50%)';
+        line.style.cssText = 'position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.4)';
+        line.innerHTML = '<span style="position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:13px;font-weight:700">\u2194</span>';
+        tagA.textContent = 'Before'; tagB.textContent = 'Now';
+        [tagA, tagB].forEach((t, k) => { t.style.cssText = 'position:absolute;top:10px;' + (k ? 'right' : 'left') + ':10px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.6);font-size:11px;font-weight:700;letter-spacing:.04em'; });
+        wrap.appendChild(a); wrap.appendChild(b); wrap.appendChild(line); wrap.appendChild(tagA); wrap.appendChild(tagB); stage.appendChild(wrap);
+        const set = x => { const r = wrap.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (x - r.left) / Math.max(1, r.width))); b.style.clipPath = 'inset(0 0 0 ' + (p * 100) + '%)'; line.style.left = (p * 100) + '%'; };
+        let drag = false;
+        a.draggable = false; b.draggable = false;
+        wrap.addEventListener('pointerdown', e => { drag = true; try { wrap.setPointerCapture(e.pointerId); } catch (x) {} set(e.clientX); e.preventDefault(); e.stopPropagation(); });
+        wrap.addEventListener('pointercancel', () => { drag = false; });
+        wrap.addEventListener('pointermove', e => { if (drag) { set(e.clientX); e.stopPropagation(); } });
+        wrap.addEventListener('pointerup', e => { drag = false; e.stopPropagation(); });
+        self.mediaUrl(it.before).then(u => { if (my === tok) a.src = u; }); self.mediaUrl(it.after).then(u => { if (my === tok) b.src = u; });
+      } else if (it.kind === 'video') {
+        const v = d.createElement('video'); v.setAttribute('data-zoom', '0'); v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata';
+        v.style.cssText = 'max-width:100%;max-height:100%;background:#000;outline:none';
+        stage.appendChild(v);
+        if (it.thumb) self.mediaUrl(it.thumb).then(u => { if (my === tok && u) v.poster = u; });
+        self.mediaUrl(it.ref || it.src).then(u => { if (my !== tok) return; if (!u) { stage.innerHTML = '<div style="opacity:.75;font-size:13px;padding:20px;text-align:center">This video is not available on this device yet.</div>'; return; } v.src = u; try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} dl.href = /\/storage\/v1\/object\/sign\//.test(u) ? u + '&download=' + encodeURIComponent((it.name || 'video')) : u; dl.setAttribute('download', (it.name || 'video')); dl.style.display = 'grid'; });
+        v.onerror = () => { if (my === tok && !stage.querySelector('[data-verr]')) { const m = d.createElement('div'); m.setAttribute('data-verr', '1'); m.style.cssText = 'position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;opacity:.8;background:rgba(0,0,0,.5);padding:6px 10px;border-radius:8px'; m.textContent = 'This phone cannot play this video format; use Download to open it.'; stage.appendChild(m); } };
+      } else {
+        const im = d.createElement('img'); im.setAttribute('data-zoom', '1'); im.alt = it.name || ''; im.draggable = false;
+        im.style.cssText = 'max-width:100%;max-height:100%;object-fit:contain;transition:transform .18s ease;transform-origin:center center;will-change:transform';
+        stage.appendChild(im);
+        if (it.src) im.src = it.src; else if (it.thumb) self.mediaUrl(it.thumb).then(u => { if (my === tok && u && !im.getAttribute('data-full')) im.src = u; });
+        self.mediaUrl(it.ref || it.src).then(u => { if (my !== tok || !u) return; im.setAttribute('data-full', '1'); im.src = u; dl.href = /\/storage\/v1\/object\/sign\//.test(u) ? u + '&download=' + encodeURIComponent((it.name || 'photo') + '.jpg') : u; dl.setAttribute('download', (it.name || 'photo') + '.jpg'); dl.style.display = 'grid'; });
+      }
+      const strip = $('strip'); strip.style.display = items.length > 1 ? 'flex' : 'none';
+      Array.prototype.forEach.call(strip.children, (c, k) => { c.style.outline = k === i ? '2px solid #fff' : 'none'; c.style.opacity = k === i ? '1' : '.55'; if (k === i) try { c.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} });
+    };
+    const go = n => { if (items.length < 2) return; i = (i + n + items.length) % items.length; show(); };
+    // the strip of every item, for jumping
+    const strip = $('strip');
+    items.forEach((it, k) => { const t = d.createElement('button'); t.type = 'button'; t.setAttribute('aria-label', 'Show ' + (k + 1)); t.style.cssText = 'flex:none;width:56px;height:42px;border-radius:7px;overflow:hidden;border:none;padding:0;background:#222;cursor:pointer;position:relative'; const ti = d.createElement('img'); ti.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block'; ti.alt = ''; t.appendChild(ti); if (it.kind === 'video') { const pm = d.createElement('span'); pm.textContent = '\u25b6'; pm.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:#fff;text-shadow:0 1px 3px #000'; t.appendChild(pm); } self.mediaUrl(it.thumb || (it.kind === 'video' ? '' : (it.ref || it.src))).then(u => { if (u) ti.src = u; }); t.onclick = e => { e.stopPropagation(); i = k; show(); }; strip.appendChild(t); });
+    $('close').onclick = () => this.mediaClose();
+    $('prev').onclick = e => { e.stopPropagation(); go(-1); }; $('next').onclick = e => { e.stopPropagation(); go(1); };
+    // tap the dark area to close; double-tap a photo to zoom; drag to look around; swipe to move on
+    let sx = 0, sy = 0, st = 0, lastTap = 0, moved = false, down = false, bx = 0, by = 0;
+    stage.addEventListener('pointerdown', e => { down = true; moved = false; sx = e.clientX; sy = e.clientY; st = Date.now(); bx = px; by = py; });
+    stage.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) + Math.abs(dy) > 8) moved = true; const m = media(); if (z > 1 && m && m.getAttribute('data-zoom') === '1') { px = bx + dx; py = by + dy; m.style.transition = 'none'; apply(m); } });
+    stage.addEventListener('pointerup', e => {
+      if (!down) return; down = false; const dx = e.clientX - sx, dy = e.clientY - sy, m = media();
+      if (m && m.style) m.style.transition = 'transform .18s ease';
+      if (z === 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3 && Date.now() - st < 800) { go(dx < 0 ? 1 : -1); return; }
+      if (moved) return;
+      const now = Date.now();
+      if (m && m.getAttribute('data-zoom') === '1' && now - lastTap < 320) { lastTap = 0; if (z > 1) { z = 1; px = 0; py = 0; } else { const r = m.getBoundingClientRect(); z = 2.5; px = (r.left + r.width / 2 - e.clientX) * 1.5; py = (r.top + r.height / 2 - e.clientY) * 1.5; } apply(m); return; }
+      lastTap = now;
+      if (e.target === stage) setTimeout(() => { if (lastTap === now && this._mv === root) this.mediaClose(); }, 330);
+    });
+    stage.addEventListener('wheel', e => { const m = media(); if (!m || m.getAttribute('data-zoom') !== '1') return; e.preventDefault(); z = Math.max(1, Math.min(5, z * (e.deltaY < 0 ? 1.15 : 0.87))); if (z === 1) { px = 0; py = 0; } m.style.transition = 'none'; apply(m); }, { passive: false });
+    this._mvKey = e => { if (!this._mv) return; if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.mediaClose(); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } };
+    d.addEventListener('keydown', this._mvKey, true);
+    this._mvOv = d.documentElement.style.overflow; d.documentElement.style.overflow = 'hidden';
+    d.body.appendChild(root); this._mv = root; show();
+    try { $('close').focus({ preventScroll: true }); } catch (e) {}
+  }
+  // any picture or video anywhere in AirUP (chat, sign-offs, deliveries, files, gallery) opens in the viewer when tapped
+  mediaInit() {
+    if (this._mvOn) return; this._mvOn = true;
+    const ok = im => { const s = im.currentSrc || im.src || ''; if (!s || s === BLANK_PX) return false; if (im.closest('[data-r="mview"],[data-nomedia]')) return false; return /^(blob:|data:image\/)/.test(s) || s.indexOf('/storage/v1/object/') > -1; };
+    this._mvClick = e => {
+      const t = e.target; if (!t || t.tagName !== 'IMG' || !ok(t)) return;
+      if (t.closest('button,a,label,select,input,textarea')) return;
+      const r = t.getBoundingClientRect(); if (r.width < 40 || r.height < 30) return;
+      let list = [t], g = t.parentElement;
+      for (let n = 0; g && n < 5; n++, g = g.parentElement) { const ims = Array.prototype.filter.call(g.querySelectorAll('img'), x => ok(x) && x.getBoundingClientRect().width >= 40); if (ims.length > 1) { list = ims; break; } }
+      e.preventDefault(); e.stopPropagation();
+      this.mediaOpen(list.map(im => ({ src: im.getAttribute('data-mref') ? '' : (im.currentSrc || im.src), ref: im.getAttribute('data-mref') || '', thumb: im.getAttribute('data-mref') ? (im.currentSrc || im.src) : '', kind: im.getAttribute('data-mkind') || 'image', name: im.getAttribute('alt') || '', meta: im.getAttribute('data-mmeta') || '' })), list.indexOf(t));
+    };
+    document.addEventListener('click', this._mvClick, true);
+    window.addEventListener('popstate', () => { if (this._mv) this.mediaClose(); });
+  }
+  // assign every open, unassigned task of one trade in a project to one person
+  assignTrade(sid, trade, who) {
+    if (!(this.state.role === 'owner' || this.state.role === 'pm')) { this.toast('Only the owner, a co-founder or the project manager can assign work'); return; }
+    if (!trade || !who) { this.toast('Pick the trade and the person'); return; }
+    const ts = this.liveTasks(sid).filter(t => t.trade === trade && this.taskStatus(t) !== 'done' && !this.taskWhoOf(t));
+    if (!ts.length) { this.toast('Every open task of that trade already has someone'); return; }
+    const prev = Object.assign({}, this.state.taskWho), add = {}; ts.forEach(t => { add[t.id] = who; });
+    this.setState(s => ({ taskWho: Object.assign({}, s.taskWho, add) }));
+    this.toast(ts.length + ' ' + (TRADE_NAME[trade] || trade) + ' task' + (ts.length === 1 ? '' : 's') + ' assigned to ' + this.pname(who), () => this.setState({ taskWho: prev }));
   }
   delImg(sid, id) {
     const gone = (this.state.siteImgs[sid] || []).find(i => i.id === id);
@@ -12357,12 +12598,19 @@ class Component extends DCLogic {
   }
   // a photo straight into the conversation (and the project's gallery)
   async onChatPhoto(ev, sid) {
-    const list = Array.from((ev.target && ev.target.files) || []).filter(f => /^image\//.test(f.type));
+    const list = Array.from((ev.target && ev.target.files) || []).filter(f => /^image\//.test(f.type) || this.isVideoFile(f));
     try { ev.target.value = ''; } catch (e) {}
     if (!list.length) return;
     const txt = String(this.state.composer || '').trim();
-    for (const f of list) {
-      const url = await this.blobRef(await this.shrink(f, 1200));
+    const vids = list.filter(f => this.isVideoFile(f));
+    if (vids.length) {
+      // a video goes to Site progress and into the chat as its poster, which plays when tapped
+      const before = ((this.state.siteImgs || {})[sid] || []).length;
+      await this.onImgs(vids, sid, 'site');
+      ((this.state.siteImgs || {})[sid] || []).slice(before).filter(r => r.kind === 'video').forEach(r => this.feedAdd(sid, { text: txt, img: r.thumb || '', vid: r.url, dur: r.dur || 0 }));
+    }
+    for (const f of list.filter(x => !this.isVideoFile(x))) {
+      const url = await this.blobRef(await this.shrink(f, 1600));
       if (!url) continue;
       this.feedAdd(sid, { text: txt, img: url });
       this.setState(s => ({ siteImgs: Object.assign({}, s.siteImgs, { [sid]: (s.siteImgs[sid] || []).concat([{ id: 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), cat: 'site', name: f.name.replace(/\.[^.]+$/, ''), url: url, by: this.person(this.meKey()).name, date: this.stamp() }]) }) }));
@@ -14369,6 +14617,12 @@ class Component extends DCLogic {
       if (role === 'owner' || role === 'pm') {
         if (signs.length && this.signCanApprove()) add('✓', signs.length + ' sign-off' + (signs.length === 1 ? '' : 's') + ' waiting for you', signs.slice(0, 2).map(r => r.title).join(' · '), go({ view: 'site', siteId: signs[0].sid, siteTab: 'signoffs' }), 'warn');
         late.slice(0, 2).forEach(x => add('↻', (x.s.short || x.s.name) + ': ' + x.late + ' task' + (x.late === 1 ? '' : 's') + ' behind plan', 'up to ' + x.by + ' working day' + (x.by === 1 ? '' : 's') + ' late · reschedule from today', go({ view: 'site', siteId: x.s.id, siteTab: 'gantt' }), 'bad'));
+        // before-work photos: the reference for disputes and for the handover, taken before anything starts
+        const noBefore = sites.filter(s => !((S.siteImgs || {})[s.id] || []).some(x => x.cat === 'before') && (this.workDayNow ? (this.workDayNow(s) || 0) : 0) <= 30);
+        if (noBefore.length) add('\u25eb', 'Take before-work photos' + (noBefore.length > 1 ? ' on ' + noBefore.length + ' projects' : ''), noBefore.slice(0, 3).map(s => s.short || s.name).join(' \u00b7 ') + ' \u00b7 every room as found', go({ view: 'site', siteId: noBefore[0].id, siteTab: 'overview', ovSec: this.phone() ? 'before' : '' }));
+        // work with nobody on it does not get done, and does not count for anyone's performance
+        const una = sites.map(s => ({ s: s, n: this.liveTasks(s.id).filter(t => this.taskStatus(t) !== 'done' && !this.taskWhoOf(t)).length })).filter(x => x.n >= 5).sort((a, b) => b.n - a.n);
+        if (una.length) add('\u25ce', una.reduce((a, x) => a + x.n, 0) + ' open tasks with nobody assigned', una.slice(0, 2).map(x => (x.s.short || x.s.name) + ' \u00b7 ' + x.n).join(' \u00b7 ') + ' \u00b7 assign a whole trade at once', go({ view: 'site', siteId: una[0].s.id, siteTab: 'tasks' }));
       }
       if (role === 'owner') {
         const recv = this.invList ? this.invList().filter(v => !v.cancelled && this.invStatus(v) !== 'paid') : [];
@@ -14419,11 +14673,13 @@ class Component extends DCLogic {
     // photos: site photos posted in the project chat and design images, as links that work for 30 days
     const refs = [];
     ((S.feed || {})[sid] || []).filter(e => e && e.img && !/PO\/|purchase order|Delivered:/i.test(e.text || '')).slice(-16).forEach(e => refs.push({ ref: e.img, cap: String(e.text || '').slice(0, 90), at: e.at || '' }));
-    IMG_CATS.forEach(c => (this.imgList(sid, c[0]) || []).slice(-6).forEach(i => refs.push({ ref: i.url, cap: c[1] + (i.name ? ' · ' + i.name : ''), at: i.date || '' })));
+    IMG_CATS.forEach(c => (this.imgList(sid, c[0]) || []).slice(-6).forEach(i => { if (refs.some(r => r.ref === i.url)) return; refs.push({ ref: i.url, cap: c[1] + (i.room ? ' · ' + i.room : '') + (i.name ? ' · ' + i.name : ''), at: i.date || '', video: i.kind === 'video', poster: i.thumb || '' }); }));
+    refs.forEach(r => { const e = ((S.feed || {})[sid] || []).find(x => x && x.img === r.ref && x.vid); if (e) { r.video = true; r.poster = e.img; r.ref = e.vid; } });
+    refs.filter(r => r.poster && String(r.poster).indexOf('sb:') === 0).forEach(r => refs.push({ ref: r.poster, _poster: true }));
     const sbRefs = refs.filter(r => String(r.ref).indexOf('sb:') === 0);
     let signed = {};
     try { if (sbRefs.length && this.sb()) { const r = await this.sb().storage.from(MEDIA_BUCKET).createSignedUrls(sbRefs.map(x => x.ref.slice(3)), 30 * 24 * 3600); (r.data || []).forEach((x, i) => { if (x && x.signedUrl) signed[sbRefs[i].ref] = x.signedUrl; }); } } catch (e) {}
-    const photos = refs.map(r => ({ url: signed[r.ref] || (/^https:/.test(r.ref) ? r.ref : ''), cap: r.cap, at: r.at })).filter(x => x.url).slice(-18);
+    const photos = refs.filter(r => !r._poster).map(r => ({ url: signed[r.ref] || (/^https:/.test(r.ref) ? r.ref : ''), cap: r.cap, at: r.at, video: !!r.video, poster: r.poster ? (signed[r.poster] || '') : '' })).filter(x => x.url && (!x.video || x.poster || true)).slice(-24);
     // invoices with their documents; documents the studio saved for the client
     const invs = this.invList ? this.invList(sid).filter(v => !v.cancelled) : [];
     const invoices = invs.map(v => { const paid = this.invPaid(v.id); return { id: v.id, no: v.no, date: v.date, label: v.label, base: v.base, tax: v.cgst + v.sgst + v.igst, total: v.total, paid: paid, due: Math.max(0, v.total - paid), status: this.invStatus(v) }; });
@@ -18941,7 +19197,7 @@ class Component extends DCLogic {
       // ---- phones: project hub, section bar, home ----
       tabHub: PHONE && S.siteTab === 'hub',
       ovSec: PHONE && S.siteTab === 'overview' ? (S.ovSec || '') : '',
-      get hubLabels() { return 'hubLabels' in __lz ? __lz.hubLabels : (__lz.hubLabels = ({ units: 'Units', signoffs: 'Sign-offs', today: 'Today on site', chat: 'Site chat', ledger: inDesign ? 'Design ledger' : 'Progress', money: 'Money', tasks: 'Tasks', gantt: 'Schedule', live: 'Live programme', people: 'Trades & people', kanban: 'Board', materials: 'Materials & cost', cutlist: 'Cutlist', desk: 'Client & site', changes: 'Changes', briefs: 'Work briefs', gallery: 'Designs & renders', design: 'Design', files: 'Files', docs: 'Documents', overview: 'Overview' })); },
+      get hubLabels() { return 'hubLabels' in __lz ? __lz.hubLabels : (__lz.hubLabels = ({ units: 'Units', signoffs: 'Sign-offs', today: 'Today on site', chat: 'Site chat', ledger: inDesign ? 'Design ledger' : 'Progress', money: 'Money', tasks: 'Tasks', gantt: 'Schedule', live: 'Live programme', people: 'Trades & people', kanban: 'Board', materials: 'Materials & cost', cutlist: 'Cutlist', desk: 'Client & site', changes: 'Changes', briefs: 'Work briefs', gallery: 'Designs & renders', design: 'Design', files: 'Files', docs: 'Documents', before: 'Site before work', overview: 'Overview' })); },
       get secBar() { return 'secBar' in __lz ? __lz.secBar : (__lz.secBar = ((function () {
         if (!PHONE || S.view !== 'site' || S.siteTab === 'hub') return { show: false };
         const key = S.siteTab === 'overview' ? (S.ovSec || 'overview') : S.siteTab;
@@ -18965,6 +19221,7 @@ class Component extends DCLogic {
         const T = (key, icon, label, sub, tab, sec, badge) => ({ key: key, icon: icon, label: label, sub: sub, badge: badge || '', open: () => self.setState(Object.assign({ siteTab: tab, ovSec: sec || '' }, tab === 'overview' && sec === 'chat' ? { composer: S.composer } : {})) });
         const list = [];
         if (!isClient) list.push(T('today', '☀', 'Today on site', openT.length ? Math.min(5, openT.length) + ' lined up · ' + n(blocked, 'blocked', 'blocked') : 'nothing open today', 'overview', 'today', openT.length ? String(Math.min(5, openT.length)) : ''));
+        if (!isClient) { const bi = self.imgList(site.id, 'before'), bv = bi.filter(i => i.kind === 'video').length; list.push(T('before', '\u25a7', 'Site before work', bi.length ? [bi.length - bv ? (bi.length - bv) + ((bi.length - bv) === 1 ? ' photo' : ' photos') : '', bv ? bv + (bv === 1 ? ' video' : ' videos') : ''].filter(Boolean).join(' \u00b7 ') : 'photos and videos of the site before work starts', 'overview', 'before')); }
         list.push(T('chat', '✎', 'Site chat', last ? ((last.who === self.meKey() ? 'You' : self.person(last.who).name) + ': ' + (last.text || 'photo')).slice(0, 60) : 'post a note or a photo for the team', 'overview', 'chat', rows.length ? String(rows.length) : ''));
         list.push(T('ledger', '◔', inDesign ? 'Design ledger' : 'Progress', inDesign ? dsDone + ' of ' + DESIGN_STAGES.length + ' design milestones signed' : msN + '/' + ms.length + ' milestones · ' + taskPct + '% of tasks done', 'overview', 'ledger'));
         if (allowed.tasks) list.push(T('tasks', '✓', 'Tasks', n(openT.length, 'open', 'open') + (overdue ? ' · ' + overdue + ' past their day' : '') + (doing ? ' · ' + doing + ' doing' : ''), 'tasks', '', overdue ? String(overdue) : ''));
@@ -18983,7 +19240,7 @@ class Component extends DCLogic {
         if (allowed.units) { const us = self.unitsOf(site.id), ui = us.filter(u => u.status === 'Installed' || u.status === 'Snag-free').length; list.push(T('units', '▣', 'Units', us.length ? us.length + ' units · ' + ui + ' installed' : 'onsite and modular units, drawing to installed', 'units')); }
         if (allowed.desk || !isClient) list.push(T('desk', '⌂', 'Client & site', self.withEdits(site).addr || 'add the site address and contact', 'desk'));
         if (allowed.files) list.push(T('files', '▱', 'Files', files ? n(files, 'file', 'files') : 'drawings, BOQs and photos', 'files', '', ''));
-        const G = [['site', 'On site', ['today', 'chat', 'ledger', 'signoffs', 'tasks', 'gantt', 'live', 'kanban', 'people']], ['design', 'Design', ['design', 'gallery', 'cutlist', 'units']], ['papers', 'Money & papers', ['materials', 'money', 'changes', 'briefs', 'desk', 'files']]];
+        const G = [['site', 'On site', ['today', 'before', 'chat', 'ledger', 'signoffs', 'tasks', 'gantt', 'live', 'kanban', 'people']], ['design', 'Design', ['design', 'gallery', 'cutlist', 'units']], ['papers', 'Money & papers', ['materials', 'money', 'changes', 'briefs', 'desk', 'files']]];
         if (inDesign) { const d = G.splice(1, 1)[0]; G.unshift(d); }
         const groups = G.map(g => ({ key: g[0], name: g[1], tiles: g[2].map(k => list.find(t => t.key === k)).filter(Boolean) })).filter(g => g.tiles.length);
         return { tiles: list, groups: groups, bar: self.workPct(site).pct + '%', line: out.site.msLabel + ' · day ' + liveDay + ' of ' + site.days, count: list.length + ' sections' };
@@ -19142,7 +19399,7 @@ class Component extends DCLogic {
           const mine = p.who === me, who = self.person(p.who);
           return { initials: who.initials, text: p.text || '', meta: (mine ? 'You' : who.name) + ' · ' + self.feedWhen(p),
             bubble: mine ? 'var(--acs)' : 'var(--s2)', brd: mine ? 'color-mix(in srgb,var(--ac) 30%,transparent)' : 'var(--ln2)', dir: mine ? 'row-reverse' : 'row',
-            img: p.img ? self.imgSrc(p.img) : '', hasImg: !!p.img };
+            img: p.img ? self.imgSrc(p.img) : (p.vid ? BLANK_PX : ''), hasImg: !!(p.img || p.vid), vref: p.vid || '', mkind: p.vid ? 'video' : 'image', isVid: !!p.vid, vlen: p.vid ? '\u25b6 Video' + (p.dur ? ' \u00b7 ' + self.mediaDur(p.dur) : '') + ' \u00b7 tap to play' : '' };
         }));
       })())); },
       composer: S.composer,
@@ -19226,6 +19483,38 @@ class Component extends DCLogic {
         send: () => self.waSend(ROLE_KEY[r] || 'rm', self.docketText(site))
       })))); },
 
+      get bw() { return 'bw' in __lz ? __lz.bw : (__lz.bw = ((function () {
+        const all = ((S.siteImgs || {})[site.id] || []), items = all.filter(i => i.cat === 'before');
+        const can = ['owner', 'pm', 'sup', 'des', 'proc'].indexOf(S.role) > -1, rooms = self.siteRooms(site.id), pairs = self.beforeAfter(site.id);
+        const nv = items.filter(i => i.kind === 'video').length, np = items.length - nv;
+        const roomsDone = []; items.forEach(i => { if (i.room && roomsDone.indexOf(i.room) < 0) roomsDone.push(i.room); });
+        return {
+          has: items.length > 0, none: !items.length, can: can, cant: !can,
+          count: [np ? np + (np === 1 ? ' photo' : ' photos') : '', nv ? nv + (nv === 1 ? ' video' : ' videos') : ''].filter(Boolean).join(' \u00b7 ') + (roomsDone.length ? ' \u00b7 ' + roomsDone.length + (roomsDone.length === 1 ? ' room' : ' rooms') : ''),
+          thumbs: items.slice().reverse().slice(0, 12).map(i => ({ el: self.mediaThumbEl(i, 78, () => self.mediaOpenCat(site.id, 'before', i.id)) })),
+          hasMore: items.length > 12, more: '+' + Math.max(0, items.length - 12) + ' more',
+          openAll: () => self.setState({ siteTab: 'gallery', imgCat: 'before' }),
+          onFiles: e => self.onImgs(e, site.id, 'before', S.bwRoom || ''),
+          roomV: S.bwRoom || '', roomOpts: [{ v: '', l: 'Room (optional)' }].concat(rooms.map(r => ({ v: r, l: r }))), onRoom: e => self.setState({ bwRoom: e.target.value }),
+          busy: S.mediaBusy || '', isBusy: !!S.mediaBusy,
+          hasPairs: pairs.length > 0, pairsLine: pairs.length + (pairs.length === 1 ? ' room has' : ' rooms have') + ' a before and a now photo',
+          compare: () => self.mediaCompare(pairs, 0),
+          addLabel: items.length ? 'Add more' : 'Add photos or videos'
+        };
+      })())); },
+      get ba() { return 'ba' in __lz ? __lz.ba : (__lz.ba = ((function () {
+        const can = S.role === 'owner' || S.role === 'pm';
+        if (!can) return { show: false };
+        const open = self.liveTasks(site.id).filter(t => self.taskStatus(t) !== 'done' && !self.taskWhoOf(t));
+        if (!open.length) return { show: false };
+        const by = {}; open.forEach(t => { by[t.trade] = (by[t.trade] || 0) + 1; });
+        const trades = Object.keys(by).sort((a, b) => by[b] - by[a]);
+        const tr = trades.indexOf(S.baTrade) > -1 ? S.baTrade : trades[0], who = S.baWho || '';
+        return { show: true, line: open.length + ' open task' + (open.length === 1 ? ' has' : 's have') + ' nobody assigned',
+          tradeV: tr, tradeOpts: trades.map(t => ({ v: t, l: (TRADE_NAME[t] || t) + ' \u00b7 ' + by[t] })), onTrade: e => self.setState({ baTrade: e.target.value }),
+          whoV: who, whoOpts: [{ v: '', l: 'Pick a person\u2026' }].concat(self.staff().map(p => ({ v: p.key, l: p.name + (p.role ? ' \u00b7 ' + p.role : '') }))), onWho: e => self.setState({ baWho: e.target.value }),
+          go: () => self.assignTrade(site.id, tr, who), goLabel: 'Assign ' + (by[tr] || 0) + ' task' + ((by[tr] || 0) === 1 ? '' : 's') };
+      })())); },
       tabGallery: S.siteTab === 'gallery',
       get galTabs() { return 'galTabs' in __lz ? __lz.galTabs : (__lz.galTabs = (IMG_CATS.map(([k, label]) => ({
         label: label + ' · ' + self.imgList(site.id, k).length,
@@ -19238,15 +19527,24 @@ class Component extends DCLogic {
       galLabel: (IMG_CATS.find(c => c[0] === S.imgCat) || IMG_CATS[0])[1],
       galEmpty: !self.imgList(site.id, S.imgCat).length,
       get galEmptyLine() { return 'galEmptyLine' in __lz ? __lz.galEmptyLine : (__lz.galEmptyLine = ({
+        before: 'No before-work photos yet. Photograph and film every room as you found it: walls, ceiling, floor, windows, the electrical board and every plumbing point. Tag each with its room.',
+        site: 'No progress photos yet. Photos and videos posted in the project chat land here too.',
+        handover: 'No handover photos yet. Shoot every room from the same spot as its before photo, then compare them on the Overview.',
         design: 'No design images yet. Drop in plans, elevations, mood boards or marked-up drawings.',
         mat: 'No material selections yet. Photograph the laminate, stone and hardware samples the client approved.',
         render: 'No renders yet. Upload the 3D views the client signed off on.'
       }[S.imgCat])); },
       onGalFiles: e => self.onImgs(e, site.id, S.imgCat),
-      get galImgs() { return 'galImgs' in __lz ? __lz.galImgs : (__lz.galImgs = (self.imgList(site.id, S.imgCat).map(i => ({
-        thumbEl: React.createElement('img', { src: self.imgSrc(i.url), alt: i.name, loading: 'lazy', decoding: 'async', style: { display: 'block', width: '100%', height: 160, objectFit: 'cover' } }), name: i.name, meta: i.by + ' · ' + i.date,
-        del: () => self.delImg(site.id, i.id)
-      })))); },
+      galBusy: S.mediaBusy || '', galIsBusy: !!S.mediaBusy,
+      get galImgs() { return 'galImgs' in __lz ? __lz.galImgs : (__lz.galImgs = ((function () {
+        const roomy = ['before', 'site', 'handover'].indexOf(S.imgCat) > -1, rooms = roomy ? self.siteRooms(site.id) : [];
+        return self.imgList(site.id, S.imgCat).map(i => ({
+          thumbEl: self.mediaThumbEl(i, 160, () => self.mediaOpenCat(site.id, S.imgCat, i.id)), name: i.name, meta: [i.by, i.date, i.kind === 'video' ? 'video' + (i.size ? ' \u00b7 ' + i.size : '') : ''].filter(Boolean).join(' \u00b7 '),
+          hasRoom: roomy, roomV: i.room || '', roomOpts: [{ v: '', l: 'Room\u2026' }].concat(rooms.concat(i.room && rooms.indexOf(i.room) < 0 ? [i.room] : []).map(r => ({ v: r, l: r }))),
+          onRoom: e => self.setImgRoom(site.id, i.id, e.target.value),
+          del: () => self.delImg(site.id, i.id)
+        }));
+      })())); },
 
       cinfoEdit: canEditDoc,
       cinfoDisplay: canEditDoc ? 'block' : 'none',

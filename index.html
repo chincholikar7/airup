@@ -11,6 +11,10 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
 <script>
+/* set by the vendor workspace when this account has no studio of its own; a sign-in return always goes through the app */
+try{if(localStorage.getItem('airup-vendor:home')==='1'&&!/[?&#](code|access_token|error|join|studio)=/.test(location.search+location.hash))location.replace(location.pathname.replace(/[^/]*$/,'')+'vendor.html');}catch(e){}
+</script>
+<script>
 /* phones and modest computers get the light build: same screens, cheaper effects */
 (function(){try{var d=document.documentElement,n=navigator,lite=false;
 var coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
@@ -515,6 +519,193 @@ input,textarea,select{transition:border-color .2s,box-shadow .2s,background-colo
 [data-ico="notes"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E")}
 [data-ico="tasksnav"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E")}
 /* phones: keep the last button on every screen clear of the bottom tab bar */
+/* --- v36 vendors: the all-vendors page and each client's vendor dashboard --- */
+.vd{display:flex;flex-direction:column;gap:14px;max-width:1240px;color:var(--tx);font-size:13px;line-height:1.5}
+.vd *{box-sizing:border-box}
+.vd h1{margin:0 0 6px;font-size:26px;font-weight:600;letter-spacing:-.025em}
+.vd h2{margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+.vd p{margin:0;color:var(--mut);max-width:70ch;overflow-wrap:anywhere}
+.vd em{font-style:normal}
+.vd-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.vd-top>div:first-child{flex:1 1 420px;min-width:0}
+.vd-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vd-card{border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.vd-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.vd-h span{font-size:12px;font-weight:400;color:var(--mut)}
+.vd-b{min-height:34px;padding:6px 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font:600 12px/1.2 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.vd-b:hover{border-color:var(--ac);color:var(--ac)}
+.vd-b.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.vd-b.pri:hover{filter:brightness(1.06);color:#fff}
+.vd-b.dan{color:#d1554a;border-color:transparent;padding-left:8px;padding-right:8px}
+.vd-b[disabled]{opacity:.65;cursor:default}
+.vd-b:focus-visible,.vd button:focus-visible,.vd summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.vd-up{position:relative;overflow:hidden}
+.vd-up input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.vd-c{display:inline-flex;align-items:center;min-height:22px;padding:2px 9px;border-radius:999px;background:var(--s2);color:var(--mut);font-size:11.5px;font-weight:600;white-space:nowrap}
+.vd-c.hot{background:var(--ac);color:#fff}
+.vd-c.ok{background:rgba(18,133,92,.16);color:#1d9b6c}
+.vd-c.warn{background:rgba(196,132,29,.17);color:#c4841d}
+.vd-c.bad{background:rgba(199,62,52,.15);color:#d1554a}
+.vd .hot{color:var(--ac)}
+.vd .vd-c.hot{color:#fff}
+.vd .bad{color:#d1554a}
+.vd input:not([type=checkbox]):not([type=file]),.vd select,.vd textarea{width:100%;min-height:38px;background:var(--s2);border:1px solid var(--ln2);border-radius:9px;padding:8px 11px;font:400 13px/1.45 inherit;font-family:inherit;color:var(--tx);outline:none}
+.vd input:focus,.vd select:focus,.vd textarea:focus{border-color:var(--ac)}
+.vd textarea{resize:vertical}
+.vd input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;display:inline-block!important;opacity:1!important;position:static!important;width:18px!important;height:18px!important;min-height:0!important;accent-color:var(--ac);flex:none;margin:0}
+.vd-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.vd-fields.one{grid-template-columns:minmax(0,1fr)}
+.vd-fields label,.vd-send>label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut)}
+.vd-sites{border:0;padding:0;margin:0;display:flex;gap:8px 18px;flex-wrap:wrap}
+.vd-sites legend{font-size:12px;color:var(--mut);margin-bottom:7px;padding:0}
+.vd-sites label,.vd-hide{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--tx2);cursor:pointer}
+.vd-inv,.vd-warn{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.vd-inv>div:first-child,.vd-warn>div:first-child{display:flex;flex-direction:column;gap:3px;flex:1 1 300px;min-width:0}
+.vd-inv span,.vd-warn span{color:var(--mut);font-size:12.5px;max-width:70ch}
+.vd-inv{border-color:var(--ac)}
+.vd-warn{border-color:#c4841d}
+.vd-ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.vd-k{border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.vd-k b{font-size:22px;font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere}
+.vd-k span{font-size:12px;color:var(--mut)}
+.vd-k.hot b{color:var(--ac)}.vd-k.bad b{color:#d1554a}
+.vd-line{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(60px,.7fr) minmax(96px,.6fr) minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);padding:11px 0 0;color:inherit;font:inherit;cursor:pointer}
+.vd-line:hover .vd-lm b{color:var(--ac)}
+.vd-line .vd-row{justify-content:flex-end}
+.vd-lm,.vd-ld,.vd-im{display:flex;flex-direction:column;min-width:0;gap:1px}
+.vd-lm em,.vd-ld em,.vd-im em{font-size:12px;color:var(--mut);font-weight:400;overflow-wrap:anywhere}
+.vd-ld{font-weight:600}
+.vd-ld.bad em{color:#d1554a}
+.vd-bar{display:block;height:6px;border-radius:9px;background:var(--s2);overflow:hidden}
+.vd-bar i{display:block;height:100%;background:var(--ac);border-radius:9px}
+.vd-dir{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.vd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
+.vd-vh{display:flex;gap:11px;align-items:center;min-width:0}
+.vd-vh>i{width:38px;height:38px;flex:none;border-radius:11px;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.vd-vh div{display:flex;flex-direction:column;min-width:0}
+.vd-vh span,.vd-meta{font-size:12.5px;color:var(--mut);overflow-wrap:anywhere}
+.vd-rec{display:flex;gap:18px;flex-wrap:wrap}
+.vd-rec span{display:flex;flex-direction:column;font-size:11.5px;color:var(--mut)}
+.vd-rec b{font-size:15px;color:var(--tx)}
+.vd-empty{border:1px dashed var(--ln2);border-radius:16px;padding:34px 22px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.vd-empty b{font-size:16px}.vd-empty>span:not(.vd-row){color:var(--mut);max-width:56ch}
+.vd-empty select{width:auto}
+.vd-sw select{width:auto;max-width:200px}
+.vd-tab{min-height:34px;padding:6px 13px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--mut);font:600 12.5px/1.2 inherit;font-family:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.vd-tab:hover{color:var(--tx)}
+.vd-tab.on{background:var(--acs);color:var(--ac)}
+.vd-tab sup{font-size:11px;line-height:1;vertical-align:baseline;opacity:.9}
+.vd-tabs{gap:2px;border-bottom:1px solid var(--ln);padding-bottom:8px}
+.vd-hero{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:20px;border-radius:16px;background:rgba(18,133,92,.13)}
+.vd-hero>div:first-child{flex:1 1 340px;min-width:0}
+.vd-hero p{margin-top:5px;color:var(--tx2)}
+.vd-hero .vd-bar i{background:#1d9b6c}
+.vd-hero.bad{background:rgba(199,62,52,.13)}
+.vd-hero.bad h2{color:#d1554a}
+.vd-hero.bad .vd-bar i{background:#d1554a}
+.vd-prog{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:baseline;width:170px}
+.vd-prog b{font-size:20px;font-weight:600}.vd-prog em{font-size:12px;color:var(--mut)}.vd-prog .vd-bar{grid-column:1/-1;grid-row:2;background:rgba(128,128,128,.22)}
+.vd-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.vd-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.vd-item{border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--s2)}
+.vd-item.us{border-color:var(--ac)}
+.vd-ih{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:11px 12px;color:inherit;font:inherit;cursor:pointer}
+.vd-ih .vd-im{flex:1}
+.vd-ih .vd-c{white-space:normal;text-align:center;max-width:46%;background:var(--surf)}
+.vd-ih .vd-c.hot{background:var(--ac)}.vd-ih .vd-c.ok{background:rgba(18,133,92,.16)}.vd-ih .vd-c.warn{background:rgba(196,132,29,.17)}
+.vd-r{width:34px;height:34px;flex:none;border-radius:9px;background:var(--surf);border:1px solid var(--ln);display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--tx2)}
+.vd-ib{display:flex;flex-direction:column;gap:11px;padding:2px 12px 13px}
+.vd-ib blockquote{margin:0;padding:9px 12px;border-radius:10px;background:rgba(196,132,29,.13);color:var(--tx2);overflow-wrap:anywhere}
+.vd-okl{color:#1d9b6c!important}
+.vd-dec{display:flex;flex-direction:column;gap:8px}
+.vd-files{display:flex;gap:8px;flex-wrap:wrap}
+.vd-pic{width:96px;border-radius:9px;overflow:hidden;background:var(--sunk)}
+.vd-files.sm .vd-pic{width:150px}
+.vd-doc{display:flex;gap:9px;align-items:center;min-height:44px;max-width:100%;padding:6px 11px 6px 7px;border-radius:10px;border:1px solid var(--ln2);background:var(--surf);color:var(--tx);font:inherit;cursor:pointer;text-align:left}
+.vd-doc:hover{border-color:var(--ac)}
+.vd-doc b{min-width:34px;height:30px;padding:0 5px;border-radius:7px;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-size:10.5px}
+.vd-doc span{display:flex;flex-direction:column;min-width:0}
+.vd-doc i{font-style:normal;font-size:12.5px;overflow-wrap:anywhere;line-height:1.3}
+.vd-doc u{text-decoration:none;font-size:11px;color:var(--mut)}
+.vd details summary{cursor:pointer;font-size:12.5px;color:var(--mut);font-weight:600;padding:3px 0}
+.vd details[open] summary{margin-bottom:7px}
+.vd-trail{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--ln2);display:flex;flex-direction:column;gap:9px;font-size:12.5px}
+.vd-trail li{position:relative;overflow-wrap:anywhere;color:var(--tx2)}
+.vd-trail li:before{content:"";position:absolute;left:-19.5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--ln3,var(--mut))}
+.vd-trail li.approved:before{background:#1d9b6c}.vd-trail li.changes:before{background:#c4841d}.vd-trail li.sent:before,.vd-trail li.revised:before{background:var(--ac)}
+.vd-trail em{display:block;font-size:11.5px;color:var(--mut)}
+.vd-old{display:flex;flex-direction:column;gap:6px;margin-bottom:9px;opacity:.75}
+.vd-none{padding:20px 12px;text-align:center;color:var(--mut)}
+.vd-hint{font-size:12px!important;color:var(--mut);flex:1 1 200px}
+.vd-send{display:flex;flex-direction:column;gap:11px;padding:13px;border-radius:12px;background:var(--s2)}
+.vd-send input:not([type=checkbox]):not([type=file]),.vd-send textarea,.vd-item textarea{background:var(--surf)}
+.vd-list{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--tx2)}
+.vd-list span{overflow-wrap:anywhere}
+.vd-list button,.vd-about button{border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:0 8px}
+.vd-pick{display:flex;flex-direction:column;gap:2px;max-height:240px;overflow:auto}
+.vd-pick label{display:flex;gap:9px;align-items:center;padding:6px 0;font-size:12.5px;cursor:pointer;overflow-wrap:anywhere}
+.vd-pick em{color:var(--mut);font-size:11.5px;margin-left:auto;padding-left:8px;text-align:right}
+.vd-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.vd-dates div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vd-dates span,.vd-dates em{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.vd-dates b{font-size:16px;font-weight:600}
+.vd-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.vd-steps li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;align-items:center;padding:7px 0;color:var(--mut)}
+.vd-steps li>button:not(.vd-x){width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ln2);background:none;color:var(--mut);font:600 11.5px/1 inherit;font-family:inherit;cursor:pointer;display:grid;place-items:center}
+.vd-steps li>button:hover{border-color:var(--ac)}
+.vd-steps li.on>button{background:#12855c;border-color:#12855c;color:#fff}
+.vd-steps li.on{color:var(--tx2)}
+.vd-steps li.now{color:var(--tx);font-weight:600}
+.vd-steps li.now>button{border-color:var(--ac);color:var(--ac)}
+.vd-steps li i{font-style:normal;font-weight:500;font-size:11px;color:var(--mut);margin-left:7px;padding:1px 7px;border-radius:9px;background:var(--s2)}
+.vd-steps em{font-size:12px;color:var(--mut);font-weight:400;text-align:right}
+.vd-steps li.ed{grid-template-columns:minmax(0,1fr) 66px 116px 30px;gap:7px}
+.vd-x{width:30px;height:30px;border:0;background:none;color:var(--mut);font-size:17px;cursor:pointer}
+.vd-pays{display:flex;flex-direction:column}
+.vd-pr{display:flex;gap:11px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--ln)}
+.vd-pr .vd-im{flex:1 1 190px}
+.vd-pr label{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
+.vd-pr label input{width:58px!important;text-align:right}
+.vd-chat{padding-bottom:12px}
+.vd-log{height:430px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:7px;padding:4px 2px}
+.vd-log .vd-none{margin:auto}
+.vd-day{align-self:center;font-size:11.5px;color:var(--mut);padding:5px 0}
+.vd-m{max-width:84%;padding:8px 11px;border-radius:14px;display:flex;flex-direction:column;gap:5px}
+.vd-m.v{align-self:flex-start;background:var(--s2);border-bottom-left-radius:4px}
+.vd-m.s{align-self:flex-end;background:var(--acs);border-bottom-right-radius:4px}
+.vd-m p{color:var(--tx);white-space:pre-wrap;font-size:13.5px}
+.vd-m em{font-size:11px;color:var(--mut)}
+.vd-m em span{letter-spacing:-.12em}.vd-m em .read{color:#3b9ddd}
+.vd-m.emo{background:none;padding:2px 4px}.vd-m.emo p{font-size:34px;line-height:1.2}
+.vd-q{border:0;border-left:3px solid var(--ac);background:rgba(128,128,128,.13);color:var(--tx2);border-radius:6px;padding:4px 9px;font:600 12px/1.4 inherit;font-family:inherit;text-align:left;cursor:pointer}
+.vd-about{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mut)}
+.vd-emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:2px;max-height:132px;overflow:auto;border:1px solid var(--ln);border-radius:12px;padding:6px}
+.vd-emo button{height:36px;border:0;background:none;font-size:20px;cursor:pointer;border-radius:8px}
+.vd-emo button:hover{background:var(--s2)}
+.vd-in{display:flex;gap:6px;align-items:flex-end}
+.vd-in textarea{flex:1;min-width:0;resize:none!important;border-radius:19px!important;padding:9px 14px!important}
+.vd-ic{position:relative;overflow:hidden;width:38px;height:38px;flex:none;border-radius:50%;border:0;background:var(--s2);color:var(--tx2);font-size:18px;display:grid;place-items:center;cursor:pointer}
+.vd-ic input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.vd-ic.pri{background:var(--ac);color:#fff;font-size:15px}
+.vd-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:9px}
+.vd-groups label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.vd-groups span{display:flex;flex-direction:column;line-height:1.35}
+.vd-groups b{font-weight:600;font-size:13px}.vd-groups em{font-size:11.5px;color:var(--mut)}
+@media (max-width:980px){.vd-cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){
+  .vd{font-size:14px;gap:12px}
+  .vd-b,.vd-tab{min-height:40px}
+  .vd input:not([type=checkbox]):not([type=file]),.vd select,.vd textarea{font-size:16px;min-height:44px}
+  .vd-ic{width:44px;height:44px}
+  .vd-card{padding:14px}
+  .vd-hero{padding:16px}.vd-prog{width:100%}
+  .vd-line{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.vd-line .vd-bar{grid-column:1/-1;order:3}.vd-line>.vd-row{grid-column:1/-1;order:4;justify-content:flex-start}
+  .vd-ld{text-align:right}
+  .vd-steps li>button:not(.vd-x){width:36px;height:36px}
+  .vd-steps li.ed{grid-template-columns:minmax(0,1fr) 62px}.vd-steps li.ed .vd-x{justify-self:end}
+  .vd-log{height:min(430px,56dvh)}
+  .vd-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0;justify-content:space-between}.vd-tabs .vd-tab{padding:6px 9px;gap:4px}
+}
 @media (max-width:620px){[data-r="pad"]{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}}
 /* --- phones: one thing per screen. A project opens on its hub (name, progress, one tile per section);
    a tile opens that section as its own screen with a slim bar back to the hub. The laptop header and
@@ -826,6 +1017,7 @@ body{background:transparent!important}
 <sc-for list="{{ spaces }}" as="sp" hint-placeholder-count="3">
 <div onClick="{{ sp.open }}" title="{{ sp.name }}" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:500 11px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;border:1px solid {{ sp.brd }};background:{{ sp.bg }};color:{{ sp.fg }};transition:.15s;white-space:nowrap" style-hover="border-color:rgba(255,255,255,.32)">{{ sp.initials }}</div>
 </sc-for>
+<sc-if value="{{ vendorWork }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openVendorWork }}" title="My vendor work" aria-label="My vendor work" style="width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:15px;cursor:pointer;border:1px solid var(--ac);background:transparent;color:var(--ac)">⬡</button></sc-if>
 <div onClick="{{ addSpace }}" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#8fa3bb;font-size:17px;cursor:pointer;border:1px dashed rgba(255,255,255,.2);white-space:nowrap" style-hover="color:var(--ac);border-color:var(--ac)">+</div>
 <div style="flex:1"></div>
 <div style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font:600 10px/1 'Plus Jakarta Sans',sans-serif;color:#c7d5e6">{{ meInitials }}</div>
@@ -838,6 +1030,7 @@ body{background:transparent!important}
 <sc-for list="{{ spaces }}" as="sp" hint-placeholder-count="2">
 <div onClick="{{ sp.open }}" title="{{ sp.name }}" style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font:500 11px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;border:1px solid {{ sp.brd }};background:{{ sp.bg }};color:{{ sp.fg }};white-space:nowrap">{{ sp.initials }}</div>
 </sc-for>
+<sc-if value="{{ vendorWork }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openVendorWork }}" title="My vendor work" aria-label="My vendor work" style="width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:15px;cursor:pointer;border:1px solid var(--ac);background:transparent;color:var(--ac)">⬡</button></sc-if>
 <div onClick="{{ addSpace }}" style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--mut);font-size:16px;cursor:pointer;border:1px dashed var(--ln3)">+</div>
 <div style="flex:1"></div>
 <sc-for list="{{ products }}" as="p" hint-placeholder-count="2">
@@ -1054,6 +1247,9 @@ body{background:transparent!important}
 </sc-if>
 </div>
 </div>
+</sc-if>
+<sc-if value="{{ isVendors }}" hint-placeholder-val="{{ false }}">
+<div data-r="pad" style="padding:26px 28px 110px;animation:fadeup .22s ease">{{ vendorsEl }}</div>
 </sc-if>
 <sc-if value="{{ isPerf }}" hint-placeholder-val="{{ false }}">
 <div data-r="pad" style="padding:26px 28px 90px;animation:fadeup .22s ease">
@@ -2593,6 +2789,10 @@ Add photos or videos
 </sc-for>
 </div>
 </div>
+</sc-if>
+
+<sc-if value="{{ tabVendor }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeup .2s ease">{{ vendorEl }}</div>
 </sc-if>
 
 <sc-if value="{{ tabChanges }}" hint-placeholder-val="{{ false }}">
@@ -6199,6 +6399,7 @@ Choose files
 <svg width="17" height="17" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.2-.4-4.7H24v8.9h11.8c-.5 2.7-2.1 5-4.4 6.5v5.4h7.1c4.1-3.8 6.6-9.4 6.6-16.1z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.5-5.4l-7.1-5.4c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.6C8.1 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3v-5.6H4.5C2.9 17.3 2 20.5 2 24s.9 6.7 2.5 9.9l7.3-5.6z"/><path fill="#EA4335" d="M24 10.2c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 3.6 30 1.5 24 1.5 15.4 1.5 8.1 6.4 4.5 14.1l7.3 5.6c1.7-5.2 6.5-9.5 12.2-9.5z"/></svg>
 <span>{{ login.googleLabel }}</span>
 </div>
+<button type="button" onClick="{{ vendorSignIn }}" data-r="tap" style="display:block;width:100%;margin-top:10px;min-height:42px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--tx3);font:600 12.5px/1.4 'Plus Jakarta Sans',sans-serif;cursor:pointer" style-hover="color:var(--ac)">I am a vendor or factory: open my projects</button>
 <sc-if value="{{ authChecking }}" hint-placeholder-val="{{ true }}">
 <div style="font:500 11px/1.5 'Plus Jakarta Sans',sans-serif;color:var(--fnt);margin-top:12px;text-align:center">Checking your sign-in…</div>
 </sc-if>
@@ -6225,6 +6426,7 @@ Choose files
 </div>
 <h1 data-r="h1" style="margin:0 0 10px;font-size:27px;font-weight:600;letter-spacing:-.025em">Create your studio space</h1>
 <p style="margin:0 0 20px;font-size:13px;line-height:1.7;color:var(--mut);text-wrap:pretty;max-width:460px">A space holds your projects, team and documents. Whoever creates it is the owner.</p>
+<button type="button" onClick="{{ vendorSignIn }}" data-r="tap" style="display:block;margin:-8px 0 20px;padding:0;min-height:32px;border:0;background:none;color:var(--ac);font:600 13px/1.5 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-align:left">I make things for studios: open the vendor workspace instead</button>
 
 <div style="border:1px solid var(--ln);background:var(--s2);border-radius:12px;padding:15px 16px;margin-bottom:22px">
 <div style="font:600 8.5px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:9px">Already have a space</div>
@@ -6478,7 +6680,7 @@ const LEADS = { hook: '' };
 // sign-in so the new interface can be reviewed. On airup.space and github.io the
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
-const BUILD = 'v35.1 · 21 Dec 2026';
+const BUILD = 'v36 · 23 Dec 2026';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -8313,7 +8515,7 @@ const BLOBS = (function () {
     toDataUrl: blob => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result || '')); fr.onerror = () => res(''); fr.readAsDataURL(blob); })
   };
 })();
-const SAVE_KEYS = ['perfPeriod', 'quoteDel', 'dsSignedAt', 'dsWho', 'perfCfg', 'units', 'smLang', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'cutlists', 'desk', 'autoFired', 'todayOpen', 'product', 'acTab', 'role', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'storeChip', 'bought',
+const SAVE_KEYS = ['vendors', 'vrooms', 'vsubs', 'vmsgs', 'perfPeriod', 'quoteDel', 'dsSignedAt', 'dsWho', 'perfCfg', 'units', 'smLang', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'cutlists', 'desk', 'autoFired', 'todayOpen', 'product', 'acTab', 'role', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'storeChip', 'bought',
        'skin', 'extraSpaces', 'docId', 'docEdits', 'plEdits', 'taskEdits', 'newTasks', 'deleted',
        'gw', 'gwWant', 'spaceId', 'view', 'siteId', 'siteTab', 'subs', 'taskSt', 'chat', 'signed', 'signedAt', 'roles',
        'shelf', 'combos', 'bookEdits', 'profile', 'domain',
@@ -8535,7 +8737,7 @@ const DEMO_FILES = [
   { demo: true, ext: 'PDF', name: 'Fenix Windows — PO 0142 signed.pdf', folder: '04 Procurement', by: 'Procurement lead', size: '74 KB', date: '28 Jul' }
 ];
 const ROLE_KEY = { owner: 'rm', pm: 'as', des: 'sn', hr: 'hr', proc: 'dg', sup: 'vk' };
-const SHARED_KEYS = ['quoteDel', 'dsSignedAt', 'dsWho', 'perfCfg', 'ownerName', 'units', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'names', 'roles', 'removed', 'extraPeople', 'invites', 'teamRows', 'spaceName',
+const SHARED_KEYS = ['vendors', 'vrooms', 'vsubs', 'vmsgs', 'quoteDel', 'dsSignedAt', 'dsWho', 'perfCfg', 'ownerName', 'units', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'names', 'roles', 'removed', 'extraPeople', 'invites', 'teamRows', 'spaceName',
   'userSites', 'killedSites', 'money', 'clientOf', 'clientInfo', 'siteScope',
   'taskSt', 'taskEdits', 'taskKilled', 'taskExtra', 'taskWho', 'taskDay', 'phaseEdits',
   'msEdits', 'msKilled', 'msExtra', 'trEdits', 'trKilled', 'trExtra', 'costNames',
@@ -8545,7 +8747,7 @@ const SHARED_KEYS = ['quoteDel', 'dsSignedAt', 'dsWho', 'perfCfg', 'ownerName', 
 const TRACK_KEYS_EXTRA = ['spaceName', 'seeded'];
 // what gets stored in spaces.state — the same set localStorage keeps, minus
 // anything device- or session-specific
-const CLOUD_KEYS = ['quoteDel', 'dsSignedAt', 'dsWho', 'perfCfg', 'units', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'product', 'acTab', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'bought',
+const CLOUD_KEYS = ['vendors', 'vrooms', 'vsubs', 'vmsgs', 'quoteDel', 'dsSignedAt', 'dsWho', 'perfCfg', 'units', 'portals', 'portalInbox', 'pos', 'invoices', 'payments', 'bizInfo', 'brand', 'cdesk', 'projStart', 'signReqs', 'savedDocs', 'product', 'acTab', 'bookId', 'chapter', 'readerSize', 'bookmarked', 'bought',
   'extraSpaces', 'docEdits', 'plEdits', 'taskEdits', 'newTasks', 'deleted', 'gw', 'spaceId',
   'siteId', 'subs', 'taskSt', 'chat', 'signed', 'signedAt', 'roles', 'shelf', 'combos', 'bookEdits',
   'profile', 'domain', 'plans', 'names', 'removed', 'extraPeople', 'spaceReady', 'spaceName',
@@ -8622,11 +8824,12 @@ class Component extends DCLogic {
     tz: '', clock: Date.now(),
     mailPick: null, apiKey: '', canUndo: false, mailHook: '',
     syncUrl: '', syncWs: '', syncState: 'off', syncAt: '', presence: [], stamps: {},
-    joinedAt: '', doneAt: {}, celebrated: {}, win: null, winQ: [], quoteDel: {}, dsSignedAt: {}, dsWho: {}, perfCfg: {}, perfPeriod: '90'
+    joinedAt: '', doneAt: {}, celebrated: {}, win: null, winQ: [], quoteDel: {}, dsSignedAt: {}, dsWho: {}, perfCfg: {}, perfPeriod: '90', vendors: {}, vrooms: {}, vsubs: {}, vmsgs: {}, vTab: '', vRoom: '', vOpen: '', vForm: null, vSend: null, vNew: '', vEmo: false, vAbout: '', vEdit: '', vBusy: '', vErr: '', vendorWork: 0
   };
 
   guardClient() {
     if (['des', 'sup'].indexOf(this.state.role) > -1 && this.state.view === 'generate') { this.setState({ view: 'dashboard' }); return; }
+    if (this.state.view === 'vendors' && !this.vendorCan()) { this.setState({ view: 'dashboard' }); return; }
     if (this.state.role !== 'client') return;
     const blocked = ['settings', 'team', 'gw', 'kb', 'generate', 'attend', 'private', 'notes', 'tasks'];
     if (blocked.indexOf(this.state.view) > -1) this.setState({ view: 'dashboard' });
@@ -9996,7 +10199,7 @@ class Component extends DCLogic {
       blocks.push({ kind: 'facts', rows: [['Project', s.name], ['Day', (s.day || 0) + ' of ' + (s.days || '—')], ['Tasks', done.length + ' done · ' + open.length + ' open'], ['Handover forecast', F ? F.date + (F.slip > 0 ? ' (' + F.slip + ' days late)' : '') : '—']] });
       blocks.push({ kind: 'section', title: s.short + ' · next 7 days', items: soon.length ? soon.map(t => ({ text: this.taskModel(t).title, note: (TRADE_NAME[t.trade] || t.trade) + ' · day ' + this.taskDayOf(t) })) : [{ text: 'Nothing scheduled in the next seven days.' }] });
       const feed = ((this.state.feed || {})[s.id] || []).slice(-4);
-      if (feed.length) blocks.push({ kind: 'section', title: s.short + ' · from site', items: feed.map(f => ({ text: f.text, note: this.pname(f.who) + ' · ' + f.when })) });
+      if (feed.length) blocks.push({ kind: 'section', title: s.short + ' · from site', items: feed.map(f => ({ text: f.text, note: (f.from || this.pname(f.who)) + ' · ' + f.when })) });
     });
     this.printHTML(this.docHTML('Weekly studio report', this.studioName() + ' · every project at a glance', blocks, []));
   }
@@ -10113,7 +10316,6 @@ class Component extends DCLogic {
     try { this.perfWatch(); } catch (e) {}
     try { this.sbInit(); } catch (e) {}
     try { this.mediaInit(); } catch (e) {}
-    try { if (!this._mediaSyncT) { this._mediaSyncT = setInterval(() => { try { this.syncLocalMedia(); } catch (e) {} }, 60000); setTimeout(() => { try { this.syncLocalMedia(); } catch (e) {} }, 8000); window.addEventListener('online', () => { try { this.syncLocalMedia(); } catch (e) {} }); } } catch (e) {}
   }
   toolFrameLoad(e, kind) {
     // match the embedded tool to AirUP's light or dark look, and prefill it from the open project
@@ -10179,7 +10381,7 @@ class Component extends DCLogic {
       }));
       const feed = [];
       sites.forEach(s => ((S.feed || {})[s.id] || []).forEach((f, i) => feed.push({ s: s, f: f, i: i })));
-      out.pulse.feed = feed.slice(-6).reverse().map(x => { const nm = this.pname(x.f.who) || 'Team'; return { initials: nm.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(), text: x.f.text, meta: nm + ' · ' + (x.s.short || x.s.name) + ' · ' + x.f.when, open: () => self.setState({ view: 'site', siteId: x.s.id, siteTab: 'overview' }) }; });
+      out.pulse.feed = feed.slice(-6).reverse().map(x => { const nm = x.f.from || this.pname(x.f.who) || 'Team'; return { initials: nm.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(), text: x.f.text, meta: nm + ' · ' + (x.s.short || x.s.name) + ' · ' + x.f.when, open: () => self.setState({ view: 'site', siteId: x.s.id, siteTab: 'overview' }) }; });
       out.pulse.hasFeed = out.pulse.feed.length > 0;
       out.pulse.report = () => self.weeklyReport();
       out.pulse.hq = () => { try { window.open('https://claude.ai/artifact/Y3MX3DtwUVXNXZXKF4RQKy', '_blank', 'noopener'); } catch (e) {} };
@@ -11489,6 +11691,9 @@ class Component extends DCLogic {
     this._mediaT = setInterval(() => this.mediaFlush(), 45000);
     window.addEventListener('online', () => setTimeout(() => this.mediaFlush(), 1500));
     setTimeout(() => this.portalTick(), 9000);
+    // vendors: their messages, drawings and ticks arrive within seconds; slower while the tab is in the background
+    this._vendorT = setInterval(() => { this._vtN = (this._vtN || 0) + 1; if (document.visibilityState === 'visible' || this._vtN % 4 === 0) this.vendorTick(); }, 12000);
+    setTimeout(() => this.vendorTick(), 5000);
     try { if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => { this._voice = undefined; this.airaVoice(); }; } } catch (e) {}
     this._prime = () => { this.airaPrime(); window.removeEventListener('pointerdown', this._prime); window.removeEventListener('keydown', this._prime); };
     window.addEventListener('pointerdown', this._prime, { passive: true });
@@ -11570,7 +11775,7 @@ class Component extends DCLogic {
     if (n.view === 'site') return 'Project';
     return { dashboard: 'Home', generate: 'New project', docs: 'Contracts', gw: 'Integrations', kb: 'Process library',
       team: 'Team', private: 'My space', tasks: 'My tasks', notes: 'Notes', settings: 'Settings',
-      attend: 'Attendance', awards: 'Achievements', quote: 'Quotes', contracts: 'Contracts', approvals: 'Approvals', sitemode: 'Site mode', reports: 'Money & reports', perf: 'Team performance', network: 'Network', siteday: 'Site day', projects: 'Projects' }[n.view] || 'Home';
+      attend: 'Attendance', awards: 'Achievements', quote: 'Quotes', contracts: 'Contracts', approvals: 'Approvals', sitemode: 'Site mode', reports: 'Money & reports', perf: 'Team performance', vendors: 'Vendors', network: 'Network', siteday: 'Site day', projects: 'Projects' }[n.view] || 'Home';
   }
   goBack() {
     // on a phone an open quotation is its own screen: back closes it first
@@ -12221,33 +12426,7 @@ class Component extends DCLogic {
     else this.setState(s => ({ siteImgs: Object.assign({}, s.siteImgs, { [sid]: (s.siteImgs[sid] || []).map(i => i.id === id ? Object.assign({}, i, { cat: cat }) : i) }) }));
     const l = (IMG_CATS.find(c => c[0] === cat) || [])[1]; if (l) this.toast('Moved to ' + l);
   }
-  // photos added on a device while it could not reach the account are sent up as soon as it can, so every device sees them
-  async syncLocalMedia() {
-    if (this._mediaSyncing) return;
-    const S = this.state, c = this.sb(), sp = S.cloudId;
-    if (!c || !sp || !S.auth || !BLOBS.ok()) return;
-    try { if (navigator.onLine === false) return; } catch (e) {}
-    const KEYS = ['siteImgs', 'siteFiles', 'feed', 'pos', 'signReqs'];
-    const ids = [];
-    KEYS.forEach(k => { const txt = JSON.stringify(S[k] || {}); const re = /"idb:([A-Za-z0-9_-]+)"/g; let m; while ((m = re.exec(txt)) && ids.length < 400) if (ids.indexOf(m[1]) < 0 && !(this._mediaSyncMiss || {})[m[1]]) ids.push(m[1]); });
-    if (!ids.length) return;
-    this._mediaSyncing = true;
-    const map = {};
-    try {
-      for (const id of ids.slice(0, 12)) {
-        const b = await BLOBS.get(id);
-        if (!b) { (this._mediaSyncMiss = this._mediaSyncMiss || {})[id] = 1; continue; }
-        const t = String(b.type || ''), ext = /video\/quicktime/.test(t) ? 'mov' : /video\/(\w+)/.test(t) ? RegExp.$1 : /png/.test(t) ? 'png' : /webp/.test(t) ? 'webp' : /pdf/.test(t) ? 'pdf' : /image/.test(t) ? 'jpg' : 'bin';
-        const path = sp + '/' + id + '.' + ext;
-        const r = await c.storage.from(MEDIA_BUCKET).upload(path, b, { contentType: t || this.mimeOfExt(ext), upsert: true });
-        if (r && !r.error) { map['idb:' + id] = 'sb:' + path; this._blobUrls = this._blobUrls || {}; try { this._blobUrls['sb:' + path] = URL.createObjectURL(b); } catch (e) {} }
-      }
-    } catch (e) {}
-    this._mediaSyncing = false;
-    const from = Object.keys(map); if (!from.length) return;
-    const swap = v => { if (!v || typeof v !== 'object') return v; let t = JSON.stringify(v), hit = false; from.forEach(a => { if (t.indexOf('"' + a + '"') > -1) { t = t.split('"' + a + '"').join('"' + map[a] + '"'); hit = true; } }); return hit ? JSON.parse(t) : v; };
-    this.setState(s => { const patch = {}; KEYS.forEach(k => { const cur = s[k]; if (!cur || typeof cur !== 'object') return; let changed = false; const next = Array.isArray(cur) ? cur.slice() : Object.assign({}, cur); Object.keys(next).forEach(x => { const nv = swap(next[x]); if (nv !== next[x]) { next[x] = nv; changed = true; } }); if (changed) patch[k] = next; }); return patch; });
-  }
+  syncLocalMedia() { return this.mediaFlush(); }
   // ===== v35 · media: before-work photos and videos, and one viewer for every picture and video =====
   isVideoFile(f) { return /^video\//.test((f && f.type) || '') || /\.(mp4|mov|m4v|webm|3gp|3g2|avi|mkv)$/i.test((f && f.name) || ''); }
   // a stored reference (sb:, idb:, data:, http) as a URL the browser can show or play
@@ -12739,8 +12918,9 @@ class Component extends DCLogic {
   // optional photo reference and an absolute time, so it reads the same on every device.
   feedAdd(sid, entry) {
     if (!sid) return;
-    const who = entry.who || this.meKey();
-    const rec = Object.assign({ who: who, text: '', photos: 0 }, entry, { at: Date.now(), when: new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) });
+    if (entry.act && ((this.state.feed || {})[sid] || []).some(x => x.act === entry.act)) return;
+    const at = +entry.at || Date.now(), who = entry.who || (entry.from ? 'guest' : this.meKey());
+    const rec = Object.assign({ who: who, text: '', photos: 0 }, entry, { at: at, when: new Date(at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) });
     if (rec.img && !rec.photos) rec.photos = 1;
     this.setState(s => ({ feed: Object.assign({}, s.feed, { [sid]: ((s.feed || {})[sid] || []).concat([rec]) }) }));
   }
@@ -12999,6 +13179,13 @@ class Component extends DCLogic {
       }
     });
   }
+  // how many studios have shared work with this account as a vendor
+  async vendorPages() { try { const r = await this.sb().rpc('vendor_mine'); return r && !r.error && Array.isArray(r.data) ? r.data.length : 0; } catch (e) { return 0; } }
+  vendorSignIn() {
+    try { localStorage.setItem('airup:goVendor', '1'); } catch (e) {}
+    if (this.state.auth) { location.href = this.vBase() + 'vendor.html'; return; }
+    this.signInGoogle();
+  }
   signInEmailLink() {
     this.setState({ authErr: 'Sign in with Google to continue.' }); return;
     const em = String(this.state.authEmail || '').trim();
@@ -13053,6 +13240,10 @@ class Component extends DCLogic {
       ]);
       const { data: mem } = await c.from('space_members').select('space_id, role').eq('user_id', u.id);
       const rows = mem || [];
+      let vgo = ''; try { vgo = localStorage.getItem('airup:goVendor') || ''; localStorage.removeItem('airup:goVendor'); } catch (e) {}
+      const vw = await this.vendorPages();
+      if (vgo || (vw && !rows.length)) { this._noSave = true; location.replace(this.vBase() + 'vendor.html'); return; }
+      if (vw) this.setState({ vendorWork: vw });
       let want = ''; try { want = sessionStorage.getItem('airup:join') || localStorage.getItem('airup:joinHold') || ''; localStorage.removeItem('airup:joinHold'); } catch (e) {}
       if (rows.length) {
         let lastSp = ''; try { lastSp = localStorage.getItem('airup:space') || ''; } catch (e) {}
@@ -13242,27 +13433,40 @@ class Component extends DCLogic {
     clearTimeout(this._cloudT);
     this._cloudT = setTimeout(() => { this._cloudT = null; this.cloudPush(); }, 1400);
   }
+  // Same content, whatever order the database gave the fields back in. (Postgres stores an object's fields in its own
+  // order, so a plain text comparison took every saved record for a change made on this device.)
+  mSame(a, b) {
+    if (a === b) return true;
+    const x = JSON.stringify(a === undefined ? null : a), y = JSON.stringify(b === undefined ? null : b);
+    if (x === y) return true;
+    return x.length === y.length && this.mKey(a) === this.mKey(b);
+  }
+  mKey(o) {
+    const c = v => Array.isArray(v) ? v.map(c) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((m, k) => { if (v[k] !== undefined) m[k] = c(v[k]); return m; }, {}) : v === undefined ? null : v;
+    return JSON.stringify(c(o === undefined ? null : o));
+  }
   // Three-way merge: base = last copy both sides agreed on. A change on either
   // side survives; only the same item edited on both sides is decided by this device.
   merge3(b, l, r) {
-    const J = x => JSON.stringify(x === undefined ? null : x);
-    if (J(l) === J(b)) return r;
-    if (J(r) === J(b) || J(l) === J(r)) return l;
+    if (this.mSame(l, b)) return r;
+    if (this.mSame(r, b) || this.mSame(l, r)) return l;
     const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
-    const idList = x => Array.isArray(x) && x.length && x.every(i => isObj(i) && i.id != null);
-    if ((idList(l) || idList(r)) && Array.isArray(l) && Array.isArray(r)) {
-      const map = a => { const m = {}; (Array.isArray(a) ? a : []).forEach(i => { if (isObj(i) && i.id != null) m[i.id] = i; }); return m; };
+    if (Array.isArray(l) && Array.isArray(r)) {
+      // lists whose items all carry their own id, key or k
+      const by = ['id', 'key', 'k'].find(f => [b, l, r].every(a => !Array.isArray(a) || (a.every(i => isObj(i) && i[f] != null && i[f] !== '') && new Set(a.map(i => String(i[f]))).size === a.length)));
+      if (!by || !(l.length || r.length)) return this.mergeList(Array.isArray(b) ? b : null, l, r);
+      const map = a => { const m = {}; (Array.isArray(a) ? a : []).forEach(i => { m[i[by]] = i; }); return m; };
       const B = map(b), L = map(l), R = map(r), out = [], done = {};
       const take = id => {
         if (done[id]) return; done[id] = true;
         const bv = B[id], lv = L[id], rv = R[id];
         if (lv === undefined && rv === undefined) return;
-        if (bv === undefined) { out.push(lv !== undefined ? lv : rv); return; }
-        if (lv === undefined) { if (J(rv) !== J(bv)) out.push(rv); return; }
-        if (rv === undefined) { if (J(lv) !== J(bv)) out.push(lv); return; }
+        if (bv === undefined) { out.push(lv !== undefined && rv !== undefined ? this.merge3(undefined, lv, rv) : lv !== undefined ? lv : rv); return; }
+        if (lv === undefined) { if (!this.mSame(rv, bv)) out.push(rv); return; }
+        if (rv === undefined) { if (!this.mSame(lv, bv)) out.push(lv); return; }
         out.push(this.merge3(bv, lv, rv));
       };
-      l.forEach(i => take(i.id)); r.forEach(i => take(i.id));
+      l.forEach(i => take(i[by])); r.forEach(i => take(i[by]));
       return out;
     }
     if (isObj(l) && isObj(r)) {
@@ -13274,6 +13478,46 @@ class Component extends DCLogic {
       return out;
     }
     return l;
+  }
+  // Lists whose items carry no id (project chat, material lines, subtasks, extra trades …): what either side added,
+  // edited or removed survives. Starts from the server's list, then puts in what this device did.
+  mergeList(b, l, r) {
+    const K = x => this.mKey(x), flat = a => a.every(x => x === null || typeof x !== 'object');
+    // a row or a pair with fixed places ([name, day, status], two dates, hours per weekday) is merged place by place
+    const places = (o, x, y) => Array.isArray(o) && Array.isArray(x) && Array.isArray(y) && o.length === x.length && x.length === y.length ? x.map((v, i) => this.merge3(o[i], v, y[i])) : this.merge3(o, x, y);
+    if (flat(l) && flat(r) && l.length && l.length === r.length && (!b || (flat(b) && b.length === l.length)) && !l.concat(r).every(x => typeof x === 'string' && /[^\d\s.,:\/+-]/.test(x))) return b ? places(b, l, r) : l;
+    b = b || [];
+    const B = b.map(K), pair = a => { const at = {}; B.forEach((k, i) => (at[k] = at[k] || []).push(i)); return a.map(k => at[k] && at[k].length ? at[k].shift() : -1); };
+    const LK = l.map(K), RK = r.map(K), ml = pair(LK), mr = pair(RK), inL = new Set(ml), inR = new Set(mr);
+    // an item that changed in its place is an edit of the item that was there, not a removal and a new one
+    const nm = x => Array.isArray(x) ? x[0] : [x.item, x.name, x.title, x.t, x.text, x.date].find(v => v != null && v !== '');
+    const near = (x, y) => {
+      if (!x || !y || typeof x !== 'object' || typeof y !== 'object' || Array.isArray(x) !== Array.isArray(y)) return false;
+      const a = nm(x), c = nm(y), f = Object.keys(Object.assign({}, x, y)), d = f.filter(k => K(x[k]) !== K(y[k])).length;
+      return a != null && c != null ? K(a) === K(c) || d <= 1 : d <= f.length * .4;      // same name, or only the name changed
+    };
+    const edits = (a, m, has) => { const to = {}, from = {}; a.forEach((x, i) => { if (m[i] > -1) return; let p = i - 1; while (p >= 0 && m[p] < 0 && from[p] === undefined) p--; const s = p >= 0 ? (m[p] > -1 ? m[p] : from[p]) : -1; for (let c = s + 1; c < b.length && c <= s + 6; c++) { if (has.has(c) && m.indexOf(c) < i) continue; if (has.has(c)) break; if (to[c] === undefined && near(b[c], x)) { to[c] = i; from[i] = c; break; } } }); return { to: to, from: from }; };
+    const el = edits(l, ml, inL), er = edits(r, mr, inR), out = [], put = {};
+    r.forEach((x, j) => {
+      const o = mr[j] > -1 ? mr[j] : er.from[j], new_ = o === undefined, e = { v: x, srv: new_ };
+      if (!new_) {
+        if (el.to[o] !== undefined) { e.v = mr[j] > -1 ? l[el.to[o]] : places(b[o], l[el.to[o]], x); put[el.to[o]] = e; }
+        else if (inL.has(o)) put[ml.indexOf(o)] = e;
+        else if (mr[j] > -1) return;              // removed on this device, untouched on the server
+      }
+      out.push(e);
+    });
+    const added = {}; RK.forEach((k, j) => { if (mr[j] < 0 && er.from[j] === undefined) added[k] = (added[k] || 0) + 1; });
+    l.forEach((x, i) => {
+      if (put[i]) return;
+      if (ml[i] > -1) return;                      // removed on the server, untouched here
+      if (el.from[i] === undefined && added[LK[i]]) { added[LK[i]]--; put[i] = out.find(e => e.srv && !e.mine && K(e.v) === LK[i]) || null; if (put[i]) { put[i].mine = true; return; } }
+      let p = i - 1; while (p >= 0 && !put[p]) p--;
+      let at = p >= 0 ? out.indexOf(put[p]) + 1 : 0; while (at < out.length && out[at].srv) at++;
+      const e = { v: x }; out.splice(at, 0, e); put[i] = e;
+    });
+    const res = out.map(e => e.v), dated = res.every(x => x && typeof x === 'object' && typeof x.at === 'number') && [b, l, r].every(a => a.every((x, i) => !i || a[i - 1].at <= x.at));
+    return dated ? res.map((v, i) => [v, i]).sort((x, y) => x[0].at - y[0].at || x[1] - y[1]).map(x => x[0]) : res;
   }
   cloudBase(state, id) {
     try { this._cloudBase = JSON.parse(JSON.stringify(state || {})); } catch (e) { this._cloudBase = null; }
@@ -13299,9 +13543,8 @@ class Component extends DCLogic {
     CLOUD_KEYS.forEach(k => {
       if (PERSONAL_KEYS.indexOf(k) > -1) return;
       const v = this.merge3(base[k], local[k], remote[k]);
-      const J = x => JSON.stringify(x === undefined ? null : x);
-      if (J(v) !== J(local[k])) patch[k] = v;
-      if (J(v) !== J(remote[k])) mine = true;
+      if (v !== local[k] && !this.mSame(v, local[k])) patch[k] = v;
+      if (v !== remote[k] && !this.mSame(v, remote[k])) mine = true;
     });
     this._cloudAt = updatedAt;
     this.cloudBase(remote);
@@ -14684,8 +14927,8 @@ class Component extends DCLogic {
   smEn(k) { return k ? ({ r1: 'material not on site', r2: 'short of labour', r3: 'drawing not clear', r4: 'client asked for a change', r5: 'other' })[k] || '' : ''; }
   // photos taken with no network are kept on the phone (idb:) and sent to the studio's storage when it is back
   pendingMedia() {
-    const S = this.state, s = JSON.stringify([S.feed, S.signReqs, S.siteImgs, S.pos]);
-    return Array.from(new Set(s.match(/idb:b[a-z0-9]+/g) || []));
+    const S = this.state, s = JSON.stringify([S.feed, S.signReqs, S.siteImgs, S.pos, S.siteFiles, S.vsubs, S.vmsgs]), miss = this._mfMiss || {};
+    return Array.from(new Set(s.match(/idb:b[a-z0-9]+/g) || [])).filter(r => !miss[r]);
   }
   async mediaFlush() {
     const S = this.state, c = this.sb(); if (this._mfBusy || !c || !S.cloudId || !(S.auth && S.auth.id) || !navigator.onLine) return;
@@ -14694,15 +14937,16 @@ class Component extends DCLogic {
     try {
       for (const ref of refs.slice(0, 12)) {
         const id = ref.slice(4); let blob = null; try { blob = await BLOBS.get(id); } catch (e) {}
-        if (!blob) continue;
-        const path = S.cloudId + '/' + id + '.jpg';
-        const r = await c.storage.from(MEDIA_BUCKET).upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: true });
+        if (!blob) { (this._mfMiss = this._mfMiss || {})[ref] = 1; continue; }
+        const ty = String(blob.type || ''), ext = /quicktime/.test(ty) ? 'mov' : /video\/(\w+)/.test(ty) ? ty.split('/')[1].slice(0, 5) : /png|webp|gif|heic|heif/.test(ty) ? ty.split('/')[1] : /pdf/.test(ty) ? 'pdf' : !ty || /image/.test(ty) ? 'jpg' : 'bin', path = S.cloudId + '/' + id + '.' + ext;
+        const r = await c.storage.from(MEDIA_BUCKET).upload(path, blob, { contentType: ty || 'image/jpeg', upsert: false });
+        if (r.error && /exist|duplicate/i.test(String(r.error.message || ''))) r.error = null;
         if (!r.error) { map[ref] = 'sb:' + path; (this._blobUrls = this._blobUrls || {})['sb:' + path] = URL.createObjectURL(blob); }
       }
       const keys = Object.keys(map); if (!keys.length) return;
       const swap = v => { let j = JSON.stringify(v == null ? null : v); keys.forEach(k => { j = j.split('"' + k + '"').join('"' + map[k] + '"'); }); return JSON.parse(j); };
-      this.setState(s => ({ feed: swap(s.feed) || {}, signReqs: swap(s.signReqs) || {}, siteImgs: swap(s.siteImgs) || {}, pos: swap(s.pos) || {} }));
-      this.toast(keys.length + ' photo' + (keys.length === 1 ? '' : 's') + ' sent to the studio');
+      this.setState(s => { const o = {}; ['feed', 'signReqs', 'siteImgs', 'pos', 'siteFiles', 'vsubs', 'vmsgs'].forEach(k => { const t = JSON.stringify(s[k] || {}); if (keys.some(q => t.indexOf('"' + q + '"') > -1)) o[k] = swap(s[k]) || {}; }); return o; });
+      this.toast(keys.length + ' file' + (keys.length === 1 ? '' : 's') + ' sent to the studio');
     } catch (e) {} finally { this._mfBusy = false; }
   }
   // ---- a plan that slips: move the rest of it from today ----
@@ -14780,6 +15024,14 @@ class Component extends DCLogic {
         const una = sites.map(s => ({ s: s, n: this.liveTasks(s.id).filter(t => this.taskStatus(t) !== 'done' && !this.taskWhoOf(t)).length })).filter(x => x.n >= 5).sort((a, b) => b.n - a.n);
         if (una.length) add('\u25ce', una.reduce((a, x) => a + x.n, 0) + ' open tasks with nobody assigned', una.slice(0, 2).map(x => (x.s.short || x.s.name) + ' \u00b7 ' + x.n).join(' \u00b7 ') + ' \u00b7 assign a whole trade at once', go({ view: 'site', siteId: una[0].s.id, siteTab: 'tasks' }));
       }
+      if (this.vendorCan()) {
+        const VR = this.vrooms().map(r => ({ r: r, c: this.vCounts(r.id), f: this.vForecast(r), v: (S.vendors || {})[r.vid] || {} })), vgo = x => go({ view: 'site', siteId: x.r.sid, siteTab: 'vendor', vRoom: x.r.id }), pn = x => { const q = sites.find(z => z.id === x.r.sid) || {}; return this.vCo(x.v) + ' · ' + (q.short || q.name || ''); };
+        const us = VR.filter(x => x.c.us), msg = VR.filter(x => x.c.unread), late = VR.filter(x => x.f.late && !x.f.delivered), pay = VR.filter(x => x.c.asks);
+        if (us.length) { const n = us.reduce((a, x) => a + x.c.us, 0); add('\u2b21', n + ' vendor drawing' + (n === 1 ? '' : 's') + ' waiting for you', us.slice(0, 2).map(pn).join(', '), vgo(us[0]), 'warn'); }
+        if (msg.length) { const n = msg.reduce((a, x) => a + x.c.unread, 0); add('\u2b21', n + ' new message' + (n === 1 ? '' : 's') + ' from vendors', msg.slice(0, 2).map(pn).join(', '), vgo(msg[0])); }
+        if (late.length) add('\u2b21', late.length + ' vendor deliver' + (late.length === 1 ? 'y' : 'ies') + ' will be late', late.slice(0, 2).map(x => pn(x) + ' · ' + x.f.late + ' days').join(', '), vgo(late[0]), 'bad');
+        if (pay.length && this.moneyCan()) add('\u20b9', pay.length + ' vendor' + (pay.length === 1 ? ' has' : 's have') + ' asked for a payment', pay.slice(0, 2).map(pn).join(', '), vgo(pay[0]), 'warn');
+      }
       if (role === 'owner') {
         const recv = this.invList ? this.invList().filter(v => !v.cancelled && this.invStatus(v) !== 'paid') : [];
         const owed = recv.reduce((a, v) => a + v.total - this.invPaid(v.id), 0);
@@ -14807,8 +15059,558 @@ class Component extends DCLogic {
         const inD = sites.filter(s => (s.stage || '') === 'design');
         if (inD.length) add('✦', inD.length + ' project' + (inD.length === 1 ? '' : 's') + ' in design', inD.slice(0, 3).map(s => s.short || s.name).join(' · '), go({ view: 'site', siteId: inD[0].id, siteTab: 'design' }));
       }
-      return out.slice(0, 6);
+      return out.slice(0, 8);
     });
+  }
+
+  // ===== Vendors (v36): vendors sign in to AirUP; one room per vendor and client project =====
+  // The studio publishes a vendor-safe snapshot (no client phone or email, no quote prices, budgets or margins,
+  // no other vendor) for the vendor's email; what the vendor does comes back as actions and is applied here.
+  // Every record is a map entry with its own id, so two devices adding at once both keep theirs.
+  vendorCan() { const r = this.state.role; return r === 'owner' || r === 'pm' || r === 'proc' || r === 'des' || this.isAdmin(); }
+  vendorTrades() { return [['modular', 'Modular panels (factory)'], ['carpentry', 'Carpentry'], ['glass', 'Glass and aluminium'], ['stone', 'Stone and countertops'], ['other', 'Other']]; }
+  vendorTradeName(t) { return (this.vendorTrades().find(x => x[0] === t) || ['', 'Vendor'])[1]; }
+  vendorList() { return Object.values(this.state.vendors || {}).filter(v => v && v.id && !v.gone).sort((a, b) => String(a.company || a.name).localeCompare(String(b.company || b.name))); }
+  vrooms(sid, vid) { const S = this.state, live = this.liveSites(); return Object.values(S.vrooms || {}).filter(r => r && r.id && !r.gone && (!sid || r.sid === sid) && (!vid || r.vid === vid) && (S.vendors || {})[r.vid] && !S.vendors[r.vid].gone && live.some(x => x.id === r.sid)); }
+  vsubsOf(rid) { return Object.values(this.state.vsubs || {}).filter(x => x && x.rid === rid && !x.gone).sort((a, b) => String(b.up || b.at).localeCompare(String(a.up || a.at))); }
+  vmsgsOf(rid) { return Object.values(this.state.vmsgs || {}).filter(x => x && x.rid === rid && !x.gone).sort((a, b) => String(a.at).localeCompare(String(b.at)) || String(a.id).localeCompare(String(b.id))); }
+  vUid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  vPut(key, id, patch) { this.setState(s => ({ [key]: Object.assign({}, s[key], { [id]: Object.assign({}, (s[key] || {})[id], patch) }) })); }
+  vRoomSet(rid, fn) { this.setState(s => { const cur = (s.vrooms || {})[rid]; if (!cur) return {}; const n = JSON.parse(JSON.stringify(cur)); fn(n); return { vrooms: Object.assign({}, s.vrooms, { [rid]: n }) }; }); }
+  vSubSet(id, fn) { this.setState(s => { const cur = (s.vsubs || {})[id]; if (!cur) return {}; const n = JSON.parse(JSON.stringify(cur)); fn(n); return { vsubs: Object.assign({}, s.vsubs, { [id]: n }) }; }); }
+  // ---- working days (Sundays off) ----
+  vAddWork(ds, n) { const d = this.parseD(ds); let k = Math.max(0, Math.round(+n || 0)); while (k > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) k--; } return this.dstr(d); }
+  vWorkBetween(a, b) { const x = this.parseD(a), y = this.parseD(b); let n = 0; if (y > x) { while (x < y && n < 2000) { x.setDate(x.getDate() + 1); if (x.getDay() !== 0) n++; } return n; } while (x > y && n > -2000) { x.setDate(x.getDate() - 1); if (x.getDay() !== 0) n--; } return n; }
+  vUnitCount(sid) {
+    const u = this.unitsOf(sid).filter(x => x.kind === 'modular').reduce((a, x) => a + (+x.qty || 1), 0); if (u) return u;
+    const st = this.liveSites().find(x => x.id === sid) || {}, q = this.quotesAll().find(x => x.id === st.fromQuote);
+    const n = q ? (q.lines || []).filter(l => /^(WD|KT|TV|BD|ST|CR|VN|UT|SH)-/i.test(l.code || '') || /wardrobe|kitchen|base unit|wall unit|storage|loft|vanity|crockery|tv unit|study|shoe/i.test(l.name || l.item || '')).length : 0;
+    return Math.min(40, n) || 8;
+  }
+  // the steps a vendor ticks, filled in for this project: the days grow with the number of units
+  vStepPlan(trade, units) {
+    const u = Math.max(1, +units || 8), c = (n, min) => Math.max(min, Math.ceil(n));
+    const L = trade === 'modular' ? [
+      ['files', 'Drawings and SketchUp files checked', 'v', 1], ['shop', 'Shop drawings and cutlist sent for approval', 'v', c(u / 6, 2)], ['shopok', 'Shop drawings approved by the studio', 's', 2],
+      ['mat', 'Board, laminate, edge band and hardware in stock', 'v', 3], ['cut', 'Panels cut', 'v', c(u / 5, 2)], ['edge', 'Edge banded and drilled', 'v', c(u / 5, 2)], ['acc', 'Shutters and accessories ready', 'v', c(u / 6, 2)],
+      ['qc', 'Quality check done, photos sent', 'v', 1], ['pack', 'Packed and labelled room by room', 'v', 1], ['disp', 'Dispatched', 'v', 1], ['deliv', 'Delivered to site and counted', 's', 1], ['inst', 'Installed', 'v', c(u / 3, 2)], ['snag', 'Snags cleared, signed off', 's', 2]
+    ] : [
+      ['files', 'Drawings checked', 'v', 1], ['shop', 'Shop drawings sent for approval', 'v', 2], ['shopok', 'Shop drawings approved by the studio', 's', 2], ['meas', 'Site measured', 'v', 1], ['mat', 'Material in stock', 'v', 3],
+      ['make', 'Work in progress', 'v', c(u / 2, 5)], ['qc', 'Quality check done, photos sent', 'v', 1], ['disp', 'Dispatched', 'v', 1], ['deliv', 'Delivered to site and counted', 's', 1], ['inst', 'Installed', 'v', 3], ['snag', 'Snags cleared, signed off', 's', 1]
+    ];
+    return L.map(x => ({ k: x[0], n: x[1], w: x[2], d: x[3], on: '' }));
+  }
+  // when the material is needed on site: what the studio set, else the project phase this trade works in
+  vNeedDate(room) {
+    if (room.need) return room.need;
+    try {
+      const st = this.liveSites().find(x => x.id === room.sid), v = (this.state.vendors || {})[room.vid] || {}, tr = { modular: 'mod', carpentry: 'carp', glass: 'glass', stone: 'stone' }[v.trade] || 'mod';
+      const p = this.phasesOf(room.sid).find(x => x.trades.indexOf(tr) > -1); if (!st || !p) return '';
+      return this.vAddWork(this.projStartOf(st), Math.max(0, (+this.phaseWindow(room.sid, p).s || 1) - 1));
+    } catch (e) { return ''; }
+  }
+  // the delivery date that follows from the steps ticked so far
+  vForecast(room) {
+    const st = room.steps || [], today = this.today(), di = st.findIndex(x => x.k === 'deliv');
+    const last = st.reduce((a, x) => (x.on && x.on > a ? x.on : a), ''), done = st.filter(x => x.on).length;
+    const out = { done: done, total: st.length, next: st.find(x => !x.on) || null, delivered: di > -1 && !!st[di].on, date: '', late: 0, slip: 0, need: this.vNeedDate(room), promise: (room.promise || {}).date || '' };
+    let cur = last || room.start || today, first = true; out.eta = {};
+    st.filter(x => !x.on).forEach(x => {
+      let e = this.vAddWork(cur, x.d);
+      if (first) { first = false; if (e < today) { out.slip = this.vWorkBetween(e, today); e = today; } }
+      cur = e; out.eta[x.k] = e; if (x.k === 'deliv') out.date = e;
+    });
+    if (out.delivered) out.date = st[di].on; else if (!out.date) out.date = cur;
+    const eff = out.delivered ? out.date : (out.promise && out.promise > out.date ? out.promise : out.date);
+    if (out.need && eff > out.need) out.late = this.vWorkBetween(out.need, eff);
+    return out;
+  }
+  // ---- payments for this vendor on this project ----
+  vPos(room) { const v = (this.state.vendors || {})[room.vid] || {}, nm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''), names = [nm(v.company), nm(v.name)].filter(Boolean); return this.poList(room.sid).filter(p => p.vid === v.id || names.indexOf(nm(p.vendor)) > -1); }
+  vPay(room) {
+    const pos = this.vPos(room), poIds = pos.map(p => p.id), poSum = pos.filter(p => p.status !== 'draft' && p.status !== 'cancelled').reduce((a, p) => a + this.poTotals(p).total, 0);
+    const amount = Math.round(+(room.pay || {}).amount || poSum || 0), pays = this.payList(room.sid).filter(p => p.dir === 'out' && (p.vroom === room.id || (p.po && poIds.indexOf(p.po) > -1)));
+    const paid = pays.reduce((a, p) => a + (+p.amount || 0), 0), stages = (room.pay || {}).stages || [], done = k => !k || (room.steps || []).some(x => x.k === k && x.on);
+    let left = paid, sum = 0, due = 0;
+    const rows = stages.map((g, i) => {
+      const amt = i === stages.length - 1 ? Math.max(0, amount - sum) : Math.round(amount * (+g.pct || 0) / 100); sum += amt;
+      const got = Math.min(amt, Math.max(0, left)); left -= got; const bal = amt - got, open = done(g.step), st = amt && bal <= 1 ? 'paid' : open && amt ? 'due' : 'later'; if (st === 'due') due += bal;
+      return { k: g.k, n: g.n, pct: g.pct, step: g.step, amt: amt, got: got, bal: bal, st: st, req: ((room.pay || {}).req || {})[g.k] || null };
+    });
+    return { amount: amount, paid: paid, due: due, bal: Math.max(0, amount - paid), rows: rows, pays: pays, pos: pos, fromPo: !(room.pay || {}).amount && poSum > 0 };
+  }
+  vPayStages() { return [{ k: 'adv', n: 'Advance', pct: 40, step: '' }, { k: 'disp', n: 'Before dispatch', pct: 40, step: 'pack' }, { k: 'fin', n: 'After snags are cleared', pct: 20, step: 'snag' }]; }
+  // ---- who has to act next on an approval ----
+  vWait(x) { return x.st === 'approved' ? '' : x.st === 'changes' ? (x.dir === 'in' ? 'v' : 's') : (x.dir === 'in' ? 's' : 'v'); }
+  vRev(x) { const r = x.revs || []; return r[r.length - 1] || { n: 0, files: [] }; }
+  vCounts(rid) {
+    const L = this.vsubsOf(rid), room = (this.state.vrooms || {})[rid] || {}, M = this.vmsgsOf(rid);
+    return { sent: L.filter(x => x.st === 'sent').length, prog: L.filter(x => x.st === 'seen' || x.st === 'changes').length, ok: L.filter(x => x.st === 'approved').length, all: L.length, us: L.filter(x => this.vWait(x) === 's').length, them: L.filter(x => this.vWait(x) === 'v').length, unread: M.filter(m => m.side === 'v' && String(m.at) > String(room.readS || '')).length, asks: Object.values((room.pay || {}).req || {}).filter(q => q && !q.done).length };
+  }
+  vTotals() { return this.vendorCan() ? this.vrooms().reduce((a, r) => { const c = this.vCounts(r.id); a.us += c.us; a.unread += c.unread; a.asks += c.asks; return a; }, { us: 0, unread: 0, asks: 0 }) : { us: 0, unread: 0, asks: 0 }; }
+  // how a vendor has done with us so far, from the approval trail and the deliveries
+  vRecord(vid) {
+    const S = this.state; let ans = 0, ansN = 0, first = 0, firstN = 0, onT = 0, delN = 0;
+    this.vrooms('', vid).forEach(r => {
+      const f = this.vForecast(r); if (f.delivered && f.need) { delN++; if (!f.late) onT++; }
+      this.vsubsOf(r.id).forEach(x => {
+        if (x.dir === 'in' && x.st === 'approved') { firstN++; if (!(x.trail || []).some(t => t.w === 'changes')) first++; }
+        if (x.dir === 'out') { let sent = ''; (x.trail || []).forEach(t => { if (t.w === 'sent' || t.w === 'revised') sent = t.at; else if ((t.w === 'approved' || t.w === 'changes') && sent) { ans += new Date(t.at) - new Date(sent); ansN++; sent = ''; } }); }
+      });
+    });
+    return { reply: ansN ? Math.max(1, Math.round(ans / ansN / 3600000)) : 0, first: firstN ? Math.round(first * 100 / firstN) : -1, onTime: delN ? Math.round(onT * 100 / delN) : -1 };
+  }
+
+  // ---- onboarding: the vendor signs in to AirUP with the email saved here ----
+  vMail(e) { return String(e || '').trim().toLowerCase(); }
+  vendorSave(f) {
+    if (!this.vendorCan()) { this.toast('Your role cannot add vendors'); return ''; }
+    const company = String(f.company || '').trim(), name = String(f.name || '').trim(), email = this.vMail(f.email), cur = (this.state.vendors || {})[f.id] || {};
+    if (!company && !name) { this.toast('Name the vendor first'); return ''; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && !(cur.id && cur.link && !email)) { this.toast('Add the Google email they will sign in with'); return ''; }
+    const L = this.vendorList().filter(v => v.id !== f.id);
+    const same = L.find(v => email && v.email === email) || (!f.id && L.find(v => String(v.company || v.name).toLowerCase() === (company || name).toLowerCase()));
+    if (same) { this.toast((same.company || same.name) + ' is already in your vendors'); return f.id ? '' : same.id; }
+    if (email && email === this.accountEmail()) { this.toast('That is your own email: use the one the vendor signs in with'); return ''; }
+    const id = f.id || this.vUid('vn');
+    this.vPut('vendors', id, { id: id, company: company, name: name, trade: f.trade || cur.trade || 'modular', phone: String(f.phone || '').replace(/[^0-9+]/g, ''), email: email, token: cur.token || this.portalToken(), on: cur.on === undefined ? true : cur.on, link: !!cur.link, seenAt: cur.email && cur.email !== email ? '' : (cur.seenAt || ''), created: cur.created || new Date().toISOString(), by: cur.by || this.meLabel() });
+    if (f.id) { this._vpHash = this._vpHash || {}; delete this._vpHash[id]; this.vendorSoon(id); }
+    return id;
+  }
+  vRoomAdd(sid, vid) {
+    if (!this.vendorCan()) { this.toast('Your role cannot share projects with vendors'); return ''; }
+    const v = (this.state.vendors || {})[vid], st = this.liveSites().find(x => x.id === sid); if (!v || !st) return '';
+    const rid = sid + '~' + vid, cur = (this.state.vrooms || {})[rid];
+    if (cur && !cur.gone) return rid;
+    const now = new Date().toISOString();
+    this.setState(s => ({ vrooms: Object.assign({}, s.vrooms, { [rid]: cur ? Object.assign({}, cur, { gone: false }) : { id: rid, sid: sid, vid: vid, at: now, by: this.meLabel(), start: this.today(), steps: this.vStepPlan(v.trade, this.vUnitCount(sid)), groups: { draw: true, design: true, mat: true, photos: false }, share: {}, need: '', promise: null, contact: '', note: '', pay: { amount: 0, stages: this.vPayStages(), req: {} }, readS: now, readV: '' } }) }));
+    this.feedAdd(sid, { text: (v.company || v.name) + ' was given access to this project’s drawings (' + this.vendorTradeName(v.trade) + ')' });
+    return rid;
+  }
+  vRoomEnd(rid) {
+    const r = (this.state.vrooms || {})[rid]; if (!r) return; const v = (this.state.vendors || {})[r.vid] || {};
+    if (!window.confirm('Take ' + (v.company || v.name) + ' off this project? They will no longer see it. The approvals and chat are kept and come back if you add them again.')) return;
+    this.vRoomSet(rid, x => { x.gone = true; }); this.toast((v.company || v.name) + ' no longer sees this project');
+  }
+  vBase() { return location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, ''); }
+  vendorUrl(vid) { const v = (this.state.vendors || {})[vid]; if (!v || !v.on) return ''; return v.link && v.token ? this.vBase() + 'vendor.html#' + v.token : this.vBase(); }
+  vInvite(vid, text) {
+    const v = (this.state.vendors || {})[vid], u = this.vendorUrl(vid), first = String(v.name || '').split(' ')[0], co = this.quoteFmt().company || this.studioName();
+    if (text) return 'Hello' + (first ? ' ' + first : '') + ', ' + text + '\n' + u;
+    return 'Hello' + (first ? ' ' + first : '') + ', ' + co + ' works with you on AirUP now: drawings, approvals, work steps, chat and payments for every project are in one place.\n\n' + (v.link ? 'Open your page: ' + u : '1. Open ' + u + '\n2. Tap Continue with Google and choose ' + v.email + '\n3. Your projects open by themselves. Add it to your home screen to keep it.');
+  }
+  async vendorCopy(vid) { const t = this.vInvite(vid); this.vendorPublish(vid, true); try { await navigator.clipboard.writeText(t); this.toast('Invitation copied'); } catch (e) { window.prompt('Copy the invitation', t); } }
+  vendorWA(vid, text) {
+    const v = (this.state.vendors || {})[vid], num = String((v || {}).phone || '').replace(/[^0-9]/g, ''), to = num.length === 10 ? '91' + num : num; if (!v || !v.on) return;
+    this.vendorPublish(vid, true);
+    window.open('https://wa.me/' + to + '?text=' + encodeURIComponent(this.vInvite(vid, text)), '_blank', 'noopener');
+  }
+  // the private link is an extra for a vendor who cannot sign in: anyone who has it can open the page
+  async vendorLinkSet(vid, on) {
+    const v = (this.state.vendors || {})[vid]; if (!v || !v.on) return;
+    if (on && !window.confirm('Turn on a private link for ' + (v.company || v.name) + '? Anyone who has the link can open their page without signing in. Signing in with Google is safer.')) return;
+    if (!on && !v.email) { this.toast('Add their Google email first, or they would have no way in'); return; }
+    this.vPut('vendors', vid, { link: !!on }); this._vpHash = this._vpHash || {}; delete this._vpHash[vid];
+    setTimeout(async () => { const ok = await this.vendorPublish(vid); if (ok) this.toast(on ? 'Private link is on' : 'Private link is off: they sign in with Google'); }, 30);
+  }
+  async vendorEnd(vid) {
+    const v = (this.state.vendors || {})[vid]; if (!v) return;
+    if (!window.confirm('End access for ' + (v.company || v.name) + '? They can no longer open drawings, chat or send files on any project. Approvals and chat stay with you.')) return;
+    try { const c = this.sb(); if (c && v.token) { const r = await c.from('portal_shares').update({ revoked: true }).eq('token', v.token); if (r && r.error) throw r.error; } } catch (e) { this.toast('Could not end access: check your internet and try again'); return; }
+    this.vPut('vendors', vid, { on: false, token: '', link: false }); this.toast((v.company || v.name) + ' no longer has access');
+  }
+  vendorResume(vid) { const v = (this.state.vendors || {})[vid]; if (!v || v.on) return; this.vPut('vendors', vid, { on: true, token: this.portalToken() }); this._vpHash = this._vpHash || {}; delete this._vpHash[vid]; this.toast((v.company || v.name) + ' has access again'); setTimeout(() => this.vendorPublish(vid, true), 50); }
+
+  // ---- approvals: what we send them, what they send us, every revision and decision kept ----
+  vSubName(n) { return String(n || '').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim(); }
+  async vUpload(files, max) {
+    const out = [], bad = []; let i = 0;
+    for (const f of Array.from(files || []).slice(0, max || 12)) {
+      i++; this.setState({ vBusy: 'Uploading ' + i + ' of ' + Math.min(files.length, max || 12) + ' · ' + f.name });
+      if (f.size > 50 * 1048576) { bad.push(f.name + ' is over 50 MB'); continue; }
+      try {
+        const ext = ((f.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin').slice(0, 5);
+        if (/^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name)) { const p = await this.photoRefs(f); if (!p) { bad.push(f.name); continue; } out.push({ n: f.name, ref: p.url, t: p.thumb, s: f.size, k: 'image' }); }
+        else if (this.isVideoFile(f)) { const t = await this.videoThumb(f), u = await this.blobRef(f, ext); if (!u) { bad.push(f.name); continue; } out.push({ n: f.name, ref: u, t: t.thumb ? await this.blobRef(t.thumb) : '', s: f.size, k: 'video' }); }
+        else { const u = await this.blobRef(f, ext); if (!u) { bad.push(f.name); continue; } out.push({ n: f.name, ref: u, s: f.size, k: 'file' }); }
+      } catch (e) { bad.push(f.name); }
+    }
+    this.setState({ vBusy: '' });
+    if (bad.length) this.toast('Not added: ' + bad.slice(0, 2).join(', ') + (bad.length > 2 ? ' and ' + (bad.length - 2) + ' more' : ''));
+    return out;
+  }
+  vSend(rid, d) {
+    const room = (this.state.vrooms || {})[rid]; if (!room || !this.vendorCan()) return false;
+    const files = (d.files || []).filter(Boolean); if (!files.length) { this.toast('Add at least one file'); return false; }
+    const now = new Date().toISOString(), me = this.meLabel();
+    if (d.sub) {
+      const x = (this.state.vsubs || {})[d.sub]; if (!x || x.dir !== 'out') return false;
+      this.vSubSet(d.sub, y => { const n = this.vRev(y).n + 1; y.revs.push({ n: n, at: now, by: me, note: d.note || '', files: files }); y.st = 'sent'; y.seenAt = ''; y.up = now; y.trail.push({ at: now, side: 's', who: me, w: 'revised', rev: n, note: d.note || '' }); });
+      this.toast('R' + (this.vRev(x).n + 1) + ' sent for approval');
+    } else {
+      const id = this.vUid('vs'), title = String(d.title || '').trim() || this.vSubName(files[0].n);
+      this.setState(s => ({ vsubs: Object.assign({}, s.vsubs, { [id]: { id: id, rid: rid, dir: 'out', title: title, st: 'sent', at: now, up: now, seenAt: '', revs: [{ n: 0, at: now, by: me, note: d.note || '', files: files }], trail: [{ at: now, side: 's', who: me, w: 'sent', rev: 0, note: d.note || '' }] } }) }));
+      this.toast(title + ' sent for approval');
+    }
+    this.vendorSoon(room.vid); return true;
+  }
+  vOpenSub(id) {
+    const x = (this.state.vsubs || {})[id]; if (!x) return;
+    const open = this.state.vOpen === id ? '' : id;
+    // a drawing that is opened leaves “Not seen”: follow it, so it does not vanish from under the finger
+    this.setState(open && x.dir === 'in' && x.st === 'sent' && this.vendorCan() && this.state.vTab !== 'all' ? { vOpen: open, vTab: 'prog' } : { vOpen: open });
+    if (open && x.dir === 'in' && x.st === 'sent' && this.vendorCan()) {
+      const now = new Date().toISOString(), me = this.meLabel();
+      this.vSubSet(id, y => { y.st = 'seen'; y.seenAt = now; y.up = now; y.trail.push({ at: now, side: 's', who: me, w: 'seen', rev: this.vRev(y).n }); });
+      const r = (this.state.vrooms || {})[x.rid]; if (r) this.vendorSoon(r.vid);
+    }
+  }
+  vDecide(id, ok, note) {
+    const x = (this.state.vsubs || {})[id]; if (!x || x.dir !== 'in' || x.st === 'approved' || !this.vendorCan()) return false;
+    const t = String(note || '').trim(); if (!ok && !t) { this.toast('Write what has to change first'); return false; }
+    const now = new Date().toISOString(), me = this.meLabel(), room = (this.state.vrooms || {})[x.rid], rev = this.vRev(x).n;
+    this.vSubSet(id, y => { y.st = ok ? 'approved' : 'changes'; y.up = now; if (!y.seenAt) y.seenAt = now; y.trail.push({ at: now, side: 's', who: me, w: ok ? 'approved' : 'changes', rev: rev, note: t }); });
+    if (ok && room) {
+      // the first approved shop drawing completes that step
+      this.vRoomSet(x.rid, r => { const st = (r.steps || []).find(q => q.k === 'shopok'); if (st && !st.on) { st.on = this.today(); st.by = me; } const sh = (r.steps || []).find(q => q.k === 'shop'); if (sh && !sh.on) { sh.on = this.today(); sh.by = me; } });
+      this.feedAdd(room.sid, { text: '✓ Approved for production: ' + x.title + ' R' + rev });
+    }
+    this.toast(ok ? x.title + ' R' + rev + ' approved' : 'Changes asked on ' + x.title); if (room) this.vendorSoon(room.vid); return true;
+  }
+  // the record of every drawing: what was sent, seen, asked and approved, by whom and when
+  vRegister(rid) {
+    const room = (this.state.vrooms || {})[rid]; if (!room) return; const v = (this.state.vendors || {})[room.vid] || {}, st = this.withEdits(this.liveSites().find(x => x.id === room.sid) || {}), q = x => '"' + String(x == null ? '' : x).replace(/"/g, '""').replace(/^([=+\-@])/, "'$1") + '"', W = { sent: 'Sent', revised: 'New version sent', seen: 'Opened', changes: 'Change asked', approved: 'Approved' }, L = [['Drawing', 'From', 'Version', 'What happened', 'By', 'When', 'Note'].map(q).join(',')];
+    this.vsubsOf(rid).slice().sort((a, b) => String(a.at).localeCompare(String(b.at))).forEach(x => (x.trail || []).forEach(t => L.push([x.title, x.dir === 'in' ? this.vCo(v) : this.studioName(), 'R' + (t.rev || 0), W[t.w] || t.w, t.who + (t.side === 'v' ? ' (' + this.vCo(v) + ')' : ''), new Date(t.at).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }), t.note || ''].map(q).join(','))));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + L.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = ('Approvals ' + this.vCo(v) + ' ' + (st.short || st.name || '')).replace(/[^\w .-]+/g, ' ').trim() + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); this.toast('Approvals register downloaded');
+  }
+  // ---- steps, dates and payments ----
+  vStep(rid, k, on, by) {
+    const room = (this.state.vrooms || {})[rid], st = room && (room.steps || []).find(x => x.k === k); if (!st) return;
+    this.vRoomSet(rid, r => { const x = r.steps.find(q => q.k === k); x.on = on ? this.today() : ''; x.by = on ? (by || this.meLabel()) : ''; });
+    if (on && k === 'deliv') this.feedAdd(room.sid, { text: 'Delivered to site: ' + (((this.state.vendors || {})[room.vid] || {}).company || 'vendor') + ' material received and counted' });
+    this.vendorSoon(room.vid);
+  }
+  vPaid(rid, k) {
+    const room = (this.state.vrooms || {})[rid]; if (!room || !this.moneyCan()) { this.toast('Only the owner, a co-founder, the PM or procurement can record payments'); return; }
+    const P = this.vPay(room), row = P.rows.find(x => x.k === k); if (!row || row.bal <= 0) return;
+    const v = (this.state.vendors || {})[room.vid] || {}, ask = window.prompt('Amount paid to ' + (v.company || v.name) + ' for ' + row.n + ' (₹)', String(row.bal)); if (ask === null) return;
+    const amount = Math.round(parseFloat(String(ask).replace(/[^0-9.]/g, '')) || 0); if (!(amount > 0)) { this.toast('Enter the amount'); return; }
+    const ref = window.prompt('Payment reference (UTR, UPI or cheque number). Leave empty if none', '') || '', id = 'pm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), one = P.pos.filter(p => p.status !== 'draft' && p.status !== 'cancelled');
+    this.setState(s => ({ payments: Object.assign({}, s.payments, { [id]: { id: id, sid: room.sid, dir: 'out', amount: amount, date: this.today(), mode: 'Bank transfer', ref: ref.trim().slice(0, 60), party: v.company || v.name, note: row.n, inv: '', po: one.length === 1 ? one[0].id : '', cat: 'Materials', vroom: rid, by: this.meLabel(), at: new Date().toISOString() } }) }));
+    this.vRoomSet(rid, r => { if (r.pay.req && r.pay.req[k] && amount >= row.bal - 1) r.pay.req[k].done = true; });
+    this.toast('Paid ' + this.inr0(amount) + ' to ' + (v.company || v.name)); this.vendorSoon(room.vid);
+  }
+  // ---- chat ----
+  vSay(rid, text, files, sub) {
+    const room = (this.state.vrooms || {})[rid], t = String(text || '').trim().slice(0, 2000); if (!room || (!t && !(files || []).length) || !this.vendorCan()) return false;
+    const id = this.vUid('vm'), now = new Date().toISOString();
+    this.setState(s => ({ vmsgs: Object.assign({}, s.vmsgs, { [id]: { id: id, rid: rid, side: 's', who: this.meLabel(), text: t, files: files || [], sub: sub || '', at: now } }), vrooms: Object.assign({}, s.vrooms, { [rid]: Object.assign({}, s.vrooms[rid], { readS: now }) }) }));
+    this.vendorSoon(room.vid); return true;
+  }
+  vRead(rid) { const r = (this.state.vrooms || {})[rid]; if (!r || !this.vCounts(rid).unread) return; const last = this.vmsgsOf(rid).slice(-1)[0]; this.vRoomSet(rid, x => { x.readS = last && last.at > new Date().toISOString() ? last.at : new Date().toISOString(); }); this.vendorSoon(r.vid); }
+
+  // ---- what the vendor may see ----
+  vShareGroups() { return [['draw', 'Layouts and working drawings', 'Files › 01 Drawings'], ['design', 'Designs and renders', 'Gallery'], ['mat', 'Material selections', 'Gallery'], ['photos', 'Site photos and videos', 'Before work and progress']]; }
+  // contracts and bills are never offered: a tick by mistake must not send a client's agreement to a factory
+  vShareable(sid) {
+    const out = [], seen = {};
+    this.fileList(sid).filter(f => f.url && !f.demo && !/^(00|05)\b/.test(f.folder || '')).forEach(f => { const k = this.fileKind(f), g = /^01\b/.test(f.folder || '') ? 'draw' : /^03\b/.test(f.folder || '') ? 'photos' : 'other'; if (seen[f.url]) return; seen[f.url] = 1; out.push({ key: this.fileKey(f), g: g, n: f.name, where: f.folder, ref: f.url, t: f.thumb || '', k: k, size: f.size, d: f.date, room: f.room || '' }); });
+    [['design', 'design'], ['render', 'design'], ['mat', 'mat'], ['before', 'photos'], ['site', 'photos']].forEach(c => this.imgList(sid, c[0]).forEach(i => { if (seen[i.url]) return; seen[i.url] = 1; out.push({ key: i.id, g: c[1], n: i.name || 'Picture', where: (IMG_CATS.find(q => q[0] === c[0]) || [])[1], ref: i.url, t: i.thumb || '', k: i.kind || 'image', size: i.size || '', d: i.date, room: i.room || '' }); }));
+    return out;
+  }
+  vShared(room, x) { const o = (room.share || {})[x.key]; return o === undefined ? !!(room.groups || {})[x.g] : !!o; }
+  vContact(room) { const L = this.staff(), p = L.find(x => x.key === room.contact) || L.find(x => /supervisor/i.test(x.role)) || L.find(x => /manager/i.test(x.role)) || L[0]; return p ? { key: p.key, name: p.name, role: p.role, phone: String((this.state.phones || {})[p.key] || '') } : { key: '', name: '', role: '', phone: '' }; }
+  vRoomData(room) {
+    const S = this.state, st0 = this.liveSites().find(x => x.id === room.sid), st = this.withEdits(st0), ci = (S.clientInfo || {})[room.sid] || {}, P = this.vPay(room), F = this.vForecast(room), c = this.vContact(room), v = (S.vendors || {})[room.vid] || {};
+    const f = x => ({ n: x.n, r: x.ref, t: x.t || '', s: x.s || 0, k: x.k || 'file' }), trades = { modular: ['mod', 'carp'], carpentry: ['carp', 'polish'], glass: ['glass', 'win'], stone: ['stone', 'tile'] }[v.trade] || [];
+    return {
+      id: room.id, name: room.hide ? 'Project ' + String(st.short || st.name || '').split(/\s+/).map(w => w[0] || '').join('').toUpperCase().slice(0, 4) + '-' + String(room.sid).slice(-3).toUpperCase() : (st.name || st.short), client: room.hide ? '' : (st.short || ''), address: st.addr || ci.address || st.city || '', note: room.note || '',
+      contact: { name: c.name, role: c.role, phone: c.phone }, need: F.need, start: room.start, steps: room.steps || [], promise: room.promise || null,
+      pay: { amount: P.amount, paid: P.paid, due: P.due, rows: P.rows.map(x => ({ k: x.k, n: x.n, pct: x.pct, step: x.step, amt: x.amt, got: x.got, bal: x.bal, st: x.st, req: x.req ? { at: x.req.at, done: !!x.req.done } : null })), list: P.pays.slice(0, 20).map(p => ({ d: p.date, a: +p.amount || 0, m: p.mode, ref: p.ref })), pos: P.pos.filter(p => p.status !== 'draft').map(p => ({ no: p.no, d: p.date, total: this.poTotals(p).total })) },
+      lib: this.vShareable(room.sid).filter(x => this.vShared(room, x)).slice(0, 120).map(x => ({ n: x.n, r: x.ref, t: x.t, k: x.k, w: x.where, rm: x.room, d: x.d })),
+      units: this.unitsOf(room.sid).filter(u => v.trade !== 'modular' ? false : u.kind === 'modular').map(u => ({ n: u.name, rm: u.room, z: u.size, f: u.finish, q: u.qty || 1 })),
+      mats: trades.length ? this.matResolved(room.sid).filter(m => trades.indexOf(m.trade) > -1 && (+m.qty || 0) > 0).slice(0, 80).map(m => ({ i: m.item || '', s: m.spec || '', q: +m.qty || 0, u: m.unit || '' })) : [],
+      subs: this.vsubsOf(room.id).slice(0, 150).map(x => ({ id: x.id, dir: x.dir, title: x.title, st: x.st, at: x.at, up: x.up, trail: (x.trail || []).slice(-40).map(t => ({ at: t.at, side: t.side, who: t.who, w: t.w, rev: t.rev, note: t.note || '' })), revs: (x.revs || []).slice(-8).map(r => ({ n: r.n, at: r.at, by: r.by, note: r.note || '', files: (r.files || []).map(f) })) })),
+      chat: this.vmsgsOf(room.id).slice(-250).map(m => ({ id: m.id, side: m.side, who: m.who, text: m.text, at: m.at, sub: m.sub || '', files: (m.files || []).map(f) })), readS: room.readS || '', readV: room.readV || '', acts: room.acts || 0
+    };
+  }
+  vendorSnap(vid) {
+    const S = this.state, v = (S.vendors || {})[vid]; if (!v) return null; const F = this.quoteFmt(); let logo = '';
+    try { const b = this.brandOf(); if (b.logo) { const d = this.brandData('logo'); if (/^data:/.test(d) && d.length < 200000) logo = d; } } catch (e) {}
+    return { v: 1, kind: 'vendor', space: S.cloudId, studio: { name: F.company || this.studioName(), phone: F.phone || '', logo: logo, accent: this.brandOf().accent || F.accent || '#2E4A42' }, vendor: { name: v.name || '', company: v.company || '', trade: this.vendorTradeName(v.trade) }, today: this.today(), rooms: this.vrooms('', vid).sort((a, b) => String(b.at).localeCompare(String(a.at))).map(r => this.vRoomData(r)) };
+  }
+  vHash(o) { const s = JSON.stringify(o); let h = 5381, g = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h = (h * 33) ^ c; g = (g * 31 + c) | 0; } return (h >>> 0).toString(36) + (g >>> 0).toString(36); }
+  vendorSoon(vid) { this._vsT = this._vsT || {}; clearTimeout(this._vsT[vid]); this._vsT[vid] = setTimeout(() => this.vendorPublish(vid, true), 900); }
+  async vendorPublish(vid, quiet) {
+    const S = this.state, c = this.sb(), v = (S.vendors || {})[vid]; if (!v || !v.on || !v.token || !this.vendorCan()) return false;
+    if (!c || !S.cloudId || !(S.auth && S.auth.id)) { if (!quiet) this.toast('Sign in with your studio account first: vendors work through your studio’s cloud'); return false; }
+    this._vpBusy = this._vpBusy || {}; if (this._vpBusy[vid]) { this._vpAgain = Object.assign({}, this._vpAgain, { [vid]: 1 }); return true; }
+    const snap = this.vendorSnap(vid), hash = this.vHash(snap); this._vpHash = this._vpHash || {};
+    const fresh = this._vpHash[vid] || {}; if (fresh.hash === hash && Date.now() - fresh.at < 5 * 86400000) return true;
+    this._vpBusy[vid] = 1; let ok = false;
+    try {
+      const refs = {}; (function walk(o) { if (!o || typeof o !== 'object') return; ['r', 't'].forEach(k => { if (typeof o[k] === 'string' && o[k].indexOf('sb:') === 0) refs[o[k]] = ''; }); Object.keys(o).forEach(k => walk(o[k])); })(snap.rooms);
+      const L = Object.keys(refs);
+      for (let i = 0; i < L.length; i += 100) { const part = L.slice(i, i + 100), r = await c.storage.from(MEDIA_BUCKET).createSignedUrls(part.map(x => x.slice(3)), 30 * 86400); (r.data || []).forEach((x, j) => { if (x && x.signedUrl) refs[part[j]] = x.signedUrl; }); }
+      (function walk(o) { if (!o || typeof o !== 'object') return; if (typeof o.r === 'string') { o.u = refs[o.r] || (/^https:/.test(o.r) ? o.r : ''); delete o.r; } if (typeof o.t === 'string' && 'u' in o) o.t = refs[o.t] || ''; Object.keys(o).forEach(k => walk(o[k])); })(snap.rooms);
+      snap.published = new Date().toISOString();
+      const { error } = await c.from('portal_shares').upsert({ token: v.token, space_id: S.cloudId, site_id: 'vendor:' + vid, email: v.email || null, link_on: !!v.link, data: snap, revoked: false, updated_at: snap.published });
+      if (error) throw error;
+      this._vpHash[vid] = { hash: hash, at: Date.now() }; ok = true;
+      if (this.state.vErr) this.setState({ vErr: '' });
+    } catch (e) {
+      const m = String((e && e.message) || e), setup = /portal_shares|relation|does not exist|schema|column/i.test(m);
+      this.setState({ vErr: setup ? 'setup' : 'net' });
+      if (!quiet) this.toast(setup ? 'Vendor sign-in needs one setup step in Supabase first' : 'Could not update the vendor page: ' + m.slice(0, 90));
+    } finally { this._vpBusy[vid] = 0; if ((this._vpAgain || {})[vid]) { delete this._vpAgain[vid]; this.vendorSoon(vid); } }
+    return ok;
+  }
+  // are the vendor functions in the database yet? (asked once an hour, only while there are vendors)
+  async vendorReady() {
+    if (Date.now() - (this._vrAt || 0) < 3600000 && this.state.vErr !== 'setup') return; this._vrAt = Date.now();
+    try { const r = await this.sb().rpc('vendor_feed', { t: 'x', after: 0 }); const bad = !!(r.error && /vendor_feed|not find|does not exist|404|PGRST202/i.test(String(r.error.message || '') + String(r.error.code || ''))); if (bad) this.setState({ vErr: 'setup' }); else if (this.state.vErr === 'setup') this.setState({ vErr: '' }); } catch (e) {}
+  }
+  async vendorTick() {
+    const S = this.state; if (this._vtBusy || !this.vendorCan() || !S.cloudId || !(S.auth && S.auth.id) || !this.sb()) return;
+    const L = this.vendorList().filter(v => v.on && v.token); if (!L.length) return;
+    this._vtBusy = true;
+    try { await this.vendorReady(); await this.vendorPull(); for (const v of L) await this.vendorPublish(v.id, true); } catch (e) {} finally { this._vtBusy = false; }
+  }
+  // what vendors did: applied here at once, and ticked off in the database only after this studio copy has reached
+  // the account, so closing the browser at the wrong moment loses nothing (applying the same action twice does nothing)
+  async vendorPull() {
+    const c = this.sb(), S = this.state, done = this._vDone || (this._vDone = {});
+    const { data, error } = await c.from('vendor_actions').select('*').eq('space_id', S.cloudId).eq('seen', false).order('id', { ascending: true }).limit(200);
+    if (error || !data || !data.length) return;
+    // a room this device has not received yet: leave the action for the next look, or for a teammate's device
+    data.filter(a => !done[a.id]).forEach(a => { let r = ''; try { r = this.vendorApply(a); } catch (e) {} if (r !== 'wait' || Date.now() - Date.parse(a.at) > 7 * 864e5) done[a.id] = Date.now(); });
+    let dirty = false; try { dirty = localStorage.getItem('airup:dirty') === '1'; } catch (e) {}
+    const ids = data.filter(a => done[a.id] && Date.now() - done[a.id] > 3500).map(a => a.id);
+    if (ids.length && !dirty && this.state.cloudState === 'live') await c.from('vendor_actions').update({ seen: true }).in('id', ids);
+  }
+  // a vendor's action: only on its own rooms and items, only with files from its own folder
+  vendorApply(a) {
+    const S = this.state, v = Object.values(S.vendors || {}).find(x => x && x.token && x.token === a.token), p = a.payload || {}; if (!v) return 'wait'; if (v.gone) return;
+    const rid = String(p.room || ''), room = (S.vrooms || {})[rid]; if (!room) return rid ? 'wait' : ''; if (room.gone || room.vid !== v.id) return;
+    if (+a.id <= (+room.acts || 0) && ['v_seen', 'v_step', 'v_date', 'v_pay'].indexOf(a.kind) > -1) return;
+    const at = new Date(a.at || Date.now()).toISOString(), co = v.company || v.name, who = String(p.name || v.name || co).trim().slice(0, 60), act = 'va' + a.id, base = S.cloudId + '/vp/' + v.token + '/';
+    const good = q => typeof q === 'string' && q.indexOf(base) === 0 && q.indexOf('..') < 0 && q.length < 200;
+    const files = (Array.isArray(p.files) ? p.files : []).slice(0, 12).filter(f => f && good(f.p)).map(f => ({ n: String(f.n || 'file').slice(0, 120), ref: 'sb:' + f.p, t: good(f.t) ? 'sb:' + f.t : '', s: +f.s || 0, k: ['image', 'video'].indexOf(f.k) > -1 ? f.k : 'file' }));
+    const site = this.withEdits(this.liveSites().find(x => x.id === room.sid) || {}), pn = site.short || site.name || 'a project', note = String(p.note || '').trim().slice(0, 1000);
+    this.vPut('vendors', v.id, { lastAt: at });
+    this.vRoomSet(rid, r => { r.acts = Math.max(+r.acts || 0, +a.id || 0); });
+    const go = () => this.setState({ view: 'site', siteId: room.sid, siteTab: 'vendor', vRoom: rid });
+    if (a.kind === 'v_msg') {
+      const t = String(p.text || '').trim().slice(0, 2000); if ((!t && !files.length) || (S.vmsgs || {})[act]) return;
+      this.setState(s => ({ vmsgs: Object.assign({}, s.vmsgs, { [act]: { id: act, rid: rid, side: 'v', who: who, text: t, files: files, sub: /^vs[a-z0-9]+$/.test(p.sub || '') ? p.sub : '', at: at } }) }));
+      this.vAlert(co + ' · ' + pn, t || (files.length === 1 ? 'sent a file' : 'sent ' + files.length + ' files'), go);
+    } else if (a.kind === 'v_file') {
+      if (!files.length) return; const x = p.sub ? (S.vsubs || {})[p.sub] : null;
+      if (x) {
+        if (x.rid !== rid || x.dir !== 'in' || (x.revs || []).some(r => r.act === act)) return;
+        this.vSubSet(x.id, y => { const n = this.vRev(y).n + 1; y.revs.push({ n: n, at: at, by: who, note: note, files: files, act: act }); y.st = 'sent'; y.seenAt = ''; y.up = at; y.trail.push({ at: at, side: 'v', who: who, w: 'revised', rev: n, note: note }); });
+        if (S.vOpen === x.id) this.setState({ vOpen: '' });
+        this.vAlert(co + ' sent R' + (this.vRev(x).n + 1), x.title + ' · ' + pn + ' · waiting for your approval', go);
+      } else {
+        const id = /^vs[a-z0-9]{8,24}$/.test(p.id || '') && !(S.vsubs || {})[p.id] ? p.id : 'vs' + act; if ((S.vsubs || {})[id]) return;
+        const title = String(p.title || '').trim().slice(0, 120) || this.vSubName(files[0].n);
+        this.setState(s => ({ vsubs: Object.assign({}, s.vsubs, { [id]: { id: id, rid: rid, dir: 'in', title: title, st: 'sent', at: at, up: at, seenAt: '', revs: [{ n: 0, at: at, by: who, note: note, files: files, act: act }], trail: [{ at: at, side: 'v', who: who, w: 'sent', rev: 0, note: note }] } }) }));
+        this.vRoomSet(rid, r => { const st = (r.steps || []).find(q => q.k === 'shop'); if (st && !st.on) { st.on = this.dstr(new Date(at)); st.by = who; } });
+        this.vAlert(co + ' sent a drawing', title + ' · ' + pn + ' · waiting for your approval', go);
+      }
+    } else if (a.kind === 'v_decide') {
+      const x = (S.vsubs || {})[p.sub]; if (!x || x.rid !== rid || x.dir !== 'out' || x.st === 'approved' || (x.trail || []).some(t => t.act === act) || (+p.rev >= 0 && +p.rev !== this.vRev(x).n)) return;
+      const ok = p.ok === true; if (!ok && !note) return;
+      this.vSubSet(x.id, y => { y.st = ok ? 'approved' : 'changes'; y.up = at; if (!y.seenAt) y.seenAt = at; y.trail.push({ at: at, side: 'v', who: who, w: ok ? 'approved' : 'changes', rev: this.vRev(y).n, note: note, act: act }); });
+      if (ok) this.feedAdd(room.sid, { text: '✓ Accepted ' + x.title + ' R' + this.vRev(x).n, from: co, at: Date.parse(at), act: act });
+      this.vAlert(co + (ok ? ' accepted ' : ' has a question on ') + x.title, (note ? note + ' · ' : '') + pn, go);
+    } else if (a.kind === 'v_seen') {
+      if (p.sub) { const x = (S.vsubs || {})[p.sub]; if (!x || x.rid !== rid || x.dir !== 'out' || x.st !== 'sent') return; this.vSubSet(x.id, y => { y.st = 'seen'; y.seenAt = at; y.up = at; y.trail.push({ at: at, side: 'v', who: who, w: 'seen', rev: this.vRev(y).n, act: act }); }); }
+      else { this.vRoomSet(rid, r => { if (at > String(r.readV || '')) r.readV = at; }); if (!v.seenAt) { this.vPut('vendors', v.id, { seenAt: at }); this.vAlert(co + ' has joined', 'They signed in and can see ' + pn + ' now', go); } }
+    } else if (a.kind === 'v_step') {
+      const st = (room.steps || []).find(x => x.k === p.step); if (!st || st.w !== 'v' || !!st.on === (p.on === true)) return;
+      this.vRoomSet(rid, r => { const x = r.steps.find(q => q.k === p.step); x.on = p.on === true ? this.dstr(new Date(at)) : ''; x.by = p.on === true ? who : ''; });
+      if (p.on === true && p.step === 'disp') this.feedAdd(room.sid, { text: 'Material dispatched. Count it when it reaches the site.', from: co, at: Date.parse(at), act: act });
+      this.vAlert(co + (p.on === true ? ': ' + st.n : ' unticked: ' + st.n), pn, go);
+    } else if (a.kind === 'v_date') {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '')) return;
+      this.vRoomSet(rid, r => { r.promise = { date: p.date, note: note, at: at, by: who, old: r.promise ? r.promise.date : '' }; });
+      this.vAlert(co + ' will deliver on ' + this.dayLabel(p.date), pn + (note ? ' · ' + note : ''), go);
+    } else if (a.kind === 'v_pay') {
+      const row = this.vPay(room).rows.find(x => x.k === p.stage); if (!row || row.st !== 'due') return;
+      this.vRoomSet(rid, r => { r.pay.req = Object.assign({}, r.pay.req, { [p.stage]: { at: at, by: who, note: note, files: files } }); });
+      this.vAlert(co + ' asked for a payment', row.n + ' · ' + this.inr0(row.bal) + ' · ' + pn, go);
+    }
+  }
+  dayLabel(d) { try { return this.parseD(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); } catch (e) { return d; } }
+  vAlert(title, body, go) {
+    this.toast(title + ' · ' + String(body || '').slice(0, 90));
+    try {
+      if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible') { const n = new Notification(title, { body: String(body || '').slice(0, 160), icon: 'icon-192.png', tag: 'airup-vendor-' + title.slice(0, 40) }); n.onclick = () => { try { window.focus(); go(); n.close(); } catch (e) {} }; }
+    } catch (e) {}
+  }
+  async vAskAlerts() { try { const r = await Notification.requestPermission(); this.toast(r === 'granted' ? 'Alerts are on for this device' : 'Alerts stay off. You can allow them in the browser’s site settings'); this.setState({ vN: Date.now() }); } catch (e) {} }
+  // ---- the vendor screens, drawn as elements so one set of parts serves every place ----
+  vEmoji() { return ['👍', '🙏', '👌', '✅', '❌', '😊', '😂', '🙂', '😅', '🤔', '😮', '😟', '👏', '💪', '🤝', '🎉', '🔥', '⭐', '❤️', '⚠️', '⏳', '📐', '📏', '✏️', '📄', '📎', '📷', '🪚', '🔨', '🔧', '🔩', '🪵', '🚪', '🛏️', '🍳', '📦', '🚚', '🏠', '🧾', '💰', '☎️', '📍']; }
+  vWhen(iso) { if (!iso) return ''; const d = new Date(iso), n = new Date(), hm = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); if (isNaN(d)) return ''; return d.toDateString() === n.toDateString() ? hm : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' + hm; }
+  vAgo(iso) { const h = (Date.now() - new Date(iso)) / 3600000; return h < 1 ? 'just now' : h < 24 ? Math.round(h) + ' h' : Math.round(h / 24) + ' day' + (Math.round(h / 24) === 1 ? '' : 's'); }
+  vLow(t) { t = String(t || ''); return t.charAt(0).toLowerCase() + t.slice(1); }
+  vCo(v) { return (v && (v.company || v.name)) || 'Vendor'; }
+  vBtn(label, on, kind, x) { return React.createElement('button', Object.assign({ type: 'button', key: 'b' + label, onClick: e => { if (e && e.stopPropagation) e.stopPropagation(); on(e); }, className: 'vd-b' + (kind ? ' ' + kind : '') }, x || {}), label); }
+  vChip(t, tone) { return React.createElement('span', { key: 'c' + t, className: 'vd-c ' + (tone || '') }, t); }
+  async vFile(f) {
+    if (f.k === 'image' || f.k === 'video') return;
+    const u = await this.mediaUrl(f.ref); if (!u) { this.toast('Could not open ' + f.n + ' right now'); return; }
+    const url = /\/storage\/v1\/object\/sign\//.test(u) && !/\.pdf$/i.test(f.n) ? u + '&download=' + encodeURIComponent(f.n) : u;
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; if (/^blob:/.test(u)) a.download = f.n; document.body.appendChild(a); a.click(); a.remove();
+  }
+  vFiles(files, small) {
+    const h = React.createElement, pics = (files || []).filter(f => f.k === 'image' || f.k === 'video'), docs = (files || []).filter(f => f.k !== 'image' && f.k !== 'video');
+    const open = f => this.mediaOpen(pics.map(x => ({ ref: x.ref, thumb: x.t || (x.k === 'video' ? '' : x.ref), kind: x.k, name: x.n, meta: '' })), pics.indexOf(f));
+    return h('div', { key: 'files', className: 'vd-files' + (small ? ' sm' : '') },
+      pics.map((f, i) => h('div', { key: 'p' + i, className: 'vd-pic' }, this.mediaThumbEl({ kind: f.k === 'video' ? 'video' : undefined, url: f.ref, thumb: f.t, name: f.n }, small ? 120 : 96, () => open(f)))),
+      docs.map((f, i) => h('button', { key: 'd' + i, type: 'button', className: 'vd-doc', onClick: e => { e.stopPropagation(); this.vFile(f); }, title: 'Open ' + f.n }, h('b', null, (f.n.split('.').pop() || 'file').slice(0, 4).toUpperCase()), h('span', null, h('i', null, f.n), h('u', null, f.s ? this.kbSize(+f.s || 0) : 'file')))));
+  }
+  vPick(id, label, on, multi, accept) { return React.createElement('label', { key: id, className: 'vd-b vd-up' }, label, React.createElement('input', { type: 'file', multiple: multi !== false, accept: accept || undefined, 'aria-label': label, onChange: e => { const L = Array.from(e.target.files || []); e.target.value = ''; if (L.length) on(L); } })); }
+  // ---- all vendors, all clients ----
+  vendorsView() {
+    const h = React.createElement, S = this.state, V = this.vendorList(), rooms = this.vrooms(), money = this.moneyCan(), go = r => this.setState({ view: 'site', siteId: r.sid, siteTab: 'vendor', vRoom: r.id, ovSec: '' });
+    const sites = this.liveSites().map(x => this.withEdits(x)), rows = rooms.map(r => ({ r: r, v: S.vendors[r.vid], c: this.vCounts(r.id), f: this.vForecast(r), p: money ? this.vPay(r) : { due: 0 } }));
+    const sum = k => rows.reduce((a, x) => a + k(x), 0), risk = rows.filter(x => !x.f.delivered && x.f.late > 0), F = S.vForm;
+    const kpi = (n, l, tone) => h('div', { key: l, className: 'vd-k ' + (n && tone ? tone : '') }, h('b', null, n), h('span', null, l));
+    const form = F ? h('form', { key: 'form' + (F.id || 'new'), className: 'vd-card vd-form', onSubmit: e => {
+      e.preventDefault(); const g = n => (e.target.elements[n] || {}).value || '', id = this.vendorSave({ id: F.id, company: g('company'), name: g('name'), email: g('email'), phone: g('phone'), trade: g('trade') }); if (!id) return;
+      const pick = F.id ? [] : Array.from(e.target.querySelectorAll('input[name=site]:checked')).map(x => x.value); pick.forEach(sid => this.vRoomAdd(sid, id));
+      this.setState({ vForm: null, vNew: F.id ? '' : id }); this.toast(F.id ? 'Vendor saved' : (g('company') || g('name')) + ' added'); setTimeout(() => this.vendorPublish(id, true), 60);
+    } },
+      h('div', { className: 'vd-h' }, F.id ? 'Edit vendor' : 'Add a vendor'),
+      h('div', { className: 'vd-fields' },
+        h('label', null, 'Company', h('input', { name: 'company', defaultValue: F.company || '', placeholder: 'e.g. Kraft Modular Panels', autoFocus: true })),
+        h('label', null, 'Contact person', h('input', { name: 'name', defaultValue: F.name || '', placeholder: 'Who you talk to' })),
+        h('label', null, 'Google email they sign in with', h('input', { name: 'email', type: 'email', defaultValue: F.email || '', placeholder: 'name@gmail.com' })),
+        h('label', null, 'WhatsApp number', h('input', { name: 'phone', type: 'tel', defaultValue: F.phone || '', placeholder: '98xxxxxxxx' })),
+        h('label', null, 'Work', h('select', { name: 'trade', defaultValue: F.trade || 'modular' }, this.vendorTrades().map(t => h('option', { key: t[0], value: t[0] }, t[1]))))),
+      !F.id && sites.length ? h('fieldset', { className: 'vd-sites' }, h('legend', null, 'Projects to share now'), sites.map(x => h('label', { key: x.id }, h('input', { type: 'checkbox', name: 'site', value: x.id, defaultChecked: sites.length === 1 || F.sid === x.id }), x.short || x.name))) : null,
+      h('div', { className: 'vd-row' }, h('button', { type: 'submit', className: 'vd-b pri' }, F.id ? 'Save' : 'Add vendor'), this.vBtn('Cancel', () => this.setState({ vForm: null })))) : null;
+    const nv = S.vNew && S.vendors[S.vNew] ? S.vendors[S.vNew] : null;
+    return h('div', { className: 'vd', 'data-r': 'vendors' },
+      h('div', { className: 'vd-top' }, h('div', null, h('h1', { 'data-r': 'h1' }, 'Vendors'), h('p', null, 'Your factories and contractors sign in to AirUP and see only the projects you share: drawings, approvals, steps, chat and their own payments. They never see client numbers, your prices or other vendors.')), h('div', { className: 'vd-row' }, 'Notification' in window && Notification.permission === 'default' ? this.vBtn('Turn on alerts', () => this.vAskAlerts()) : null, F ? null : this.vBtn('Add a vendor', () => this.setState({ vForm: {} }), 'pri'))),
+      this.vSetup(), form,
+      nv && nv.on ? h('div', { key: 'inv', className: 'vd-card vd-inv' }, h('div', null, h('b', null, this.vCo(nv) + ' is ready to sign in'), h('span', null, nv.email ? 'Send the invitation. They open AirUP, continue with Google as ' + nv.email + ' and land on their projects.' : 'Send them their private link.')), h('div', { className: 'vd-row' }, this.vBtn('Invite on WhatsApp', () => this.vendorWA(nv.id), 'pri'), this.vBtn('Copy invitation', () => this.vendorCopy(nv.id)), this.vBtn('Done', () => this.setState({ vNew: '' })))) : null,
+      rooms.length ? h('div', { key: 'k', className: 'vd-ks' }, kpi(sum(x => x.c.us), 'waiting for you', 'hot'), kpi(sum(x => x.c.them), 'waiting for vendors'), kpi(sum(x => x.c.unread), 'new messages', 'hot'), kpi(risk.length, 'late for site', 'bad'), money ? kpi(this.inr0(sum(x => x.p.due)), 'due to vendors') : null) : null,
+      sites.filter(x => rooms.some(r => r.sid === x.id)).map(x => h('section', { key: x.id, className: 'vd-card', 'data-r': 'vclient' }, h('div', { className: 'vd-h' }, x.short || x.name, h('span', null, x.name !== x.short ? x.name : '')),
+        rows.filter(q => q.r.sid === x.id).map(q => h('button', { key: q.r.id, type: 'button', className: 'vd-line', onClick: () => go(q.r) },
+          h('span', { className: 'vd-lm' }, h('b', null, this.vCo(q.v)), h('em', null, q.f.delivered ? 'Delivered ' + this.dayLabel(q.f.date) : 'Next: ' + ((q.f.next || {}).n || 'done'))),
+          h('span', { className: 'vd-bar' }, h('i', { style: { width: Math.round(q.f.done * 100 / Math.max(1, q.f.total)) + '%' } })),
+          h('span', { className: 'vd-ld ' + (q.f.late && !q.f.delivered ? 'bad' : '') }, q.f.delivered ? 'on site' : this.dayLabel(q.f.promise && q.f.promise > q.f.date ? q.f.promise : q.f.date), h('em', null, q.f.delivered ? '' : q.f.late ? q.f.late + ' days late' : q.f.need ? 'needed ' + this.dayLabel(q.f.need) : 'forecast')),
+          h('span', { className: 'vd-row' }, q.c.us ? this.vChip(q.c.us + ' to approve', 'hot') : null, q.c.unread ? this.vChip(q.c.unread + ' new', 'hot') : null, q.c.asks ? this.vChip('payment asked', 'warn') : null, !q.c.us && !q.c.unread && !q.c.asks && q.c.them ? this.vChip('with vendor', '') : null))))),
+      V.length ? h('section', { key: 'dir', className: 'vd-dir' }, h('div', { className: 'vd-h' }, 'Your vendors'), h('div', { className: 'vd-grid' }, V.map(v => {
+        const R = this.vRecord(v.id), n = this.vrooms('', v.id).length;
+        return h('div', { key: v.id, className: 'vd-card', 'data-r': 'vcard' }, h('div', { className: 'vd-vh' }, h('i', null, this.vCo(v).split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase()), h('div', null, h('b', null, this.vCo(v)), h('span', null, [v.company && v.name, this.vendorTradeName(v.trade)].filter(Boolean).join(' · ')))),
+          h('div', { className: 'vd-meta' }, v.email || 'no email yet', v.phone ? ' · ' + v.phone : '', h('br'), n + (n === 1 ? ' project' : ' projects') + (v.lastAt ? ' · last active ' + this.vWhen(v.lastAt) : '')),
+          h('div', { className: 'vd-row' }, !v.on ? this.vChip('Access ended', 'bad') : v.seenAt ? this.vChip('Joined', 'ok') : this.vChip('Not signed in yet', 'warn'), v.on && v.link ? this.vChip('Private link on', 'warn') : null),
+          R.reply || R.first > -1 || R.onTime > -1 ? h('div', { className: 'vd-rec' }, R.reply ? h('span', null, h('b', null, R.reply < 48 ? R.reply + ' h' : Math.round(R.reply / 24) + ' d'), 'to answer') : null, R.first > -1 ? h('span', null, h('b', null, R.first + '%'), 'right first time') : null, R.onTime > -1 ? h('span', null, h('b', null, R.onTime + '%'), 'delivered on time') : null) : null,
+          h('div', { className: 'vd-row' }, v.on ? [this.vBtn('Invite on WhatsApp', () => this.vendorWA(v.id)), this.vBtn('Copy invitation', () => this.vendorCopy(v.id)), this.vBtn('Edit', () => { this.setState({ vForm: Object.assign({}, v) }); this.vTop(); }), this.vBtn(v.link ? 'Turn link off' : 'Use a link instead', () => this.vendorLinkSet(v.id, !v.link)), this.vBtn('End access', () => this.vendorEnd(v.id), 'dan')] : this.vBtn('Give access again', () => this.vendorResume(v.id))));
+      }))) : F ? null : h('div', { key: 'none', className: 'vd-empty' }, h('b', null, 'Bring your first vendor in'), h('span', null, 'Add the factory that makes your modular panels with the Google email they use. Send them your SketchUp files and drawings, approve theirs, and follow every step to delivery.'), this.vBtn('Add a vendor', () => this.setState({ vForm: {} }), 'pri')));
+  }
+  vTop() { setTimeout(() => { try { const e = document.querySelector('[data-r="vendors"]'); if (e) e.scrollIntoView({ block: 'start' }); } catch (x) {} }, 40); }
+  vSetup() {
+    const h = React.createElement; if (this.state.vErr !== 'setup' || this.state.role === 'des') return null;
+    return h('div', { key: 'setup', className: 'vd-card vd-warn' }, h('div', null, h('b', null, 'One setup step before vendors can sign in'), h('span', null, 'Vendor accounts need a small addition to your studio’s database. Copy the setup, paste it in Supabase › SQL Editor › New query, and press Run. You do this once.')), h('div', { className: 'vd-row' }, this.vBtn('Copy the setup', async () => { try { const t = await (await fetch('setup/airup-v36-vendor.sql', { cache: 'no-store' })).text(); await navigator.clipboard.writeText(t); this.toast('Copied: paste it in Supabase and press Run'); } catch (e) { this.toast('Could not copy: open setup/airup-v36-vendor.sql'); } }, 'pri'), this.vBtn('Check again', () => { this._vrAt = 0; this._vpHash = {}; this.vendorTick(); })));
+  }
+  // ---- one client's vendor dashboard ----
+  vendorTab(sid) {
+    const h = React.createElement, S = this.state, rooms = this.vrooms(sid), V = this.vendorList().filter(v => v.on && !rooms.some(r => r.vid === v.id));
+    if (!this.vendorCan()) return h('div', { className: 'vd' }, h('div', { className: 'vd-empty' }, h('b', null, 'Vendors are handled by the owner, the project manager, procurement and designers')));
+    const room = rooms.find(r => r.id === S.vRoom) || rooms[0], add = h('span', { key: 'add', className: 'vd-row' }, V.length ? h('select', { 'aria-label': 'Add a vendor to this project', value: '', onChange: e => { const id = this.vRoomAdd(sid, e.target.value); if (id) { this.setState({ vRoom: id }); this.toast('Vendor added to this project'); this.vendorSoon(id.split('~').pop()); } } }, h('option', { value: '' }, 'Add a vendor…'), V.map(v => h('option', { key: v.id, value: v.id }, this.vCo(v)))) : null, this.vBtn('New vendor', () => this.setState({ view: 'vendors', vForm: { sid: sid } })));
+    if (!room) return h('div', { className: 'vd', 'data-r': 'vendortab' }, this.vSetup(), h('div', { className: 'vd-empty' }, h('b', null, 'No vendor on this project yet'), h('span', null, 'Bring the factory in: they get the layouts and SketchUp files you choose, send their drawings for approval, tick their steps and tell you when it will be delivered.'), add));
+    const v = S.vendors[room.vid], co = this.vCo(v), c = this.vCounts(room.id), F = this.vForecast(room), money = this.moneyCan(), P = money ? this.vPay(room) : null;
+    if (c.unread && document.visibilityState === 'visible') { clearTimeout(this._vrT); this._vrT = setTimeout(() => { if (this.state.view === 'site' && this.state.siteTab === 'vendor') this.vRead(room.id); }, 1600); }
+    const eff = F.promise && F.promise > F.date ? F.promise : F.date;
+    const head = F.delivered ? 'Delivered on ' + this.dayLabel(F.date) + (F.next ? '. Next: ' + this.vLow(F.next.n) : '. All steps done') : F.late ? 'Will reach site ' + this.dayLabel(eff) + ', ' + F.late + ' working day' + (F.late === 1 ? '' : 's') + ' after you need it' : 'On track to reach site ' + this.dayLabel(eff) + (F.need ? ', needed by ' + this.dayLabel(F.need) : '');
+    const sub = [F.next && !F.delivered ? 'Now: ' + this.vLow(F.next.n) : '', F.slip && !F.delivered ? 'this step is ' + F.slip + ' day' + (F.slip === 1 ? '' : 's') + ' over' : '', c.us ? c.us + ' waiting for your answer' : '', c.them ? c.them + ' with ' + co : ''].filter(Boolean).join(' · ');
+    return h('div', { className: 'vd', 'data-r': 'vendortab' }, this.vSetup(),
+      h('div', { key: 'sw', className: 'vd-row vd-sw' }, rooms.map(r => h('button', { key: r.id, type: 'button', className: 'vd-tab' + (r.id === room.id ? ' on' : ''), onClick: () => this.setState({ vRoom: r.id, vOpen: '', vEdit: false }) }, this.vCo(S.vendors[r.vid]), this.vCounts(r.id).us + this.vCounts(r.id).unread ? h('sup', null, this.vCounts(r.id).us + this.vCounts(r.id).unread) : null)), h('i', { style: { flex: 1 } }), add),
+      h('div', { key: 'hero', className: 'vd-hero ' + (F.late && !F.delivered ? 'bad' : '') }, h('div', null, h('h2', null, head), h('p', null, sub || co + ' · ' + this.vendorTradeName(v.trade))), h('div', { className: 'vd-prog' }, h('b', null, F.done + '/' + F.total), h('span', { className: 'vd-bar' }, h('i', { style: { width: Math.round(F.done * 100 / Math.max(1, F.total)) + '%' } })), h('em', null, 'steps done'))),
+      !v.seenAt && v.on ? h('div', { key: 'inv', className: 'vd-card vd-inv' }, h('div', null, h('b', null, co + ' has not signed in yet'), h('span', null, 'They sign in to AirUP with Google' + (v.email ? ' as ' + v.email : '') + '.')), h('div', { className: 'vd-row' }, this.vBtn('Invite on WhatsApp', () => this.vendorWA(v.id), 'pri'), this.vBtn('Copy invitation', () => this.vendorCopy(v.id)))) : null,
+      !v.on ? h('div', { key: 'off', className: 'vd-card vd-warn' }, h('div', null, h('b', null, 'Access has ended'), h('span', null, co + ' cannot see this project.')), this.vBtn('Give access again', () => this.vendorResume(v.id))) : null,
+      h('div', { key: 'cols', className: 'vd-cols' },
+        h('div', { key: 'l', className: 'vd-col' }, this.vApprovals(room, v, c), this.vSteps(room, v, F), P ? this.vMoney(room, v, P, c) : null),
+        h('div', { key: 'r', className: 'vd-col' }, this.vChat(room, v), this.vShare(room, v))));
+  }
+  vApprovals(room, v, c) {
+    const h = React.createElement, S = this.state, co = this.vCo(v), L = this.vsubsOf(room.id), tab = S.vTab || (c.sent ? 'sent' : c.prog ? 'prog' : c.ok ? 'ok' : 'sent'), inTab = x => (tab === 'all' ? true : tab === 'sent' ? x.st === 'sent' : tab === 'prog' ? x.st === 'seen' || x.st === 'changes' : x.st === 'approved'), show = L.filter(inTab).sort((a, b) => (this.vWait(b) === 's') - (this.vWait(a) === 's'));
+    const T = (k, l, n) => h('button', { key: k, type: 'button', role: 'tab', 'aria-selected': tab === k, className: 'vd-tab' + (tab === k ? ' on' : ''), onClick: () => this.setState({ vTab: k, vOpen: '' }) }, l, h('sup', null, n));
+    const N = S.vSend && S.vSend.rid === room.id ? S.vSend : null, libs = this.vShareable(room.sid).filter(x => x.g === 'draw' || x.g === 'other');
+    const sendForm = N ? h('form', { key: 'send' + (N.sub || ''), className: 'vd-send', onSubmit: async e => {
+      e.preventDefault(); const el = e.target.elements, title = el.title ? el.title.value : '', note = el.note.value, lib = libs.filter(x => (N.lib || {})[x.key]).map(x => ({ n: x.n, ref: x.ref, t: x.t, s: 0, k: x.k === 'image' || x.k === 'video' ? x.k : 'file' }));
+      if (!(N.files || []).length && !lib.length) { this.toast('Add the files first'); return; }
+      const up = await this.vUpload(N.files || []); if (!up.length && !lib.length) return;
+      if (this.vSend(room.id, { sub: N.sub, title: title, note: note, files: lib.concat(up) })) this.setState({ vSend: null, vTab: 'sent' });
+    } },
+      h('div', { className: 'vd-h' }, N.sub ? 'New version of ' + ((S.vsubs[N.sub] || {}).title || '') : 'Send drawings to ' + co),
+      N.sub ? null : h('label', null, 'What is it', h('input', { name: 'title', placeholder: 'e.g. Master wardrobe, SketchUp and elevations', maxLength: 120 })),
+      h('label', null, N.sub ? 'What changed' : 'Note', h('textarea', { name: 'note', rows: 2, placeholder: N.sub ? 'e.g. Loft height is now 600 mm' : 'Anything they must know before they start' })),
+      h('div', { className: 'vd-row' }, this.vPick('sf', 'Add files', L2 => this.setState(s => ({ vSend: Object.assign({}, s.vSend, { files: ((s.vSend || {}).files || []).concat(L2).slice(0, 12) }) }))), h('span', { className: 'vd-hint' }, 'SketchUp, PDF, DWG, pictures. Up to 50 MB each. Add a PDF or picture with a SketchUp file: it can be read on a phone.')),
+      (N.files || []).length ? h('div', { className: 'vd-list' }, N.files.map((f, i) => h('span', { key: i }, f.name, ' · ' + this.kbSize(f.size), h('button', { type: 'button', 'aria-label': 'Remove ' + f.name, onClick: () => this.setState(s => ({ vSend: Object.assign({}, s.vSend, { files: s.vSend.files.filter((q, k) => k !== i) }) })) }, '×')))) : null,
+      libs.length ? h('details', null, h('summary', null, 'Or pick from this project’s files'), h('div', { className: 'vd-pick' }, libs.slice(0, 60).map(x => h('label', { key: x.key }, h('input', { type: 'checkbox', checked: !!(N.lib || {})[x.key], onChange: e => { const on = e.target.checked; this.setState(s => ({ vSend: Object.assign({}, s.vSend, { lib: Object.assign({}, (s.vSend || {}).lib, { [x.key]: on }) }) })); } }), x.n, h('em', null, x.where))))) : null,
+      h('div', { className: 'vd-row' }, h('button', { type: 'submit', className: 'vd-b pri', disabled: !!S.vBusy }, S.vBusy || 'Send for approval'), S.vBusy ? null : this.vBtn('Cancel', () => this.setState({ vSend: null })))) : null;
+    return h('section', { key: 'ap', className: 'vd-card', 'data-r': 'vapprovals' }, h('div', { className: 'vd-h' }, 'Approvals', h('i', { style: { flex: 1 } }), N ? null : this.vBtn('Send drawings', () => this.setState({ vSend: { rid: room.id, files: [], lib: {} } }), 'pri')),
+      sendForm, h('div', { key: 't', className: 'vd-row vd-tabs', role: 'tablist' }, T('sent', 'Not seen', c.sent), T('prog', 'In progress', c.prog), T('ok', 'Approved', c.ok), T('all', 'All', c.all)),
+      show.length ? show.map(x => this.vItem(x, room, v)) : h('div', { key: 'e', className: 'vd-none' }, tab === 'sent' ? 'Nothing is waiting to be opened.' : tab === 'prog' ? 'Nothing is being checked right now.' : tab === 'ok' ? 'Approved drawings collect here. The vendor makes only from these.' : 'Send your SketchUp files and drawings, or wait for theirs.'), L.length ? h('div', { key: 'reg', className: 'vd-row' }, this.vBtn('Download the approvals register', () => this.vRegister(room.id))) : null);
+  }
+  vItem(x, room, v) {
+    const h = React.createElement, S = this.state, co = this.vCo(v), R = this.vRev(x), open = S.vOpen === x.id, w = this.vWait(x), last = (x.trail || [])[(x.trail || []).length - 1] || {}, lastChange = (x.trail || []).filter(t => t.w === 'changes').slice(-1)[0], ok = (x.trail || []).filter(t => t.w === 'approved').slice(-1)[0];
+    const chip = x.st === 'approved' ? this.vChip('Approved', 'ok') : x.st === 'changes' ? this.vChip(x.dir === 'in' ? 'Changes asked' : co + ' asked for a change', w === 's' ? 'hot' : 'warn') : x.st === 'seen' ? this.vChip(x.dir === 'in' ? 'Waiting for you' : 'Seen by ' + co, x.dir === 'in' ? 'hot' : '') : this.vChip(x.dir === 'in' ? 'New' : 'Not seen yet', x.dir === 'in' ? 'hot' : '');
+    const old = (x.revs || []).slice(0, -1).reverse(), W = { sent: 'sent', revised: 'sent a new version', seen: 'opened it', changes: 'asked for a change', approved: 'approved' };
+    return h('article', { key: x.id, className: 'vd-item' + (open ? ' open' : '') + (w === 's' ? ' us' : ''), 'data-sub': x.id },
+      h('button', { type: 'button', className: 'vd-ih', 'aria-expanded': open, onClick: () => this.vOpenSub(x.id) }, h('span', { className: 'vd-r' }, 'R' + R.n), h('span', { className: 'vd-im' }, h('b', null, x.title), h('em', null, (x.dir === 'in' ? 'From ' + co : 'From us') + ' · ' + (R.files || []).length + ((R.files || []).length === 1 ? ' file' : ' files') + ' · ' + this.vWhen(x.up || x.at))), chip),
+      open ? h('div', { className: 'vd-ib' }, R.note ? h('p', null, R.note) : null, this.vFiles(R.files),
+        x.st === 'changes' && lastChange ? h('blockquote', null, h('b', null, lastChange.who + ' asked: '), lastChange.note) : null, x.st === 'approved' && ok ? h('p', { className: 'vd-okl' }, 'R' + ok.rev + ' approved by ' + ok.who + ' on ' + this.vWhen(ok.at) + (ok.note ? ' · ' + ok.note : '')) : null,
+        x.dir === 'in' && x.st !== 'approved' && x.st !== 'changes' ? h('div', { key: 'dec', className: 'vd-dec' }, h('textarea', { rows: 2, 'aria-label': 'Your note on this drawing', placeholder: 'Write what has to change, or a note with the approval', id: 'vn-' + x.id }), h('div', { className: 'vd-row' }, this.vBtn('Approve for production', () => this.vDecide(x.id, true, (document.getElementById('vn-' + x.id) || {}).value), 'pri'), this.vBtn('Ask for changes', () => this.vDecide(x.id, false, (document.getElementById('vn-' + x.id) || {}).value)))) : null,
+        h('div', { key: 'act', className: 'vd-row' }, x.dir === 'out' ? this.vBtn(x.st === 'changes' ? 'Send the new version' : 'Send a new version', () => this.setState({ vSend: { rid: room.id, sub: x.id, files: [], lib: {} } }), x.st === 'changes' ? 'pri' : '') : null, x.dir === 'out' && x.st === 'sent' && v.on ? this.vBtn('Remind on WhatsApp', () => this.vendorWA(v.id, 'please check "' + x.title + '" on AirUP and accept it or tell us what to change:')) : null, this.vBtn('Talk about it', () => { this.setState({ vAbout: x.id }); setTimeout(() => { const e = document.getElementById('vchat-in'); if (e) { e.scrollIntoView({ block: 'center' }); e.focus(); } }, 60); })),
+        h('details', { key: 'hist' }, h('summary', null, 'History · ' + (x.trail || []).length), h('ol', { className: 'vd-trail' }, (x.trail || []).slice().reverse().map((t, i) => h('li', { key: i, className: t.w }, h('b', null, (t.side === 'v' ? t.who + ' (' + co + ')' : t.who) + ' ' + W[t.w]), ' R' + (t.rev || 0) + (t.note && t.w !== 'sent' ? ' · ' + t.note : ''), h('em', null, this.vWhen(t.at)))))),
+        old.length ? h('details', { key: 'old' }, h('summary', null, 'Earlier versions · ' + old.length), old.map(r => h('div', { key: r.n, className: 'vd-old' }, h('b', null, 'R' + r.n + ' · replaced'), this.vFiles(r.files)))) : null) : null);
+  }
+  vSteps(room, v, F) {
+    const h = React.createElement, S = this.state, co = this.vCo(v), ed = S.vEdit === room.id, set = fn => { this.vRoomSet(room.id, fn); this.vendorSoon(room.vid); };
+    return h('section', { key: 'st', className: 'vd-card', 'data-r': 'vsteps' }, h('div', { className: 'vd-h' }, 'Steps to delivery', h('i', { style: { flex: 1 } }), this.vBtn(ed ? 'Done' : 'Edit steps', () => this.setState({ vEdit: ed ? '' : room.id }))),
+      h('div', { className: 'vd-dates' },
+        h('div', null, h('span', null, 'From their progress'), h('b', { className: F.need && F.date > F.need && !F.delivered ? 'bad' : '' }, this.dayLabel(F.date))),
+        h('div', null, h('span', null, co + ' says'), h('b', { className: F.need && F.promise > F.need ? 'bad' : '' }, F.promise ? this.dayLabel(F.promise) : 'not given yet'), room.promise && room.promise.note ? h('em', null, room.promise.note) : null),
+        h('div', null, h('span', null, 'Needed on site'), h('input', { type: 'date', key: 'need' + F.need, 'aria-label': 'Needed on site by', defaultValue: F.need, onChange: e => { const d = e.target.value; if (/^\d{4}-\d{2}-\d{2}$/.test(d)) set(r => { r.need = d; }); } }))),
+      h('ol', { className: 'vd-steps' }, (room.steps || []).map((x, i) => ed ? h('li', { key: x.k, className: 'ed' }, h('input', { defaultValue: x.n, 'aria-label': 'Step name', onBlur: e => { const t = e.target.value.trim(); if (t && t !== x.n) set(r => { r.steps.find(q => q.k === x.k).n = t.slice(0, 90); }); } }), h('input', { type: 'number', min: 0, max: 60, defaultValue: x.d, 'aria-label': 'Working days', onBlur: e => { const n = Math.max(0, Math.min(60, Math.round(+e.target.value || 0))); if (n !== x.d) set(r => { r.steps.find(q => q.k === x.k).d = n; }); } }), h('select', { value: x.w, 'aria-label': 'Who does it', onChange: e => { const w = e.target.value; set(r => { r.steps.find(q => q.k === x.k).w = w; }); } }, h('option', { value: 'v' }, co), h('option', { value: 's' }, 'Us')), x.k === 'deliv' ? h('span', { className: 'vd-x' }) : h('button', { type: 'button', className: 'vd-x', 'aria-label': 'Remove step ' + x.n, onClick: () => set(r => { r.steps = r.steps.filter(q => q.k !== x.k); }) }, '×'))
+        : h('li', { key: x.k, className: (x.on ? 'on' : F.next && F.next.k === x.k ? 'now' : '') }, h('button', { type: 'button', role: 'checkbox', 'aria-checked': !!x.on, 'aria-label': x.n, onClick: () => this.vStep(room.id, x.k, !x.on) }, x.on ? '✓' : i + 1), h('span', null, x.n, x.w === 's' ? h('i', null, 'us') : null), h('em', null, x.on ? this.dayLabel(x.on) + (x.by ? ' · ' + x.by : '') : F.eta[x.k] ? 'by ' + this.dayLabel(F.eta[x.k]) : '')))),
+      ed ? h('div', { className: 'vd-row' }, this.vBtn('Add a step', () => set(r => { r.steps.splice(Math.max(0, r.steps.findIndex(q => q.k === 'deliv')), 0, { k: this.vUid('x'), n: 'New step', w: 'v', d: 1, on: '' }); })), this.vBtn('Set days from the units again', () => { if (!window.confirm('Put the standard steps back for this project? Ticks on the same steps are kept.')) return; const P = this.vStepPlan(v.trade, this.vUnitCount(room.sid)); set(r => { r.steps = P.map(p => { const o = r.steps.find(q => q.k === p.k); return o ? Object.assign(p, { on: o.on, by: o.by }) : p; }); }); })) : h('p', { className: 'vd-hint' }, co + ' ticks these from their own screen. The delivery date moves with every tick, Sundays off.'));
+  }
+  vMoney(room, v, P, c) {
+    const h = React.createElement, co = this.vCo(v), set = fn => { this.vRoomSet(room.id, fn); this.vendorSoon(room.vid); }, steps = room.steps || [];
+    return h('section', { key: 'pay', className: 'vd-card', 'data-r': 'vpay' }, h('div', { className: 'vd-h' }, 'Payments to ' + co, h('span', null, 'They see only their own')),
+      h('div', { className: 'vd-dates' }, h('div', null, h('span', null, 'Agreed, tax included'), h('input', { key: 'amt' + P.amount, inputMode: 'numeric', 'aria-label': 'Agreed amount', defaultValue: P.amount || '', placeholder: '₹ amount', onBlur: e => { const n = Math.round(parseFloat(String(e.target.value).replace(/[^0-9.]/g, '')) || 0); if (n !== P.amount) set(r => { r.pay.amount = n; }); } }), P.fromPo ? h('em', null, 'from purchase orders') : null), h('div', null, h('span', null, 'Paid'), h('b', null, this.inr0(P.paid))), h('div', null, h('span', null, 'Due now'), h('b', { className: P.due ? 'bad' : '' }, this.inr0(P.due)))),
+      P.amount ? h('div', { className: 'vd-pays' }, P.rows.map(x => h('div', { key: x.k, className: 'vd-pr ' + x.st }, h('span', { className: 'vd-im' }, h('b', null, x.n + ' · ' + this.inr0(x.amt)), h('em', null, x.st === 'paid' ? 'Paid' : x.got ? this.inr0(x.got) + ' paid, ' + this.inr0(x.bal) + ' left' : x.step ? 'when “' + ((steps.find(q => q.k === x.step) || {}).n || 'a step') + '” is done' : 'on order'), x.req && !x.req.done && x.st !== 'paid' ? h('em', { className: 'hot' }, x.req.by + ' asked on ' + this.vWhen(x.req.at) + (x.req.note ? ': ' + x.req.note : '')) : null, x.req && (x.req.files || []).length ? this.vFiles(x.req.files) : null), h('label', null, h('input', { type: 'number', min: 0, max: 100, key: x.k + x.pct, defaultValue: x.pct, 'aria-label': x.n + ' percent', onBlur: e => { const n = Math.max(0, Math.min(100, Math.round(+e.target.value || 0))); if (n !== x.pct) set(r => { r.pay.stages.find(q => q.k === x.k).pct = n; }); } }), '%'), x.st === 'paid' ? this.vChip('Paid', 'ok') : this.vBtn('Record payment', () => this.vPaid(room.id, x.k), x.st === 'due' ? 'pri' : ''))), P.rows.reduce((a, x) => a + (+x.pct || 0), 0) !== 100 ? h('p', { className: 'vd-hint bad' }, 'The stages add up to ' + P.rows.reduce((a, x) => a + (+x.pct || 0), 0) + '%. The last stage takes what is left.') : null) : h('p', { className: 'vd-hint' }, 'Enter the amount agreed for this project, or raise a purchase order in Money: the stages fill in by themselves.'));
+  }
+  vChat(room, v) {
+    const h = React.createElement, S = this.state, co = this.vCo(v), M = this.vmsgsOf(room.id), about = S.vAbout && (S.vsubs || {})[S.vAbout] && S.vsubs[S.vAbout].rid === room.id ? S.vsubs[S.vAbout] : null; let day = '';
+    const send = () => { const e = document.getElementById('vchat-in'); if (e && !e.value.trim()) { e.focus(); return; } if (e && this.vSay(room.id, e.value, [], about ? about.id : '')) { e.value = ''; e.style.height = ''; this.setState({ vEmo: false, vAbout: '' }); } };
+    const ins = x => { const e = document.getElementById('vchat-in'); if (!e) return; const a = e.selectionStart || e.value.length, b = e.selectionEnd || a; e.value = e.value.slice(0, a) + x + e.value.slice(b); e.focus(); e.selectionStart = e.selectionEnd = a + x.length; };
+    const emo = t => { try { return t && t.length < 24 && /^(?:\p{Extended_Pictographic}|\p{Emoji_Component}|\s)+$/u.test(t) && !/^[\d\s#*]+$/.test(t); } catch (e) { return false; } };
+    return h('section', { key: 'chat', className: 'vd-card vd-chat', 'data-r': 'vchat' }, h('div', { className: 'vd-h' }, 'Chat with ' + co),
+      h('div', { className: 'vd-log', 'data-r': 'vlog', ref: el => { if (el && el._n !== room.id + M.length) { el._n = room.id + M.length; el.scrollTop = el.scrollHeight; setTimeout(() => { try { el.scrollTop = el.scrollHeight; } catch (e) {} }, 250); } } }, M.length ? M.slice(-200).map(m => {
+        const d = new Date(m.at).toDateString(), sep = d !== day; day = d; const q = m.sub && S.vsubs[m.sub];
+        return [sep ? h('div', { key: 'd' + m.id, className: 'vd-day' }, new Date(m.at).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })) : null, h('div', { key: m.id, className: 'vd-m ' + m.side + (emo(m.text) && !(m.files || []).length ? ' emo' : '') }, q ? h('button', { type: 'button', className: 'vd-q', onClick: () => { this.setState({ vTab: 'all', vOpen: q.id }); } }, q.title + ' R' + this.vRev(q).n) : null, (m.files || []).length ? this.vFiles(m.files, true) : null, m.text ? h('p', null, m.text) : null, h('em', null, m.who + ' · ' + new Date(m.at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }), m.side === 's' ? h('span', { className: room.readV && room.readV >= m.at ? 'read' : '', title: room.readV && room.readV >= m.at ? 'Read' : 'Sent' }, room.readV && room.readV >= m.at ? ' ✓✓' : ' ✓') : null))];
+      }) : h('div', { className: 'vd-none' }, 'Say hello. Messages, photos and files stay with this project.')),
+      about ? h('div', { key: 'ab', className: 'vd-about' }, 'About ', h('b', null, about.title), h('button', { type: 'button', 'aria-label': 'Not about this drawing', onClick: () => this.setState({ vAbout: '' }) }, '×')) : null,
+      S.vEmo ? h('div', { key: 'em', className: 'vd-emo', role: 'group', 'aria-label': 'Emoji' }, this.vEmoji().map(x => h('button', { key: x, type: 'button', onClick: () => ins(x) }, x))) : null,
+      h('div', { key: 'in', className: 'vd-in' }, h('button', { type: 'button', className: 'vd-ic', 'aria-label': 'Emoji', 'aria-pressed': !!S.vEmo, onClick: () => this.setState({ vEmo: !S.vEmo }) }, '☺'), h('label', { className: 'vd-ic', title: 'Photo or file' }, '＋', h('input', { type: 'file', multiple: true, 'aria-label': 'Send photos or files', onChange: async e => { const L = Array.from(e.target.files || []), el = document.getElementById('vchat-in'), t = el ? el.value : ''; e.target.value = ''; if (!L.length) return; const f = await this.vUpload(L, 8); if (f.length && this.vSay(room.id, t, f, about ? about.id : '')) { if (el) el.value = ''; this.setState({ vAbout: '' }); } } })), h('textarea', { key: 'ta' + room.id, id: 'vchat-in', rows: 1, 'aria-label': 'Message to ' + co, placeholder: S.vBusy || 'Message', maxLength: 2000, onInput: e => { e.target.style.height = ''; e.target.style.height = Math.min(130, e.target.scrollHeight) + 'px'; }, onKeyDown: e => { if (e.key === 'Enter' && !e.shiftKey && !this.phone() && !(e.nativeEvent || {}).isComposing) { e.preventDefault(); send(); } } }), h('button', { type: 'button', className: 'vd-ic pri', 'aria-label': 'Send message', onClick: send }, '➤')));
+  }
+  vShare(room, v) {
+    const h = React.createElement, co = this.vCo(v), L = this.vShareable(room.sid), on = L.filter(x => this.vShared(room, x)), set = fn => { this.vRoomSet(room.id, fn); this.vendorSoon(room.vid); }, ct = this.vContact(room);
+    return h('section', { key: 'sh', className: 'vd-card', 'data-r': 'vshare' }, h('div', { className: 'vd-h' }, 'What ' + co + ' can see', h('span', null, on.length + ' of ' + L.length + ' files')),
+      h('div', { className: 'vd-groups' }, this.vShareGroups().map(g => { const n = L.filter(x => x.g === g[0]); return h('label', { key: g[0] }, h('input', { type: 'checkbox', checked: !!(room.groups || {})[g[0]], onChange: e => { const c = e.target.checked; set(r => { r.groups = Object.assign({}, r.groups, { [g[0]]: c }); n.forEach(x => { if (r.share) delete r.share[x.key]; }); }); } }), h('span', null, h('b', null, g[1]), h('em', null, n.length ? n.length + (n.length === 1 ? ' file · ' : ' files · ') + g[2] : 'none yet · ' + g[2]))); })),
+      L.length ? h('details', null, h('summary', null, 'Choose file by file'), h('div', { className: 'vd-pick' }, L.slice(0, 120).map(x => h('label', { key: x.key }, h('input', { type: 'checkbox', checked: this.vShared(room, x), onChange: e => { const c = e.target.checked; set(r => { r.share = Object.assign({}, r.share, { [x.key]: c }); }); } }), x.n, h('em', null, x.where))))) : null,
+      h('div', { className: 'vd-fields one' }, h('label', null, 'Site contact they can call', h('select', { value: ct.key, onChange: e => { const k = e.target.value; set(r => { r.contact = k; }); } }, this.staff().map(p => h('option', { key: p.key, value: p.key }, p.name + ' · ' + p.role)))), ct.key && !ct.phone ? h('label', null, 'Phone of ' + ct.name, h('input', { type: 'tel', key: 'ph' + ct.key, placeholder: 'So the driver can call', onBlur: e => { const t = e.target.value.replace(/[^0-9+]/g, ''); if (t) { this.setState(s => ({ phones: Object.assign({}, s.phones, { [ct.key]: t }) })); this.vendorSoon(room.vid); } } })) : null, h('label', null, 'Delivery and site rules', h('textarea', { key: 'nt' + room.id, rows: 2, defaultValue: room.note || '', placeholder: 'Floor, lift size, unloading point, society hours', onBlur: e => { const t = e.target.value.trim(); if (t !== (room.note || '')) set(r => { r.note = t.slice(0, 600); }); } }))),
+      h('label', { className: 'vd-hide' }, h('input', { type: 'checkbox', checked: !!room.hide, onChange: e => { const c = e.target.checked; set(r => { r.hide = c; }); } }), 'Hide the client’s name, show a project code'),
+      h('p', { className: 'vd-hint' }, 'Never shared: the client’s phone and email, your quotation, prices and margins, contracts, bills, and other vendors.'), h('div', { className: 'vd-row' }, this.vBtn('Take off this project', () => this.vRoomEnd(room.id), 'dan')));
   }
 
   // ===== Client portal (v31): one private link per project for the client =====
@@ -14905,7 +15707,13 @@ class Component extends DCLogic {
     try {
       for (const sid of live) await this.portalPublish(sid, true);
       const { data, error } = await this.sb().from('portal_actions').select('*').eq('space_id', S.cloudId).eq('seen', false).order('id', { ascending: true }).limit(50);
-      if (!error && data && data.length) { data.forEach(a => this.portalApply(a)); await this.sb().from('portal_actions').update({ seen: true }).in('id', data.map(a => a.id)); }
+      if (!error && data && data.length) {
+        const done = this._pDone || (this._pDone = {}); data.filter(a => !done[a.id]).forEach(a => { try { this.portalApply(a); } catch (e) {} done[a.id] = Date.now(); });
+        let dirty = false; try { dirty = localStorage.getItem('airup:dirty') === '1'; } catch (e) {}
+        const ids = data.filter(a => Date.now() - done[a.id] > 3500).map(a => a.id);
+        if (ids.length && !dirty && this.state.cloudState === 'live') await this.sb().from('portal_actions').update({ seen: true }).in('id', ids);
+        if (ids.length < data.length || dirty) { clearTimeout(this._ptAgain); this._ptAgain = setTimeout(() => this.portalTick(), 5000); }
+      }
     } catch (e) {} finally { this._ptBusy = false; }
   }
   portalApply(a) {
@@ -14916,18 +15724,19 @@ class Component extends DCLogic {
       const ok = a.kind === 'approve', list = ((this.state.changeLog || {})[sid] || []), c = list.find(x => x.id === p.change);
       if (!c || c.status !== 'requested') return;
       this.chgSet(sid, l => l.map(x => x.id === c.id ? Object.assign({}, x, { status: ok ? 'approved' : 'rejected', clientSign: { name: who, at: when.toISOString(), device: String(p.device || '').slice(0, 120) }, trail: (x.trail || []).concat([{ s: ok ? 'Approved by the client' : 'Declined by the client', at: when.getTime(), who: stamp }]) }) : x));
-      this.feedAdd(sid, { text: (ok ? '\u2713 Client approved ' : '\u2715 Client declined ') + 'CR-' + String(c.no).padStart(3, '0') + ' · ' + c.title + (p.note ? ' — ' + String(p.note).slice(0, 200) : '') + ' (signed: ' + who + ')' });
+      this.feedAdd(sid, { text: (ok ? '\u2713 Client approved ' : '\u2715 Client declined ') + 'CR-' + String(c.no).padStart(3, '0') + ' · ' + c.title + (p.note ? ' — ' + String(p.note).slice(0, 200) : '') + ' (signed: ' + who + ')', from: who + ' (client)', at: when.getTime(), act: 'pa' + a.id });
       this.toast((ok ? 'Client approved ' : 'Client declined ') + c.title);
     } else if (a.kind === 'paid') {
       const id = 'pa' + a.id;
       if ((this.state.portalInbox || {})[id]) return;
       const v = (this.state.invoices || {})[p.inv];
       this.setState(s => ({ portalInbox: Object.assign({}, s.portalInbox, { [id]: { id: id, sid: sid, kind: 'paid', inv: p.inv || '', no: v ? v.no : '', amount: Math.round(+p.amount || 0), ref: String(p.ref || '').slice(0, 60), mode: String(p.mode || 'UPI').slice(0, 30), who: who, at: when.toISOString(), status: 'new' } }) }));
-      this.feedAdd(sid, { text: 'Client says paid ' + this.inr0(+p.amount || 0) + (v ? ' for ' + v.no : '') + (p.ref ? ' · ref ' + p.ref : '') + ' · confirm it in Money' });
+      this.feedAdd(sid, { text: 'Client says paid ' + this.inr0(+p.amount || 0) + (v ? ' for ' + v.no : '') + (p.ref ? ' · ref ' + p.ref : '') + ' · confirm it in Money', from: who + ' (client)', at: when.getTime(), act: 'pa' + a.id });
       this.toast('Client reported a payment · confirm it in Money');
     } else if (a.kind === 'message') {
       const t = String(p.text || '').trim().slice(0, 1000); if (!t) return;
-      this.feedAdd(sid, { text: 'Client (' + who + '): ' + t });
+      if (((this.state.feed || {})[sid] || []).some(x => x.act === 'pa' + a.id)) return;
+      this.feedAdd(sid, { text: t, from: who + ' (client)', at: when.getTime(), act: 'pa' + a.id });
       this.toast('New message from the client');
     } else if (a.kind === 'seen') {
       this.setState(s => { const cur = (s.portals || {})[sid]; if (!cur) return {}; return { portals: Object.assign({}, s.portals, { [sid]: Object.assign({}, cur, { seenAt: when.toISOString() }) }) }; });
@@ -15727,13 +16536,13 @@ class Component extends DCLogic {
   }
   addTask(ph) {
     this.setState(s => {
-      const id = 'n' + (s.newTasks.length + 1);
+      const id = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       return { newTasks: s.newTasks.concat([{ id: id, site: this.state.siteId, ph: ph, t: 'New task', trade: 'civil', who: '', day: 30, st: 'backlog', subs: [] }]), openTask: id };
     });
   }
   addCardTo(status) {
     this.setState(s => {
-      const id = 'n' + (s.newTasks.length + 1) + Date.now().toString(36).slice(-2);
+      const id = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       return { newTasks: s.newTasks.concat([{ id: id, site: this.state.siteId, ph: 1, t: 'New card', trade: 'civil', who: '', day: 1, st: status, subs: [] }]) };
     });
   }
@@ -17087,7 +17896,7 @@ class Component extends DCLogic {
       ? [['dashboard', 'Home', '◈', ''], ['site', 'My project', '▣', ''], ['docs', 'My documents', '▤', String(docCount)]]
       : S.role === 'hr'
       ? [['dashboard', 'Home', '◈', ''], ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['team', 'Team & access', '◎', String(teamCount)], ['settings', 'Settings', '⚙', ''], ['private', 'My space', '⬤', '']]
-      : [['dashboard', 'Home', '◈', ''], ['projects', 'Projects', '▦', String(self.liveSites().length || '')], ['siteday', 'Site day', '☀', ''], ['generate', 'Generate plan', '✦', ''], ['quote', 'Quotes', '₹', String(self.quotesAll().filter(q => q.status === 'In progress' || q.status === 'Hot').length || '')], ['contracts', 'Contracts & work orders', '§', ''], ['sitemode', 'Site mode', '⚒', ''], ['approvals', 'Approvals', '✓', ''], ['reports', 'Money & reports', '◔', ''], ['network', 'Network', '◉', 'new']].filter(x => (x[0] !== 'reports' || S.role === 'owner') && (x[0] !== 'sitemode' || ['owner', 'pm', 'sup'].indexOf(S.role) > -1) && (x[0] !== 'generate' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'quote' || ['owner', 'pm', 'proc', 'des'].indexOf(S.role) > -1) && (x[0] !== 'contracts' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'approvals' || ['owner', 'pm', 'des'].indexOf(S.role) > -1)).concat([ ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['kb', 'Process library', '≡', kbCount ? String(kbCount) : ''], ['gw', 'Integrations', '⌸', ''], ['awards', 'Achievements', '★', ''], ['settings', 'Settings', '⚙', ''], ['team', 'Team & access', '◎', String(teamCount)]].concat(S.role === 'owner' ? [['perf', 'Team performance', '◭', '']] : []).concat([['private', 'My space', '⬤', '']]));
+      : [['dashboard', 'Home', '◈', ''], ['projects', 'Projects', '▦', String(self.liveSites().length || '')], ['siteday', 'Site day', '☀', ''], ['generate', 'Generate plan', '✦', ''], ['quote', 'Quotes', '₹', String(self.quotesAll().filter(q => q.status === 'In progress' || q.status === 'Hot').length || '')], ['contracts', 'Contracts & work orders', '§', ''], ['sitemode', 'Site mode', '⚒', ''], ['approvals', 'Approvals', '✓', ''], ['vendors', 'Vendors', '⬡', (n => n ? String(n) : '')((t => t.us + t.unread)(self.vTotals()))], ['reports', 'Money & reports', '◔', ''], ['network', 'Network', '◉', 'new']].filter(x => (x[0] !== 'reports' || S.role === 'owner') && (x[0] !== 'vendors' || self.vendorCan()) && (x[0] !== 'sitemode' || ['owner', 'pm', 'sup'].indexOf(S.role) > -1) && (x[0] !== 'generate' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'quote' || ['owner', 'pm', 'proc', 'des'].indexOf(S.role) > -1) && (x[0] !== 'contracts' || ['owner', 'pm', 'proc'].indexOf(S.role) > -1) && (x[0] !== 'approvals' || ['owner', 'pm', 'des'].indexOf(S.role) > -1)).concat([ ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['kb', 'Process library', '≡', kbCount ? String(kbCount) : ''], ['gw', 'Integrations', '⌸', ''], ['awards', 'Achievements', '★', ''], ['settings', 'Settings', '⚙', ''], ['team', 'Team & access', '◎', String(teamCount)]].concat(S.role === 'owner' ? [['perf', 'Team performance', '◭', '']] : []).concat([['private', 'My space', '⬤', '']]));
 
     const ME = (function () {
       const p = self.person(self.meKey());
@@ -18001,7 +18810,7 @@ class Component extends DCLogic {
       get roleNames() { return 'roleNames' in __lz ? __lz.roleNames : (__lz.roleNames = (ROLES.map(r => r[1]))); },
       peopleEditDisplay: owner ? 'grid' : 'none',
       peopleLockDisplay: owner ? 'none' : 'block',
-      addPerson: () => self.setState(s => ({ extraPeople: s.extraPeople.concat([{ key: 'p' + (s.extraPeople.length + 1), name: 'New teammate', role: 'Site supervisor' }]) })),
+      addPerson: () => self.setState(s => ({ extraPeople: s.extraPeople.concat([{ key: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: 'New teammate', role: 'Site supervisor' }]) })),
       get peopleRows() { return 'peopleRows' in __lz ? __lz.peopleRows : (__lz.peopleRows = ((SEED ? PEOPLE_LIST : PEOPLE_LIST.slice(0, 1)).concat(S.extraPeople.map(p => [p.key, p.name, p.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(), p.role, '2 books', 'today']))
         .filter(p => !S.removed[p[0]])
         .map(p => ({
@@ -19007,7 +19816,7 @@ class Component extends DCLogic {
           open: () => self.setState({ view: 'site', siteId: s.id, siteTab: 'overview' })
         };
       }))); },
-      get feed() { return 'feed' in __lz ? __lz.feed : (__lz.feed = (((S.feed || {})[site.id] || []).slice().reverse().map(p => ({ initials: self.person(p.who).initials, text: p.text, meta: site.short + ' · ' + self.feedWhen(p) + (p.photos ? ' · ' + p.photos + (p.photos === 1 ? ' photo' : ' photos') : ''), img: p.img ? self.imgSrc(p.img) : '', hasImg: !!p.img })))); },
+      get feed() { return 'feed' in __lz ? __lz.feed : (__lz.feed = (((S.feed || {})[site.id] || []).slice().reverse().map(p => ({ initials: p.from ? String(p.from).slice(0, 2).toUpperCase() : self.person(p.who).initials, text: p.text, meta: site.short + ' · ' + self.feedWhen(p) + (p.photos ? ' · ' + p.photos + (p.photos === 1 ? ' photo' : ' photos') : ''), img: p.img ? self.imgSrc(p.img) : '', hasImg: !!p.img })))); },
       showPie: self.feat('pie') && !isClient, lockPie: !self.feat('pie') && !isClient,
       lockFeed: !self.feat('feed') && !isClient,
       feedDisplay: self.feat('feed') && !isClient ? 'flex' : 'none',
@@ -19329,8 +20138,8 @@ class Component extends DCLogic {
         })
       })); },
 
-      get siteTabs() { return 'siteTabs' in __lz ? __lz.siteTabs : (__lz.siteTabs = ((isClient ? [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['files', 'Files']] : inDesign ? [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['docs', 'Documents'], ['units', 'Units'], ['money', 'Money'], ['changes', 'Changes'], ['signoffs', 'Sign-offs'], ['files', 'Files']] : [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['tasks', 'Tasks'], ['gantt', 'Schedule'], ['live', 'Live programme'], ['people', 'Trades & people'], ['kanban', 'Board'], ['materials', 'Materials & cost'], ['money', 'Money'], ['cutlist', 'Cutlist'], ['units', 'Units'], ['desk', 'Client & site'], ['changes', 'Changes'], ['signoffs', 'Sign-offs'], ['briefs', 'Work briefs'], ['files', 'Files']].filter(x => (x[0] !== 'gantt' || self.feat('schedule')) && (x[0] !== 'materials' || self.feat('materials')) && (x[0] !== 'briefs' || self.feat('ai')))).filter(x => x[0] !== 'money' || self.moneyCan()).map(([k, label]) => ({
-        label: k === 'changes' && ((S.changeLog || {})[S.siteId] || []).length ? label + ' · ' + ((S.changeLog || {})[S.siteId] || []).length : k === 'signoffs' && self.signPending(S.siteId) ? label + ' · ' + self.signPending(S.siteId) : label,
+      get siteTabs() { return 'siteTabs' in __lz ? __lz.siteTabs : (__lz.siteTabs = ((isClient ? [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['files', 'Files']] : inDesign ? [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['docs', 'Documents'], ['units', 'Units'], ['money', 'Money'], ['vendor', 'Vendors'], ['changes', 'Changes'], ['signoffs', 'Sign-offs'], ['files', 'Files']] : [['overview', 'Overview'], ['design', 'Design'], ['gallery', 'Designs & renders'], ['tasks', 'Tasks'], ['gantt', 'Schedule'], ['live', 'Live programme'], ['people', 'Trades & people'], ['kanban', 'Board'], ['materials', 'Materials & cost'], ['money', 'Money'], ['vendor', 'Vendors'], ['cutlist', 'Cutlist'], ['units', 'Units'], ['desk', 'Client & site'], ['changes', 'Changes'], ['signoffs', 'Sign-offs'], ['briefs', 'Work briefs'], ['files', 'Files']].filter(x => (x[0] !== 'gantt' || self.feat('schedule')) && (x[0] !== 'materials' || self.feat('materials')) && (x[0] !== 'briefs' || self.feat('ai')))).filter(x => (x[0] !== 'money' || self.moneyCan()) && (x[0] !== 'vendor' || self.vendorCan())).map(([k, label]) => ({
+        label: k === 'vendor' ? (n => n ? label + ' · ' + n : label)(self.vrooms(S.siteId).reduce((a, r) => { const c = self.vCounts(r.id); return a + c.us + c.unread; }, 0)) : k === 'changes' && ((S.changeLog || {})[S.siteId] || []).length ? label + ' · ' + ((S.changeLog || {})[S.siteId] || []).length : k === 'signoffs' && self.signPending(S.siteId) ? label + ' · ' + self.signPending(S.siteId) : label,
         key: k, fg: S.siteTab === k ? 'var(--ac)' : 'var(--mut)', brd: S.siteTab === k ? 'var(--ac)' : 'transparent', bg: S.siteTab === k ? 'var(--acs)' : 'transparent', fw: S.siteTab === k ? '600' : '500', on: S.siteTab === k ? '1' : '0',
         open: () => self.setState({ siteTab: k, ovSec: '' })
       })))); },
@@ -19350,10 +20159,13 @@ class Component extends DCLogic {
       tabUnits: S.siteTab === 'units',
       isReports: S.product !== 'ac' && S.view === 'reports',
       isPerf: S.product !== 'ac' && S.view === 'perf',
+      isVendors: S.product !== 'ac' && S.view === 'vendors' && self.vendorCan(), get vendorsEl() { return 'vendorsEl' in __lz ? __lz.vendorsEl : (__lz.vendorsEl = S.view === 'vendors' && self.vendorCan() ? self.vendorsView() : null); },
+      tabVendor: S.siteTab === 'vendor', get vendorEl() { return 'vendorEl' in __lz ? __lz.vendorEl : (__lz.vendorEl = S.view === 'site' && S.siteTab === 'vendor' ? self.vendorTab(site.id) : null); },
+      vendorWork: !!S.vendorWork, openVendorWork: () => { location.href = self.vBase() + 'vendor.html'; }, vendorSignIn: () => self.vendorSignIn(),
       // ---- phones: project hub, section bar, home ----
       tabHub: PHONE && S.siteTab === 'hub',
       ovSec: PHONE && S.siteTab === 'overview' ? (S.ovSec || '') : '',
-      get hubLabels() { return 'hubLabels' in __lz ? __lz.hubLabels : (__lz.hubLabels = ({ units: 'Units', signoffs: 'Sign-offs', today: 'Today on site', chat: 'Site chat', ledger: inDesign ? 'Design ledger' : 'Progress', money: 'Money', tasks: 'Tasks', gantt: 'Schedule', live: 'Live programme', people: 'Trades & people', kanban: 'Board', materials: 'Materials & cost', cutlist: 'Cutlist', desk: 'Client & site', changes: 'Changes', briefs: 'Work briefs', gallery: 'Designs & renders', design: 'Design', files: 'Files', docs: 'Documents', before: 'Site before work', overview: 'Overview' })); },
+      get hubLabels() { return 'hubLabels' in __lz ? __lz.hubLabels : (__lz.hubLabels = ({ units: 'Units', signoffs: 'Sign-offs', today: 'Today on site', chat: 'Site chat', ledger: inDesign ? 'Design ledger' : 'Progress', money: 'Money', tasks: 'Tasks', gantt: 'Schedule', live: 'Live programme', people: 'Trades & people', kanban: 'Board', materials: 'Materials & cost', cutlist: 'Cutlist', desk: 'Client & site', changes: 'Changes', briefs: 'Work briefs', gallery: 'Designs & renders', design: 'Design', files: 'Files', docs: 'Documents', vendor: 'Vendors', before: 'Site before work', overview: 'Overview' })); },
       get secBar() { return 'secBar' in __lz ? __lz.secBar : (__lz.secBar = ((function () {
         if (!PHONE || S.view !== 'site' || S.siteTab === 'hub') return { show: false };
         const key = S.siteTab === 'overview' ? (S.ovSec || 'overview') : S.siteTab;
@@ -19387,6 +20199,7 @@ class Component extends DCLogic {
         if (allowed.people) list.push(T('people', '◎', 'Trades & people', n(people, 'person', 'people') + ' · ' + n(trades, 'trade', 'trades'), 'people'));
         if (allowed.materials) list.push(T('materials', '₹', 'Materials & cost', mt.lines ? fmt(mt.committed) + ' committed of ' + fmt(mt.budgeted || mo.budget || 0) + ' · ' + n(mt.lines, 'line', 'lines') : 'material sheet and purchase orders', 'materials'));
         if (allowed.money) { const ms = self.moneySum(site.id); list.push(T('money', '§', 'Money', ms.billed ? fmt(ms.received) + ' received of ' + fmt(ms.billed) + ' invoiced' + (ms.outstanding ? ' · ' + fmt(ms.outstanding) + ' due' : '') : 'invoices, payments and purchase orders', 'money', '', ms.outstanding ? '₹' : '')); }
+        if (allowed.vendor) { const vr = self.vrooms(site.id), vn = vr.reduce((a, r) => { const c = self.vCounts(r.id); return a + c.us + c.unread; }, 0); list.push(T('vendor', '⬡', 'Vendors', vr.length ? vr.map(r => self.vCo(S.vendors[r.vid])).join(', ') + (vn ? ' · ' + vn + ' new' : '') : 'factories: drawings, approvals, chat, delivery', 'vendor', '', vn ? String(vn) : '')); }
         if (allowed.changes) list.push(T('changes', '↻', 'Changes', changes ? n(changes, 'change logged', 'changes logged') : 'variations and change orders', 'changes', '', changes ? String(changes) : ''));
         if (allowed.signoffs) { const sp = self.signPending(site.id); list.push(T('signoffs', '✓', 'Sign-offs', sp ? sp + ' waiting for approval' : 'send a trade, brief or week for approval with photos', 'signoffs', '', sp ? String(sp) : '')); }
         if (allowed.briefs) list.push(T('briefs', '▤', 'Work briefs', 'trade briefs AIRA drafts for each crew', 'briefs'));
@@ -19396,7 +20209,7 @@ class Component extends DCLogic {
         if (allowed.units) { const us = self.unitsOf(site.id), ui = us.filter(u => u.status === 'Installed' || u.status === 'Snag-free').length; list.push(T('units', '▣', 'Units', us.length ? us.length + ' units · ' + ui + ' installed' : 'onsite and modular units, drawing to installed', 'units')); }
         if (allowed.desk || !isClient) list.push(T('desk', '⌂', 'Client & site', self.withEdits(site).addr || 'add the site address and contact', 'desk'));
         if (allowed.files) list.push(T('files', '▱', 'Files', files ? n(files, 'file', 'files') : 'drawings, BOQs and photos', 'files', '', ''));
-        const G = [['site', 'On site', ['today', 'before', 'chat', 'ledger', 'signoffs', 'tasks', 'gantt', 'live', 'kanban', 'people']], ['design', 'Design', ['design', 'gallery', 'cutlist', 'units']], ['papers', 'Money & papers', ['materials', 'money', 'changes', 'briefs', 'desk', 'files']]];
+        const G = [['site', 'On site', ['today', 'before', 'chat', 'ledger', 'signoffs', 'tasks', 'gantt', 'live', 'kanban', 'people']], ['design', 'Design', ['design', 'vendor', 'gallery', 'cutlist', 'units']], ['papers', 'Money & papers', ['materials', 'money', 'changes', 'briefs', 'desk', 'files']]];
         if (inDesign) { const d = G.splice(1, 1)[0]; G.unshift(d); }
         const groups = G.map(g => ({ key: g[0], name: g[1], tiles: g[2].map(k => list.find(t => t.key === k)).filter(Boolean) })).filter(g => g.tiles.length);
         return { tiles: list, groups: groups, bar: self.workPct(site).pct + '%', line: out.site.msLabel + ' · day ' + liveDay + ' of ' + site.days, count: list.length + ' sections' };
@@ -19552,7 +20365,7 @@ class Component extends DCLogic {
           { initials: 'RM', text: 'Good. Do not let the painter near it before I check the cove returns.', meta: 'You · 9 min ago', bubble: 'var(--acs)', brd: 'color-mix(in srgb,var(--ac) 30%,transparent)', dir: 'row-reverse' }
         ] : [];
         return demo.concat(rows.map(p => {
-          const mine = p.who === me, who = self.person(p.who);
+          const mine = p.who === me && !p.from, who = p.from ? { name: p.from, initials: String(p.from).split(/\s+/).map(w => w[0] || '').join('').replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() } : self.person(p.who);
           return { initials: who.initials, text: p.text || '', meta: (mine ? 'You' : who.name) + ' · ' + self.feedWhen(p),
             bubble: mine ? 'var(--acs)' : 'var(--s2)', brd: mine ? 'color-mix(in srgb,var(--ac) 30%,transparent)' : 'var(--ln2)', dir: mine ? 'row-reverse' : 'row',
             img: p.img ? self.imgSrc(p.img) : (p.vid ? BLANK_PX : ''), hasImg: !!(p.img || p.vid), vref: p.vid || '', mkind: p.vid ? 'video' : 'image', isVid: !!p.vid, vlen: p.vid ? '\u25b6 Video' + (p.dur ? ' \u00b7 ' + self.mediaDur(p.dur) : '') + ' \u00b7 tap to play' : '' };

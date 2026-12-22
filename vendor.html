@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>AirUP vendor workspace</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10151a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#10151a);--sf:light-dark(#fff,#182027);--s2:light-dark(#eef1f0,#212b33);--ln:light-dark(#dde3e1,#2b3740);--tx:light-dark(#17211f,#eaf0ee);--mu:light-dark(#5a6865,#9fb0ae);--ac:#1f6f5c;--act:light-dark(#1f6f5c,#6cc7b0);--on:#fff;--as:color-mix(in srgb,var(--act) 13%,transparent);--ok:light-dark(#11734f,#4cc495);--wa:light-dark(#935c05,#e2ab4d);--bad:light-dark(#b5342a,#f0857b);--r:16px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 'Plus Jakarta Sans',system-ui,-apple-system,'Noto Sans Devanagari',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+h1{font-size:25px;line-height:1.22;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+h2{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+small,.mu{color:var(--mu);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.bad{color:var(--bad)!important}.ok{color:var(--ok)!important}
+a{color:var(--act)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);font-weight:600;font-size:15px;line-height:1.25;cursor:pointer;text-decoration:none;color:var(--tx);text-align:center}
+.b:hover{border-color:var(--act)}
+.b.p{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.b.p:hover{filter:brightness(1.08)}
+.b.q{background:none;border-color:transparent;color:var(--act);padding-inline:8px}
+.b[disabled]{opacity:.6;cursor:default}
+.b.w{width:100%}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--act) 60%,transparent);outline-offset:2px}
+.up{position:relative;overflow:hidden}.up input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+header{position:sticky;top:0;z-index:20;background:var(--bg);padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:11px}
+header .lg{width:40px;height:40px;flex:none;border-radius:11px;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:700;overflow:hidden}
+header .lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+header .tt{flex:1;display:flex;flex-direction:column;line-height:1.3}
+header .tt b{font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .tt span{font-size:13px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{width:44px;height:44px;flex:none;border-radius:12px;border:0;background:none;font-size:20px;display:grid;place-items:center;cursor:pointer;position:relative}
+.ib:hover{background:var(--s2)}
+header select{border:1px solid var(--ln);background:var(--sf);border-radius:10px;min-height:38px;padding:4px 6px;font-size:14px;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:6px 16px 120px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.proj .card{text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit;gap:10px}
+.proj .card:hover{border-color:var(--act)}
+.bar{height:8px;border-radius:9px;background:var(--s2);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--act)}
+.ch{display:inline-flex;align-items:center;min-height:26px;padding:2px 11px;border-radius:99px;background:var(--s2);color:var(--mu);font-size:13.5px;font-weight:600}
+.ch.h{background:var(--ac);color:var(--on)}.ch.o{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.ch.a{background:color-mix(in srgb,var(--wa) 17%,transparent);color:var(--wa)}.ch.b1{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.hero{background:var(--ac);color:var(--on);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.hero.late{background:light-dark(#a5342b,#8c2f27);color:#fff}
+.hero p{opacity:.92;font-size:15px}
+.hero .bar{background:rgba(255,255,255,.27)}.hero .bar i{background:currentColor}
+.hero dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px}
+.hero dt{font-size:13px;opacity:.85}.hero dd{margin:1px 0 0;font-weight:700;font-size:17px}
+.need button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);padding:12px 0;cursor:pointer;min-height:52px}
+.need button:first-of-type{border-top:0;padding-top:2px}.need button:last-child{padding-bottom:0}
+.need button>span:first-child{flex:1;display:flex;flex-direction:column}
+.need b{font-weight:600}
+.st{list-style:none;display:flex;flex-direction:column}
+.st li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 13px;align-items:center;padding:9px 0}
+.st button,.st .dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--ln);background:var(--sf);font-weight:700;font-size:15px;color:var(--mu);display:grid;place-items:center}
+.st button{cursor:pointer}.st button:hover{border-color:var(--act)}
+.st .dot{border-style:dashed}
+.st li.on button,.st li.on .dot{background:var(--ok);border-color:var(--ok);border-style:solid;color:light-dark(#fff,#0d1a15)}
+.st li.now button,.st li.now .dot{border-color:var(--act);color:var(--act);border-width:3px}
+.st li.now b{font-weight:700}.st b{font-weight:500;display:block;line-height:1.35}.st li.on b{color:var(--mu)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:4px}
+.tabs button{flex:none;border:0;background:none;min-height:42px;padding:8px 14px;border-radius:12px;font-weight:600;font-size:15px;color:var(--mu);cursor:pointer;white-space:nowrap;display:flex;gap:7px;align-items:center}
+.tabs button[aria-selected=true]{background:var(--as);color:var(--act)}
+.tabs i{font-style:normal;font-size:13px}
+@media (max-width:430px){.tabs{gap:1px}.tabs button{padding:8px 9px;font-size:14px;gap:5px}}
+.n{min-width:21px;height:21px;padding:0 6px;border-radius:99px;background:var(--ac);color:var(--on);font-size:12.5px;font-weight:700;display:inline-grid;place-items:center;font-style:normal}
+.it{border:1px solid var(--ln);border-radius:14px;background:var(--sf)}
+.it.me{border:2px solid var(--act)}
+.ih{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;padding:12px 13px;text-align:left;cursor:pointer}
+.ih .r{width:42px;height:42px;flex:none;border-radius:11px;background:var(--s2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ih .m{flex:1;display:flex;flex-direction:column}.ih .m b{line-height:1.3;overflow-wrap:anywhere}
+.ih .ch{max-width:43%;text-align:center;line-height:1.25;padding-block:4px}
+.ibd{padding:0 13px 15px;display:flex;flex-direction:column;gap:12px}
+.fs{display:flex;gap:9px;flex-wrap:wrap}
+.pic{position:relative;width:104px;height:104px;border-radius:12px;overflow:hidden;border:0;padding:0;background:var(--s2);cursor:zoom-in}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic.v:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.33);font-size:22px}
+.doc{display:flex;align-items:center;gap:11px;border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:8px 14px 8px 8px;min-height:54px;max-width:100%;text-align:left;cursor:pointer}
+.doc:hover{border-color:var(--act)}
+.doc b{min-width:42px;height:38px;padding:0 6px;border-radius:9px;background:var(--as);color:var(--act);display:grid;place-items:center;font-size:12.5px}
+.doc span{display:flex;flex-direction:column;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.doc small{font-size:13px}
+blockquote{margin:0;padding:11px 14px;border-radius:12px;background:color-mix(in srgb,var(--wa) 14%,transparent);overflow-wrap:anywhere}
+.tr{list-style:none;border-left:2px solid var(--ln);margin-left:5px;padding-left:16px;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
+.tr li{overflow-wrap:anywhere}.tr small{display:block;font-size:13px}
+summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--mu);min-height:32px;display:flex;align-items:center}
+summary:before{content:"›";margin-right:8px;transition:transform .15s}details[open] summary:before{transform:rotate(90deg)}summary::-webkit-details-marker{display:none}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--mu)}
+input:not([type=file]):not([type=checkbox]),textarea{width:100%;min-height:48px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);padding:11px 14px;font-size:16px;font-weight:400;color:var(--tx)}
+textarea{resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px}
+.chat{padding:14px}
+.log{display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain;height:calc(100dvh - 330px);min-height:260px;padding:4px 2px}
+.log .day{align-self:center;color:var(--mu);font-size:13px;padding:6px 0}
+.ms{max-width:86%;border-radius:18px;padding:9px 13px;display:flex;flex-direction:column;gap:5px}
+.ms p{white-space:pre-wrap;overflow-wrap:anywhere}.ms small{font-size:12.5px}
+.ms.s{align-self:flex-start;background:var(--s2);border-bottom-left-radius:5px}.ms.v{align-self:flex-end;background:var(--as);border-bottom-right-radius:5px}
+.ms.e{background:none;padding:0 4px}.ms.e p{font-size:40px;line-height:1.2}
+.ms .pic{width:190px;height:150px}.ms .rd{color:light-dark(#1877b8,#63b8ef);letter-spacing:-.12em}.ms .sn{letter-spacing:-.12em}
+.qt{border:0;border-left:4px solid var(--act);background:color-mix(in srgb,var(--tx) 7%,transparent);border-radius:8px;padding:6px 11px;text-align:left;font-weight:600;font-size:14px;cursor:pointer}
+.cb{display:flex;gap:7px;align-items:flex-end}.cb textarea{min-height:46px;max-height:140px;resize:none;border-radius:23px;padding:11px 16px;flex:1}
+.cb .ib{width:46px;height:46px;border-radius:50%;background:var(--s2)}.cb .ib.p{background:var(--ac);color:var(--on)}
+.em{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));max-height:148px;overflow:auto;border:1px solid var(--ln);border-radius:14px;padding:6px}
+.em button{height:42px;border:0;background:none;font-size:23px;cursor:pointer;border-radius:10px}.em button:hover{background:var(--s2)}
+.qk{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.qk button{flex:none;min-height:38px;padding:6px 14px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);font-size:14px;font-weight:600;cursor:pointer}
+nav{position:fixed;inset:auto 0 0;z-index:19;background:var(--sf);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 6px max(6px,env(safe-area-inset-bottom))}
+nav button{border:0;background:none;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:600;color:var(--mu);cursor:pointer;position:relative;border-radius:12px;padding:2px}
+nav button span{font-size:19px;line-height:1.15}nav button[aria-current=page]{color:var(--act)}
+nav .n{position:absolute;top:3px;left:calc(50% + 8px);min-width:19px;height:19px;font-size:11.5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td,th{text-align:left;padding:9px 10px 9px 0;border-top:1px solid var(--ln);vertical-align:top;overflow-wrap:anywhere}th{font-size:13px;color:var(--mu);border-top:0;font-weight:600}td:last-child,th:last-child{text-align:right;padding-right:0}
+.py{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--ln);padding:12px 0}.py:first-child{border:0;padding-top:0}.py>div{flex:1 1 180px;display:flex;flex-direction:column}
+.gate{min-height:100dvh;display:grid;align-items:center;justify-items:center;padding:28px 20px}
+.gate{position:relative}.gate .gl{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:auto}.gl select{border:1px solid var(--ln);background:var(--sf);border-radius:10px;min-height:40px;padding:4px 8px;font-size:14px;font-weight:600}
+.gate>div:not(.gl){width:min(100%,440px);display:flex;flex-direction:column;gap:18px}
+.gate img.a{width:52px;height:52px;object-fit:contain;background:#22262c;border-radius:14px;padding:9px}
+.mail{font-weight:700;font-size:18px;overflow-wrap:anywhere;padding:14px 16px;border-radius:14px;background:var(--sf);border:1px solid var(--ln)}
+.tl{list-style:none;display:flex;flex-direction:column;gap:11px}.tl li{display:flex;gap:12px}.tl li:before{content:"✓";color:var(--ok);font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;z-index:60;max-width:calc(100vw - 32px);width:max-content;display:none;text-align:center}
+#view{position:fixed;inset:0;background:#07090b;z-index:70;display:none;flex-direction:column;color:#fff}
+#view .tp{display:flex;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px 8px 16px}#view .tp b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#view .ib,#view a{color:#fff}#view .stg{flex:1;overflow:auto;display:flex}#view .stg>*{margin:auto;max-width:100%;max-height:100%}#view .stg.z img{max-width:none;max-height:none;width:250%}
+#view .bt{display:flex;justify-content:center;gap:16px;padding:8px 8px max(12px,env(safe-area-inset-bottom))}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(8,12,14,.5);display:grid;place-items:center;padding:20px}.sheet .card{width:min(100%,400px)}
+.busy{display:flex;flex-direction:column;gap:7px}
+.net{padding:9px 14px;border-radius:12px;background:color-mix(in srgb,var(--wa) 16%,transparent);font-size:14.5px;font-weight:600}
+@media (min-width:1000px){
+ nav{display:none}main{padding-bottom:60px}
+ .cols{grid-template-columns:minmax(0,1fr) minmax(340px,410px)}
+ .side{position:sticky;top:76px;height:calc(100dvh - var(--ct,140px) - 16px);min-height:440px}.side .chat{height:100%}.side .log{flex:1;height:auto;min-height:0}
+ body[data-t=chat] .main1{display:flex}
+ #toast{bottom:28px}
+}
+/* on a phone the chat fills the screen: messages scroll, the message box always stays above the tabs */
+@media (max-width:999px){.dtabs{display:none}body:not([data-t=chat]) .side{display:none}body[data-t=chat] .main1{display:none}
+ body[data-t=chat] #app{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ body[data-t=chat] main{flex:1;min-height:0;width:100%;padding-bottom:calc(76px + env(safe-area-inset-bottom));gap:10px}
+ body[data-t=chat] .cols{flex:1;min-height:0;display:block}body[data-t=chat] .side,body[data-t=chat] .chat{height:100%;min-height:0}
+ body[data-t=chat] .log{flex:1;height:auto;min-height:0}}
+@media (max-width:999px) and (max-height:480px){body[data-t=chat] nav{display:none}body[data-t=chat] main{padding-bottom:10px}body[data-t=chat] .qk{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="gate"><div style="text-align:center;color:var(--mu)">Opening your work…</div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="view" role="dialog" aria-label="Picture"></div>
+<script src="vendor/supabase.js"></script>
+<script>
+/* AirUP vendor workspace. A vendor signs in with Google and sees only the projects studios share with them.
+   Everything shown comes from the vendor's own page in the database; everything done goes back as an action. */
+(function () {
+  var SU = 'https://ufmvqjruhenepktldnvw.supabase.co', SK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVmbXZxanJ1aGVuZXBrdGxkbnZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg2MzU0MTAsImV4cCI6MjEwNDIxMTQxMH0.BDgYJZvla_CeBxOmbkjpbd2ng07t8ZlN12ZWOH_JCfE';
+  var BK = 'airup-media', MAXB = 50 * 1048576, $ = function (i) { return document.getElementById(i); };
+  var link = (location.hash || '').replace(/^#/, '').replace(/[^a-z0-9]/gi, ''); if (link.length < 24) link = '';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
+  var mem = function (k, v) { try { if (v === undefined) return localStorage.getItem('airup-vendor:' + k) || ''; if (v === null) localStorage.removeItem('airup-vendor:' + k); else localStorage.setItem('airup-vendor:' + k, v); } catch (e) {} return ''; };
+  var inr = function (n) { return '₹' + Math.round(+n || 0).toLocaleString('en-IN'); };
+  var uid = function (p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); };
+  var size = function (n) { n = +n || 0; return !n ? '' : n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; };
+
+  // ---- language ----
+  var W = {
+    hi: { 'Work': 'काम', 'Approvals': 'मंज़ूरी', 'Drawings': 'ड्रॉइंग', 'Chat': 'चैट', 'Payments': 'भुगतान', 'Not seen': 'नहीं देखा', 'In progress': 'जारी है', 'Approved': 'मंज़ूर', 'All': 'सभी', 'Your projects': 'आपके प्रोजेक्ट', 'Needs you': 'आपको करना है', 'Steps': 'काम के चरण', 'Tick each step when it is finished. Your studio sees it at once.': 'हर चरण पूरा होने पर टिक करें। स्टूडियो को तुरंत दिखेगा।', 'Send for approval': 'मंज़ूरी के लिए भेजें', 'Send a drawing': 'ड्रॉइंग भेजें', 'Accept': 'ठीक है, मंज़ूर', 'Ask for a change': 'बदलाव चाहिए', 'Send new version': 'नया वर्शन भेजें', 'Add files': 'फ़ाइलें जोड़ें', 'Cancel': 'रद्द करें', 'What is it': 'यह क्या है', 'Note': 'नोट', 'What changed': 'क्या बदला', 'History': 'इतिहास', 'Earlier versions': 'पुराने वर्शन', 'Talk about it': 'इस पर बात करें', 'Needed on site': 'साइट पर चाहिए', 'From your steps': 'आपके चरणों से', 'Your date': 'आपकी तारीख', 'Change my delivery date': 'डिलीवरी की तारीख बदलें', 'Give your delivery date': 'डिलीवरी की तारीख बताएँ', 'Delivery date': 'डिलीवरी की तारीख', 'Reason or note': 'कारण या नोट', 'Save date': 'तारीख सेव करें', 'Site': 'साइट', 'Open in maps': 'मैप में खोलें', 'Call': 'कॉल करें', 'Message': 'संदेश', 'Make only from these': 'सिर्फ़ इन्हीं से बनाएँ', 'Shared by the studio': 'स्टूडियो ने भेजा', 'Materials': 'सामान', 'Units': 'यूनिट', 'Agreed': 'तय रकम', 'Paid': 'मिला', 'Due now': 'अभी बाकी', 'Ask for payment': 'भुगतान माँगें', 'Asked': 'माँगा है', 'Later': 'बाद में', 'Sign out': 'साइन आउट', 'Continue with Google': 'Google से साइन इन करें', 'steps done': 'चरण पूरे', 'On track': 'समय पर है', 'late': 'देर', 'Turn on alerts': 'सूचना चालू करें', 'Drawing is not clear': 'ड्रॉइंग साफ़ नहीं है', 'Size does not match': 'साइज़ मेल नहीं खा रहा', 'Material is delayed': 'सामान आने में देर है', 'Need a site measurement': 'साइट का माप चाहिए', 'Open': 'खोलें', 'studio': 'स्टूडियो', 'Your studio’s page did not accept that. Refresh and try again.': 'स्टूडियो के पेज ने इसे स्वीकार नहीं किया। रिफ़्रेश करके फिर कोशिश करें।', 'That could not be sent.': 'यह नहीं भेजा जा सका।', 'This file is not ready yet.': 'यह फ़ाइल अभी तैयार नहीं है।', 'No internet: the files were not sent. Try again.': 'इंटरनेट नहीं है: फ़ाइलें नहीं गईं। फिर कोशिश करें।', 'That file is over 50 MB.': 'यह फ़ाइल 50 MB से बड़ी है।', 'The files could not be sent. Try again.': 'फ़ाइलें नहीं भेजी जा सकीं। फिर कोशिश करें।', '{x} is over 50 MB': '{x} 50 MB से बड़ी है', 'still coming from the studio': 'स्टूडियो से आ रही है', 'New drawing': 'नई ड्रॉइंग', 'Payment recorded: {x} in all': 'भुगतान दर्ज हुआ: कुल {x}', 'New project': 'नया प्रोजेक्ट', 'sent a file': 'ने फ़ाइल भेजी', 'A file': 'एक फ़ाइल', 'Sending {x}': 'भेज रहे हैं {x}', 'No internet right now': 'अभी इंटरनेट नहीं है', 'Your work opens as soon as you are connected.': 'इंटरनेट आते ही आपका काम खुल जाएगा।', 'Try again': 'फिर कोशिश करें', 'Almost ready': 'लगभग तैयार', 'Your studio still has one setup step to finish on their side. Try again in a while.': 'आपके स्टूडियो को अपनी तरफ़ एक सेटअप पूरा करना बाकी है। थोड़ी देर बाद फिर देखें।', 'Please sign in again.': 'कृपया फिर से साइन इन करें।', 'Opening your work…': 'आपका काम खुल रहा है…', 'This link is turned off': 'यह लिंक बंद है', 'Sign in with the Google account your studio has for you, or ask them for a new invitation.': 'जो Google खाता आपके स्टूडियो के पास है उससे साइन इन करें, या नया निमंत्रण माँगें।', 'Copied': 'कॉपी हो गया', 'Alerts are on': 'सूचनाएँ चालू हैं', 'Alerts stay off. You can allow them in the browser’s site settings.': 'सूचनाएँ बंद हैं। ब्राउज़र की साइट सेटिंग में चालू कर सकते हैं।', 'Google does not allow sign-in inside this app’s browser. Open airup.space in Chrome or Safari.': 'इस ऐप के ब्राउज़र में Google साइन-इन नहीं चलता। airup.space को Chrome या Safari में खोलें।',
+      'Drawings and SketchUp files checked': 'ड्रॉइंग और SketchUp फ़ाइलें जाँच लीं', 'Shop drawings and cutlist sent for approval': 'शॉप ड्रॉइंग और कटलिस्ट मंज़ूरी के लिए भेजी', 'Shop drawings approved by the studio': 'स्टूडियो ने शॉप ड्रॉइंग मंज़ूर की', 'Board, laminate, edge band and hardware in stock': 'बोर्ड, लैमिनेट, एज बैंड और हार्डवेयर आ गया', 'Panels cut': 'पैनल कट गए', 'Edge banded and drilled': 'एज बैंडिंग और ड्रिलिंग हो गई', 'Shutters and accessories ready': 'शटर और एक्सेसरीज़ तैयार', 'Quality check done, photos sent': 'क्वालिटी चेक हुआ, फ़ोटो भेजी', 'Packed and labelled room by room': 'कमरे के हिसाब से पैक और लेबल किया', 'Dispatched': 'माल निकल गया', 'Delivered to site and counted': 'साइट पर पहुँचा और गिना गया', 'Installed': 'फ़िटिंग हो गई', 'Snags cleared, signed off': 'कमियाँ दूर, काम पूरा', 'Drawings checked': 'ड्रॉइंग जाँच लीं', 'Shop drawings sent for approval': 'शॉप ड्रॉइंग मंज़ूरी के लिए भेजी', 'Site measured': 'साइट का माप लिया', 'Material in stock': 'सामान आ गया', 'Work in progress': 'काम पूरा हुआ', 'Next: {x}': 'अगला काम: {x}', 'Delivered. Next: {x}': 'डिलीवर हो गया। अगला काम: {x}', 'All done. Thank you.': 'सब काम पूरा। धन्यवाद।', 'You are {n} working day late for site': 'साइट के लिए आप {n} दिन देर से हैं', 'You are {n} working days late for site': 'साइट के लिए आप {n} दिन देर से हैं', 'Not set': 'तय नहीं', 'New drawing: open and check it': 'नई ड्रॉइंग: खोलकर देखें', 'Change asked: send a new version': 'बदलाव माँगा है: नया वर्शन भेजें', 'Accept it or ask for a change': 'मंज़ूर करें या बदलाव बताएँ', '{n} new message': '{n} नया संदेश', '{n} new messages': '{n} नए संदेश', 'You can ask for this payment now': 'आप यह भुगतान अभी माँग सकते हैं', 'Advance': 'एडवांस', 'Before dispatch': 'माल निकलने से पहले', 'After snags are cleared': 'कमियाँ दूर होने के बाद', 'Change asked': 'बदलाव माँगा', 'You asked': 'आपने बदलाव माँगा', 'Your answer?': 'आपका जवाब?', 'Being checked': 'जाँच हो रही है', 'New': 'नया', 'From you': 'आपकी ओर से', 'sent it': 'ने भेजा', 'sent a new version': 'ने नया वर्शन भेजा', 'opened it': 'ने खोला', 'asked for a change': 'ने बदलाव माँगा', 'approved it': 'ने मंज़ूर किया', 'replaced, do not use': 'बदल गया, इसका इस्तेमाल न करें', 'On hold:': 'रुकें:', 'A new version is waiting for approval.': 'नया वर्शन मंज़ूरी के इंतज़ार में है।', 'SketchUp, PDF, DWG, pictures or video, up to 50 MB each. A PDF or a photo helps the studio check it on a phone.': 'SketchUp, PDF, DWG, फ़ोटो या वीडियो, हर फ़ाइल 50 MB तक। PDF या फ़ोटो हो तो स्टूडियो फ़ोन पर भी देख सकता है।', 'Nothing is waiting to be opened.': 'अभी कोई ड्रॉइंग बिना देखी नहीं है।', 'Nothing is being checked right now.': 'अभी किसी ड्रॉइंग की जाँच नहीं चल रही।', 'Approved drawings collect here. Make only from these.': 'मंज़ूर ड्रॉइंग यहाँ आती हैं। सिर्फ़ इन्हीं से बनाएँ।', 'Nothing is approved yet. Wait for approval before you cut.': 'अभी कुछ मंज़ूर नहीं हुआ। मंज़ूरी से पहले कटिंग न करें।', 'No drawings shared yet.': 'अभी कोई ड्रॉइंग नहीं भेजी गई।', 'Unit': 'यूनिट', 'Size': 'साइज़', 'Finish': 'फ़िनिश', 'The studio has not entered the amount for this project yet.': 'स्टूडियो ने इस प्रोजेक्ट की रकम अभी नहीं डाली।', 'Received': 'मिले हुए भुगतान', 'Purchase orders': 'परचेज़ ऑर्डर', 'You can ask for it now': 'आप अभी माँग सकते हैं', 'After “{x}”': '“{x}” के बाद', '{x} paid, {y} left': '{x} मिला, {y} बाकी', 'Add the invoice': 'इनवॉइस जोड़ें', 'Invoice number, bank details if they changed': 'इनवॉइस नंबर, बैंक जानकारी बदली हो तो वह', 'No internet. What you do is kept on this phone and sent when you are back online.': 'इंटरनेट नहीं है। आपका काम फ़ोन में सेव है, इंटरनेट आते ही चला जाएगा।', 'Ask the studio anything about this project. Photos and files stay here.': 'इस प्रोजेक्ट के बारे में स्टूडियो से कुछ भी पूछें। फ़ोटो और फ़ाइलें यहीं रहेंगी।', 'You said {d}.': 'आपने {d} बताई है।', 'Your steps point to {d}. If you know it will be another day, tell the studio now.': 'आपके चरणों से {d} निकलती है। अगर कोई और दिन लगेगा तो स्टूडियो को अभी बताएँ।', 'The studio has not added the address yet.': 'स्टूडियो ने पता अभी नहीं डाला।', '{n} thing needs you': '{n} काम आपको करना है', '{n} things need you': '{n} काम आपको करने हैं', '{n} to do': '{n} काम', '{n} new': '{n} नए', '{n} days late': '{n} दिन देर', 'Delivered {d}': '{d} को डिलीवर', 'Write what has to change first': 'पहले लिखें कि क्या बदलना है', 'Add the files first': 'पहले फ़ाइलें जोड़ें', 'Sent for approval': 'मंज़ूरी के लिए भेज दिया', 'The studio sees your date': 'स्टूडियो को आपकी तारीख दिख गई', 'The studio has your request': 'स्टूडियो को आपकी माँग मिल गई', '{x} accepted': '{x} मंज़ूर किया', 'e.g. laminate arrives Monday': 'जैसे: लैमिनेट सोमवार को आएगा', 'e.g. Master wardrobe cutlist': 'जैसे: मास्टर वॉर्डरोब कटलिस्ट', 'Write what has to change, or a note': 'लिखें क्या बदलना है, या कोई नोट', 'About {x}': '{x} के बारे में', 'sending': 'भेज रहे हैं', 'R{n} approved by {x}, {d}': 'R{n} को {x} ने {d} पर मंज़ूर किया', 'Untick “{x}”?': '“{x}” का टिक हटाएँ?', 'Account': 'खाता', 'Your name': 'आपका नाम', 'Save': 'सेव करें', 'Close': 'बंद करें', 'My studio': 'मेरा स्टूडियो', 'Language': 'भाषा', 'Your work from every studio, in one place': 'हर स्टूडियो का काम, एक ही जगह', 'Drawings and SketchUp files for each project': 'हर प्रोजेक्ट की ड्रॉइंग और SketchUp फ़ाइलें', 'Send your drawings and get them approved, with every version kept': 'अपनी ड्रॉइंग भेजें और मंज़ूरी पाएँ, हर वर्शन सुरक्षित', 'Tick your steps, chat, and see your payments': 'चरण टिक करें, चैट करें और भुगतान देखें', 'Use the Google account you gave your studio. AirUP keeps your name and email, and nothing else from Google.': 'वही Google खाता चुनें जो आपने स्टूडियो को दिया है। AirUP सिर्फ़ आपका नाम और ईमेल रखता है।', 'Nobody has added you yet': 'अभी किसी ने आपको नहीं जोड़ा', 'Give this email to your studio. As soon as they add it, your projects open here.': 'यह ईमेल अपने स्टूडियो को दें। उनके जोड़ते ही आपके प्रोजेक्ट यहाँ खुलेंगे।', 'Copy my email': 'मेरा ईमेल कॉपी करें', 'Send it on WhatsApp': 'WhatsApp पर भेजें', 'Check again': 'फिर देखें', 'No project yet': 'अभी कोई प्रोजेक्ट नहीं', '{x} has added you. The first project they share shows up here by itself.': '{x} ने आपको जोड़ लिया है। पहला प्रोजेक्ट भेजते ही यहाँ दिखेगा।' },
+    mr: { 'Work': 'काम', 'Approvals': 'मंजुरी', 'Drawings': 'ड्रॉइंग', 'Chat': 'चॅट', 'Payments': 'पेमेंट', 'Not seen': 'पाहिले नाही', 'In progress': 'सुरू आहे', 'Approved': 'मंजूर', 'All': 'सर्व', 'Your projects': 'तुमचे प्रोजेक्ट', 'Needs you': 'तुम्हाला करायचे आहे', 'Steps': 'कामाचे टप्पे', 'Tick each step when it is finished. Your studio sees it at once.': 'प्रत्येक टप्पा पूर्ण झाल्यावर टिक करा. स्टुडिओला लगेच दिसेल.', 'Send for approval': 'मंजुरीसाठी पाठवा', 'Send a drawing': 'ड्रॉइंग पाठवा', 'Accept': 'ठीक आहे, मंजूर', 'Ask for a change': 'बदल हवा आहे', 'Send new version': 'नवीन आवृत्ती पाठवा', 'Add files': 'फाइल जोडा', 'Cancel': 'रद्द करा', 'What is it': 'हे काय आहे', 'Note': 'नोंद', 'What changed': 'काय बदलले', 'History': 'इतिहास', 'Earlier versions': 'जुन्या आवृत्त्या', 'Talk about it': 'यावर बोला', 'Needed on site': 'साइटवर हवे', 'From your steps': 'तुमच्या टप्प्यांवरून', 'Your date': 'तुमची तारीख', 'Change my delivery date': 'डिलिव्हरीची तारीख बदला', 'Give your delivery date': 'डिलिव्हरीची तारीख सांगा', 'Delivery date': 'डिलिव्हरीची तारीख', 'Reason or note': 'कारण किंवा नोंद', 'Save date': 'तारीख सेव्ह करा', 'Site': 'साइट', 'Open in maps': 'मॅपमध्ये उघडा', 'Call': 'कॉल करा', 'Message': 'संदेश', 'Make only from these': 'फक्त यावरूनच बनवा', 'Shared by the studio': 'स्टुडिओने पाठवले', 'Materials': 'साहित्य', 'Units': 'युनिट', 'Agreed': 'ठरलेली रक्कम', 'Paid': 'मिळाले', 'Due now': 'आत्ता बाकी', 'Ask for payment': 'पेमेंट मागा', 'Asked': 'मागितले आहे', 'Later': 'नंतर', 'Sign out': 'साइन आउट', 'Continue with Google': 'Google ने साइन इन करा', 'steps done': 'टप्पे पूर्ण', 'On track': 'वेळेवर आहे', 'late': 'उशीर', 'Turn on alerts': 'सूचना चालू करा', 'Drawing is not clear': 'ड्रॉइंग स्पष्ट नाही', 'Size does not match': 'माप जुळत नाही', 'Material is delayed': 'साहित्य यायला उशीर आहे', 'Need a site measurement': 'साइटचे माप हवे आहे', 'Open': 'उघडा', 'studio': 'स्टुडिओ', 'Your studio’s page did not accept that. Refresh and try again.': 'स्टुडिओच्या पेजने हे स्वीकारले नाही. रिफ्रेश करून पुन्हा प्रयत्न करा.', 'That could not be sent.': 'हे पाठवता आले नाही.', 'This file is not ready yet.': 'ही फाइल अजून तयार नाही.', 'No internet: the files were not sent. Try again.': 'इंटरनेट नाही: फाइल गेल्या नाहीत. पुन्हा प्रयत्न करा.', 'That file is over 50 MB.': 'ही फाइल 50 MB पेक्षा मोठी आहे.', 'The files could not be sent. Try again.': 'फाइल पाठवता आल्या नाहीत. पुन्हा प्रयत्न करा.', '{x} is over 50 MB': '{x} 50 MB पेक्षा मोठी आहे', 'still coming from the studio': 'स्टुडिओकडून येत आहे', 'New drawing': 'नवीन ड्रॉइंग', 'Payment recorded: {x} in all': 'पेमेंट नोंदवले: एकूण {x}', 'New project': 'नवीन प्रोजेक्ट', 'sent a file': 'यांनी फाइल पाठवली', 'A file': 'एक फाइल', 'Sending {x}': 'पाठवत आहे {x}', 'No internet right now': 'सध्या इंटरनेट नाही', 'Your work opens as soon as you are connected.': 'इंटरनेट आल्यावर तुमचे काम लगेच उघडेल.', 'Try again': 'पुन्हा प्रयत्न करा', 'Almost ready': 'जवळजवळ तयार', 'Your studio still has one setup step to finish on their side. Try again in a while.': 'तुमच्या स्टुडिओकडे एक सेटअप पूर्ण करायचे बाकी आहे. थोड्या वेळाने पुन्हा पाहा.', 'Please sign in again.': 'कृपया पुन्हा साइन इन करा.', 'Opening your work…': 'तुमचे काम उघडत आहे…', 'This link is turned off': 'ही लिंक बंद आहे', 'Sign in with the Google account your studio has for you, or ask them for a new invitation.': 'स्टुडिओकडे असलेल्या Google खात्याने साइन इन करा, किंवा नवीन निमंत्रण मागा.', 'Copied': 'कॉपी झाले', 'Alerts are on': 'सूचना सुरू आहेत', 'Alerts stay off. You can allow them in the browser’s site settings.': 'सूचना बंद आहेत. ब्राउझरच्या साइट सेटिंगमध्ये सुरू करू शकता.', 'Google does not allow sign-in inside this app’s browser. Open airup.space in Chrome or Safari.': 'या अॅपच्या ब्राउझरमध्ये Google साइन-इन चालत नाही. airup.space Chrome किंवा Safari मध्ये उघडा.',
+      'Drawings and SketchUp files checked': 'ड्रॉइंग आणि SketchUp फाइल तपासल्या', 'Shop drawings and cutlist sent for approval': 'शॉप ड्रॉइंग आणि कटलिस्ट मंजुरीसाठी पाठवली', 'Shop drawings approved by the studio': 'स्टुडिओने शॉप ड्रॉइंग मंजूर केली', 'Board, laminate, edge band and hardware in stock': 'बोर्ड, लॅमिनेट, एज बँड आणि हार्डवेअर आले', 'Panels cut': 'पॅनल कापले', 'Edge banded and drilled': 'एज बँडिंग आणि ड्रिलिंग झाले', 'Shutters and accessories ready': 'शटर आणि अॅक्सेसरीज तयार', 'Quality check done, photos sent': 'क्वालिटी चेक झाला, फोटो पाठवले', 'Packed and labelled room by room': 'खोलीप्रमाणे पॅक आणि लेबल केले', 'Dispatched': 'माल निघाला', 'Delivered to site and counted': 'साइटवर पोहोचला आणि मोजला', 'Installed': 'फिटिंग झाले', 'Snags cleared, signed off': 'त्रुटी दूर, काम पूर्ण', 'Drawings checked': 'ड्रॉइंग तपासल्या', 'Shop drawings sent for approval': 'शॉप ड्रॉइंग मंजुरीसाठी पाठवल्या', 'Site measured': 'साइटचे माप घेतले', 'Material in stock': 'साहित्य आले', 'Work in progress': 'काम पूर्ण झाले', 'Next: {x}': 'पुढचे काम: {x}', 'Delivered. Next: {x}': 'डिलिव्हरी झाली. पुढचे काम: {x}', 'All done. Thank you.': 'सर्व काम पूर्ण. धन्यवाद.', 'You are {n} working day late for site': 'साइटसाठी तुम्हाला {n} दिवस उशीर आहे', 'You are {n} working days late for site': 'साइटसाठी तुम्हाला {n} दिवस उशीर आहे', 'Not set': 'ठरलेले नाही', 'New drawing: open and check it': 'नवीन ड्रॉइंग: उघडून पाहा', 'Change asked: send a new version': 'बदल सांगितला आहे: नवीन आवृत्ती पाठवा', 'Accept it or ask for a change': 'मंजूर करा किंवा बदल सांगा', '{n} new message': '{n} नवीन संदेश', '{n} new messages': '{n} नवीन संदेश', 'You can ask for this payment now': 'हे पेमेंट तुम्ही आत्ता मागू शकता', 'Advance': 'अॅडव्हान्स', 'Before dispatch': 'माल निघण्यापूर्वी', 'After snags are cleared': 'त्रुटी दूर झाल्यावर', 'Change asked': 'बदल सांगितला', 'You asked': 'तुम्ही बदल सांगितला', 'Your answer?': 'तुमचे उत्तर?', 'Being checked': 'तपासणी सुरू आहे', 'New': 'नवीन', 'From you': 'तुमच्याकडून', 'sent it': 'यांनी पाठवले', 'sent a new version': 'यांनी नवीन आवृत्ती पाठवली', 'opened it': 'यांनी उघडले', 'asked for a change': 'यांनी बदल सांगितला', 'approved it': 'यांनी मंजूर केले', 'replaced, do not use': 'बदलले आहे, वापरू नका', 'On hold:': 'थांबा:', 'A new version is waiting for approval.': 'नवीन आवृत्ती मंजुरीची वाट पाहत आहे.', 'SketchUp, PDF, DWG, pictures or video, up to 50 MB each. A PDF or a photo helps the studio check it on a phone.': 'SketchUp, PDF, DWG, फोटो किंवा व्हिडिओ, प्रत्येकी 50 MB पर्यंत. PDF किंवा फोटो असेल तर स्टुडिओ फोनवरही पाहू शकतो.', 'Nothing is waiting to be opened.': 'न पाहिलेली ड्रॉइंग नाही.', 'Nothing is being checked right now.': 'सध्या कशाचीही तपासणी सुरू नाही.', 'Approved drawings collect here. Make only from these.': 'मंजूर ड्रॉइंग इथे येतात. फक्त यावरूनच बनवा.', 'Nothing is approved yet. Wait for approval before you cut.': 'अजून काही मंजूर नाही. मंजुरीआधी कटिंग करू नका.', 'No drawings shared yet.': 'अजून ड्रॉइंग पाठवलेली नाही.', 'Unit': 'युनिट', 'Size': 'माप', 'Finish': 'फिनिश', 'The studio has not entered the amount for this project yet.': 'स्टुडिओने या प्रोजेक्टची रक्कम अजून टाकलेली नाही.', 'Received': 'मिळालेले पेमेंट', 'Purchase orders': 'परचेस ऑर्डर', 'You can ask for it now': 'तुम्ही आत्ता मागू शकता', 'After “{x}”': '“{x}” नंतर', '{x} paid, {y} left': '{x} मिळाले, {y} बाकी', 'Add the invoice': 'इनव्हॉइस जोडा', 'Invoice number, bank details if they changed': 'इनव्हॉइस नंबर, बँकेची माहिती बदलली असल्यास ती', 'No internet. What you do is kept on this phone and sent when you are back online.': 'इंटरनेट नाही. तुमचे काम फोनमध्ये सेव्ह आहे, इंटरनेट आल्यावर जाईल.', 'Ask the studio anything about this project. Photos and files stay here.': 'या प्रोजेक्टबद्दल स्टुडिओला काहीही विचारा. फोटो आणि फाइल इथेच राहतील.', 'You said {d}.': 'तुम्ही {d} सांगितली आहे.', 'Your steps point to {d}. If you know it will be another day, tell the studio now.': 'तुमच्या टप्प्यांवरून {d} येते. दुसरा दिवस लागणार असेल तर स्टुडिओला आत्ताच सांगा.', 'The studio has not added the address yet.': 'स्टुडिओने पत्ता अजून टाकलेला नाही.', '{n} thing needs you': '{n} काम तुम्हाला करायचे आहे', '{n} things need you': '{n} कामे तुम्हाला करायची आहेत', '{n} to do': '{n} कामे', '{n} new': '{n} नवीन', '{n} days late': '{n} दिवस उशीर', 'Delivered {d}': '{d} ला डिलिव्हरी', 'Write what has to change first': 'आधी काय बदलायचे ते लिहा', 'Add the files first': 'आधी फाइल जोडा', 'Sent for approval': 'मंजुरीसाठी पाठवले', 'The studio sees your date': 'स्टुडिओला तुमची तारीख दिसली', 'The studio has your request': 'स्टुडिओला तुमची मागणी मिळाली', '{x} accepted': '{x} मंजूर केले', 'e.g. laminate arrives Monday': 'उदा. लॅमिनेट सोमवारी येईल', 'e.g. Master wardrobe cutlist': 'उदा. मास्टर वॉर्डरोब कटलिस्ट', 'Write what has to change, or a note': 'काय बदलायचे ते लिहा, किंवा नोंद', 'About {x}': '{x} बद्दल', 'sending': 'पाठवत आहे', 'R{n} approved by {x}, {d}': 'R{n} {x} यांनी {d} ला मंजूर केले', 'Untick “{x}”?': '“{x}” ची टिक काढायची?', 'Account': 'खाते', 'Your name': 'तुमचे नाव', 'Save': 'सेव्ह करा', 'Close': 'बंद करा', 'My studio': 'माझा स्टुडिओ', 'Language': 'भाषा', 'Your work from every studio, in one place': 'प्रत्येक स्टुडिओचे काम, एकाच ठिकाणी', 'Drawings and SketchUp files for each project': 'प्रत्येक प्रोजेक्टच्या ड्रॉइंग आणि SketchUp फाइल', 'Send your drawings and get them approved, with every version kept': 'तुमच्या ड्रॉइंग पाठवा आणि मंजुरी मिळवा, प्रत्येक आवृत्ती सुरक्षित', 'Tick your steps, chat, and see your payments': 'टप्पे टिक करा, चॅट करा आणि पेमेंट पाहा', 'Use the Google account you gave your studio. AirUP keeps your name and email, and nothing else from Google.': 'स्टुडिओला दिलेले Google खातेच निवडा. AirUP फक्त तुमचे नाव आणि ईमेल ठेवते.', 'Nobody has added you yet': 'अजून कोणी तुम्हाला जोडलेले नाही', 'Give this email to your studio. As soon as they add it, your projects open here.': 'हा ईमेल तुमच्या स्टुडिओला द्या. त्यांनी जोडताच तुमचे प्रोजेक्ट इथे उघडतील.', 'Copy my email': 'माझा ईमेल कॉपी करा', 'Send it on WhatsApp': 'WhatsApp वर पाठवा', 'Check again': 'पुन्हा पाहा', 'No project yet': 'अजून प्रोजेक्ट नाही', '{x} has added you. The first project they share shows up here by itself.': '{x} यांनी तुम्हाला जोडले आहे. पहिला प्रोजेक्ट पाठवताच इथे दिसेल.' }
+  };
+  var lang = mem('lang') || ((/^(hi|mr)/.exec(navigator.language || '') || [])[0]) || 'en'; if (!W[lang]) lang = 'en'; document.documentElement.lang = lang;
+  var t = function (s, o) { var x = (W[lang] || {})[s] || s; if (o) Object.keys(o).forEach(function (k) { x = x.split('{' + k + '}').join(o[k]); }); return x; };
+  var loc = function () { return lang === 'hi' ? 'hi-IN-u-nu-latn' : lang === 'mr' ? 'mr-IN-u-nu-latn' : 'en-IN'; };
+
+  var low = function (x) { x = t(String(x || '')); return lang === 'en' ? x.charAt(0).toLowerCase() + x.slice(1) : x; }, cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+  // ---- dates: working days, Sundays off ----
+  var pd = function (s) { var p = String(s || '').slice(0, 10).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+  var ds = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  var today = function () { return ds(new Date()); };
+  var addW = function (s, n) { var d = pd(s), k = Math.max(0, Math.round(+n || 0)); while (k > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) k--; } return ds(d); };
+  var btw = function (a, b) { var x = pd(a), y = pd(b), n = 0; while (x < y && n < 2000) { x.setDate(x.getDate() + 1); if (x.getDay() !== 0) n++; } return n; };
+  var dl = function (s) { if (!s) return ''; var d = pd(s); return isNaN(d) ? '' : d.toLocaleDateString(loc(), { day: 'numeric', month: 'short' }); };
+  var wh = function (iso) { var d = new Date(iso); if (isNaN(d)) return ''; var h = d.toLocaleTimeString(loc(), { hour: 'numeric', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? h : d.toLocaleDateString(loc(), { day: 'numeric', month: 'short' }) + ', ' + h; };
+  function forecast(r) {
+    var st = r.steps || [], last = st.reduce(function (a, x) { return x.on && x.on > a ? x.on : a; }, ''), o = { done: st.filter(function (x) { return x.on; }).length, total: st.length, eta: {}, date: '', late: 0, next: st.filter(function (x) { return !x.on; })[0] || null }, dv = st.filter(function (x) { return x.k === 'deliv'; })[0], cur = last || r.start || today(), first = true;
+    st.forEach(function (x) { if (x.on) return; var e = addW(cur, x.d); if (first) { first = false; if (e < today()) e = today(); } cur = e; o.eta[x.k] = e; if (x.k === 'deliv') o.date = e; });
+    o.delivered = !!(dv && dv.on); if (o.delivered) o.date = dv.on; else if (!o.date) o.date = cur;
+    o.promise = (r.promise || {}).date || ''; o.eff = !o.delivered && o.promise && o.promise > o.date ? o.promise : o.date;
+    if (r.need && o.eff > r.need) o.late = btw(r.need, o.eff); return o;
+  }
+
+  // ---- the database ----
+  var SB = null, sess = null, pages = [], feed = {}, busy = '', offline = false, ready = false, ui = { rid: '', t: 'work', ap: '', open: '', send: null, emo: false, about: '', date: false, pay: '' }, prev = null, urls = {}, flight = [], own = 0;
+  try { if (window.supabase) SB = window.supabase.createClient(SU, SK, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } }); } catch (e) {}
+  var bearer = function () { return !link && sess ? sess.access_token : SK; };
+  // a phone that slept comes back with a sign-in that has run out: renew it first, and once more if the database still says no
+  var rn = null, authErr = function (e) { return /^(401|PGRST30)/.test(String((e && e.code) || '')); };
+  function fresh(force) {
+    if (link || !sess || !SB || (!force && (!sess.expires_at || sess.expires_at * 1000 > Date.now() + 60000))) return Promise.resolve();
+    return rn || (rn = SB.auth[force ? 'refreshSession' : 'getSession']().then(function (r) { if (r && r.data && r.data.session) sess = r.data.session; }, function () {}).then(function () { rn = null; }));
+  }
+  function rpc(fn, b, again) { return fresh(again).then(function () { return call(fn, b); }).catch(function (e) { if (!again && !link && sess && authErr(e)) return rpc(fn, b, true); throw e; }); }
+  function call(fn, b) { return fetch(SU + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SK, Authorization: 'Bearer ' + bearer() }, body: JSON.stringify(b || {}) }).then(function (r) { return r.text().then(function (x) { var d = null; try { d = JSON.parse(x); } catch (e) {} if (!r.ok) { var er = new Error((d && d.message) || 'HTTP ' + r.status); er.code = (d && d.code) || r.status; throw er; } return d; }); }); }
+  var outKey = function () { return 'out:' + (link || (sess && sess.user.id) || ''); };
+  var outbox = function () { try { return JSON.parse(mem(outKey()) || '[]'); } catch (e) { return []; } }, setOut = function (a) { mem(outKey(), a.length ? JSON.stringify(a.slice(-60)) : null); };
+  // one action: shown at once, sent now, kept on the phone and sent again if there is no network
+  function act(kind, p) {
+    var r = room(); if (!r) return Promise.resolve(false); var x = uid('x'); p = Object.assign({ room: r.id, name: myName(), x: x }, p); var a = { x: x, token: r.token, kind: kind, payload: p, at: new Date().toISOString() };
+    flight.push(a); setOut(outbox().concat([a])); draw(); return flush();
+  }
+  var fl = null;
+  function flush() {
+    if (fl) return fl.then(flush);
+    var q = outbox(); if (!q.length) return Promise.resolve(true);
+    fl = (function next() {
+      var a = outbox()[0]; if (!a) return Promise.resolve(true);
+      return rpc('portal_act', { t: a.token, k: a.kind, p: a.payload }).then(function (ok) {
+        setOut(outbox().filter(function (y) { return y.x !== a.x; }));
+        if (ok !== true) { flight = flight.filter(function (y) { return y.x !== a.x; }); toast(t('Your studio’s page did not accept that. Refresh and try again.')); draw(); }
+        else a.sent = 1; offline = false; return next();
+      }, function (e) { if (authErr(e)) { draw(); return false; } if (/^(4|P|2)/.test(String(e.code || ''))) { setOut(outbox().filter(function (y) { return y.x !== a.x; })); flight = flight.filter(function (y) { return y.x !== a.x; }); toast(t('That could not be sent.')); draw(); return next(); } offline = true; draw(); return false; });
+    })();
+    var done = function (v) { fl = null; return v; }; fl = fl.then(done, done);
+    return fl.then(function (v) { return poll().then(function () { return v; }); });
+  }
+  function myName() { return (mem('name') || (sess && sess.user && (sess.user.user_metadata || {}).full_name) || (pages[0] && pages[0].data.vendor.name) || '').slice(0, 60); }
+  function base() {
+    if (link) return rpc('portal_get', { t: link }).then(function (d) { return d && d.kind === 'vendor' ? [{ token: link, data: d }] : []; });
+    return rpc('vendor_mine').then(function (d) { return Array.isArray(d) ? d : []; });
+  }
+  var pl = null;
+  function poll() {
+    if (pl) return pl;
+    pl = base().then(function (P) {
+      return Promise.all(P.map(function (x) { var after = Math.min.apply(null, (x.data.rooms || []).map(function (r) { return +r.acts || 0; }).concat([Infinity])); return rpc('vendor_feed', { t: x.token, after: isFinite(after) ? after : 0 }).then(function (f) { feed[x.token] = f || []; }, function () { feed[x.token] = feed[x.token] || []; }); })).then(function () {
+        pages = P; offline = false; ready = true;
+        // an action that came back from the database no longer needs its own copy
+        flight = flight.filter(function (a) { return !(feed[a.token] || []).some(function (f) { return same(f, a); }) && !(a.sent && Date.now() - new Date(a.at) > 60000) && !(a.sent && applied(a)); });
+        news(); draw();
+      });
+    }).catch(function (e) { offline = !e.code; if (!ready) { ready = true; draw(e.code ? 'err' : 'net', String(e.message || '')); } else draw(); }).then(function () { pl = null; });
+    return pl;
+  }
+  var same = function (f, a) { return (f.payload || {}).x === a.x; };
+  function applied(a) { return Date.now() - new Date(a.at) > 25000 && !(feed[a.token] || []).some(function (f) { return same(f, a); }); }
+
+  // what the studio has published, plus everything done here that it has not picked up yet
+  function rooms() {
+    var out = [];
+    pages.forEach(function (p) { (p.data.rooms || []).forEach(function (r0) {
+      var r = JSON.parse(JSON.stringify(r0)); r.token = p.token; r.space = p.data.space; r.studio = p.data.studio || {}; r.vendor = p.data.vendor || {};
+      (feed[p.token] || []).filter(function (a) { return a.id > (+r0.acts || 0) && (a.payload || {}).room === r.id; }).forEach(function (a) { apply(r, a, 'va' + a.id, true); });
+      flight.filter(function (a) { return a.token === p.token && a.payload.room === r.id && !(feed[p.token] || []).some(function (f) { return same(f, a); }); }).forEach(function (a) { apply(r, a, a.x, !!a.sent); });
+      out.push(r);
+    }); });
+    return out;
+  }
+  var lastRev = function (x) { return (x.revs || [])[(x.revs || []).length - 1] || { n: 0, files: [] }; };
+  function apply(r, a, id, sent) {
+    var p = a.payload || {}, who = p.name || r.vendor.name || '', files = (p.files || []).map(function (f) { return { n: f.n, p: f.p, tp: f.t, s: f.s, k: f.k }; }), x = p.sub && (r.subs || []).filter(function (y) { return y.id === p.sub; })[0];
+    if (a.kind === 'v_msg') { if (!r.chat.some(function (m) { return m.id === id; })) r.chat.push({ id: id, side: 'v', who: who, text: p.text || '', files: files, sub: p.sub || '', at: a.at, wait: !sent }); }
+    else if (a.kind === 'v_file') {
+      if (x) { var n = lastRev(x).n + 1; x.revs.push({ n: n, at: a.at, by: who, note: p.note || '', files: files }); x.st = 'sent'; x.up = a.at; x.trail.push({ at: a.at, side: 'v', who: who, w: 'revised', rev: n, note: p.note || '' }); }
+      else if (!r.subs.some(function (y) { return y.id === p.id; })) r.subs.unshift({ id: p.id || id, dir: 'in', title: p.title, st: 'sent', at: a.at, up: a.at, revs: [{ n: 0, at: a.at, by: who, note: p.note || '', files: files }], trail: [{ at: a.at, side: 'v', who: who, w: 'sent', rev: 0, note: p.note || '' }] });
+      var sh = (r.steps || []).filter(function (s) { return s.k === 'shop'; })[0]; if (sh && !sh.on && !x) sh.on = String(a.at).slice(0, 10);
+    } else if (a.kind === 'v_decide' && x && x.st !== 'approved') { x.st = p.ok ? 'approved' : 'changes'; x.up = a.at; x.trail.push({ at: a.at, side: 'v', who: who, w: p.ok ? 'approved' : 'changes', rev: lastRev(x).n, note: p.note || '' }); }
+    else if (a.kind === 'v_seen') { if (x) { if (x.st === 'sent' && x.dir === 'out') { x.st = 'seen'; x.trail.push({ at: a.at, side: 'v', who: who, w: 'seen', rev: lastRev(x).n }); } } else if (!p.sub && a.at > (r.readV || '')) r.readV = a.at; }
+    else if (a.kind === 'v_step') { var s = (r.steps || []).filter(function (q) { return q.k === p.step; })[0]; if (s) { s.on = p.on ? ds(new Date(a.at)) : ''; s.by = p.on ? who : ''; } }
+    else if (a.kind === 'v_date') r.promise = { date: p.date, note: p.note || '', at: a.at };
+    else if (a.kind === 'v_pay') { var g = (r.pay.rows || []).filter(function (q) { return q.k === p.stage; })[0]; if (g) g.req = { at: a.at }; }
+  }
+  var room = function () { return rooms().filter(function (r) { return r.id === ui.rid; })[0] || null; };
+  var wait = function (x) { return x.st === 'approved' ? '' : x.st === 'changes' ? (x.dir === 'in' ? 'v' : 's') : x.dir === 'in' ? 's' : 'v'; };
+  var mine = function (r) { return (r.subs || []).filter(function (x) { return wait(x) === 'v'; }); };
+  var unread = function (r) { return (r.chat || []).filter(function (m) { return m.side === 's' && m.at > (r.readV || ''); }).length; };
+
+  // ---- alerts: what the studio did since the last look ----
+  function news() {
+    var now = {}; rooms().forEach(function (r) {
+      (r.subs || []).forEach(function (x) { now[r.id + x.id] = [x.st + lastRev(x).n + (x.trail || []).filter(function (q) { return q.side === 's'; }).length, x.dir === 'out' && x.st === 'sent' ? t('New drawing') + ': ' + x.title : x.st === 'approved' && x.dir === 'in' ? t('Approved') + ': ' + x.title : x.st === 'changes' && x.dir === 'in' ? t('Change asked') + ': ' + x.title : '', r, 'appr', x.id, x.dir === 'out' && x.st === 'sent']; });
+      (r.chat || []).forEach(function (m) { if (m.side === 's') now[r.id + m.id] = ['m', m.who + ': ' + (m.text || t('A file')), r, 'chat']; });
+      now[r.id + 'paid'] = [String((r.pay || {}).paid || 0), (r.pay || {}).paid ? t('Payment recorded: {x} in all', { x: inr(r.pay.paid) }) : '', r, 'pay']; now[r.id] = ['r', t('New project') + ': ' + r.name, r, 'work'];
+    });
+    if (prev && ui.open && prev[ui.rid + ui.open] && now[ui.rid + ui.open] && prev[ui.rid + ui.open][0] !== now[ui.rid + ui.open][0] && now[ui.rid + ui.open][5]) { ui.open = ''; if (ui.ap) ui.ap = 'sent'; }
+    if (prev) Object.keys(now).forEach(function (k) { var n = now[k], o = prev[k]; if (!n[1] || (o && o[0] === n[0])) return; if (n[3] === 'chat' && ui.rid === n[2].id && ui.t === 'chat' && document.visibilityState === 'visible') return; tell(n[1], n[2], n[3], n[4]); });
+    prev = now;
+  }
+  function tell(txt, r, tab, sub) {
+    toast(txt); try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
+    try { if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible') { var n = new Notification(r.name, { body: txt, icon: 'icon-192.png', tag: r.id + tab }); n.onclick = function () { window.focus(); ui.rid = r.id; ui.t = tab; ui.open = sub || ''; draw(); n.close(); }; } } catch (e) {}
+  }
+  function toast(x) { var e = $('toast'); e.textContent = x; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none'; }, 3600); }
+
+  // ---- files ----
+  function shrink(f, max) { return new Promise(function (res) { var u = URL.createObjectURL(f), i = new Image(); i.onerror = function () { URL.revokeObjectURL(u); res(null); }; i.onload = function () { var k = Math.min(1, max / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(i.width * k)); c.height = Math.max(1, Math.round(i.height * k)); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(function (b) { res(b); }, 'image/jpeg', .8); }; i.src = u; }); }
+  function put(r, blob, ext, type, on) {
+    var path = r.space + '/vp/' + r.token + '/' + uid('f') + '.' + ext;
+    return fresh().then(function () { return new Promise(function (res, rej) { var x = new XMLHttpRequest(); x.open('POST', SU + '/storage/v1/object/' + BK + '/' + path); x.setRequestHeader('apikey', SK); x.setRequestHeader('Authorization', 'Bearer ' + bearer()); x.setRequestHeader('Content-Type', type || blob.type || 'application/octet-stream'); x.setRequestHeader('x-upsert', 'false'); if (x.upload && on) x.upload.onprogress = function (e) { if (e.lengthComputable) on(e.loaded / e.total); }; x.onload = function () { if (x.status >= 200 && x.status < 300) { urls[path] = URL.createObjectURL(blob); res(path); } else rej(new Error(x.status === 413 || /exceeded/.test(x.responseText) ? 'too big' : 'HTTP ' + x.status)); }; x.onerror = function () { rej(new Error('net')); }; x.send(blob); }); });
+  }
+  function send(r, list) {
+    var out = [], i = 0, L = list.slice(0, 12), bar = function (q) { busy = L.length > 1 ? (i + 1) + '/' + L.length : ''; var e = $('upbar'); if (e) { e.style.width = Math.round(((i + q) / L.length) * 100) + '%'; } };
+    busy = '1'; draw();
+    return L.reduce(function (p, f) { return p.then(function () {
+      var ext = ((f.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin').slice(0, 5), img = /^image\//.test(f.type) || /^(jpe?g|png|webp|gif|heic|heif)$/.test(ext), vid = /^video\//.test(f.type) || /^(mp4|mov|m4v|webm|3gp)$/.test(ext); bar(0);
+      return (img ? shrink(f, 1800) : Promise.resolve(null)).then(function (b) { return b ? put(r, b, 'jpg', 'image/jpeg', bar).then(function (path) { return shrink(f, 480).then(function (s) { return s ? put(r, s, 'jpg', 'image/jpeg') : ''; }).catch(function () { return ''; }).then(function (th) { out.push({ n: f.name, p: path, t: th, s: b.size, k: 'image' }); }); }) : put(r, f, ext, f.type, bar).then(function (path) { out.push({ n: f.name, p: path, s: f.size, k: img ? 'image' : vid ? 'video' : 'file' }); }); }).then(function () { i++; });
+    }); }, Promise.resolve()).then(function () { busy = ''; return out; }, function (e) { busy = ''; toast(t(e.message === 'net' ? 'No internet: the files were not sent. Try again.' : e.message === 'too big' ? 'That file is over 50 MB.' : 'The files could not be sent. Try again.')); draw(); return null; });
+  }
+  function check(L) { var big = L.filter(function (f) { return f.size > MAXB; }); if (big.length) toast(t('{x} is over 50 MB', { x: big[0].name })); return L.filter(function (f) { return f.size <= MAXB; }); }
+  function urlOf(f, th) {
+    if (f.u && !th) return Promise.resolve(f.u); if (th && f.t) return Promise.resolve(f.t); var p = th ? f.tp || (f.k === 'image' ? f.p : '') : f.p; if (!p) return Promise.resolve(f.u || ''); if (urls[p]) return Promise.resolve(urls[p]);
+    return fresh().then(function () { return fetch(SU + '/storage/v1/object/sign/' + BK + '/' + p, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SK, Authorization: 'Bearer ' + bearer() }, body: '{"expiresIn":43200}' }); }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return d && d.signedURL ? (urls[p] = SU + '/storage/v1' + d.signedURL) : ''; }).catch(function () { return ''; });
+  }
+  var FL = {}, fn = 0;
+  function files(L) {
+    var pics = (L || []).filter(function (f) { return f.k === 'image' || f.k === 'video'; }), docs = (L || []).filter(function (f) { return f.k !== 'image' && f.k !== 'video'; }), g = 'g' + (++fn); FL[g] = pics;
+    return '<div class="fs">' + pics.map(function (f, i) { var s = f.t || urls[f.tp] || (f.k === 'image' ? f.u || urls[f.p] : '') || '', id = 'im' + g + i; if (!s && (f.tp || (f.k === 'image' && f.p))) urlOf(f, true).then(function (u) { var e = $(id); if (e && u) e.src = u; }); return '<button type="button" class="pic' + (f.k === 'video' ? ' v' : '') + '" data-a="pic" data-g="' + g + '" data-i="' + i + '" aria-label="Open ' + esc(f.n) + '"><img id="' + id + '" loading="lazy" alt="" onerror="this.style.opacity=0" onload="this.style.opacity=1" src="' + esc(s || 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7') + '"></button>'; }).join('') +
+      docs.map(function (f) { var d = 'd' + (++fn); FL[d] = f; return '<button type="button" class="doc" data-a="doc" data-g="' + d + '"><b>' + esc((String(f.n).split('.').pop() || 'file').slice(0, 4).toUpperCase()) + '</b><span>' + esc(f.n) + '<small>' + esc(f.u || f.p ? size(f.s) || t('Open') : t('still coming from the studio')) + '</small></span></button>'; }).join('') + '</div>';
+  }
+  function openDoc(f) { urlOf(f).then(function (u) { if (!u) { toast(t('This file is not ready yet.')); return; } var a = document.createElement('a'); a.href = /\/object\/sign\//.test(u) && !/\.pdf$/i.test(f.n) ? u + '&download=' + encodeURIComponent(f.n) : u; a.target = '_blank'; a.rel = 'noopener'; if (/^blob:/.test(u)) a.download = f.n; document.body.appendChild(a); a.click(); a.remove(); }); }
+  function view(L, i) {
+    var v = $('view'), f = L[i]; v.style.display = 'flex';
+    v.innerHTML = '<div class="tp"><b>' + esc(f.n) + '</b><a class="ib" id="vdl" aria-label="Download" style="text-decoration:none">↓</a><button type="button" class="ib" id="vx" aria-label="Close">×</button></div><div class="stg"></div>' + (L.length > 1 ? '<div class="bt"><button type="button" class="ib" id="vp" aria-label="Previous">‹</button><span style="align-self:center">' + (i + 1) + ' / ' + L.length + '</span><button type="button" class="ib" id="vn" aria-label="Next">›</button></div>' : '');
+    var s = v.querySelector('.stg'), cl = function () { v.style.display = 'none'; v.innerHTML = ''; document.onkeydown = null; }, go = function (d) { view(L, (i + d + L.length) % L.length); }, sx = null; $('vx').onclick = cl; if ($('vp')) { $('vp').onclick = function () { go(-1); }; $('vn').onclick = function () { go(1); }; }
+    s.ontouchstart = function (e) { sx = e.touches.length === 1 && !s.classList.contains('z') ? e.touches[0].clientX : null; }; s.ontouchend = function (e) { if (sx === null || L.length < 2) return; var d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 60) go(d > 0 ? -1 : 1); };
+    document.onkeydown = function (e) { if (e.key === 'Escape') cl(); else if (L.length > 1 && e.key === 'ArrowRight') go(1); else if (L.length > 1 && e.key === 'ArrowLeft') go(-1); };
+    urlOf(f).then(function (u) { if (!u || v.style.display === 'none') return; var e = document.createElement(f.k === 'video' ? 'video' : 'img'); if (f.k === 'video') { e.controls = true; e.playsInline = true; e.autoplay = true; } else e.ondblclick = function () { s.classList.toggle('z'); }; e.onerror = function () { s.innerHTML = '<p style="padding:24px;text-align:center">This phone cannot show this file. Use download.</p>'; }; e.src = u; s.innerHTML = ''; s.appendChild(e); var a = $('vdl'); if (a) { a.href = /\/object\/sign\//.test(u) ? u + '&download=' + encodeURIComponent(f.n) : u; a.setAttribute('download', f.n); a.target = '_blank'; } });
+  }
+
+  // ---- screens ----
+  var EM = ['👍', '🙏', '👌', '✅', '❌', '😊', '😂', '🙂', '😅', '🤔', '😮', '😟', '👏', '💪', '🤝', '🎉', '🔥', '⭐', '❤️', '⚠️', '⏳', '📐', '📏', '✏️', '📄', '📎', '📷', '🪚', '🔨', '🔧', '🔩', '🪵', '🚪', '🛏️', '🍳', '📦', '🚚', '🏠', '🧾', '💰', '☎️', '📍'];
+  var chip = function (x, c) { return '<span class="ch ' + (c || '') + '">' + esc(x) + '</span>'; }, btn = function (a, l, c, x) { return '<button type="button" class="b ' + (c || '') + '" data-a="' + a + '" ' + (x || '') + '>' + l + '</button>'; }, nn = function (n) { return n ? '<i class="n">' + n + '</i>' : ''; };
+  var emo = function (x) { try { return x && x.length < 24 && /^(?:\p{Extended_Pictographic}|\p{Emoji_Component}|\s)+$/u.test(x) && !/^[\d\s#*]+$/.test(x); } catch (e) { return false; } };
+  function accent(h) { if (!/^#[0-9a-f]{6}$/i.test(h || '')) return; var n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255], l = function (q) { q = q.map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * q[0] + .7152 * q[1] + .0722 * q[2]; }, mix = function (q, w, k) { return q.map(function (v) { return Math.round(v * (1 - k) + w * k); }); }, d = c, g = c, i; for (i = 0; i < 12 && 1.05 / (l(d) + .05) < 4.6; i++) d = mix(d, 0, .1); for (i = 0; i < 14 && (l(g) + .05) / (.0125 + .05) < 5.5; i++) g = mix(g, 255, .12); var s = document.documentElement.style, r = function (q) { return 'rgb(' + q.join(',') + ')'; }; s.setProperty('--ac', r(d)); s.setProperty('--act', 'light-dark(' + r(d) + ',' + r(g) + ')'); }
+  function langs() { return '<select id="lang" aria-label="' + esc(t('Language')) + '"><option value="en"' + (lang === 'en' ? ' selected' : '') + '>EN</option><option value="hi"' + (lang === 'hi' ? ' selected' : '') + '>हिं</option><option value="mr"' + (lang === 'mr' ? ' selected' : '') + '>मरा</option></select>'; }
+  function top(r) {
+    var s = r ? r.studio : (pages[0] && pages[0].data.studio) || {}, ini = String(s.name || 'A').split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase(), all = rooms();
+    return '<header>' + (r && all.length > 1 ? '<button type="button" class="ib" data-a="home" aria-label="' + esc(t('Your projects')) + '">←</button>' : '<div class="lg">' + (s.logo ? '<img alt="" src="' + esc(s.logo) + '">' : esc(ini)) + '</div>') + '<div class="tt"><b>' + esc(r ? r.name : ((pages[0] || {}).data || { vendor: {} }).vendor.company || myName() || 'AirUP') + '</b><span>' + esc(r ? s.name : 'AirUP') + '</span></div>' +
+      langs() + ('Notification' in window && Notification.permission === 'default' ? '<button type="button" class="ib" data-a="alerts" aria-label="' + esc(t('Turn on alerts')) + '" title="' + esc(t('Turn on alerts')) + '">🔔</button>' : '') + (link ? '' : '<button type="button" class="ib" data-a="me" aria-label="Your account">⋯</button>') + '</header>';
+  }
+  function gate(html) { return '<div class="gate"><div class="gl">' + langs() + '</div><div>' + html + '</div></div>'; }
+  function signIn(msg) { return gate('<img class="a" src="logo.png" alt="AirUP"><h1>' + t('Your work from every studio, in one place') + '</h1>' + (msg ? '<p class="bad">' + esc(msg) + '</p>' : '') + '<ul class="tl"><li>' + t('Drawings and SketchUp files for each project') + '</li><li>' + t('Send your drawings and get them approved, with every version kept') + '</li><li>' + t('Tick your steps, chat, and see your payments') + '</li></ul>' + btn('google', t('Continue with Google'), 'p w') + '<small>' + t('Use the Google account you gave your studio. AirUP keeps your name and email, and nothing else from Google.') + '</small>'); }
+  function draw(st, msg) {
+    var A = $('app'), keep = {}, ac = document.activeElement, fid = ac && ac.id, sel = null, lg = $('log'), atEnd = !lg || lg.scrollHeight - lg.scrollTop - lg.clientHeight < 90, lt = lg ? lg.scrollTop : 0, det = [];
+    A.querySelectorAll('textarea[id],input[id]:not([type=file])').forEach(function (e) { keep[e.id] = e.value; }); A.querySelectorAll('details[open][id]').forEach(function (e) { det.push(e.id); }); try { if (fid && ac.setSelectionRange) sel = [ac.selectionStart, ac.selectionEnd]; } catch (e) {}
+    FL = {}; fn = 0; A.innerHTML = page(st, msg); (window.__airIntro || function () {})();
+    Object.keys(keep).forEach(function (k) { var e = $(k); if (e && e.dataset.fix !== '1') { e.value = keep[k]; if (e.tagName === 'TEXTAREA') grow(e); } }); det.forEach(function (k) { if ($(k)) $(k).open = true; });
+    if (fid && $(fid) && fid !== 'lang') { $(fid).focus({ preventScroll: true }); if (sel) try { $(fid).setSelectionRange(sel[0], sel[1]); } catch (e) {} }
+    document.body.dataset.t = room() ? ui.t : ''; var cl = A.querySelector('.cols'); if (cl) A.style.setProperty('--ct', Math.max(76, Math.round(cl.getBoundingClientRect().top + scrollY)) + 'px'); var l2 = $('log'); if (l2) { var n = l2.dataset.n; if (atEnd || draw.n !== n) { l2.scrollTop = l2.scrollHeight; setTimeout(function () { if ($('log') === l2) l2.scrollTop = l2.scrollHeight; }, 200); } else l2.scrollTop = lt; draw.n = n; }
+    var r = room(), cnt = rooms().reduce(function (a, x) { return a + mine(x).length + unread(x); }, 0); document.title = (cnt ? '(' + cnt + ') ' : '') + (r ? r.name : 'AirUP vendor workspace');
+    if (r) seen(r);
+  }
+  function grow(e) { if (e.id !== 'say') return; e.style.height = ''; e.style.height = Math.min(140, e.scrollHeight) + 'px'; }
+  // reading the chat and opening a drawing tell the studio it was seen
+  var said = {};
+  function seen(r) {
+    if (document.visibilityState !== 'visible') return;
+    var chatOn = ui.t === 'chat' || window.innerWidth >= 1000, last = r.chat.filter(function (m) { return m.side === 's'; }).slice(-1)[0];
+    if (chatOn && unread(r) && last && said[r.id] !== last.id) { said[r.id] = last.id; setTimeout(function () { act('v_seen', {}); }, 700); }
+    else if (!mem('hi:' + r.token)) { mem('hi:' + r.token, '1'); setTimeout(function () { act('v_seen', {}); }, 500); }
+    var x = ui.open && r.subs.filter(function (y) { return y.id === ui.open; })[0]; if (x && x.dir === 'out' && x.st === 'sent' && said[x.id] !== lastRev(x).n) { said[x.id] = lastRev(x).n; setTimeout(function () { act('v_seen', { sub: x.id }); }, 400); }
+  }
+  function page(st, msg) {
+    if (st === 'net') return gate('<h1>' + t('No internet right now') + '</h1><p class="mu">' + t('Your work opens as soon as you are connected.') + '</p>' + btn('again', t('Try again'), 'p w'));
+    if (st === 'err') return gate(/vendor_mine|not find|does not exist|PGRST/.test(msg) ? '<h1>' + t('Almost ready') + '</h1><p class="mu">' + t('Your studio still has one setup step to finish on their side. Try again in a while.') + '</p>' + btn('again', t('Try again'), 'p w') : signIn(t('Please sign in again.')));
+    if (!link && !sess) return signIn(msg);
+    if (!ready) return gate('<div style="text-align:center;color:var(--mu)">' + t('Opening your work…') + '</div>');
+    var R = rooms(), r = room();
+    if (link && !pages.length) return gate('<h1>' + t('This link is turned off') + '</h1><p class="mu">' + t('Sign in with the Google account your studio has for you, or ask them for a new invitation.') + '</p>' + btn('unlink', t('Continue with Google'), 'p w'));
+    if (!R.length) return gate((pages.length ? '<h1>' + t('No project yet') + '</h1><p class="mu">' + esc(t('{x} has added you. The first project they share shows up here by itself.', { x: (pages[0].data.studio || {}).name })) + '</p>' : '<h1>' + t('Nobody has added you yet') + '</h1><p class="mu">' + t('Give this email to your studio. As soon as they add it, your projects open here.') + '</p><div class="mail">' + esc(sess.user.email) + '</div>' + btn('copymail', t('Copy my email'), 'p w') + '<a class="b w" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Please add me as a vendor on AirUP with this email: ' + sess.user.email) + '">' + t('Send it on WhatsApp') + '</a>') + btn('again', t('Check again'), 'w') + btn('out', t('Sign out'), 'q'));
+    if (!r && R.length === 1) { ui.rid = R[0].id; r = room(); }
+    if (r) accent(r.studio.accent); else accent((pages[0].data.studio || {}).accent);
+    return top(r) + (ui.me ? '<div class="sheet" role="dialog" aria-label="' + esc(t('Account')) + '"><div class="card"><h2>' + t('Account') + '</h2><small>' + esc((sess && sess.user.email) || '') + '</small><label class="f">' + t('Your name') + '<input id="myname" data-fix="1" maxlength="60" value="' + esc(myName()) + '"></label><div class="row">' + btn('savename', t('Save'), 'p') + btn('me', t('Close')) + '</div>' + (own ? btn('studio', t('My studio'), 'w') : '') + btn('out', t('Sign out'), 'q') + '</div></div>' : '') + (r ? roomPage(r) : home(R));
+  }
+  var net = function () { return offline || (outbox().length && navigator.onLine === false) ? '<div class="net">' + t('No internet. What you do is kept on this phone and sent when you are back online.') + '</div>' : ''; };
+  function home(R) {
+    var m = R.reduce(function (a, r) { return a + mine(r).length + unread(r); }, 0);
+    return '<main>' + net() + '<h1>' + (m ? t(m === 1 ? '{n} thing needs you' : '{n} things need you', { n: m }) : t('Your projects')) + '</h1><div class="proj">' + R.sort(function (a, b) { return (mine(b).length + unread(b)) - (mine(a).length + unread(a)) || (a.need || '9').localeCompare(b.need || '9'); }).map(function (r) {
+      var f = forecast(r), q = mine(r).length, u = unread(r);
+      return '<button type="button" class="card" data-a="room" data-id="' + esc(r.id) + '"><h2>' + esc(r.name) + '</h2><small>' + esc([pages.length > 1 ? r.studio.name : '', r.address].filter(Boolean).join(' · ')) + '</small><div class="bar"><i style="width:' + Math.round(f.done * 100 / Math.max(1, f.total)) + '%"></i></div><div class="row"><b>' + (f.delivered ? t('Delivered {d}', { d: dl(f.date) }) : t('Needed on site') + ' ' + (dl(r.need) || dl(f.date))) + '</b><span class="sp"></span>' + (q ? chip(t('{n} to do', { n: q }), 'h') : '') + (u ? chip(t('{n} new', { n: u }), 'h') : '') + (f.late && !f.delivered ? chip(t('{n} days late', { n: f.late }), 'b1') : '') + '</div></button>';
+    }).join('') + '</div></main>';
+  }
+  function roomPage(r) {
+    var q = mine(r).length, u = unread(r), T = [['work', t('Work'), '▤', 0], ['appr', t('Approvals'), '✓', q], ['files', t('Drawings'), '◫', 0], ['chat', t('Chat'), '✉', u], ['pay', t('Payments'), '₹', 0]], cur = ui.t === 'chat' ? 'work' : ui.t;
+    return '<main>' + net() + '<div class="tabs dtabs" role="tablist">' + T.filter(function (x) { return x[0] !== 'chat'; }).map(function (x) { return '<button type="button" role="tab" aria-selected="' + (cur === x[0]) + '" data-a="tab" data-t="' + x[0] + '">' + x[1] + nn(x[3]) + '</button>'; }).join('') + '</div><div class="cols"><div class="col main1">' + (cur === 'work' ? work(r) : cur === 'appr' ? appr(r) : cur === 'files' ? lib(r) : pay(r)) + '</div><div class="side">' + chat(r) + '</div></div></main><nav aria-label="Sections">' + T.map(function (x) { return '<button type="button" data-a="tab" data-t="' + x[0] + '"' + (ui.t === x[0] ? ' aria-current="page"' : '') + '><span aria-hidden="true">' + x[2] + '</span>' + x[1] + nn(x[3]) + '</button>'; }).join('') + '</nav>';
+  }
+  function work(r) {
+    var f = forecast(r), M = mine(r), u = unread(r), due = (r.pay.rows || []).filter(function (x) { return x.st === 'due' && !(x.req && !x.req.done); });
+    var hd = f.delivered ? (f.next ? t('Delivered. Next: {x}', { x: low(f.next.n) }) : t('All done. Thank you.')) : f.late ? t(f.late === 1 ? 'You are {n} working day late for site' : 'You are {n} working days late for site', { n: f.late }) : f.next ? t('Next: {x}', { x: low(f.next.n) }) : t('All done. Thank you.');
+    var H = '<section class="hero' + (f.late && !f.delivered ? ' late' : '') + '"><h1>' + esc(hd) + '</h1><div class="bar"><i style="width:' + Math.round(f.done * 100 / Math.max(1, f.total)) + '%"></i></div><dl><div><dt>' + t('Needed on site') + '</dt><dd>' + (dl(r.need) || t('Not set')) + '</dd></div><div><dt>' + t('From your steps') + '</dt><dd>' + dl(f.date) + '</dd></div><div><dt>' + t('Your date') + '</dt><dd>' + (dl(f.promise) || '–') + '</dd></div><div><dt>' + cap(t('steps done')) + '</dt><dd>' + f.done + ' / ' + f.total + '</dd></div></dl></section>';
+    var N = M.map(function (x) { return '<button type="button" data-a="go" data-id="' + esc(x.id) + '"><span><b>' + esc(x.title) + '</b><small>' + t(x.st === 'changes' ? 'Change asked: send a new version' : x.st === 'sent' ? 'New drawing: open and check it' : 'Accept it or ask for a change') + '</small></span>' + chip('R' + lastRev(x).n, 'h') + '</button>'; }).concat(u ? ['<button type="button" data-a="tab" data-t="chat"><span><b>' + t(u === 1 ? '{n} new message' : '{n} new messages', { n: u }) + '</b><small>' + esc(r.chat.filter(function (m) { return m.side === 's'; }).slice(-1)[0].text || t('A file')).slice(0, 90) + '</small></span>›</button>'] : []).concat(due.map(function (x) { return '<button type="button" data-a="tab" data-t="pay"><span><b>' + esc(t(x.n) + ': ' + inr(x.bal)) + '</b><small>' + t('You can ask for this payment now') + '</small></span>›</button>'; }));
+    if (N.length) H += '<section class="card need"><h2>' + t('Needs you') + '</h2><div>' + N.join('') + '</div></section>';
+    H += '<section class="card"><h2>' + t('Steps') + '</h2><p class="mu">' + t('Tick each step when it is finished. Your studio sees it at once.') + '</p><ol class="st">' + r.steps.map(function (x, i) { var c = x.on ? 'on' : f.next && f.next.k === x.k ? 'now' : ''; return '<li class="' + c + '">' + (x.w === 'v' ? '<button type="button" role="checkbox" aria-checked="' + !!x.on + '" aria-label="' + esc(t(x.n)) + '" data-a="step" data-k="' + esc(x.k) + '">' + (x.on ? '✓' : i + 1) + '</button>' : '<span class="dot">' + (x.on ? '✓' : i + 1) + '</span>') + '<span><b>' + esc(t(x.n)) + '</b><small>' + (x.on ? dl(x.on) + (x.by ? ' · ' + esc(x.by) : '') : (x.w === 's' ? esc(r.studio.name || t('studio')) + ' · ' : '') + dl(f.eta[x.k])) + '</small></span></li>'; }).join('') + '</ol></section>';
+    if (!f.delivered) H += '<section class="card"><h2>' + t('Delivery date') + '</h2>' + (ui.date ? '<form data-f="date" class="col" style="gap:12px"><div class="grid2"><label class="f">' + t('Your date') + '<input type="date" id="pdate" required min="' + today() + '" value="' + (f.promise || f.date) + '"></label><label class="f">' + t('Reason or note') + '<input id="pnote" maxlength="200" placeholder="' + esc(t('e.g. laminate arrives Monday')) + '"></label></div><div class="row"><button class="b p">' + t('Save date') + '</button>' + btn('date', t('Cancel')) + '</div></form>' : '<p class="mu">' + (f.promise ? t('You said {d}.', { d: dl(f.promise) }) + (r.promise.note ? ' ' + esc(r.promise.note) : '') : t('Your steps point to {d}. If you know it will be another day, tell the studio now.', { d: dl(f.date) })) + '</p><div>' + btn('date', f.promise ? t('Change my delivery date') : t('Give your delivery date')) + '</div>') + '</section>';
+    H += '<section class="card"><h2>' + t('Site') + '</h2><div>' + (r.address ? esc(r.address) : t('The studio has not added the address yet.')) + '</div>' + (r.note ? '<p class="mu" style="white-space:pre-wrap">' + esc(r.note) + '</p>' : '') + '<div class="row">' + (r.address ? '<a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.address) + '">' + t('Open in maps') + '</a>' : '') + (r.contact.phone ? '<a class="b" href="tel:' + esc(r.contact.phone.replace(/[^0-9+]/g, '')) + '">' + t('Call') + ' ' + esc(r.contact.name) + '</a>' : r.studio.phone ? '<a class="b" href="tel:' + esc(r.studio.phone.replace(/[^0-9+]/g, '')) + '">' + t('Call') + ' ' + esc(r.studio.name) + '</a>' : '') + '</div></section>';
+    return H;
+  }
+  function bar() { return busy ? '<div class="busy"><small>' + esc(t('Sending {x}', { x: busy === '1' ? '' : busy })).trim() + '…</small><div class="bar"><i id="upbar" style="width:4%"></i></div></div>' : ''; }
+  function appr(r) {
+    var L = r.subs || [], c = { sent: 0, prog: 0, ok: 0 }, k = function (x) { return x.st === 'sent' ? 'sent' : x.st === 'approved' ? 'ok' : 'prog'; }; L.forEach(function (x) { c[k(x)]++; });
+    var tab = ui.ap || (c.sent ? 'sent' : c.prog ? 'prog' : c.ok ? 'ok' : 'sent'), S = ui.send, show = L.filter(function (x) { return tab === 'all' || k(x) === tab; }).sort(function (a, b) { return (wait(b) === 'v') - (wait(a) === 'v') || String(b.up).localeCompare(String(a.up)); });
+    return (S ? '<form class="card" data-f="send"><h2>' + (S.sub ? t('Send new version') : t('Send a drawing')) + '</h2>' + (S.sub ? '' : '<label class="f">' + t('What is it') + '<input id="stitle" maxlength="120" placeholder="' + esc(t('e.g. Master wardrobe cutlist')) + '"></label>') + '<label class="f">' + (S.sub ? t('What changed') : t('Note')) + '<textarea id="snote" rows="2" maxlength="1000"></textarea></label>' + (S.files.length ? '<div class="col" style="gap:7px">' + S.files.map(function (f, i) { return '<div class="row" style="flex-wrap:nowrap"><span style="overflow-wrap:anywhere;flex:1">' + esc(f.name) + ' <small>' + size(f.size) + '</small></span><button type="button" class="ib" data-a="rmf" data-i="' + i + '" aria-label="Remove ' + esc(f.name) + '">×</button></div>'; }).join('') + '</div>' : '') + '<label class="b up">' + t('Add files') + '<input type="file" multiple data-c="sendf"></label><small>' + t('SketchUp, PDF, DWG, pictures or video, up to 50 MB each. A PDF or a photo helps the studio check it on a phone.') + '</small>' + bar() + '<div class="row"><button class="b p"' + (busy ? ' disabled' : '') + '>' + t('Send for approval') + '</button>' + (busy ? '' : btn('nosend', t('Cancel'))) + '</div></form>' : '<div>' + btn('newsend', '＋ ' + t('Send a drawing'), 'p') + '</div>') +
+      '<div class="tabs" role="tablist">' + [['sent', t('Not seen'), c.sent], ['prog', t('In progress'), c.prog], ['ok', t('Approved'), c.ok], ['all', t('All'), L.length]].map(function (x) { return '<button type="button" role="tab" aria-selected="' + (tab === x[0]) + '" data-a="ap" data-t="' + x[0] + '">' + x[1] + ' <i>' + x[2] + '</i></button>'; }).join('') + '</div>' +
+      (show.length ? show.map(function (x) { return item(x, r); }).join('') : '<p class="mu" style="padding:22px 6px;text-align:center">' + t(tab === 'ok' ? 'Approved drawings collect here. Make only from these.' : tab === 'prog' ? 'Nothing is being checked right now.' : 'Nothing is waiting to be opened.') + '</p>');
+  }
+  function item(x, r) {
+    var R = lastRev(x), o = ui.open === x.id, w = wait(x), sn = r.studio.name || 'The studio', lc = x.trail.filter(function (q) { return q.w === 'changes'; }).slice(-1)[0], ok = x.trail.filter(function (q) { return q.w === 'approved'; }).slice(-1)[0], V = { sent: 'sent it', revised: 'sent a new version', seen: 'opened it', changes: 'asked for a change', approved: 'approved it' }, old = x.revs.slice(0, -1).reverse();
+    var c = x.st === 'approved' ? chip(t('Approved'), 'o') : x.st === 'changes' ? chip(t(x.dir === 'in' ? 'Change asked' : 'You asked'), x.dir === 'in' ? 'h' : 'a') : x.st === 'seen' ? chip(t(x.dir === 'out' ? 'Your answer?' : 'Being checked'), x.dir === 'out' ? 'h' : '') : chip(t(x.dir === 'out' ? 'New' : 'Not seen'), x.dir === 'out' ? 'h' : '');
+    return '<article class="it' + (w === 'v' ? ' me' : '') + '"><button type="button" class="ih" data-a="open" data-id="' + esc(x.id) + '" aria-expanded="' + o + '"><span class="r">R' + R.n + '</span><span class="m"><b>' + esc(x.title) + '</b><small>' + esc(x.dir === 'in' ? t('From you') : sn) + ' · ' + wh(x.up || x.at) + '</small></span>' + c + '</button>' + (o ? '<div class="ibd">' + (R.note ? '<p style="overflow-wrap:anywhere">' + esc(R.note) + '</p>' : '') + files(R.files) +
+      (x.st === 'changes' && lc ? '<blockquote><b>' + esc(lc.who) + ':</b> ' + esc(lc.note) + '</blockquote>' : '') + (x.st === 'approved' && ok ? '<p class="ok"><b>' + esc(t('R{n} approved by {x}, {d}', { n: ok.rev, x: ok.who, d: wh(ok.at) })) + '</b>' + (ok.note ? '<br>' + esc(ok.note) : '') + '</p>' : '') +
+      (x.dir === 'out' && (x.st === 'sent' || x.st === 'seen') ? '<textarea id="dn' + esc(x.id) + '" rows="2" maxlength="1000" aria-label="Your note" placeholder="' + esc(t('Write what has to change, or a note')) + '"></textarea><div class="row">' + btn('yes', t('Accept'), 'p', 'data-id="' + esc(x.id) + '"') + btn('no', t('Ask for a change'), '', 'data-id="' + esc(x.id) + '"') + '</div>' : '') +
+      '<div class="row">' + (x.dir === 'in' ? btn('rev', t('Send new version'), x.st === 'changes' ? 'p' : '', 'data-id="' + esc(x.id) + '"') : '') + btn('about', t('Talk about it'), '', 'data-id="' + esc(x.id) + '"') + '</div><details id="h' + esc(x.id) + '"><summary>' + t('History') + ' · ' + x.trail.length + '</summary><ol class="tr">' + x.trail.slice().reverse().map(function (q) { return '<li><b>' + esc(q.who) + '</b> ' + t(V[q.w]) + ' · R' + (q.rev || 0) + (q.note && q.w !== 'sent' ? '<br>' + esc(q.note) : '') + '<small>' + wh(q.at) + '</small></li>'; }).join('') + '</ol></details>' + (old.length ? '<details id="o' + esc(x.id) + '"><summary>' + t('Earlier versions') + ' · ' + old.length + '</summary>' + old.map(function (q) { return '<div style="opacity:.75;margin-bottom:10px"><small>R' + q.n + ' · ' + t('replaced, do not use') + '</small>' + files(q.files) + '</div>'; }).join('') + '</details>' : '') + '</div>' : '') + '</article>';
+  }
+  function lib(r) {
+    var good = r.subs.filter(function (x) { return x.st === 'approved'; }), hold = r.subs.filter(function (x) { return x.st !== 'approved' && x.trail.some(function (q) { return q.w === 'approved'; }); }), g = {}; r.lib.forEach(function (f) { (g[f.w] = g[f.w] || []).push(f); });
+    return '<section class="card"><h2>' + t('Make only from these') + '</h2>' + (hold.length ? '<blockquote><b>' + t('On hold:') + '</b> ' + esc(hold.map(function (x) { return x.title; }).join(', ')) + '. ' + t('A new version is waiting for approval.') + '</blockquote>' : '') + (good.length ? good.map(function (x) { return '<div><b>' + esc(x.title) + '</b> <small>R' + lastRev(x).n + '</small>' + files(lastRev(x).files) + '</div>'; }).join('') : '<p class="mu">' + t('Nothing is approved yet. Wait for approval before you cut.') + '</p>') + '</section>' +
+      '<section class="card"><h2>' + t('Shared by the studio') + '</h2>' + (r.lib.length ? Object.keys(g).map(function (k) { return '<div class="col" style="gap:8px"><small>' + esc(k) + '</small>' + files(g[k]) + '</div>'; }).join('') : '<p class="mu">' + t('No drawings shared yet.') + '</p>') + '</section>' +
+      (r.units.length ? '<section class="card"><h2>' + t('Units') + ' · ' + r.units.length + '</h2><table><thead><tr><th>' + t('Unit') + '</th><th>' + t('Size') + '</th><th>' + t('Finish') + '</th></tr></thead><tbody>' + r.units.map(function (x) { return '<tr><td><b>' + esc(x.n) + '</b><br><small>' + esc(x.rm) + (x.q > 1 ? ' · ' + x.q + ' nos' : '') + '</small></td><td>' + esc(x.z || '–') + '</td><td>' + esc(x.f || '–') + '</td></tr>'; }).join('') + '</tbody></table></section>' : '') +
+      (r.mats.length ? '<section class="card"><h2>' + t('Materials') + '</h2><table><tbody>' + r.mats.map(function (x) { return '<tr><td><b>' + esc(x.i) + '</b><br><small>' + esc(x.s) + '</small></td><td>' + esc(x.q + ' ' + x.u) + '</td></tr>'; }).join('') + '</tbody></table></section>' : '');
+  }
+  function chat(r) {
+    var M = r.chat || [], day = '', ab = ui.about && r.subs.filter(function (x) { return x.id === ui.about; })[0], qk = ['Drawing is not clear', 'Size does not match', 'Material is delayed', 'Need a site measurement'];
+    return '<section class="card chat"><h2>' + t('Chat') + ' · ' + esc(r.studio.name || '') + '</h2><div class="log" id="log" data-n="' + esc(r.id + M.length) + '">' + (M.length ? M.slice(-200).map(function (m) {
+      var d = new Date(m.at).toDateString(), sep = d !== day ? '<div class="day">' + new Date(m.at).toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short' }) + '</div>' : ''; day = d; var q = m.sub && r.subs.filter(function (x) { return x.id === m.sub; })[0], rd = (r.readS || '') >= m.at;
+      return sep + '<div class="ms ' + (m.side === 'v' ? 'v' : 's') + (emo(m.text) && !(m.files || []).length ? ' e' : '') + '">' + (q ? '<button type="button" class="qt" data-a="go" data-id="' + esc(q.id) + '">' + esc(q.title) + ' R' + lastRev(q).n + '</button>' : '') + ((m.files || []).length ? files(m.files) : '') + (m.text ? '<p>' + esc(m.text) + '</p>' : '') + '<small>' + esc(m.who) + ' · ' + new Date(m.at).toLocaleTimeString(loc(), { hour: 'numeric', minute: '2-digit' }) + (m.side === 'v' ? m.wait ? ' · ' + t('sending') : rd ? ' <span class="rd" title="Read">✓✓</span>' : ' <span class="sn" title="Sent">✓</span>' : '') + '</small></div>';
+    }).join('') : '<p class="mu" style="margin:auto;text-align:center;padding:20px">' + t('Ask the studio anything about this project. Photos and files stay here.') + '</p>') + '</div>' + bar() + (ab ? '<div class="row"><small>' + esc(t('About {x}', { x: ab.title })) + '</small><button type="button" class="ib" data-a="noabout" aria-label="Not about this drawing">×</button></div>' : '') + (ui.emo ? '<div class="em">' + EM.map(function (x) { return '<button type="button" data-a="emo" data-e="' + x + '">' + x + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="qk">' + qk.map(function (x) { return '<button type="button" data-a="quick" data-q="' + esc(t(x)) + '">' + esc(t(x)) + '</button>'; }).join('') + '</div><div class="cb"><button type="button" class="ib" data-a="emos" aria-label="Emoji" aria-pressed="' + ui.emo + '">☺</button><label class="ib up" title="Photo or file">＋<input type="file" multiple data-c="chatf" aria-label="Send photos or files"></label><textarea id="say" rows="1" maxlength="2000" placeholder="' + esc(t('Message')) + '" aria-label="' + esc(t('Message')) + '"></textarea><button type="button" class="ib p" data-a="say" aria-label="Send message">➤</button></div></section>';
+  }
+  function pay(r) {
+    var p = r.pay || { rows: [], list: [], pos: [] };
+    return '<section class="card"><h2>' + t('Payments') + '</h2>' + (p.amount ? '<div class="grid2 g3"><div><small>' + t('Agreed') + '</small><h2>' + inr(p.amount) + '</h2></div><div><small>' + t('Paid') + '</small><h2 class="ok">' + inr(p.paid) + '</h2></div><div><small>' + t('Due now') + '</small><h2>' + inr(p.due) + '</h2></div></div><div>' + p.rows.map(function (x) {
+      var s = x.step && r.steps.filter(function (q) { return q.k === x.step; })[0], as = x.req && !x.req.done && x.st !== 'paid';
+      return '<div class="py"><div><b>' + esc(t(x.n)) + ' · ' + inr(x.amt) + '</b><small>' + (x.st === 'paid' ? t('Paid') : as ? t('Asked') + ' · ' + wh(x.req.at) : x.got ? t('{x} paid, {y} left', { x: inr(x.got), y: inr(x.bal) }) : x.st === 'due' ? t('You can ask for it now') : s ? t('After “{x}”', { x: esc(t(s.n)) }) : '') + '</small></div>' + (x.st === 'paid' ? chip(t('Paid'), 'o') : as ? chip(t('Asked'), 'a') : x.st === 'due' ? btn('askpay', t('Ask for payment'), 'p', 'data-k="' + esc(x.k) + '"') : chip(t('Later'))) + (ui.pay === x.k && x.st === 'due' && !as ? '<form data-f="pay" data-k="' + esc(x.k) + '" class="col" style="gap:11px;flex:1 1 100%"><label class="f">' + t('Note') + '<input id="paynote" maxlength="200" placeholder="' + esc(t('Invoice number, bank details if they changed')) + '"></label>' + (ui.payf ? '<small>' + esc(ui.payf.name) + '</small>' : '') + bar() + '<div class="row"><label class="b up">' + t('Add the invoice') + '<input type="file" data-c="payf"></label><button class="b p"' + (busy ? ' disabled' : '') + '>' + t('Ask for payment') + '</button></div></form>' : '') + '</div>';
+    }).join('') + '</div>' : '<p class="mu">' + t('The studio has not entered the amount for this project yet.') + '</p>') + '</section>' + (p.list.length ? '<section class="card"><h2>' + t('Received') + '</h2><table><tbody>' + p.list.map(function (x) { return '<tr><td>' + dl(x.d) + '<br><small>' + esc([x.m, x.ref].filter(Boolean).join(' · ')) + '</small></td><td><b>' + inr(x.a) + '</b></td></tr>'; }).join('') + '</tbody></table></section>' : '') + (p.pos.length ? '<section class="card"><h2>' + t('Purchase orders') + '</h2><table><tbody>' + p.pos.map(function (x) { return '<tr><td>' + esc(x.no) + '<br><small>' + dl(x.d) + '</small></td><td><b>' + inr(x.total) + '</b></td></tr>'; }).join('') + '</tbody></table></section>' : '');
+  }
+
+  // ---- what the buttons do ----
+  function say(txt, f) { var e = $('say'), x = txt !== undefined ? txt : e ? e.value.trim() : ''; if (!x && !(f || []).length) return; var p = { text: String(x).slice(0, 2000) }; if (f && f.length) p.files = f; if (ui.about) p.sub = ui.about; if (e && txt === undefined) { e.value = ''; } ui.about = ''; ui.emo = false; act('v_msg', p); }
+  var D = {
+    again: function () { ready = false; draw(); boot(); }, home: function () { ui.rid = ''; draw(); scrollTo(0, 0); }, room: function (d) { ui.rid = d.id; ui.t = 'work'; ui.ap = ''; ui.open = ''; ui.send = null; draw(); scrollTo(0, 0); },
+    tab: function (d) { ui.t = d.t; draw(); if (d.t !== 'chat') scrollTo(0, 0); }, ap: function (d) { ui.ap = d.t; ui.open = ''; draw(); }, open: function (d) { var r = room(), x = r.subs.filter(function (y) { return y.id === d.id; })[0]; if (ui.open !== d.id && !ui.ap && x) ui.ap = x.st === 'sent' ? 'sent' : x.st === 'approved' ? 'ok' : 'prog'; ui.open = ui.open === d.id ? '' : d.id; if (ui.open && x && x.dir === 'out' && x.st === 'sent' && ui.ap === 'sent') ui.ap = 'prog'; draw(); },
+    go: function (d) { ui.t = 'appr'; ui.ap = 'all'; ui.open = d.id; draw(); scrollTo(0, 0); }, step: function (d) { var r = room(), s = r.steps.filter(function (x) { return x.k === d.k; })[0]; if (s.on && !confirm(t('Untick “{x}”?', { x: t(s.n) }))) return; act('v_step', { step: d.k, on: !s.on }); try { navigator.vibrate(20); } catch (e) {} },
+    date: function () { ui.date = !ui.date; draw(); }, newsend: function () { ui.send = { files: [] }; draw(); }, nosend: function () { ui.send = null; draw(); }, rev: function (d) { ui.send = { sub: d.id, files: [] }; draw(); scrollTo(0, 0); }, rmf: function (d) { ui.send.files.splice(+d.i, 1); draw(); },
+    yes: function (d) { var x = room().subs.filter(function (y) { return y.id === d.id; })[0], n = ($('dn' + d.id) || {}).value || ''; act('v_decide', { sub: d.id, ok: true, note: n.trim(), rev: lastRev(x).n }); toast(t('{x} accepted', { x: x.title })); ui.ap = 'ok'; draw(); },
+    no: function (d) { var x = room().subs.filter(function (y) { return y.id === d.id; })[0], e = $('dn' + d.id), n = (e || {}).value || ''; if (!n.trim()) { toast(t('Write what has to change first')); if (e) e.focus(); return; } act('v_decide', { sub: d.id, ok: false, note: n.trim(), rev: lastRev(x).n }); ui.ap = 'prog'; draw(); },
+    about: function (d) { ui.about = d.id; ui.t = window.innerWidth >= 1000 ? ui.t : 'chat'; draw(); if ($('say')) $('say').focus(); }, noabout: function () { ui.about = ''; draw(); }, say: function () { say(); }, quick: function (d) { say(d.q); }, emos: function () { ui.emo = !ui.emo; draw(); },
+    emo: function (d) { var e = $('say'), a = e.selectionStart, b = e.selectionEnd; if (a == null) a = b = e.value.length; e.value = e.value.slice(0, a) + d.e + e.value.slice(b); e.focus(); e.selectionStart = e.selectionEnd = a + d.e.length; },
+    pic: function (d) { view(FL[d.g], +d.i); }, doc: function (d) { openDoc(FL[d.g]); }, askpay: function (d) { ui.pay = ui.pay === d.k ? '' : d.k; ui.payf = null; draw(); },
+    alerts: function () { Notification.requestPermission().then(function (x) { toast(t(x === 'granted' ? 'Alerts are on' : 'Alerts stay off. You can allow them in the browser’s site settings.')); draw(); }); },
+    copymail: function () { navigator.clipboard.writeText(sess.user.email).then(function () { toast(t('Copied')); }, function () { toast(sess.user.email); }); }, unlink: function () { location.hash = ''; link = ''; D.google(); }, google: google,
+    me: function () { ui.me = !ui.me; draw(); }, savename: function () { var n = ($('myname').value || '').trim().slice(0, 60); if (n) mem('name', n); ui.me = false; draw(); }, studio: function () { mem('home', null); location.href = location.pathname.replace(/[^/]*$/, ''); },
+    out: function () { mem('home', null); ui.me = false; sess = null; (SB ? SB.auth.signOut({ scope: 'local' }) : Promise.resolve()).catch(function () {}).then(function () { sess = null; pages = []; ui.rid = ''; prev = null; ready = false; draw(); }); }
+  };
+  function google() {
+    if (/FBAN|FBAV|Instagram|LinkedInApp|Snapchat|; wv\)/i.test(navigator.userAgent || '')) { draw('', t('Google does not allow sign-in inside this app’s browser. Open airup.space in Chrome or Safari.')); return; }
+    try { localStorage.setItem('airup:goVendor', '1'); localStorage.setItem('airup:lastProvider', 'google'); } catch (e) {}
+    SB.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '') } }).then(function (r) { if (r && r.error) toast(r.error.message); });
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b && D[b.dataset.a]) { e.preventDefault(); D[b.dataset.a](b.dataset); } });
+  document.addEventListener('change', function (e) {
+    var c = e.target.dataset.c; if (e.target.id === 'lang') { lang = e.target.value; mem('lang', lang); document.documentElement.lang = lang; draw(); return; } if (!c) return;
+    var L = check(Array.from(e.target.files || [])), r = room(); e.target.value = ''; if (!L.length) return;
+    if (c === 'sendf') { ui.send.files = ui.send.files.concat(L).slice(0, 12); draw(); } else if (c === 'payf') { ui.payf = L[0]; draw(); } else if (c === 'chatf') { var x = $('say').value.trim(); send(r, L).then(function (f) { if (f) { if ($('say')) $('say').value = ''; say(x, f); } }); }
+  });
+  document.addEventListener('input', function (e) { grow(e.target); });
+  document.addEventListener('keydown', function (e) { if (e.target.id === 'say' && e.key === 'Enter' && !e.shiftKey && !e.isComposing && window.innerWidth >= 1000) { e.preventDefault(); say(); } });
+  document.addEventListener('submit', function (e) {
+    var k = e.target.dataset.f, r = room(); if (!k) return; e.preventDefault(); if (busy) return;
+    if (k === 'date') { var d = $('pdate').value; if (!d) return; act('v_date', { date: d, note: $('pnote').value.trim() }); ui.date = false; draw(); toast(t('The studio sees your date')); }
+    if (k === 'send') { var S = ui.send, ti = $('stitle') ? $('stitle').value.trim() : '', no = $('snote').value.trim(); if (!S.files.length) { toast(t('Add the files first')); return; } send(r, S.files).then(function (f) { if (!f) return; var p = { note: no, files: f }; if (S.sub) p.sub = S.sub; else { p.id = uid('vs'); p.title = ti || f[0].n.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '); } ui.send = null; ui.ap = 'sent'; act('v_file', p); toast(t('Sent for approval')); }); }
+    if (k === 'pay') { var st = e.target.dataset.k, nt = $('paynote').value.trim(); (ui.payf ? send(r, [ui.payf]) : Promise.resolve([])).then(function (f) { if (!f) return; ui.pay = ''; ui.payf = null; act('v_pay', { stage: st, note: nt, files: f }); toast(t('The studio has your request')); }); }
+  });
+  window.addEventListener('online', function () { flush(); }); window.addEventListener('offline', function () { offline = true; draw(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && ready && (link || sess)) poll(); });
+  var tick = 0; setInterval(function () { tick++; if (!(link || sess) || !ready) return; if (document.visibilityState === 'visible' || tick % 5 === 0) { if (outbox().length) flush(); else poll(); } }, 9000);
+  function boot() {
+    if (link) { poll(); return; }
+    if (!SB) { draw('net'); return; }
+    SB.auth.getSession().then(function (r) { sess = r && r.data && r.data.session || null; if (!sess) { ready = true; draw(); return; } flight = outbox(); if (flight.length) flush(); poll(); SB.from('space_members').select('space_id').eq('user_id', sess.user.id).then(function (q) { if (q.error) return; own = (q.data || []).length; mem('home', own ? null : '1'); }); }, function () { draw('net'); });
+  }
+  if (SB) SB.auth.onAuthStateChange(function (ev, s) { if (s) sess = s; else if (ev === 'SIGNED_OUT' && !link && sess) { sess = null; pages = []; prev = null; ui.rid = ''; draw('', t('Please sign in again.')); } });
+  boot();
+})();
+</script>
+</body>
+</html>

@@ -11998,6 +11998,7 @@ class Component extends DCLogic {
     const tr = this.trueRole();
     if (tr && tr !== 'owner' && this.state.role !== tr) this.setState({ role: tr, seat: tr });
     this.trackScreen();
+    if (this.state.seeded && this.state.auth) this.sampleEnd();
     this.guardClient();
     const ml = (this.state.airaMsgs || []).length + (this.state.airaBusy ? 1 : 0);
     if (this.state.airaOpen && ml !== this._airaLen) { this._airaLen = ml; setTimeout(() => { const el = document.querySelector('[data-aira-log]'); if (el) el.scrollTop = el.scrollHeight; }, 30); }
@@ -12877,7 +12878,7 @@ class Component extends DCLogic {
   pnameRole(role) {
     const S = this.state;
     const want = { owner: 'owner', pm: 'project manager', sup: 'supervisor', des: 'design', proc: 'procurement', hr: 'hr', client: 'client' }[role] || role;
-    const ex = (S.extraPeople || []).find(p => String((S.roles || {})[p.key] || p.role).toLowerCase().indexOf(want) > -1);
+    const ex = this.crew().find(p => String((S.roles || {})[p.key] || p.role).toLowerCase().indexOf(want) > -1);
     if (ex) return S.names[ex.key] !== undefined ? S.names[ex.key] : ex.name;
     if (S.seeded) { const k = Object.keys(KEY_ROLE).find(x => KEY_ROLE[x] === role); if (k && PEOPLE[k]) return S.names[k] !== undefined ? S.names[k] : PEOPLE[k][0]; }
     if (role === 'owner') return S.ownerName || (S.account && S.account.name) || 'Owner';
@@ -12963,12 +12964,12 @@ class Component extends DCLogic {
   }
   clientList() {
     const S = this.state;
-    return (S.extraPeople || []).filter(p => String((S.roles || {})[p.key] || p.role).toLowerCase().indexOf('client') > -1);
+    return this.crew().filter(p => String((S.roles || {})[p.key] || p.role).toLowerCase().indexOf('client') > -1);
   }
   memberCount() {
     const S = this.state;
     const base = S.seeded ? PEOPLE_LIST.filter(p => !S.removed[p[0]]).length : 1;
-    return base + (S.extraPeople || []).filter(p => String((S.roles || {})[p.key] || p.role).toLowerCase().indexOf('client') < 0).length;
+    return base + this.crew().filter(p => String((S.roles || {})[p.key] || p.role).toLowerCase().indexOf('client') < 0).length;
   }
 
   planMS(ph) {
@@ -13516,7 +13517,7 @@ class Component extends DCLogic {
       this.setState(s => ({
         invites: (s.invites || []).filter(iv => !joined[String(iv.email).toLowerCase()]),
         extraPeople: (s.extraPeople || []).concat(now
-          .filter(iv => !(s.extraPeople || []).some(p => String(p.email || '').toLowerCase() === String(iv.email).toLowerCase()))
+          .filter(iv => !(s.extraPeople || []).some(p => !(s.removed || {})[p.key] && String(p.email || '').toLowerCase() === String(iv.email).toLowerCase()))
           .map(iv => ({ key: 'p' + iv.id, name: iv.name, role: iv.role, email: iv.email })))
       }));
       this.toast(now.length === 1 ? now[0].name + ' accepted and joined as ' + now[0].role : now.length + ' people accepted their invites');
@@ -13529,13 +13530,14 @@ class Component extends DCLogic {
     const S = this.state, a = S.account || {};
     const rows = []
       .concat((a.team || []).map(p => ({ email: p.email, role: p.role })))
-      .concat((S.extraPeople || []).map(p => ({ email: p.email, role: (S.roles || {})[p.key] || p.role })))
+      .concat(this.crew().map(p => ({ email: p.email, role: (S.roles || {})[p.key] || p.role })))
       .concat((S.invites || []).map(i => ({ email: i.email, role: i.role })))
       .concat(a.client ? [{ email: a.client.email, role: 'Client' }] : [])
       .filter(r => r.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(r.email).trim()))
       .map(r => ({ space_id: id, email: String(r.email).trim().toLowerCase(), role: r.role || 'Site supervisor' }));
     const removed = S.removed || {};
-    const live = rows.filter(r => !(S.extraPeople || []).some(p => removed[p.key] && String(p.email || '').toLowerCase() === r.email));
+    const back = {}; this.crew().concat(S.invites || []).forEach(p => { back[String(p.email || '').trim().toLowerCase()] = 1; });      // taken off once and invited again: on the team
+    const live = rows.filter(r => back[r.email] || !(S.extraPeople || []).some(p => removed[p.key] && String(p.email || '').toLowerCase() === r.email));
     rows.length = 0; live.forEach(r => rows.push(r));
     const seen = {}, uniq = rows.filter(r => seen[r.email] ? false : (seen[r.email] = true));
     const ownerMail = String((S.auth && S.auth.email) || '').toLowerCase();
@@ -14269,7 +14271,7 @@ class Component extends DCLogic {
   }
   airaPeople() {
     const S = this.state;
-    const keys = (S.seeded ? PEOPLE_LIST.map(p => p[0]).filter(k => !(S.removed || {})[k]) : [this.meKey ? this.meKey() : 'rm']).concat((S.extraPeople || []).map(p => p.key));
+    const keys = (S.seeded ? PEOPLE_LIST.map(p => p[0]).filter(k => !(S.removed || {})[k]) : [this.meKey ? this.meKey() : 'rm']).concat(this.crew().map(p => p.key));
     return keys.filter(Boolean).map(k => { const p = this.person(k); return { key: k, name: p.name, role: p.role }; });
   }
   airaContext() {
@@ -15829,7 +15831,14 @@ class Component extends DCLogic {
   noFn(e, n) { return !!e && new RegExp(n + '|PGRST202|not find|does not exist|schema cache', 'i').test(String(e.message || '') + ' ' + String(e.code || '')); }
   emptyOf(k) { return STATE_LISTS.indexOf(k) > -1 ? [] : STATE_NULLS.indexOf(k) > -1 ? null : STATE_TEXT.indexOf(k) > -1 ? undefined : {}; }
   // what the database keeps back comes as empty, so nothing this device had cached before stays behind
-  fillState(st) { const o = Object.assign({}, st || {}); CLOUD_KEYS.forEach(k => { if (PERSONAL_KEYS.indexOf(k) > -1 || PRIVATE_KEYS.indexOf(k) > -1) return; if (o[k] === undefined || o[k] === null) { const e = this.emptyOf(k); if (e !== undefined) o[k] = e; } }); return o; }
+  fillState(st) { const o = Object.assign({}, st || {}); CLOUD_KEYS.forEach(k => { if (PERSONAL_KEYS.indexOf(k) > -1 || PRIVATE_KEYS.indexOf(k) > -1) return; if (o[k] === undefined || o[k] === null) { const e = this.emptyOf(k); if (e !== undefined) o[k] = e; } }); o.seeded = false; return o; }
+  // the sample studio is for looking around. A studio on an account whose sample project has been put away is an ordinary studio
+  sampleEnd() {
+    const S = this.state; if (!S.seeded || !S.auth || !S.cloudId || S.cloudState !== 'live' || (!this.isMember() && SITES.some(x => !(S.killedSites || {})[x.id]))) return;
+    this._undoing = true; this.setState({ seeded: false });
+  }
+  // the people on the team now. Somebody taken off stays in the record, so old work keeps their name, but is on no list any more
+  crew() { return this._memo('crew', () => { const S = this.state, R = S.removed || {}; return (S.extraPeople || []).filter(p => p && p.key && !R[p.key]); }); }
   async spRead(id, since) {
     const c = this.sb();
     if (this._limited) {
@@ -15963,6 +15972,13 @@ class Component extends DCLogic {
     if (!this.canAssign()) return; const T = this.teamOf(sid), p = T.find(x => x.key === key); if (!p) return; const next = T.find(x => x.key !== key && this.postKind(x.post) === this.postKind(p.post)), open = this.liveTasks(sid).filter(t => this.taskWhoOf(t) === key && this.taskStatus(t) !== 'done'), prev = this.state.projTeam, prevW = this.state.taskWho;
     this.teamPut(sid, key, { off: this.today() }); if (open.length) this.setState(s => { const w = Object.assign({}, s.taskWho); open.forEach(t => { w[t.id] = next ? next.key : ''; }); return { taskWho: w }; });
     this.toast(p.name + ' no longer sees this project' + (open.length ? ' · ' + open.length + ' open task' + (open.length === 1 ? '' : 's') + (next ? ' now with ' + next.name : ' need someone') : ''), () => this.setState({ projTeam: prev, taskWho: prevW }));
+  }
+  // taken off the team altogether: off every project too, and their open work goes to a colleague in the same post
+  crewDrop(key, name) {
+    const S = this.state, prev = { removed: S.removed, projTeam: S.projTeam, taskWho: S.taskWho }, w = {}, off = {}; let n = 0;
+    Object.keys(S.projTeam || {}).forEach(sid => { const T = this.teamOf(sid), p = T.find(x => x.key === key); if (!p) return; const next = T.find(x => x.key !== key && this.postKind(x.post) === this.postKind(p.post)); off[sid] = 1; this.liveTasks(sid).forEach(t => { if (this.taskWhoOf(t) === key && this.taskStatus(t) !== 'done') { w[t.id] = next ? next.key : ''; n++; } }); });
+    this.setState(s => { const A = Object.assign({}, s.projTeam); Object.keys(off).forEach(sid => { A[sid] = Object.assign({}, A[sid], { [key]: Object.assign({}, (A[sid] || {})[key], { off: this.today() }) }); }); return { removed: Object.assign({}, s.removed, { [key]: true }), projTeam: A, taskWho: Object.assign({}, s.taskWho, w) }; });
+    this.toast(name + ' removed from this space' + (n ? ' · ' + n + ' open task' + (n === 1 ? '' : 's') + ' handed over' : ''), () => this.setState(prev));
   }
   // open work with nobody on it goes to the people assigned: design to the designers, site work to the supervisors one whole trade at a time
   teamShare(sid, quiet) {
@@ -16215,7 +16231,7 @@ class Component extends DCLogic {
         h('div', { className: 'rl-col' }, this.hMe(), this.hCard('Vendors asking for payment', this.hList(ask.map(r => ({ k: r.id, t: this.vCo((S.vendors || {})[r.vid]), s: this.hName(r.sid), chip: 'Asked', tone: 'hot', go: this.hSite(r.sid, 'vendor', { vRoom: r.id }) })).concat(due.map(x => ({ k: x.p.id, t: x.p.vendor, s: this.hName(x.p.sid) + ' · ' + x.p.no, chip: this.inr0(x.b), tone: 'warn', go: this.hSite(x.p.sid, 'money') }))), 'No vendor is waiting for money.', 8), null, 'asks'), this.hCard('Waiting for your answer', this.hList(this.hDecide(), 'Nothing is waiting for you.', 6), null, 'dec'), this.hContactCard(), this.hTeamCard())), this.hProjects());
   }
   homeSales() {
-    const h = React.createElement, me = this.peekKey(), all = this.quotesAll(), mine = all.filter(q => !q.salesBy || q.salesBy === me), C = this.quoteConversion(all.filter(q => q.salesBy === me)), hot = mine.filter(q => ['Hot', 'Quotation shared', 'In final discussions'].indexOf(q.status) > -1).sort((a, b) => String(a.statusAt || a.date || '').localeCompare(String(b.statusAt || b.date || ''))), fin = mine.filter(q => q.status === 'Finalised' && !q.started), sent = all.filter(q => q.started && q.siteId && q.salesBy === me && !this.teamOf(q.siteId).length), run = this.hAct(), m0 = this.today().slice(0, 8) + '01', won = mine.filter(q => q.status === 'Finalised' && String(q.statusAt || '') >= m0), ST = ['Lead', 'Hot', 'In progress', 'Quotation shared', 'In final discussions', 'Finalised', 'Not finalised'];
+    const h = React.createElement, me = this.peekKey(), all = this.quotesAll(), mine = all.filter(q => !q.salesBy || q.salesBy === me), C = this.quoteConversion(all.filter(q => q.salesBy === me)), hot = mine.filter(q => ['Hot', 'Quotation shared', 'In final discussions'].indexOf(q.status) > -1).sort((a, b) => String(a.statusAt || a.date || '').localeCompare(String(b.statusAt || b.date || ''))), fin = mine.filter(q => q.status === 'Finalised' && !q.started && !this.quoteSiteOf(q)), sent = all.filter(q => q.started && q.siteId && q.salesBy === me && !this.teamOf(q.siteId).length), run = this.hAct(), m0 = this.today().slice(0, 8) + '01', won = mine.filter(q => q.status === 'Finalised' && String(q.statusAt || '') >= m0), ST = ['Lead', 'Hot', 'In progress', 'Quotation shared', 'In final discussions', 'Finalised', 'Not finalised'];
     const days = q => { const d = q.statusAt || q.date; return d ? Math.max(0, Math.round((this.parseD(this.today()) - this.parseD(d)) / 864e5)) : null; };
     return h('div', { className: 'vd', 'data-r': 'home-sales' }, this.hTop(hot.length + ' client' + (hot.length === 1 ? '' : 's') + ' to follow up' + (fin.length ? ' · ' + fin.length + ' finalised, start form still open' : '')), this.hKs([[hot.length, 'to follow up', hot.length ? 'hot' : ''], [won.length, 'finalised this month'], [C.n ? Math.round(C.pct * 100) + '%' : '–', 'your conversion'], [run.length, 'your projects running']]),
       h('div', { key: 'cols', className: 'rl-cols' }, h('div', { className: 'rl-col' }, fin.length ? this.hCard('Finalised: fill the start form', this.hList(fin.map(q => ({ k: q.id, t: q.client, s: [q.site, q.no].filter(Boolean).join(' · '), act: [this.vBtn('Start form', () => this.startOpen(q.id), 'pri')], go: this.hGo({ view: 'quote', quoteId: q.id }) })), ''), null, 'fin') : null,
@@ -17553,7 +17569,7 @@ class Component extends DCLogic {
   _staff() {
     const S = this.state;
     const base = (S.seeded ? PEOPLE_LIST : PEOPLE_LIST.slice(0, 1)).filter(p => !S.removed[p[0]]);
-    const extra = S.extraPeople.map(p => [p.key, p.name, p.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(), p.role]);
+    const extra = this.crew().map(p => [p.key, String(p.name || ''), String(p.name || '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(), p.role]);
     return base.concat(extra).map(p => ({
       key: p[0],
       name: S.names[p[0]] !== undefined ? S.names[p[0]] : p[1],
@@ -17727,7 +17743,7 @@ class Component extends DCLogic {
     if ((this.state.invites || []).some(i => i.email.toLowerCase() === email.toLowerCase())) { this.toast('Already invited — resend from the list below'); return; }
     const mine = String((this.state.auth && this.state.auth.email) || (this.state.account && this.state.account.email) || '').toLowerCase();
     if (mine && email.toLowerCase() === mine) { this.toast('That is your own account, which already owns this space. To test, invite a second Google account.'); return; }
-    if ((this.state.extraPeople || []).some(p => String(p.email || '').toLowerCase() === email.toLowerCase())) { this.toast('This person is already on the team'); return; }
+    if (this.crew().some(p => String(p.email || '').toLowerCase() === email.toLowerCase())) { this.toast('This person is already on the team'); return; }
     const name = String(fm.name || '').trim() || email.split('@')[0];
     const role = fm.role || 'Site supervisor';
     const id = 'iv' + Date.now().toString(36);
@@ -18531,8 +18547,8 @@ class Component extends DCLogic {
 
     const kbCount = TRADES.filter(x => self.kbModel(x[0]).length > 0).length;
     const teamCount = S.seeded
-      ? PEOPLE_LIST.filter(p => !S.removed[p[0]]).length + S.extraPeople.length
-      : 1 + S.extraPeople.length;
+      ? PEOPLE_LIST.filter(p => !S.removed[p[0]]).length + self.crew().length
+      : 1 + self.crew().length;
     const docCount = DOCS.filter(d => S.role !== 'client' || d.group === 'Client').length;
     const gwCount = Object.keys(S.gw).filter(k => S.gw[k]).length;
     const AC2 = S.product === 'ac';
@@ -18623,7 +18639,7 @@ class Component extends DCLogic {
     const dsDone = dsSignedCount(site.id, site.dsDone);
     const inDesign = !(S.dockets[site.id] || site.stage === 'execution' || self.scopeOf(site.id));
     const qDesign = !!(self.scopeOf(site.id) && self.scopeOf(site.id).designDays && (site.day || 0) <= self.scopeOf(site.id).designDays);
-    const ownedBooks = BOOKS.filter(b => (SEED && b.owned) || S.bought[b.id] || b.price === 0);
+    const ownedBooks = BOOKS.filter(b => (SEED && b.owned) || S.bought[b.id] || b.price === 0 || self.isAdmin());
     const book = BOOKS.find(b => b.id === S.bookId) || BOOKS[0];
     const chIdx = Math.min(S.chapter, book.chapters.length - 1);
     const bookRow = b => ({
@@ -18982,7 +18998,7 @@ class Component extends DCLogic {
         const done = ownTasks.filter(t => self.taskStatus(t) === 'done').length;
         const projects = own.length;
         const finished = own.filter(st => sitePct(st) >= 100).length;
-        const team = 1 + (Array.isArray(S.extraPeople) ? S.extraPeople.length : Object.keys(S.extraPeople || {}).length);
+        const team = 1 + self.crew().length;
         const notes = (S.userNotes || []).length;
         const life = self.lifeMin(), streak = self.streak();
         const books = Object.keys(S.bought || {}).filter(k => S.bought[k]).length;
@@ -19477,7 +19493,7 @@ class Component extends DCLogic {
           onName: e => { const v = e.target.value; self.setState(s => ({ names: Object.assign({}, s.names, { [p[0]]: v }) })); },
           roleLocked: !owner,
           onRole: e => { if (!owner) { self.toast('Only the owner can change roles'); return; } const v = e.target.value; self.setState(s => ({ roles: Object.assign({}, s.roles, { [p[0]]: v }) })); },
-          del: () => self.setState(s => ({ removed: Object.assign({}, s.removed, { [p[0]]: true }) }))
+          del: () => self.crewDrop(p[0], S.names[p[0]] !== undefined ? S.names[p[0]] : p[1])
         })))); },
       get domain() { return 'domain' in __lz ? __lz.domain : (__lz.domain = ({
         host: S.domain.host,
@@ -21663,7 +21679,7 @@ class Component extends DCLogic {
             onName: e => { const v = e.target.value; self.setState(s => ({ names: Object.assign({}, s.names, { [key]: v }) })); },
             roleLocked: !owner,
             onRole: e => { if (!owner) { self.toast('Only the owner can change roles'); return; } const v = e.target.value; self.setState(s => ({ roles: Object.assign({}, s.roles, { [key]: v }) })); self.toast(name + ' is now ' + v); },
-            del: () => { self.setState(s => ({ removed: Object.assign({}, s.removed, { [key]: true }) })); self.toast(name + ' removed from this space'); },
+            del: () => self.crewDrop(key, name),
             mail: () => self.openMail(STUDIO + ' — ' + (all[0] ? all[0].short : 'studio') + ' update', 'Hello ' + name + ',\n\n', [p[4] || (key + '@' + STUDIO.toLowerCase().replace(/[^a-z]+/g, '') + '.in')])
           };
         });

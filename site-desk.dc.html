@@ -21,10 +21,10 @@
 <div style="display:flex;flex-direction:column;gap:10px">
 <div data-r="deskrow" style="display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:8px">
 <input value="{{ ap.title }}" onChange="{{ ap.setTitle }}" placeholder="What needs approval — e.g. Kitchen laminate: Merino 7051" style="height:40px;box-sizing:border-box;background:var(--surf,#151b23);border:1px solid var(--ln2,#2c3540);border-radius:10px;color:var(--tx,#e7edf4);padding:0 12px;font-size:13px;outline:none;min-width:0"></input>
-<select value="{{ ap.kind }}" onChange="{{ ap.setKind }}" style="height:40px;background:var(--surf,#151b23);border:1px solid var(--ln2,#2c3540);border-radius:10px;color:var(--tx,#e7edf4);padding:0 8px;font-size:12.5px;outline:none"><option value="Design">Design / render</option><option value="Material">Material choice</option><option value="Quote">Quote</option><option value="Drawing">Drawing</option></select>
+<select value="{{ ap.kind }}" onChange="{{ ap.setKind }}" style="height:40px;background:var(--surf,#151b23);border:1px solid var(--ln2,#2c3540);border-radius:10px;color:var(--tx,#e7edf4);padding:0 8px;font-size:12.5px;outline:none"><option value="Design">Design / render</option><option value="Material">Material choice</option><option value="Drawing">Drawing</option></select>
 <div onClick="{{ ap.add }}" style="height:40px;padding:0 16px;border-radius:20px;background:var(--ac,#0b6bcb);color:#ffffff;display:flex;align-items:center;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap">Request</div>
 </div>
-<sc-if value="{{ ap.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:28px 0;text-align:center;font-size:12.5px;color:var(--fnt,#6b7787)">Ask the client to approve a render, material or quote. Every answer is logged with the date.</div></sc-if>
+<sc-if value="{{ ap.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:28px 0;text-align:center;font-size:12.5px;color:var(--fnt,#6b7787)">Ask the client to approve a render, a material or a drawing. Every answer is logged with the date.</div></sc-if>
 <sc-for list="{{ ap.list }}" as="a" hint-placeholder-count="0">
 <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--ln,#232b36);background:var(--surf,#151b23);border-radius:12px;flex-wrap:wrap">
 <span style="flex:none;font-size:10px;font-weight:700;padding:5px 8px;border-radius:6px;background:var(--s2,#1b222b);color:var(--mut,#8a97a6)">{{ a.kind }}</span>
@@ -225,7 +225,7 @@ class Component extends DCLogic {
       phone: S.phone, setPhone: mk('phone'), phoneHint: S.phone ? '' : 'Add it once; every WhatsApp button uses it',
       ap: { title: S.apT, setTitle: mk('apT'), kind: S.apK, setKind: mk('apK'), empty: !S.approvals.length,
         add: () => { const t = S.apT.trim(); if (!t) return; self.setList('approvals', l => [{ id: uid(), title: t, kind: S.apK, status: 'pending', at: Date.now() }].concat(l)); self.setState({ apT: '' }); },
-        list: S.approvals.map(a => ({ title: a.title, kind: a.kind, pending: a.status === 'pending', meta: 'Asked ' + stamp(a.at) + (a.doneAt ? ' · answered ' + stamp(a.doneAt) : ''),
+        list: S.approvals.map(a => ({ title: a.title, kind: a.kind === 'Quote' ? 'Cost' : a.kind, pending: a.status === 'pending', meta: 'Asked ' + stamp(a.at) + (a.doneAt ? ' · answered ' + stamp(a.doneAt) : ''),
           st: a.status === 'approved' ? 'Approved' : a.status === 'declined' ? 'Declined' : 'Waiting', stC: a.status === 'approved' ? '#12855c' : a.status === 'declined' ? '#c73e34' : '#b45309',
           wa: () => self.wa('Hi, for ' + site + ' we need your approval on: ' + a.title + '. Please reply YES to approve or tell us what to change. — ' + (P.studio || 'Studio')),
           yes: () => self.setList('approvals', l => l.map(x => x.id === a.id ? Object.assign({}, x, { status: 'approved', doneAt: Date.now() }) : x)),

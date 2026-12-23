@@ -8266,7 +8266,7 @@ const AirScene = (function () {
   function resize() {
     if (!cv) return;
     dpr = lite ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-    W = window.innerWidth; H = window.innerHeight;
+    W = window.innerWidth; H = window.innerHeight; if (!W || !H) return;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     scale = Math.max(W / WW, H / WH) * 1.08;
     stat.width = Math.ceil(WW * scale * dpr); stat.height = Math.ceil(WH * scale * dpr);
@@ -8292,6 +8292,7 @@ const AirScene = (function () {
     const t = (ts - t0) / 1000;
     if (drawn < 1) { drawn = Math.min(1, drawn + dt / 3.2); paintStatic(drawn); }
     px += (mx - px) * 0.04; py += (my - py) * 0.04;
+    if (!stat.width || !stat.height) { raf = requestAnimationFrame(frame); return; }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
     ctx.drawImage(stat, (ox + px * -10) * dpr, (oy + py * -8) * dpr);
     ctx.setTransform(scale * dpr, 0, 0, scale * dpr, (ox + px * -14) * dpr, (oy + py * -10) * dpr);
@@ -9519,12 +9520,30 @@ class Component extends DCLogic {
     try {
       const last = localStorage.getItem('airup:last');
       const hit = last ? this.readIndex()[last] : null;
-      const data = (hit && this.readSpace(hit.key)) || this.readSpace('airup:v1');
+      // a copy without a name on it is opened only when no account has been used here
+      const at = hit ? hit.key : last ? '' : 'airup:v1', data = at ? this.readSpace(at) : null; this._copyKey = data ? at : '';
       if (data) {
         if (last) data.sessionEmail = last;
         this.setState(data);
       }
     } catch (e) {}
+  }
+  // Somebody signs in where another account was used before: that account's copy leaves this device before anything of it is
+  // shown, saved or sent. Work of theirs that had not reached their account waits here, closed, until they sign in again.
+  copyOf(u) {
+    const S = this.state, em = String((u && u.email) || '').trim().toLowerCase(), mine = 'airup:acct:' + this.emailSlug(em), key = this._copyKey || '', mem = !!(S.auth && S.auth.id && u && S.auth.id !== u.id);
+    if (!em || (!mem && (key.indexOf('airup:acct:') !== 0 || key === mine))) return false;
+    let n = 0; try { const g = JSON.parse(sessionStorage.getItem('airup:copy') || '{}'); n = g.u === u.id && Date.now() - g.at < 20000 ? g.n : 0; sessionStorage.setItem('airup:copy', JSON.stringify({ u: u.id, at: Date.now(), n: n + 1 })); } catch (e) {} if (n > 2) return false;
+    this._noSave = true; clearInterval(this._cloudP); clearTimeout(this._cloudT); clearTimeout(this._baseT);
+    const F = ['airup:dirty', 'airup:dirtySpace', 'airup:space', 'airup:limited'], go = f => { try { f(); } catch (e) {} }; let last = ''; go(() => { last = String(localStorage.getItem('airup:last') || ''); });
+    if (key && key !== mine && (!last || 'airup:acct:' + this.emailSlug(last) === key)) {
+      const keep = {}; go(() => { F.forEach(k => { const v = localStorage.getItem(k); if (v != null) keep[k] = v; localStorage.removeItem(k); }); });
+      const stay = keep['airup:dirty'] === '1' || !keep['airup:space'];      // not in an account yet, so this copy is the only one
+      if (stay) go(() => localStorage.setItem('airup:flags:' + key, JSON.stringify(keep))); else this.removeSpace(key);
+      go(() => { const ix = this.readIndex(); Object.keys(ix).forEach(e => { if (e === em || ix[e].key === key && !stay) delete ix[e]; }); localStorage.setItem('airup:index', JSON.stringify(ix)); });
+    }
+    go(() => { const b = JSON.parse(localStorage.getItem('airup:flags:' + mine) || 'null'); if (b) { F.forEach(k => { if (b[k] != null) localStorage.setItem(k, b[k]); }); localStorage.removeItem('airup:flags:' + mine); const ix = this.readIndex(); ix[em] = { key: mine, label: 'your space' }; localStorage.setItem('airup:index', JSON.stringify(ix)); } });
+    go(() => localStorage.setItem('airup:last', em)); location.reload(); return true;
   }
   resetAll() {
     this._noSave = true;
@@ -10234,14 +10253,15 @@ class Component extends DCLogic {
     if (!this.skCanWatch()) { this.toast('Folder watching works in Chrome or Edge on airup.space. Use Import file here instead.'); return; }
     try {
       const dir = await window.showDirectoryPicker({ id: 'airup-sketchup', mode: 'read' });
-      this._skDir = dir; await this.skIDB(true, dir);
+      this._skDir = dir; await this.skIDB(true, dir); try { localStorage.setItem('airup:skUid', (this.state.auth || {}).id || ''); } catch (e) {}
       this.setState({ skWatch: dir.name, skWatchState: 'on' });
       this.toast('Watching ' + dir.name + ' — new SketchUp exports land in Quotes');
       this.skTick(true);
     } catch (e) { if (e && e.name !== 'AbortError') this.toast('Could not open that folder'); }
   }
   async skResume() {
-    if (!this.skCanWatch() || this._skTried) return; this._skTried = true;
+    if (!this.skCanWatch() || this._skTried) return; let uid = ''; try { uid = localStorage.getItem('airup:skUid') || ''; } catch (e) {} const m = this.mineHere(uid); if (!m) return; this._skTried = true;
+    if (m === 'take') try { localStorage.setItem('airup:skUid', this.state.auth.id); } catch (e) {}
     const dir = await this.skIDB(false); if (!dir) return;
     let p = 'prompt'; try { p = await dir.queryPermission({ mode: 'read' }); } catch (e) {}
     this._skDir = dir;
@@ -10253,7 +10273,7 @@ class Component extends DCLogic {
     try { const p = await dir.requestPermission({ mode: 'read' }); if (p === 'granted') { this.setState({ skWatchState: 'on' }); this.skTick(true); } } catch (e) {}
   }
   async skTick(force) {
-    const dir = this._skDir; if (!dir || this.state.skWatchState !== 'on') return;
+    const dir = this._skDir; if (!dir || this.state.skWatchState !== 'on') return; let uid = ''; try { uid = localStorage.getItem('airup:skUid') || ''; } catch (e) {} if (!this.mineHere(uid)) return;
     if (!force && Date.now() - (this._skAt || 0) < 12000) return; this._skAt = Date.now();
     const found = [];
     const walk = async (h, depth, rel) => {
@@ -11240,8 +11260,17 @@ class Component extends DCLogic {
   }
 
   // ===== Airavarta Studio link: SketchUp "Send to Quotation" lands here priced, quotations sync both ways, shared rate card =====
-  stCfg() { try { return Object.assign({ url: 'http://localhost:8765', on: false, done: {}, init: false }, JSON.parse(localStorage.getItem('airup.studio') || '{}')); } catch (e) { return { url: 'http://localhost:8765', on: false, done: {}, init: false }; } }
-  stCfgSet(p) { const c = Object.assign(this.stCfg(), p); try { localStorage.setItem('airup.studio', JSON.stringify(c)); } catch (e) {} return c; }
+  // The link to Studio and the export folder live in this browser. They belong to the account that connected them: somebody
+  // else who signs in to AirUP on this computer gets none of its quotations, and cannot change or delete one there.
+  mineHere(uid) {
+    const S = this.state, me = S.auth ? String(S.auth.id || '') : ''; if (uid) return uid === me && S.cloudState !== 'syncing'; if (!me) return !this.cloudOn();      // with nobody signed in there is no studio to put a quotation in
+    // connected before this rule: the studio that works with these quotations takes it over, once it has loaded
+    return S.cloudState === 'live' && S.spaceReady && S.cloudId && !S.seeded && this.is('O') && (S.quotes || []).some(q => q.studioId && (q.siteId || q.started)) ? 'take' : false;
+  }
+  stRaw() { try { return Object.assign({ url: 'http://localhost:8765', on: false, done: {}, init: false }, JSON.parse(localStorage.getItem('airup.studio') || '{}')); } catch (e) { return { url: 'http://localhost:8765', on: false, done: {}, init: false }; } }
+  stCfg() { const c = this.stRaw(); if (!c.on) return c; const m = this.mineHere(c.uid); if (m === 'take') { c.uid = this.state.auth.id; this.stCfgSet({ uid: c.uid }); } else if (!m) { c.on = false; c.other = !!c.uid && c.uid !== String((this.state.auth || {}).id || ''); } return c; }
+  stCfgSet(p) { const c = Object.assign(this.stRaw(), p); try { localStorage.setItem('airup.studio', JSON.stringify(c)); } catch (e) {} return c; }
+  stBoot() { if (this._stIv || Date.now() - (this._stTry || 0) < 2500) return; this._stTry = Date.now(); this.stTick(true); }
   async stFetch(path, body) {
     const c = this.stCfg(), url = String(c.url || 'http://localhost:8765').replace(/\/+$/, '') + path;
     const opt = { method: body === undefined ? 'GET' : 'POST', cache: 'no-store', mode: 'cors' };
@@ -11254,18 +11283,19 @@ class Component extends DCLogic {
   }
   stConnect() {
     const url = String(this.state.stUrlDraft || this.stCfg().url || 'http://localhost:8765').trim().replace(/\/+$/, '');
-    this.stCfgSet({ url: url, on: true, show: true });
+    const was = this.stRaw(), me = this.state.auth ? String(this.state.auth.id || '') : ''; if (was.on && was.uid && was.uid !== me) { this.toast('Studio on this ' + this.deviceLabel() + ' is connected to another AirUP account. Switch it off there first.'); return; }
+    this.stCfgSet({ url: url, on: true, show: true, uid: me });
     this.setState({ stState: 'checking', stUrlDraft: null });
     this.stTick(true);
   }
-  stDisconnect() { this.stCfgSet({ on: false, show: false }); this.setState({ stShow: false }); clearInterval(this._stIv); this._stIv = null; this.setState({ stState: null }); this.toast('Studio link switched off on this computer'); setTimeout(() => this.stHubTrack(), 0); }
+  stDisconnect() { this.stCfgSet({ on: false, show: false, uid: '' }); this.setState({ stShow: false }); clearInterval(this._stIv); this._stIv = null; this.setState({ stState: null }); this.toast('Studio link switched off on this computer'); setTimeout(() => this.stHubTrack(), 0); }
   async stTick(force) {
     const c = this.stCfg(); if (!c.on) return;
     if (!this._stIv) this._stIv = setInterval(() => { try { this.stTick(); } catch (e) {} }, 10000);
     if (this._stBusy || (!force && Date.now() - (this._stAt || 0) < 9000)) return;
     this._stBusy = true; this._stAt = Date.now();
     try {
-      const list = await this.stFetch('/api/sketchup/list');
+      const list = await this.stFetch('/api/sketchup/list'); if (!this.stCfg().on) { this._stBusy = false; return; }
       if (this.state.stState !== 'ok') this.setState({ stState: 'ok', stErr: '' });
       await this.stSketchup((list && list.items) || [], force);
       this.stHubTrack();
@@ -11354,7 +11384,7 @@ class Component extends DCLogic {
   // ---- quotations: Studio → AirUP ----
   async stPullQuotes() {
     const j = await this.stFetch('/api/quotes'); const items = (j && j.items) || [];
-    const all = this.quotesAll(); let added = 0, updated = 0; const next = all.slice();
+    const all = this.quotesAll(), was = this.state.quotes; let added = 0, updated = 0; const next = all.slice();
     const gone = this.state.quoteDel || {};
     for (const it of items) {
       if (this._stPushing && this._stPushing[it.id]) continue;
@@ -11372,7 +11402,8 @@ class Component extends DCLogic {
       const q = this.stFromDoc(doc, cur);
       if (cur) { next[k] = q; updated++; } else { next.unshift(q); added++; }
     }
-    if (added || updated) {
+    if ((added || updated) && this.stCfg().on) {
+      if (this.state.quotes !== was) { this._stQAt = 0; return; }      // the list changed while Studio answered: nothing is put over it, the next round looks again
       this._undoing = true;
       this.setState({ quotes: next });
       if (added) this.toast(added + ' quotation' + (added === 1 ? '' : 's') + ' from Studio' + (updated ? ', ' + updated + ' updated' : ''));
@@ -11886,14 +11917,14 @@ class Component extends DCLogic {
     const viaName = host ? host.by + "'s " + host.device : '';
     const fail = e => self.toast((e && e.message) || String(e));
     qv.st = {
-      show: (c.on || !!c.show || !!S.stShow || via) && (self.isAdmin() || c.on || via), on: c.on && !via, off: !c.on && !via, via: via, viaName: viaName, hide: () => { self.stCfgSet({ show: false }); self.setState({ stShow: false }); }, ok: st === 'ok' || via, down: st === 'down' && !via, checking: st === 'checking' && !via,
+      show: (c.on || (!!c.show && !c.other) || !!S.stShow || via) && (self.isAdmin() || c.on || via), on: c.on && !via, off: !c.on && !via, via: via, viaName: viaName, hide: () => { self.stCfgSet({ show: false }); self.setState({ stShow: false }); }, ok: st === 'ok' || via, down: st === 'down' && !via, checking: st === 'checking' && !via,
       viaSync: () => { self.toast('Syncing with Studio through ' + viaName + '…'); self.stAsk('sync', {}, 120000).then(() => { self.cloudPull(); self.toast('Synced with Studio through ' + viaName); }).catch(fail); },
       phoneNote: !c.on && !via ? (seen ? 'Studio was last live through ' + seen.by + "'s " + seen.device + ' at ' + new Date(seen.at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + '. Open AirUP on that computer and this ' + dev + ' can use Studio again.' : 'On a phone or tablet, Studio works through the computer that runs it: open AirUP (airup.space) on that computer with Studio connected, and every device in this space can price models, save quotations and sync from here.') : '',
       url: S.stUrlDraft != null ? S.stUrlDraft : c.url,
       onUrl: e => self.setState({ stUrlDraft: e.target.value }),
       connect: () => self.stConnect(), disconnect: () => self.stDisconnect(), sync: () => { self.stTick(true); self.toast('Checking Studio…'); },
       dot: st === 'ok' || via ? '#2f9a6a' : st === 'down' ? '#e0574b' : st === 'checking' ? '#c99a2e' : 'var(--fnt)',
-      status: via ? 'Live through ' + viaName + ' — Studio runs there; this ' + dev + ' prices models, saves quotations and syncs through it' : st === 'ok' ? 'Connected to Airavarta Studio' + (S.stSynced ? ' · synced ' + new Date(S.stSynced).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : '') + (this._hubUp ? ' · serving the phones and tablets of this space' : '') : st === 'down' ? (S.stErr || 'Studio not reachable') : st === 'checking' ? 'Looking for Studio at ' + c.url + '…' : 'Not connected on this ' + dev,
+      status: via ? 'Live through ' + viaName + ' — Studio runs there; this ' + dev + ' prices models, saves quotations and syncs through it' : st === 'ok' ? 'Connected to Airavarta Studio' + (S.stSynced ? ' · synced ' + new Date(S.stSynced).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : '') + (this._hubUp ? ' · serving the phones and tablets of this space' : '') : st === 'down' ? (S.stErr || 'Studio not reachable') : st === 'checking' ? 'Looking for Studio at ' + c.url + '…' : c.other ? 'Studio on this ' + dev + ' is connected to another AirUP account' : 'Not connected on this ' + dev,
       busy: !!S.stBusyName, busyName: S.stBusyName || '',
       recent: (via ? (host.recent || []) : (this._stRecent || [])).slice(0, 6).map(x => ({ name: x.name, when: new Date(x.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
         price: () => via ? (self.toast('Pricing ' + x.name + ' on ' + viaName + '…'), self.stAsk('price', { name: x.name }, 180000).then(r => { self.toast('Priced ' + x.name + ' in Studio — opening'); self.stOpenWhen(r && r.quoteId); }).catch(fail)) : self.stPrice(x.name).catch(e => self.toast('Could not price ' + x.name + ': ' + (e.message || e))) })),
@@ -12369,7 +12400,7 @@ class Component extends DCLogic {
       this.setState({ view: hr ? 'dashboard' : back ? 'quote' : 'projects', quoteId: back ? back.id : this.state.quoteId });
       if (!hr) this.toast(back ? 'That project was removed — here is its quotation' : 'That project is no longer here');
     }
-    try { this.quoteSyncWatch && this.quoteSyncWatch(); this.quoteHashWatch(); this.skResume(); if (this.state.view === "quote" || this.state.view === "dashboard") this.skTick(); this.rcApply(); this.privCleanup(); if (this.state.view === 'models') this.setState({ view: 'dashboard' }); this.toolHook(); if (!this._stBoot) { this._stBoot = 1; this.stTick(true); } this.stHub(); } catch (e) {}
+    try { this.quoteSyncWatch && this.quoteSyncWatch(); this.quoteHashWatch(); this.skResume(); if (this.state.view === "quote" || this.state.view === "dashboard") this.skTick(); this.rcApply(); this.privCleanup(); if (this.state.view === 'models') this.setState({ view: 'dashboard' }); this.toolHook(); this.stBoot(); this.stHub(); } catch (e) {}
     this.applyTheme();
     this.navWatch();
     this.vWatch();
@@ -13619,6 +13650,7 @@ class Component extends DCLogic {
     } catch (e) {}
     // open at once with the account this device already knows; the sign-in service confirms it when it answers
     const kept = this._expired ? null : this.authKept();
+    if (kept && !this.freshAuthInUrl() && this.copyOf(kept)) return;
     if (kept && !this.freshAuthInUrl()) this.setState({ auth: { id: kept.id, email: String(kept.email || '').toLowerCase(), name: (kept.user_metadata || {}).full_name || (kept.user_metadata || {}).name || '', avatar: (kept.user_metadata || {}).avatar_url || '' }, authReady: true, cloudState: 'syncing', sessionEmail: String(kept.email || '').toLowerCase() });
     try {
       const { data, error } = await c.auth.getSession();
@@ -13720,8 +13752,8 @@ class Component extends DCLogic {
   }
   async afterAuth(u) {
     // getSession and onAuthStateChange both fire on load; run the restore once
-    if (this._authFor === u.id) return;
-    this._authFor = u.id;
+    if (this._authFor === u.id || this.copyOf(u)) return;
+    this._authFor = u.id; this._copyKey = 'airup:acct:' + this.emailSlug(u.email);
     this.markSeen();
     // drop the sign-in tokens from the address bar so a refresh or share never reuses them
     try { if (this.freshAuthInUrl()) history.replaceState(null, '', location.pathname); } catch (e) {}

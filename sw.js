@@ -5,19 +5,27 @@
 //  • Book pages, covers, icons and the React/Supabase/font libraries: cache first,
 //    so they download once and the app opens fast and offline after that.
 // Bump VERSION whenever you want every installed copy to drop its old cache.
-const VERSION = 'airup-v38-1';
+const VERSION = 'airup-v38-2';
 const SHELL = ['./', './index.html', './support.js', './cutlist.dc.html', './vendor.html', './site-desk.dc.html', './manifest.webmanifest', './logo.png', './icon-192.png', './icon-512.png', './vendor/react.production.min.js', './vendor/react-dom.production.min.js', './vendor/supabase.js'];
 const LIBS = ['unpkg.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
+// The new files come from the site itself: the host lets a browser keep its own copy for 10 minutes, and with that
+// copy "Refresh" brought the old version back. All of them or none: when the signal drops half way, this version is
+// not taken, the saved copy stays as it is and the browser tries again later.
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).catch(() => {}));
-  self.skipWaiting();
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => {
+    self.skipWaiting();
+    // when the app is opened in this very moment, the browser can forget that and keep the new version waiting for as long as the page is open: ask again
+    [1000, 3000, 8000].forEach(ms => setTimeout(() => self.skipWaiting(), ms));
+  }));
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
+      // every open page hears which version is here now, also one that was opened while the download was already under way
+      .then(() => self.clients.matchAll({ type: 'window' })).then(list => list.forEach(c => c.postMessage({ type: 'airup-new-version', id: VERSION })))
   );
 });
 
@@ -46,7 +54,7 @@ self.addEventListener('fetch', e => {
   // the app page and support.js: saved copy now, fresh copy in the background
   if ((nav && !url.search) || /\/support\.js$/.test(url.pathname)) {
     e.respondWith(caches.open(VERSION).then(c => c.match(key, { ignoreSearch: true }).then(hit => {
-      const fresh = fetch(req).then(res => {
+      const fresh = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
         if (res && res.ok) {
           const copy = res.clone();
           if (hit) Promise.all([hit.clone().text(), res.clone().text()]).then(([a, b]) => {

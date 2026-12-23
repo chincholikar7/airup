@@ -4154,6 +4154,9 @@ Choose files
 <h1 data-r="h1" style="margin:0 0 6px;font-size:24px;font-weight:600;letter-spacing:-.025em">Settings</h1>
 <div style="font-size:11.5px;color:var(--mut);margin-bottom:6px">{{ setSubline }}</div>
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+<span data-r="appver" style="font:600 12.5px/1.5 'Plus Jakarta Sans',sans-serif;color:var(--tx)">{{ diag.ver }}</span>
+<sc-if value="{{ diag.latest }}" hint-placeholder-val="{{ false }}"><span data-r="applatest" style="font:600 10.5px/1 'Plus Jakarta Sans',sans-serif;padding:6px 10px;border-radius:999px;background:rgba(18,133,92,.16);color:color-mix(in srgb,#12a06d 62%,var(--tx));white-space:nowrap">✓ Latest version</span></sc-if>
+<sc-if value="{{ diag.older }}" hint-placeholder-val="{{ false }}"><button type="button" data-r="appupdate" onClick="{{ diag.reload }}" style="height:30px;padding:0 14px;border-radius:999px;border:none;background:var(--ac);color:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">{{ diag.olderLabel }}</button></sc-if>
 <div onClick="{{ diag.copy }}" title="Tap to copy" style="font:400 10.5px/1.5 'Plus Jakarta Sans',sans-serif;color:var(--fnt);cursor:pointer">{{ diag.line }}</div>
 <button type="button" onClick="{{ diag.reload }}" style="height:24px;padding:0 10px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx3);font-size:10.5px;font-weight:600;cursor:pointer">Reload app</button>
 </div>
@@ -6867,7 +6870,8 @@ const LEADS = { hook: '' };
 // sign-in so the new interface can be reviewed. On airup.space and github.io the
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
-const BUILD = 'v37 · 23 Dec 2026';
+// both come from the release number the build is made with (sw.js carries the same one), so the label can never stay behind
+const BUILD = 'v38.2 · 23 Dec 2026', BUILD_ID = 'airup-v38-2';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -9271,7 +9275,7 @@ class Component extends DCLogic {
     seat: 'owner', setupErr: '',
     navStack: [],
     srvOwned: {}, guideFull: {}, pdfUrl: {}, bookFail: {},
-    outOpen: false, updateReady: false, installNo: false, installDev: '', sbOpen: false,
+    outOpen: false, updateReady: false, verLive: '', installNo: false, installDev: '', sbOpen: false,
     cutlists: {}, desk: {}, autoFired: {}, todayOpen: true, swirl: null, swirlT: 0, swirlGame: null,
     news: [], newsOpen: false, newsForm: {}, newsBusy: false, newsSeenAt: 0,
     airaFiles: [], airaReading: false, airaOpen: false, airaMsgs: [], airaDraft: '', airaBusy: false, airaListen: false, airaMute: false, airaTalk: false,
@@ -9398,12 +9402,25 @@ class Component extends DCLogic {
       if (!document.querySelector('link[rel="manifest"]')) {
         const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l);
       }
+      if (!this.inFrame()) this.verWatch();
       if ('serviceWorker' in navigator && location.protocol === 'https:' && !this.inFrame()) {
-        const hadSw = !!navigator.serviceWorker.controller;
+        // just opened (or not signed in) and nothing typed: nobody is mid-edit, the new version is taken at once; otherwise the notice offers it
+        ['pointerdown', 'keydown'].forEach(k => window.addEventListener(k, () => { this._touched = true; }, { once: true, capture: true, passive: true }));
+        window.addEventListener('input', () => { this._typedAt = Date.now(); }, { capture: true, passive: true });
+        const take = () => {
+          if (this._reloading) return;
+          let last = 0; try { last = +sessionStorage.getItem('airup:took') || 0; } catch (e) {}
+          // by itself at most once a minute, so that a host that answers with two versions for a moment can never set off a chain of reloads
+          if (Date.now() - last > 60000 && !this._typedAt && (performance.now() < (this._touched ? 5000 : 20000) || (CLOUD_LOGIN && !this.state.auth))) {
+            this._reloading = true; try { sessionStorage.setItem('airup:took', String(Date.now())); } catch (e) {}
+            try { this.saveNow(); } catch (e) {} location.reload(); return;
+          }
+          this.setState({ updateReady: true });
+        };
         navigator.serviceWorker.register('sw.js').then(reg => {
           reg.addEventListener('updatefound', () => {
             const w = reg.installing;
-            if (w) w.addEventListener('statechange', () => { if (w.state === 'activated' && hadSw) this.setState({ updateReady: true }); });
+            if (w) w.addEventListener('statechange', () => { if (w.state === 'activated') this.verCheck().then(newer => { if (newer) take(); }); });
           });
           // look for a new deploy whenever the app comes back to the front
           this._swReg = reg;
@@ -9413,20 +9430,42 @@ class Component extends DCLogic {
         }).catch(() => {});
         // the saved copy opened at once; if a newer deploy was found alongside, offer it
         navigator.serviceWorker.addEventListener('message', ev => {
-          if (!(ev.data && ev.data.type === 'airup-new-version')) return;
-          // found within the first seconds of a launch: nobody is mid-edit, take it now
-          if (performance.now() < 5000 && !this._reloading) { this._reloading = true; try { this.saveNow(); } catch (e) {} location.reload(); return; }
-          this.setState({ updateReady: true });
+          if (!(ev.data && ev.data.type === 'airup-new-version') || (ev.data.id && !this.verNewer(ev.data.id))) return;
+          take();
         });
         // when a new version is waiting and the app goes to the background, the next open is the new one
-        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && this.state.updateReady && !this._reloading) { this._reloading = true; try { this.saveNow(); } catch (e) {} location.reload(); } });
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && this.state.updateReady && !this._reloading && Date.now() - (this._typedAt || 0) > 600000) { this._reloading = true; try { this.saveNow(); } catch (e) {} location.reload(); } });
       }
     } catch (e) {}
+  }
+  // ---- the version: mine is BUILD_ID, the one on the site stands in its sw.js ----
+  verName(id) { return String(id || '').replace(/^airup-v/, '').replace(/-/g, '.'); }
+  verNewer(id) {
+    const n = v => this.verName(v).split('.').map(x => +x || 0), a = n(id), b = n(BUILD_ID);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return !!id && d > 0; }
+    return false;
+  }
+  async verCheck() {
+    this._verAt = Date.now(); let id = '';
+    try { const r = await fetch('sw.js?v=' + Date.now(), { cache: 'no-store' }); if (r.ok) id = ((await r.text()).match(/const VERSION = '(airup-v[0-9-]+)'/) || [])[1] || ''; } catch (e) {}
+    if (id !== this.state.verLive) this.setState({ verLive: id });
+    return this.verNewer(id);
+  }
+  // a browser that keeps no saved copy (a private window, a tab open for days) has nobody to tell it: ask when it comes back to the front
+  verWatch() {
+    let asked = Date.now();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' || (navigator.serviceWorker && navigator.serviceWorker.controller) || Date.now() - asked < 600000) return;
+      asked = Date.now();
+      this.verCheck().then(newer => { if (newer) this.setState({ updateReady: true }); });
+    });
   }
   // drop every saved copy of the app and start again from the server: the way out of a stale install
   async hardReload() {
     try { this.saveNow(); } catch (e) {}
     this.toast('Fetching the latest AirUP…');
+    try { await Promise.race([Promise.all([location.pathname, 'support.js'].map(u => fetch(u, { cache: 'reload' }))), new Promise(r => setTimeout(r, 8000))]); }
+    catch (e) { this.toast('No connection to the site right now, so AirUP stays as it is'); return; }      // without a network the saved copy is all there is
     try { if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } } catch (e) {}
     try { if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); } } catch (e) {}
     setTimeout(() => { try { location.replace(location.pathname + '?r=' + Date.now()); } catch (e) { location.reload(); } }, 150);
@@ -12388,6 +12427,7 @@ class Component extends DCLogic {
     try {
       const S = this.state, n = ((S.feed || {})[S.siteId] || []).length, key = S.siteId + ':' + S.ovSec + ':' + n;
       if (S.view === 'site' && S.siteTab === 'overview' && S.ovSec === 'chat' && this._chatKey !== key) { this._chatKey = key; setTimeout(() => { const el = document.querySelector('[data-r="chatlog"]'); if (el) el.scrollTop = el.scrollHeight; }, 60); }
+      if (S.view === 'settings' && Date.now() - (this._verAt || 0) > 60000) this.verCheck();
       if (S.view === 'settings' && S.auth && Date.now() - (this._spTry || 0) > 60000) { this._spTry = Date.now(); this.loadSpaces(true); }
       const sec = S.view === 'site' && S.siteTab === 'overview' && this.phone() ? (S.ovSec || '') : '';
       if (document.documentElement.dataset.sec !== sec) { if (sec) document.documentElement.dataset.sec = sec; else delete document.documentElement.dataset.sec; }
@@ -19867,8 +19907,9 @@ class Component extends DCLogic {
       })())); },
       diag: (function () {
         const pane = typeof document !== 'undefined' ? document.querySelector('[data-r="pane"]') : null, shell = typeof document !== 'undefined' ? document.querySelector('[data-r="shell"]') : null;
-        const line = 'AirUP ' + BUILD + ' · ' + (typeof window !== 'undefined' ? window.innerWidth + '×' + window.innerHeight : '') + (shell ? ' · shell ' + shell.offsetHeight : '') + (pane ? ' · page ' + pane.clientHeight + '/' + pane.scrollHeight + (pane.scrollHeight > pane.clientHeight + 4 ? ' scrolls' : ' fits') : '') + (self.isStandalone() ? ' · installed' : ' · browser');
-        return { line: line, copy: () => { try { navigator.clipboard.writeText(line + ' · ' + navigator.userAgent); self.toast('Copied — paste it to me if something looks wrong'); } catch (e) {} }, reload: () => self.hardReload() };
+        const line = (typeof window !== 'undefined' ? window.innerWidth + '×' + window.innerHeight : '') + (shell ? ' · shell ' + shell.offsetHeight : '') + (pane ? ' · page ' + pane.clientHeight + '/' + pane.scrollHeight + (pane.scrollHeight > pane.clientHeight + 4 ? ' scrolls' : ' fits') : '') + (self.isStandalone() ? ' · installed' : ' · browser');
+        const newer = self.verNewer(S.verLive);
+        return { ver: 'AirUP ' + BUILD, latest: !!S.verLive && !newer, older: newer, olderLabel: 'Update to ' + self.verName(S.verLive), line: line, copy: () => { try { navigator.clipboard.writeText('AirUP ' + BUILD + ' · ' + line + ' · ' + navigator.userAgent); self.toast('Copied — paste it to me if something looks wrong'); } catch (e) {} }, reload: () => self.hardReload() };
       })(),
       syncDot: (function () {
         if (!self.cloudOn() || !S.auth) return { display: 'none', color: 'transparent', halo: 'transparent', title: '', tap: () => {} };

@@ -1314,6 +1314,57 @@ html[data-lite] [data-r="pane"] h1[data-r="h1"]::after{animation:none}
 [data-r="tday"]>span[data-k="now"]{background:var(--acs);color:var(--ac)}[data-r="tday"]>span[data-k="late"]{background:rgba(209,85,74,.14);color:#d1554a}[data-r="tday"]>span[data-k="soon"]{background:var(--chip);color:var(--tx3)}[data-r="tday"]>span[data-k=""]{display:none}
 [data-r="trow"][data-now="1"]{box-shadow:inset 3px 0 0 var(--ac)}
 [data-r="sitegroups"]{margin:0 0 0 -6px}
+
+/* ===== v40 · process library v4 ===== */
+[data-r="siterules"]{border:1px solid var(--ln);background:var(--surf);border-radius:14px;margin:18px 0 0;overflow:hidden}
+[data-r="siterules"]>button{width:100%;display:flex;align-items:center;gap:10px;padding:13px 16px;border:0;background:none;color:var(--tx);cursor:pointer;text-align:left;font:500 12px/1.4 'Plus Jakarta Sans',sans-serif}
+[data-r="siterules"]>button [data-ic="shield"]{width:16px;height:16px;flex:none;color:#c73e34}
+[data-r="siterules"]>button b{font-weight:600;font-size:13px;white-space:nowrap}[data-r="siterules"]>button>span:nth-of-type(2){color:var(--mut);flex:1;min-width:0}
+[data-r="siterules"]>button i{width:14px;height:14px;flex:none;color:var(--mut);transition:transform .2s}[data-r="siterules"][data-open="1"]>button i{transform:rotate(90deg)}
+[data-r="siterulesgrid"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;padding:4px 16px 16px;border-top:1px solid var(--ln)}
+[data-r="siterulesgrid"] h4{margin:14px 0 6px;font:600 12px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--tx2)}
+[data-r="siterulesgrid"] p{margin:0;padding:3px 0 3px 14px;position:relative;font-size:11.5px;line-height:1.6;color:var(--tx3)}
+[data-r="siterulesgrid"] p::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:#c73e34;opacity:.7}
+@media(max-width:900px){[data-r="siterulesgrid"]{grid-template-columns:1fr}[data-r="cols3"]{grid-template-columns:1fr!important}[data-r="siterules"]>button>span:nth-of-type(2){display:none}}
+
+/* ===== v40 · materials desk ===== */
+[data-r="matsec"]{margin:0 0 18px}
+[data-r="mathead"]{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin:6px 0 12px}
+[data-r="mathead"] h2{margin:0 0 4px;font:600 19px/1.2 'Fraunces','Plus Jakarta Sans',serif;letter-spacing:-.01em;color:var(--tx)}[data-r="mathead"] p{margin:0;font-size:12px;line-height:1.6;color:var(--mut);max-width:560px}
+[data-r="matheadr"]{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+[data-r="matsec"] select,[data-r="matform"] input,[data-r="matpaste"] textarea{height:36px;box-sizing:border-box;border:1px solid var(--ln2);background:var(--s2);color:var(--tx);border-radius:9px;padding:0 11px;font:500 12.5px/1 'Plus Jakarta Sans',sans-serif;outline:none;min-width:0;width:100%}
+[data-r="matheadr"] select{width:auto}
+[data-r="matsec"] button,[data-r="matcard"] button{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font:600 12px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap}
+[data-r="matsec"] button[data-k="main"],[data-r="matcard"] button[data-k="main"]{background:var(--ac);border-color:var(--ac);color:#fff}
+[data-r="matsec"] button[data-k="quiet"],[data-r="matcard"] button[data-k="quiet"]{border-color:transparent;color:var(--mut);padding:0 8px}
+[data-r="matform"]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;padding:16px;margin-bottom:14px;border:1px solid var(--ln);background:var(--surf);border-radius:14px}
+[data-r="matform"] label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:600;color:var(--tx3)}
+[data-r="matformact"]{grid-column:1 / -1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}[data-r="matformact"] span{font-size:11px;color:var(--fnt)}
+[data-r="matlist"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}[data-r="matlist"]>[data-r="matk"]{grid-column:1 / -1}
+[data-r="matitem"]{display:flex;gap:14px;padding:14px;border:1px solid var(--ln);background:var(--surf);border-radius:14px;min-width:0}
+[data-r="matitem"][data-new="1"]{border-color:color-mix(in srgb,var(--ac) 45%,var(--ln))}
+[data-r="matitem"]>[data-mat],[data-r="matcard"]>[data-mat]{width:54px;height:54px;border-radius:10px;flex:none}
+[data-r="matitem"]>div,[data-r="matcard"]>div{flex:1;min-width:0}
+[data-r="matk"]{font:600 10.5px/1.2 'Plus Jakarta Sans',sans-serif;color:var(--mut)}
+[data-r="matitem"] h4,[data-r="matcard"] h4{margin:4px 0 4px;font:600 14.5px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--tx)}
+[data-r="matitem"] p,[data-r="matcard"] p{margin:0 0 3px;font-size:12px;line-height:1.55;color:var(--tx3)}[data-r="matuse"]{color:var(--tx2)!important}
+[data-r="matmeta"]{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:6px 0 0;font-size:11px;color:var(--mut)}[data-r="matmeta"] b{font-size:13px;color:var(--tx)}
+[data-r="matact"]{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}[data-r="matby"]{font-size:10.5px;color:var(--fnt);overflow:hidden;text-overflow:ellipsis}
+[data-r="matshare"]{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln2)}[data-r="matshare"]>span,[data-r="matshare"] em{font-size:11px;color:var(--mut);width:100%;font-style:normal}
+[data-r="matshare"] button{height:30px;padding:0 11px;font-weight:500}[data-r="matshare"] button i{font-style:normal;color:var(--fnt);margin-left:6px;font-size:10.5px}
+[data-r="matshare"] button[data-on="1"]{background:var(--acs);border-color:var(--ac);color:var(--ac)}
+[data-r="matnone"]{margin:0 0 14px;padding:14px 16px;border:1px dashed var(--ln2);border-radius:12px;font-size:12px;color:var(--mut)}
+[data-r="matdesk"]{margin-bottom:14px;padding:14px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--ln));border-radius:14px;background:color-mix(in srgb,var(--ac) 5%,var(--surf));display:grid;gap:10px}
+[data-r="matdeskh"]{display:flex;gap:10px;align-items:center;flex-wrap:wrap}[data-r="matdeskh"] b{font-size:13px;color:var(--tx)}[data-r="matdeskh"] span{font-size:11.5px;color:var(--mut);flex:1}
+[data-r="matdesk"] [data-r="matnone"]{margin:0}
+[data-r="matpaste"]{display:flex;gap:8px;align-items:flex-start}[data-r="matpaste"] textarea{height:90px;padding:9px 11px;line-height:1.5;resize:vertical;font-family:ui-monospace,monospace;font-size:11px}
+[data-r="matmine"]{display:grid;gap:4px;margin-bottom:14px}[data-r="matmine"]>div:not([data-r]){display:flex;gap:10px;justify-content:space-between;padding:8px 12px;border:1px solid var(--ln);border-radius:10px;font-size:12px;color:var(--tx2)}
+[data-r="matmine"] i{font-style:normal;font-size:11px;color:var(--mut)}[data-r="matmine"] i[data-k="live"]{color:#2f9a6a}[data-r="matmine"] i[data-k="rejected"]{color:#c9781f}
+[data-r="matcard"]{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:240;width:340px;max-width:calc(100vw - 24px);display:flex;gap:12px;padding:14px;border:1px solid var(--ln2);background:var(--surf);border-radius:16px;box-shadow:0 18px 50px -18px rgba(0,0,0,.55);animation:matin .45s cubic-bezier(.2,.8,.2,1) both}
+[data-r="matcard"]>[data-mat]{width:44px;height:44px}[data-r="matcard"] p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes matin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){[data-r="matcard"]{animation:none}}
+@media(max-width:900px){[data-r="matlist"]{grid-template-columns:1fr}[data-r="matform"]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-r="matcard"]{right:12px;left:12px;width:auto;bottom:calc(150px + env(safe-area-inset-bottom))}[data-r="matheadr"]{width:100%}}
 </style><script defer src="vendor/supabase.js"></script></helmet>
 <template id="__bundler_thumbnail">
 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
@@ -4827,7 +4878,7 @@ Choose files
 <div style="flex:1 1 420px;min-width:0">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
 <h1 data-r="h1" style="margin:0;font-size:26px;font-weight:600;letter-spacing:-.025em">Process library</h1>
-<span style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;padding:5px 9px;border-radius:999px;background:var(--acs);color:var(--ac);white-space:nowrap">Organisation standard · v3.0</span>
+<span style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;padding:5px 9px;border-radius:999px;background:var(--acs);color:var(--ac);white-space:nowrap">Organisation standard · v4.0</span>
 </div>
 <div style="font-size:12px;line-height:1.7;color:var(--mut);max-width:680px">{{ lib.intro }}</div>
 </div>
@@ -4840,6 +4891,13 @@ Choose files
 </div>
 </div>
 
+<div data-r="siterules" data-open="{{ lib.rulesOpen }}">
+<button type="button" onClick="{{ lib.toggleRules }}" data-r="tap"><span data-ic="shield" aria-hidden="true"></span><b>Mandatory site rules</b><span>{{ lib.rulesLine }}</span><i data-ic="chev" aria-hidden="true"></i></button>
+<sc-if value="{{ lib.rulesShow }}" hint-placeholder-val="{{ false }}"><div data-r="siterulesgrid">
+<sc-for list="{{ lib.rules }}" as="g" hint-placeholder-count="4"><div><h4>{{ g.title }}</h4>
+<sc-for list="{{ g.items }}" as="x" hint-placeholder-count="3"><p>{{ x.text }}</p></sc-for></div></sc-for>
+</div></sc-if>
+</div>
 <div data-r="libstats" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 14px">
 <sc-for list="{{ lib.stats }}" as="st" hint-placeholder-count="4">
 <div style="border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:14px 16px">
@@ -4934,7 +4992,7 @@ Choose files
 <span style="font-size:10px;color:var(--fnt)">{{ t.code }}</span>
 <sc-if value="{{ t.crit }}" hint-placeholder-val="{{ false }}"><span style="font-size:9.5px;font-weight:700;padding:3px 7px;border-radius:999px;background:var(--acs);color:var(--ac)">critical path</span></sc-if>
 <sc-if value="{{ t.edited }}" hint-placeholder-val="{{ false }}"><span style="font-size:9.5px;font-weight:700;padding:3px 7px;border-radius:999px;background:var(--chip);color:var(--tx3)">edited</span></sc-if>
-<sc-if value="{{ t.optional }}" hint-placeholder-val="{{ false }}"><span style="font-size:9.5px;font-weight:700;padding:3px 7px;border-radius:999px;background:var(--chip);color:var(--mut)">commercial only</span></sc-if>
+<sc-if value="{{ t.optional }}" hint-placeholder-val="{{ false }}"><span style="font-size:9.5px;font-weight:700;padding:3px 7px;border-radius:999px;background:var(--chip);color:var(--mut)">{{ t.optLabel }}</span></sc-if>
 </span>
 <span style="display:block;font-size:11px;color:var(--mut);margin-top:4px">{{ t.meta }}</span>
 </span>
@@ -5005,6 +5063,7 @@ Choose files
 <sc-if value="{{ s.hasCheck }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;gap:7px;margin-top:4px;font-size:11px;line-height:1.55;color:#2f9a6a"><span aria-hidden="true">✓</span><span>Accept when · {{ s.check }}</span></div>
 </sc-if>
+<sc-if value="{{ s.hasBasis }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:7px;margin-top:4px;font-size:11px;line-height:1.55;color:var(--tx3)"><span data-ic="clock" aria-hidden="true" style="width:12px;height:12px;flex:none;margin-top:3px"></span><span>Time worked out from · {{ s.basis }}</span></div></sc-if>
 <div style="display:flex;gap:7px;margin-top:4px;font-size:11px;line-height:1.55;color:var(--tx3)"><span aria-hidden="true">◫</span><span>Photos before sign-off · {{ s.photos }}</span></div>
 </sc-if>
 </div>
@@ -5083,6 +5142,16 @@ Choose files
 </sc-if>
 
 <sc-if value="{{ t.tabClose }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ t.hasBrief }}" hint-placeholder-val="{{ false }}"><div data-r="cols2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px">
+<div style="border-radius:12px;border:1px solid var(--ln);padding:12px 14px"><div style="font-size:11.5px;font-weight:600;color:var(--tx2);margin-bottom:8px">Work brief: what the crew is told on day one</div>
+<sc-for list="{{ t.brief }}" as="x" hint-placeholder-count="3"><div style="display:flex;gap:8px;font-size:11.5px;line-height:1.6;color:var(--tx3);padding:2px 0"><span aria-hidden="true" style="color:var(--ac)">›</span><span>{{ x.text }}</span></div></sc-for></div>
+<div style="border-radius:12px;border:1px solid var(--ln);padding:12px 14px;border-color:rgba(199,62,52,.35)"><div style="font-size:11.5px;font-weight:600;color:#c73e34;margin-bottom:8px">Never, on any site</div>
+<sc-for list="{{ t.never }}" as="x" hint-placeholder-count="3"><div style="display:flex;gap:8px;font-size:11.5px;line-height:1.6;color:var(--tx3);padding:2px 0"><span aria-hidden="true" style="color:#c73e34">✕</span><span>{{ x.text }}</span></div></sc-for></div>
+</div></sc-if>
+<sc-if value="{{ t.hasPrec }}" hint-placeholder-val="{{ false }}"><div data-r="cols3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px">
+<sc-for list="{{ t.prec }}" as="pc" hint-placeholder-count="3"><div style="border-radius:12px;border:1px solid var(--ln);padding:12px 14px"><div style="font-size:11.5px;font-weight:600;color:var(--tx2);margin-bottom:8px">Precautions · {{ pc.when }}</div>
+<sc-for list="{{ pc.items }}" as="x" hint-placeholder-count="2"><div style="display:flex;gap:8px;font-size:11.5px;line-height:1.6;color:var(--tx3);padding:2px 0"><span aria-hidden="true" style="color:#c9781f">!</span><span>{{ x.text }}</span></div></sc-for></div></sc-for>
+</div></sc-if>
 <div data-r="cols2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
 <div style="border-radius:12px;border:1px solid var(--ln);padding:12px 14px">
 <div style="font-size:11.5px;font-weight:600;color:var(--tx2);margin-bottom:8px">Safety on site</div>
@@ -5178,6 +5247,45 @@ Choose files
 <span style="font-size:11px;color:var(--fnt)">Only the AirUP team sees this. No sharing, no spam.</span>
 </div>
 </div>
+</sc-if>
+</div>
+<div data-r="matsec">
+<sc-if value="{{ mt.on }}" hint-placeholder-val="{{ false }}">
+<div data-r="mathead"><div><h2>New in materials</h2><p>Materials and offers checked by the AirUP materials desk before they reach you. Only owners and co-founders see them; you choose who else does.</p></div>
+<div data-r="matheadr"><sc-if value="{{ mt.boss }}" hint-placeholder-val="{{ false }}"><select value="{{ mt.city }}" onChange="{{ mt.onCity }}" aria-label="City" data-r="matcity"><sc-for list="{{ mt.cities }}" as="c" hint-placeholder-count="3"><option value="{{ c.v }}">{{ c.label }}</option></sc-for></select></sc-if>
+<sc-if value="{{ mt.formShut }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ mt.openForm }}" data-r="tap" data-k="main">Share a material or offer</button></sc-if></div></div>
+<sc-if value="{{ mt.formOpen }}" hint-placeholder-val="{{ false }}"><div data-r="matform">
+<label style="grid-column:1 / -1">Category<select value="{{ mt.cat }}" onChange="{{ mt.onCat }}"><sc-for list="{{ mt.cats }}" as="c" hint-placeholder-count="3"><option value="{{ c.v }}">{{ c.label }}</option></sc-for></select></label>
+<sc-for list="{{ mt.fields }}" as="f" hint-placeholder-count="6"><label style="grid-column:{{ f.span }}">{{ f.label }}<input value="{{ f.value }}" onChange="{{ f.on }}" placeholder="{{ f.ph }}"></label></sc-for>
+<label>City<select value="{{ mt.fcity }}" onChange="{{ mt.onFcity }}"><sc-for list="{{ mt.cities }}" as="c" hint-placeholder-count="3"><option value="{{ c.v }}">{{ c.label }}</option></sc-for></select></label>
+<div data-r="matformact"><button type="button" onClick="{{ mt.send }}" data-r="tap" data-k="main">Send for review</button><button type="button" onClick="{{ mt.closeForm }}" data-r="tap">Cancel</button><span>The AirUP team reviews every post. Studios see it only after it is approved.</span></div>
+</div></sc-if>
+<sc-if value="{{ mt.admin }}" hint-placeholder-val="{{ false }}"><div data-r="matdesk"><div data-r="matdeskh"><b>Materials desk · only you see this</b><span>{{ mt.deskLine }}</span><button type="button" onClick="{{ mt.togglePaste }}" data-r="tap">Add the agent's list</button></div>
+<sc-if value="{{ mt.pasteOpen }}" hint-placeholder-val="{{ false }}"><div data-r="matpaste"><textarea value="{{ mt.pasteTxt }}" onChange="{{ mt.onPaste }}" placeholder='Paste the list from the weekly materials report here: [{"name": "…", "city": "Pune", …}]' aria-label="Materials list"></textarea><button type="button" onClick="{{ mt.paste }}" data-r="tap" data-k="main">Add to the desk</button></div></sc-if>
+<sc-if value="{{ mt.deskEmpty }}" hint-placeholder-val="{{ false }}"><p data-r="matnone">Nothing is waiting. New vendor posts and found materials land here first.</p></sc-if>
+<sc-for list="{{ mt.desk }}" as="m" hint-placeholder-count="2"><div data-r="matitem" data-new="{{ m.fresh }}"><span data-mat="{{ m.mat }}" aria-hidden="true"></span><div>
+<div data-r="matk">{{ m.cat }} · {{ m.city }}</div><h4>{{ m.name }}</h4>
+<sc-if value="{{ m.hasWhat }}" hint-placeholder-val="{{ true }}"><p>{{ m.what }}</p></sc-if>
+<sc-if value="{{ m.hasUse }}" hint-placeholder-val="{{ false }}"><p data-r="matuse">Good for: {{ m.use }}</p></sc-if>
+<div data-r="matmeta"><sc-if value="{{ m.hasPrice }}" hint-placeholder-val="{{ false }}"><b>{{ m.price }}</b></sc-if><sc-if value="{{ m.hasFrom }}" hint-placeholder-val="{{ false }}"><span>{{ m.from }}</span></sc-if><sc-if value="{{ m.hasTill }}" hint-placeholder-val="{{ false }}"><span>{{ m.till }}</span></sc-if><span>{{ m.src }}</span></div>
+<div data-r="matact"><button type="button" onClick="{{ m.approve }}" data-r="tap" data-k="main">Approve for studios</button><button type="button" onClick="{{ m.reject }}" data-r="tap">Reject</button><span data-r="matby">{{ m.by }}</span></div></div></div></sc-for>
+</div></sc-if>
+<sc-if value="{{ mt.hasLive }}" hint-placeholder-val="{{ false }}"><div data-r="matlist"><sc-for list="{{ mt.live }}" as="m" hint-placeholder-count="2"><div data-r="matitem" data-new="{{ m.fresh }}"><span data-mat="{{ m.mat }}" aria-hidden="true"></span><div>
+<div data-r="matk">{{ m.cat }} · {{ m.city }}</div><h4>{{ m.name }}</h4>
+<sc-if value="{{ m.hasWhat }}" hint-placeholder-val="{{ true }}"><p>{{ m.what }}</p></sc-if>
+<sc-if value="{{ m.hasUse }}" hint-placeholder-val="{{ false }}"><p data-r="matuse">Good for: {{ m.use }}</p></sc-if>
+<div data-r="matmeta"><sc-if value="{{ m.hasPrice }}" hint-placeholder-val="{{ false }}"><b>{{ m.price }}</b></sc-if><sc-if value="{{ m.hasFrom }}" hint-placeholder-val="{{ false }}"><span>{{ m.from }}</span></sc-if><sc-if value="{{ m.hasTill }}" hint-placeholder-val="{{ false }}"><span>{{ m.till }}</span></sc-if><span>{{ m.src }}</span></div>
+<div data-r="matact"><sc-if value="{{ m.canShare }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.toggleShare }}" data-r="tap" data-k="main">{{ m.shareLabel }}</button></sc-if><sc-if value="{{ m.hasPhone }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.call }}" data-r="tap">Call {{ m.phone }}</button></sc-if><sc-if value="{{ m.hasLink }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.openLink }}" data-r="tap">Open catalogue</button></sc-if><sc-if value="{{ m.canLater }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.later }}" data-r="tap" data-k="quiet">Seen</button></sc-if></div>
+<sc-if value="{{ m.shareOpen }}" hint-placeholder-val="{{ false }}"><div data-r="matshare"><span>Choose who in your team sees this:</span><sc-for list="{{ m.team }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.pick }}" data-on="{{ p.on }}" data-r="tap">{{ p.name }}<i>{{ p.role }}</i></button></sc-for><sc-if value="{{ m.noTeam }}" hint-placeholder-val="{{ false }}"><em>Add your team in Team &amp; access first.</em></sc-if></div></sc-if></div></div></sc-for></div></sc-if>
+<sc-if value="{{ mt.noLive }}" hint-placeholder-val="{{ false }}"><p data-r="matnone">No new materials for {{ mt.city }} yet. The desk adds to this every week.</p></sc-if>
+<sc-if value="{{ mt.hasForMe }}" hint-placeholder-val="{{ false }}"><div data-r="matlist"><div data-r="matk" style="margin:4px 0 2px">Shared with you by your studio</div><sc-for list="{{ mt.forMe }}" as="m" hint-placeholder-count="2"><div data-r="matitem" data-new="{{ m.fresh }}"><span data-mat="{{ m.mat }}" aria-hidden="true"></span><div>
+<div data-r="matk">{{ m.cat }} · {{ m.city }}</div><h4>{{ m.name }}</h4>
+<sc-if value="{{ m.hasWhat }}" hint-placeholder-val="{{ true }}"><p>{{ m.what }}</p></sc-if>
+<sc-if value="{{ m.hasUse }}" hint-placeholder-val="{{ false }}"><p data-r="matuse">Good for: {{ m.use }}</p></sc-if>
+<div data-r="matmeta"><sc-if value="{{ m.hasPrice }}" hint-placeholder-val="{{ false }}"><b>{{ m.price }}</b></sc-if><sc-if value="{{ m.hasFrom }}" hint-placeholder-val="{{ false }}"><span>{{ m.from }}</span></sc-if><sc-if value="{{ m.hasTill }}" hint-placeholder-val="{{ false }}"><span>{{ m.till }}</span></sc-if><span>{{ m.src }}</span></div>
+<div data-r="matact"><sc-if value="{{ m.canShare }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.toggleShare }}" data-r="tap" data-k="main">{{ m.shareLabel }}</button></sc-if><sc-if value="{{ m.hasPhone }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.call }}" data-r="tap">Call {{ m.phone }}</button></sc-if><sc-if value="{{ m.hasLink }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.openLink }}" data-r="tap">Open catalogue</button></sc-if><sc-if value="{{ m.canLater }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.later }}" data-r="tap" data-k="quiet">Seen</button></sc-if></div>
+<sc-if value="{{ m.shareOpen }}" hint-placeholder-val="{{ false }}"><div data-r="matshare"><span>Choose who in your team sees this:</span><sc-for list="{{ m.team }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.pick }}" data-on="{{ p.on }}" data-r="tap">{{ p.name }}<i>{{ p.role }}</i></button></sc-for><sc-if value="{{ m.noTeam }}" hint-placeholder-val="{{ false }}"><em>Add your team in Team &amp; access first.</em></sc-if></div></sc-if></div></div></sc-for></div></sc-if>
+<sc-if value="{{ mt.hasMine }}" hint-placeholder-val="{{ false }}"><div data-r="matmine"><div data-r="matk">What you have shared</div><sc-for list="{{ mt.mine }}" as="m" hint-placeholder-count="2"><div><span>{{ m.name }}</span><i data-k="{{ m.stK }}">{{ m.status }}</i></div></sc-for></div></sc-if>
 </sc-if>
 </div>
 <div style="display:flex;align-items:center;gap:8px;border:1px dashed var(--ln2);border-radius:10px;padding:9px 13px;margin-bottom:14px;font-size:11.5px;color:var(--mut)"><span style="color:var(--ac)">◉</span><span style="flex:1">Preview with sample profiles so you can feel how it works. Real, verified vendors with contact numbers are being onboarded now — apply below to be listed.</span></div>
@@ -6621,6 +6729,12 @@ Choose files
 </div>
 </sc-if>
 
+<sc-if value="{{ mt.cardShow }}" hint-placeholder-val="{{ false }}"><aside data-r="matcard" aria-label="New in materials"><span data-mat="{{ mt.card.mat }}" aria-hidden="true"></span><div>
+<div data-r="matk">New in materials · {{ mt.card.city }}</div><h4>{{ mt.card.name }}</h4><p>{{ mt.card.what }}</p>
+<sc-if value="{{ mt.card.hasUse }}" hint-placeholder-val="{{ false }}"><p data-r="matuse">Good for: {{ mt.card.use }}</p></sc-if>
+<div data-r="matmeta"><sc-if value="{{ mt.card.hasPrice }}" hint-placeholder-val="{{ false }}"><b>{{ mt.card.price }}</b></sc-if><sc-if value="{{ mt.card.hasFrom }}" hint-placeholder-val="{{ false }}"><span>{{ mt.card.from }}</span></sc-if></div>
+<div data-r="matact"><button type="button" onClick="{{ mt.cardGo }}" data-r="tap" data-k="main">Have a look</button><button type="button" onClick="{{ mt.cardShare }}" data-r="tap">Share with team</button><button type="button" onClick="{{ mt.card.later }}" data-r="tap" data-k="quiet">Later</button></div>
+</div></aside></sc-if>
 <div data-r="dock" style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:250;display:{{ aira.fabDisplay }};align-items:center;gap:2px;padding:6px;border-radius:32px;background:color-mix(in srgb,var(--surf) 84%,transparent);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 14px 40px rgba(var(--shadow),.22),inset 0 0 0 1px var(--ln2);animation:dockIn .35s ease">
 <div onClick="{{ dockNew.go }}" data-r="tap" title="{{ dockNew.label }}" style="display:{{ dockNew.show }};position:relative;height:44px;min-width:44px;padding:0 13px;border-radius:22px;align-items:center;justify-content:center;gap:8px;color:var(--tx2);cursor:pointer;font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;transition:background .15s" style-hover="background:var(--ln2)"><span style="font-size:15px;line-height:1">+</span><span>{{ dockNew.label }}</span></div>
 <div onClick="{{ search.show }}" data-r="tap" title="Search" style="position:relative;height:44px;min-width:44px;padding:0 13px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--tx2);cursor:pointer;font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;transition:background .15s" style-hover="background:var(--ln2)"><span style="font-size:15px;line-height:1">⌕</span><span>Search</span></div>
@@ -7075,7 +7189,7 @@ const LEADS = { hook: '' };
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
 // both come from the release number the build is made with (sw.js carries the same one), so the label can never stay behind
-const BUILD = 'v39.1 · 26 Dec 2026', BUILD_ID = 'airup-v39-1';
+const BUILD = 'v40 · 27 Dec 2026', BUILD_ID = 'airup-v40';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -7147,7 +7261,18 @@ const TRADES = [
   ['acou', 'Acoustics & Home Theatre', '#5b3f8c'],
   ['pooja', 'Pooja Unit & Mandir', '#c98a17'],
   ['grill', 'Safety & Invisible Grills', '#626e78'],
-  ['deck', 'Balcony Deck, Garden & Planters', '#4d6b2f']
+  ['deck', 'Balcony Deck, Garden & Planters', '#4d6b2f'],
+  ['demo_small', 'Small & Selective Demolition', '#8a6a4f'],
+  ['masonry', 'Walls: Build, Rebuild & Openings', '#9a7b5c'],
+  ['repair', 'Crack, Damp & Concrete Repair', '#7d6b8f'],
+  ['tilefix', 'Small Tiling & Tile Repairs', '#3f8f9b'],
+  ['terrace', 'Terrace & Balcony Waterproofing', '#2f7f8f'],
+  ['shed', 'MS Shed & Roofing Sheets', '#5f6f7a'],
+  ['drywall', 'Drywall Partitions & Linings', '#7f8c5a'],
+  ['gypla', 'Gypsum Plaster & Punning', '#b59a6a'],
+  ['spc', 'SPC, LVT & Click Flooring', '#a5743f'],
+  ['seamless', 'Microcement & Epoxy Finishes', '#6f7f8f'],
+  ['ext', 'Exterior Paint, Texture & Facade', '#b5653f']
 ];
 const TRADE_NAME = {}, TRADE_COLOR = {};
 TRADES.forEach(([id, n, c]) => { TRADE_NAME[id] = n; TRADE_COLOR[id] = c; });
@@ -7244,6 +7369,8 @@ const MILESTONES = [
 //   w  wait after the step (cure, test, lead time) in calendar working days
 //   p  runs alongside the previous step   g  [[ref, 'FS'|'SS', lag]] gates
 //   id step key other trades can gate on  rule hold point  chk acceptance
+const MAT_CITIES = ['Pune', 'Mumbai', 'Bengaluru', 'Hyderabad', 'Delhi NCR', 'Chennai', 'Ahmedabad', 'Kolkata', 'Nagpur', 'Nashik', 'Goa'];
+const MAT_CATS = ['Boards & plywood', 'Laminates & veneers', 'Panels & louvres', 'Hardware & fittings', 'Tiles & stone', 'Surfaces & countertops', 'Flooring', 'Paint & finishes', 'Lighting', 'Electrical & switches', 'Sanitaryware & CP', 'Fabric & furnishing', 'Glass & mirrors', 'Tools & other'];
 const LIB_PROFILES = [
   ['1bhk', '1BHK · 550 sqft', { area: 550, baths: 1, rooms: 2, kit: 1, win: 4 }],
   ['2bhk', '2BHK · 850 sqft', { area: 850, baths: 2, rooms: 3, kit: 1, win: 6 }],
@@ -7924,7 +8051,843 @@ const LIB = {
   }
 };
 const LIB_SHORT = { survey: 'Survey', civil: 'Civil', plumb: 'Plumbing', elec: 'Electrical', elv: 'ELV', hvac: 'HVAC', fire: 'Fire safety', wp: 'Waterproofing', tile: 'Tiling', stone: 'Stone', ceil: 'False ceiling', win: 'Windows', fab: 'Fabrication', atc: 'Anti-termite', carp: 'Carpentry', mod: 'Modular', paint: 'Painting', polish: 'Polish', wall: 'Wall finishes', wood: 'Wood flooring', glass: 'Glass', fix: 'Fit-off', soft: 'Soft furnishings', loose: 'Styling', clean: 'Cleaning', hand: 'Handover' };
-const LIB_ORDER = ['survey', 'civil', 'plumb', 'gas', 'elec', 'elv', 'auto', 'hvac', 'fire', 'wp', 'tile', 'stone', 'ceil', 'acou', 'win', 'grill', 'fab', 'atc', 'carp', 'mod', 'pooja', 'paint', 'polish', 'wall', 'wood', 'glass', 'fix', 'soft', 'loose', 'deck', 'clean', 'hand'];
+// ===== Process library v4 · 1 of N: mandatory site rules + new processes =====
+// Day logic used everywhere: one shift is 8 hours on site = 6.5 productive hours (setting out, mixing, shifting,
+// tea and clean-up take the rest). Crew-hours ÷ 6.5 = working days, + 15% buffer, rounded up to half a day.
+// Curing and drying waits are never shortened by adding people.
+const SITE_RULES = [
+  { k: 'start', title: 'Before any work starts', items: [
+    'Society / landlord permission, work-hours notice and lift booking are on paper and pasted at the door.',
+    'Condition video of the flat, lobby, lift and neighbours\' shared walls is uploaded before the first tool is switched on.',
+    'Every worker is inducted: site layout, exit route, PPE, toilet, drinking water, who to call. Name, ID copy and phone are on the labour register.',
+    'A site with 10 or more workers on any day needs BOCW registration and labour insurance (WC policy) in the contractor\'s name; a copy stays in the site file.',
+    'Lobby, lift, staircase and retained floors, doors and windows are protected before material comes up.' ] },
+  { k: 'ppe', title: 'PPE: no PPE, no work', items: [
+    'Helmet (IS 2925) and safety shoes (IS 15298) for everyone inside the work area, visitors included.',
+    'Goggles or face shield (IS 5983) for cutting, chipping, grinding, drilling overhead and welding.',
+    'Dust mask (IS 9473) for demolition, chasing, sanding, cement and putty; respirator with cartridges for PU, melamine, lacquer, epoxy and spray paint.',
+    'Ear plugs when a breaker, cutter or grinder runs for more than a few minutes (above 85 dB).',
+    'Cut-resistant gloves for glass, sheet metal, tile and stone; rubber gloves for cement, chemicals and waterproofing.' ] },
+  { k: 'height', title: 'Work at height', items: [
+    'Above 2 m: full-body harness (IS 3521) with double lanyard, clipped to an anchor that is not a railing, pipe or false-ceiling frame.',
+    'Open edges, cut-outs and balconies without grills get a guard rail: top rail 1.0 m, mid rail 0.5 m, toe board 150 mm.',
+    'Scaffold platforms at least 600 mm wide, fully planked, wheels locked; checked by the supervisor before first use and every week.',
+    'Ladders at 75° (1 out for 4 up), 1 m above the landing, held or tied; never the top two rungs; never a ladder on a table or drum.',
+    'Roof sheets, false ceilings, lofts and AC ledges are not walking surfaces. Use crawl boards on purlins.' ] },
+  { k: 'power', title: 'Electricity and tools', items: [
+    'All site power comes from one temporary board with a 30 mA RCCB and MCBs; the RCCB test button is pressed every Monday.',
+    'No bare wire ends in sockets, no taped joints on the floor, no extension lying in water. Industrial plugs only.',
+    'The circuit being worked on is switched off, tagged and tested dead by the electrician himself.',
+    'Grinders and cutters keep their guards; blades are changed with the plug out; a damaged tool leaves the site the same day.' ] },
+  { k: 'fire', title: 'Fire, gas and hot work', items: [
+    'One 5 kg ABC extinguisher at the entrance and one near the hot work; a CO₂ unit near the temporary board. Everyone knows where they are.',
+    'Welding, gas cutting and torch work only with a hot-work permit from the supervisor: combustibles cleared or covered for 10 m, a fire watch for 30 minutes after.',
+    'Thinner, lacquer, PU, adhesive and gas cylinders are stored upright in a ventilated, shaded corner away from the board and the exit.',
+    'No smoking, no cooking, no sleeping on site. PNG/LPG is shut at the meter before any work in the kitchen.' ] },
+  { k: 'house', title: 'Housekeeping and neighbours', items: [
+    'Debris is bagged every day and cleared at least every second working day; nothing is thrown from a window, balcony or duct.',
+    'Noisy work (breaker, cutter, hammer drill) only in the society\'s permitted hours; none on Sundays and public holidays unless permitted in writing.',
+    'Wet cutting or a vacuum shroud for tile, stone and chasing; the main door stays shut and sealed while dust is made.',
+    'Drains, nahani traps and shafts are covered before work and never used for slurry, plaster, paint or adhesive wash.',
+    'Materials are stacked on battens, under 1.5 m high, away from the slab edge; boards flat, glass and tiles on edge.' ] },
+  { k: 'health', title: 'People', items: [
+    'First-aid kit (IS 13115) on every working floor, checked weekly; the nearest hospital and the supervisor\'s number are on the wall.',
+    'No worker under 18. No one works alone at height, in a shaft or inside a water tank.',
+    'Anyone drunk, unwell or without PPE is sent off site for the day, without argument.',
+    'Any injury, near miss or damage to a neighbour\'s property is reported to the project manager the same hour; a serious injury goes to the owner at once and to the authority within 24 hours (a fatality within 4 hours).' ] },
+  { k: 'stop', title: 'Stop-work rules: anyone can call them', items: [
+    'A crack, sag or movement appears in a beam, column, slab or neighbour\'s wall.',
+    'Water or gas is found leaking, or a live wire is exposed.',
+    'A drawing and the site do not match and the difference affects structure, services or waterproofing.',
+    'A hold point in the process has not been signed, however late the job is running.' ] }
+];
+const LIB40_NEW = {
+  demo_small: {
+    code: 'PL-33', cat: 'civil', only: 'smalldemo', onlyLabel: 'add it for a single-room or part demolition job', owner: 'Site supervisor', crew: '2 demolition labour + 1 helper', deps: [['survey', 'FS', 0]],
+    scope: 'Selective demolition inside a lived-in or partly finished home: one bathroom, one wall, a loft, a counter or a patch of floor, without damage or dust to what stays.',
+    entry: ['Marked-up drawing showing exactly what goes and what stays, signed by the client', 'Structural check: the wall is confirmed non-load-bearing, no beam, column or shaft wall is touched', 'Water, power and gas to the area isolated; concealed pipe and conduit routes traced with a detector', 'Society notice for noisy hours; debris route, lift protection and bagging area agreed'],
+    brief: ['Only what is marked in red paint goes. If it is not marked, it stays.', 'Seal the room first: plastic sheet and tape on the door, floor protection from the room to the main door.', 'Work top to bottom, small tools first. The breaker is for the bed and thick masonry only.', 'Stop at the first sign of a pipe, a wire, steel or a crack in something that stays, and call the supervisor.', 'Bag as you break. The room is broom-clean before you leave every day.'],
+    procs: [
+      { name: 'Isolate & protect', steps: [
+        { t: 'Mark every element to be removed with red paint; photograph the markings with the client or designer present.', who: 'Supervisor', d: 0.5, p: 1, b: '1 supervisor · 2 h', rule: 'no breaking before the marking photo is approved' },
+        { t: 'Shut and cap water inlets, switch off and tag the circuits, close the gas valve; scan walls and floor for concealed pipes and conduits and mark them.', who: 'Supervisor', d: 0.5, b: 'plumber + electrician · 3 h', rule: 'never break a wall that has not been scanned and isolated' },
+        { t: 'Build a dust barrier (plastic sheet on a batten frame with a zip or flap door), cover retained floor with 3 mm corrugated sheet over foam, wrap fixed furniture, tape drain mouths.', who: 'Crew lead', d: 0.5, b: '2 men · 3 h per room', chk: 'no gap in the barrier; drains covered' }
+      ] },
+      { name: 'Take down', steps: [
+        { t: 'Remove fittings, shutters, glass, sanitaryware and anything salvageable by unscrewing, not breaking; stack and label salvage for the client.', who: 'Crew lead', d: 0.5, b: '2 men · 3 h per room' },
+        { t: 'Cut the boundary of the demolition with a grinder (10–15 mm deep) so the break line is clean and does not travel into retained tile or plaster.', who: 'Crew lead', d: 0.5, b: '1 man · 25 rft per hour', rule: 'a saw-cut boundary before any chiselling next to finishes that stay' },
+        { t: 'Break wall tiles and plaster from the top down with a chisel or light chipping hammer; floor tiles and bed with the breaker held at a low angle, never straight into the slab.', who: 'Crew lead', d: 1, id: 'break', b: '2 men · about 150 sqft of tile with bed per day in a lived-in home', chk: 'slab surface exposed, no gouges deeper than 10 mm, no reinforcement exposed' },
+        { t: 'Take down a half-brick or block wall course by course from the top; prop a lintel or loft slab before the wall below it is touched. Never undercut and push.', who: 'Crew lead', d: 1, b: '2 men · about 60 sqft of 4.5 in wall per day including bagging', rule: 'engineer\'s written note before any opening wider than 900 mm or any work on a 9 in / RCC wall' },
+        { t: 'Trim edges square, remove loose plaster 150 mm beyond the break line, expose sound substrate for the new work to key into.', who: 'Crew lead', d: 0.5, b: '1 man · 3 h' }
+      ] },
+      { name: 'Clear & hand over', steps: [
+        { t: 'Bag debris as it falls (25 kg bags, never more than half a room\'s floor loaded), move it by lift in the permitted hours, dispose only through the municipal C&D collection or an authorised vendor.', who: 'Supervisor', d: 0.5, b: '1 brass (100 cft) = about 110 bags = 2 men · 4 h to ground', chk: 'disposal slip or vendor receipt in the site file' },
+        { t: 'Inspect what stayed: adjoining tiles tapped for hollowness, the slab and neighbours\' side checked for cracks or damp, services pressure-tested if they were near the work.', who: 'Supervisor', d: 0.5, p: 1, chk: 'post-demolition photos match the condition video except for the marked work' }
+      ] }
+    ],
+    prec: { before: ['Find out what is on the other side of the wall and below the floor (neighbour\'s bedroom, a shaft, a wet area)', 'Old homes: assume there is no waterproofing below a bathroom floor; plan to redo it', 'Check for asbestos-cement sheets or pipes in old buildings; these are removed whole and wet, never broken'], during: ['No breaker on walls shared with a neighbour or within 300 mm of a column, beam or shaft', 'Keep debris wet enough to hold dust, not so wet that slurry runs to the floor below', 'Never store debris on a balcony, loft or the middle of a slab'], after: ['Exposed reinforcement is cleaned and coated the same day', 'The area is left watertight overnight if it is a wet area above another home'] },
+    never: ['Never cut or chase a beam, column, shear wall or slab', 'Never throw debris down a duct or from a window', 'Never work on a circuit or pipe that has not been isolated and tagged'],
+    qc: ['Only marked elements removed', 'Break lines straight, within 10 mm of the marking', 'Retained tiles next to the work sound on tapping', 'Slab free of gouges; any exposed steel reported and treated'],
+    mat: ['Plastic sheet 200 micron, masking and duct tape, battens', 'Corrugated floor protection sheet + foam', 'Debris bags, end caps and plugs for pipes', 'Zinc-rich primer for exposed steel'],
+    tools: ['Rotary hammer 5 kg with SDS chisels; light chipping hammer', 'Angle grinder 4 in with diamond blade and vacuum shroud', 'Cable and pipe detector, voltage tester', 'Props, hand tools, industrial vacuum'],
+    safety: ['Goggles, dust mask, gloves, shoes and ear plugs for everyone in the room', 'RCCB-protected board; breaker cable kept behind the operator', 'Two people minimum; nobody under a wall or loft being taken down', 'First-aid kit and extinguisher at the door'],
+    exit: ['Area broom-clean and vacuumed', 'Services capped and tested', 'Substrate photographed and accepted by the next trade'],
+    defects: [['Cracked tiles beyond the work area', 'Saw-cut the boundary first; chisel away from it'], ['Leak in the flat below', 'Never pond or wash a broken wet area; waterproof before any water test'], ['Dust through the home', 'Barrier with a flap door, wet methods, vacuum at the tool']]
+  },
+  masonry: {
+    code: 'PL-34', cat: 'civil', only: 'wallwork', onlyLabel: 'add it when walls are built, rebuilt or openings changed', owner: 'Site supervisor', crew: '1 mason + 2 helpers', deps: [['survey', 'FS', 0]],
+    scope: 'Building and rebuilding non-load-bearing walls in AAC block or brick, closing and making openings with lintels, and plastering them ready for finishes.',
+    entry: ['Layout marked on the floor and checked by the designer against the furniture and door plan', 'Structural consultant\'s note where a wall is thicker than 150 mm, taller than 3 m, carries a loft, or an opening is cut in an existing wall', 'Blocks, adhesive or cement, sand and steel on site and stacked; water available', 'Electrical and plumbing sleeves and conduit drops for the wall marked'],
+    brief: ['Line, level and plumb are checked every third course, not at the end.', 'AAC blocks with thin-bed adhesive (3 mm), bricks soaked and laid in 1:5 mortar (10 mm). Do not mix the two methods.', 'No more than 1.2 m of height in a day. Fresh walls fall over.', 'Tie every new wall to the old wall and to the slab. A wall that only stands by its own weight will crack.', 'Wet walls get a 100 mm concrete kerb first; doors get a lintel with 150 mm bearing each side.'],
+    procs: [
+      { name: 'Set out & base', steps: [
+        { t: 'Snap the wall lines and door openings on the floor from the drawing, mark the wall thickness both sides, check diagonals and the door swing.', who: 'Designer', d: 0.5, p: 1, b: '1 mason + designer · 2 h', rule: 'designer signs the floor marking before the first course' },
+        { t: 'Hack the floor finish and plaster where the wall starts and meets old walls; in wet areas cast a 100 mm high RCC kerb (M20 with waterproofing admixture) the width of the wall.', who: 'Crew lead', d: 0.5, w: 1, b: '1 mason + 1 helper · 3 h; kerb sets overnight' },
+        { t: 'Fix starter ties: 8 mm bars or stainless wall ties drilled and grouted 100 mm into the old wall / column every third course (600 mm).', who: 'Crew lead', d: 0.5, b: '1 helper · 6 ties per hour' }
+      ] },
+      { name: 'Build', steps: [
+        { t: 'Lay the first course in cement mortar to level; then AAC blocks in thin-bed adhesive with staggered joints (min 150 mm lap), or soaked bricks in 1:5 mortar with fully filled joints.', who: 'Crew lead', d: 1, id: 'lay', r: ['rooms', 3], b: '1 mason + 2 helpers · about 110 sqft of 100 mm AAC or 70 sqft of 4.5 in brick per day', chk: 'plumb within 3 mm in 2 m; courses level; joints full' },
+        { t: 'Provide a 75–100 mm RCC bond beam (2 bars of 8 mm) at sill and lintel level for half-brick and 100 mm block walls longer than 3 m or taller than 2.4 m.', who: 'Crew lead', d: 0.5, w: 1, b: '1 mason + 1 helper · 4 h' },
+        { t: 'Cast or place lintels over openings with 150 mm bearing each side (precast for openings up to 1.2 m; cast in situ with props above that); cure before loading.', who: 'Crew lead', d: 0.5, w: 3, p: 1, b: '1 mason + 1 helper · 3 h per opening; 3 days before masonry above is loaded', rule: 'props stay 7 days under a cast lintel wider than 1.2 m' },
+        { t: 'Stop 15–20 mm below the slab or beam; after 7 days pack the gap with non-shrink grout or PU foam plus sealant. Never wedge it hard with brick pieces.', who: 'Crew lead', d: 0.5, w: 7, b: '1 mason · 2 h; the 7-day wait lets the wall shrink first', rule: 'top gap packed only after 7 days' }
+      ] },
+      { name: 'Openings in existing walls', steps: [
+        { t: 'Mark the opening, prop the wall above with needles and acrow props, saw-cut the outline both sides, then remove masonry from the top down and insert the lintel before widening.', who: 'Crew lead', d: 1, p: 1, b: '2 men · 1 day per door-size opening', rule: 'written structural approval; never in an RCC wall, column or beam' },
+        { t: 'Close an old opening with toothed joints into the existing wall (every alternate course cut back 100 mm), ties at 600 mm and mesh over both joints.', who: 'Crew lead', d: 0.5, b: '1 mason + 1 helper · 4 h per door opening' }
+      ] },
+      { name: 'Services, plaster & cure', steps: [
+        { t: 'Cut chases with a wall chaser only after the wall is 7 days old: never deeper than one third of the wall, never horizontal for more than 1 m in a 100 mm wall, never back to back.', who: 'Supervisor', d: 0.5, b: 'by the electrician and plumber', rule: 'no chasing in a wall younger than 7 days' },
+        { t: 'Fix 150–200 mm wide fibre or galvanised mesh across every joint between new and old masonry and between masonry and RCC; hack and wet old surfaces, apply bonding slurry.', who: 'Crew lead', d: 0.5, b: '1 helper · 40 rft per hour' },
+        { t: 'Plaster 12 mm (1:4) in two coats on level dots and screeds, or 6–8 mm gypsum plaster on AAC after a bond coat; finish corners with a straight edge.', who: 'Crew lead', d: 1, id: 'plaster', r: ['rooms', 3], w: 2, b: '1 mason + 1 helper · about 120 sqft of 12 mm plaster per day (≈2 labour-hours per sqm)', chk: 'within 3 mm under a 2 m straight edge; no hollow sound' },
+        { t: 'Cure masonry and cement plaster by spraying 3 times a day for 7 days (gypsum plaster and AAC thin-bed need no water curing: let them dry).', who: 'Helper', d: 0, w: 5, b: 'waiting time, not labour', rule: 'putty and paint only after the wall is dry (moisture meter below 12% or 2–3 weeks)' }
+      ] }
+    ],
+    prec: { before: ['Check the slab can take the wall: a 9 in brick wall weighs about 4 times a 100 mm AAC wall; heavy walls sit on beams only', 'Keep AAC blocks dry and off the floor; do not soak them like bricks (wet the bed face only)', 'Confirm door frame type (wood, WPC, granite) because it decides the opening size'], during: ['Build corners and ends first and string a line between them', 'Leave a 10 mm movement joint with sealant every 6 m of wall and where the wall meets a column in long runs', 'Throw away mortar older than 2 hours and adhesive older than its pot life'], after: ['No shelves, lofts or wall-hung units until 14 days', 'Fix heavy items on AAC only with AAC anchors or through-bolts, never plain plugs'] },
+    never: ['Never build a new wall on a tiled or painted floor without hacking to the slab', 'Never build more than 1.2 m high in one day', 'Never cut an opening in a wall before it is propped and approved'],
+    qc: ['Line within 5 mm of marking; plumb within 3 mm in 2 m', 'Ties at every third course; mesh on all dissimilar joints', 'Lintel bearing 150 mm; opening size within ±5 mm', 'Plaster flat within 3 mm in 2 m, no hollows, corners true'],
+    mat: ['AAC blocks 600×200×100/150 (IS 2185 Part 3) + thin-bed block adhesive, or first-class bricks + OPC 53 / PPC and river or M-sand', '8 mm and 10 mm TMT bars, binding wire, precast lintels', 'Stainless wall ties / anchor fasteners, non-shrink grout, PU foam, sealant', 'Fibre mesh 145 gsm or GI chicken mesh, bonding agent, curing water'],
+    tools: ['Notched trowel for adhesive, rubber mallet, block saw', 'Line dori, plumb bob, 2 m aluminium straight edge, spirit and laser level', 'Rotary hammer for ties, wall chaser, props', 'Mixing tray, measuring box (farma) for sand and cement'],
+    safety: ['Scaffold or mason\'s platform above 1.5 m; no standing on stacked blocks', 'Gloves and goggles when cutting blocks and mixing cement', 'Props under lintels and walls above openings are marked DO NOT REMOVE', 'Blocks stacked no higher than 1.5 m, away from the slab edge'],
+    exit: ['Wall cured and dry to the stated days', 'Openings and levels signed by the designer', 'Released to electrical, plumbing, waterproofing and putty'],
+    defects: [['Crack between new wall and column or beam', 'Ties, mesh and the 7-day delayed top packing'], ['Stepped cracks in AAC', 'Thin-bed adhesive only, staggered joints, bond beam in long walls'], ['Hollow or crazed plaster', 'Wet the surface, two coats, cure 7 days, do not over-trowel'], ['Door frame out of plumb', 'Check the opening with a plumb bob at lintel stage, not after plaster']]
+  },
+  tilefix: {
+    code: 'PL-35', cat: 'wet', only: 'smalltile', onlyLabel: 'add it for a tile repair, a single wall or a small floor', owner: 'Site supervisor', crew: '1 tiler + 1 helper', deps: [['survey', 'FS', 0]],
+    scope: 'Small tiling jobs: replacing cracked or hollow tiles, re-tiling one bathroom wall, a kitchen backsplash, a balcony or a room up to about 150 sqft, including tile-on-tile where the old floor is sound.',
+    entry: ['Tile selected, batch and shade number checked, 10% extra on site (15% for diagonal or large format)', 'Old surface tapped and mapped: hollow, cracked and sound areas marked', 'Water and power to the area isolated if fittings come off', 'Layout decided: starting line, cut positions, joint width, trim or mitre at corners'],
+    brief: ['Dry-lay before you mix anything. Cuts go to the least-seen side and never thinner than a third of a tile.', 'Adhesive, not cement slurry. Comb it on the wall or floor and butter the back of every tile bigger than 300 mm.', 'Spacers in every joint; levelling clips on tiles 600 mm and above.', 'Tap every tile after fixing. A hollow tile comes off now, not after grouting.', 'No one walks on the floor for 24 hours and no water for 24 hours after grout.'],
+    procs: [
+      { name: 'Check & prepare', steps: [
+        { t: 'Tap the whole area with a coin or rod; mark hollow and cracked tiles. If more than 20% is hollow, strip the lot instead of patching.', who: 'Supervisor', d: 0.5, p: 1, b: '1 tiler · 1 h per 100 sqft', chk: 'hollow map photographed and agreed with the client' },
+        { t: 'Remove a single tile by cutting out its grout, drilling a line of holes across it and chiselling from the centre outward so neighbours do not chip; clean the old bed to sound base.', who: 'Crew lead', d: 0.5, b: '1 tiler · 20–30 minutes per tile' },
+        { t: 'For tile-on-tile: degrease, grind the glaze or apply a tile-on-tile primer, fill old joints and low spots; check door bottoms and the drain level will still work with 10–12 mm added.', who: 'Crew lead', d: 0.5, b: '1 tiler + 1 helper · 3 h per 100 sqft', rule: 'tile-on-tile only on a sound, non-hollow floor and never in a shower area whose waterproofing is in doubt' },
+        { t: 'Where the bed is broken to the slab in a wet area, restore waterproofing (2 coats, 150 mm lap onto the old membrane) and pond-test it for 24 hours before tiling.', who: 'Supervisor', d: 0.5, w: 2, p: 1, b: 'applicator · 2 h + drying and a 24 h test', rule: 'no tile over a wet-area patch until the pond test passes' }
+      ] },
+      { name: 'Fix', steps: [
+        { t: 'Set the starting line with a laser, dry-lay one row each way, fix a straight batten for wall tiles so the first course is level.', who: 'Crew lead', d: 0.5, b: '1 tiler · 1–2 h' },
+        { t: 'Apply adhesive with a notched trowel (6 mm notch up to 300 mm tiles, 10–12 mm above 600 mm), back-butter, press and slide the tile, spacers at 2–3 mm, levelling clips on large tiles; lift one tile in ten to check 90% contact.', who: 'Crew lead', d: 1, id: 'fix', b: '1 tiler + 1 helper · about 80 sqft of wall or 100 sqft of floor per day on small jobs (many cuts)', chk: 'lippage under 1 mm; joints straight; coverage 90% or more (100% in wet areas)' },
+        { t: 'Cut with a wet cutter; core-drill holes for pipes 6 mm bigger than the pipe; polish exposed edges or fit a trim; keep a 5 mm perimeter gap at walls for movement, covered by skirting or sealant.', who: 'Crew lead', d: 0.5, b: '1 tiler · 10–15 cuts per hour' }
+      ] },
+      { name: 'Grout & release', steps: [
+        { t: 'After 24 hours remove spacers, clean joints to two-thirds depth and grout: epoxy in wet areas and kitchens, polymer cement grout elsewhere; silicone, not grout, at wall-floor corners and around fittings.', who: 'Crew lead', d: 0.5, w: 1, b: '1 tiler · about 150 sqft per day for epoxy, 250 for cement grout', chk: 'joints full, flush and uniform in colour; no pinholes' },
+        { t: 'Wash off grout haze within the stated time, protect the floor with sheet for other trades; release for foot traffic after 24 hours and water after 24 hours (epoxy: 7 days for full chemical resistance).', who: 'Supervisor', d: 0.5, w: 1, p: 1, b: '1 helper · 2 h' }
+      ] }
+    ],
+    prec: { before: ['Match the old tile: size differs by batch (calibre); a 600 mm tile from a new batch can be 1–2 mm off', 'Check the floor falls before you fix: 1 in 100 toward the drain in wet areas', 'Never start with less than the full quantity on site'], during: ['Mix only what is used in 30 minutes; never re-temper adhesive with water', 'Keep joints in line with the existing floor when extending', 'Protect the trap and drain with a rag, and remove it after'], after: ['No heavy furniture for 3 days, no acid cleaners ever on cement grout', 'Leave 2–4 spare tiles with the client, labelled with batch'] },
+    never: ['Never fix tiles on cement slurry or with dots of adhesive (spot bonding)', 'Never butt-joint tiles without a spacer', 'Never tile over a damp, hollow or moving base'],
+    qc: ['No hollow sound on any new tile', 'Lippage below 1 mm; joints 2–3 mm, straight within 2 mm in 2 m', 'Falls to drain confirmed with water', 'Shade and direction arrows consistent'],
+    mat: ['Tile adhesive: C2 (Type 2/3) for vitrified and tile-on-tile, S1 flexible for large format and balconies (IS 15477)', 'Epoxy grout for wet areas, polymer grout elsewhere, neutral silicone', 'Tile-on-tile primer, levelling compound, spacers and levelling clips', 'Waterproofing coating and mesh tape for wet-area patches'],
+    tools: ['Wet tile cutter and 4 in grinder with continuous-rim blade, core bits', 'Notched trowels 6/10/12 mm, rubber mallet, suction lifter for large tiles', 'Laser level, 2 m straight edge, spacers and clip pliers', 'Grout float, epoxy sponge pads'],
+    safety: ['Goggles and gloves when cutting; wet cutting only, mask for grinding', 'Cutter on an RCCB socket, water away from the plug', 'Knee pads for floor work; gloves for epoxy', 'Broken tile shards bagged at once'],
+    exit: ['Grout cured to the stated time', 'Floor protected and clean', 'Spare tiles handed to the client'],
+    defects: [['New tile sits proud or low', 'Measure old bed thickness first; adjust the adhesive notch'], ['Tiles pop up (tenting)', 'Perimeter gap and movement joints; S1 adhesive on balconies'], ['Grout cracks or darkens', 'Clean joints to depth, epoxy in wet areas, seal cement grout'], ['Leak after re-tiling', 'Restore and test waterproofing before any tile in a wet area']]
+  },
+  shed: {
+    code: 'PL-36', cat: 'shell', only: 'shed', onlyLabel: 'add it for a terrace, parking or utility shed', owner: 'Project manager', crew: '2 fabricators + 1 welder + 2 helpers', deps: [['survey', 'FS', 0]],
+    scope: 'MS-framed shed with colour-coated metal (tin) or polycarbonate roofing: terrace covers, parking and utility sheds, from base plates to gutters. Time below is for a 400 sqft single-slope shed.',
+    entry: ['Fabrication drawing with member sizes, spans, slope and base detail checked by a structural engineer for the city\'s wind zone', 'Society / local body permission for a terrace or open-area shed in writing', 'Terrace waterproofing condition recorded; anchor positions kept on columns and beams, not mid-slab', 'Steel, sheets, fasteners and paint on site with test certificates; power for welding from an RCCB board'],
+    brief: ['Columns stand only on columns, beams or new pedestals. Never anchor into a bare terrace slab or parapet brickwork.', 'Slope is 1 in 6 or steeper for corrugated sheet (minimum 1 in 10 for profiled sheet). Check it on the purlins before any sheet goes up.', 'Purlins no further apart than 1.2–1.5 m for 0.47–0.50 mm sheet.', 'Lay sheets from the low corner, against the wind direction. Screws go through the crest, with the rubber washer, into every purlin.', 'Nobody steps on a sheet between purlins, and nobody is on the roof without a harness.'],
+    procs: [
+      { name: 'Design check & marking', steps: [
+        { t: 'Confirm member sizes for the span (typical small sheds: columns 75×75×3 mm SHS, rafters 100×50×3 mm RHS, purlins 50×50×2 or 75×40×2 mm at 1.2–1.5 m) and the wind uplift fixing with the engineer.', who: 'Project manager', d: 0.5, b: 'engineer\'s review · half a day', rule: 'no fabrication without an engineer-checked drawing for sheds wider than 3 m or in coastal / high-wind zones' },
+        { t: 'Mark column centres on site, check diagonals, find the columns and beams below; plan the drain side and the gutter outlet.', who: 'Supervisor', d: 0.5, p: 1, b: 'supervisor + fabricator · 3 h', chk: 'diagonals equal within 10 mm' }
+      ] },
+      { name: 'Bases', steps: [
+        { t: 'On a terrace: fix 200×200×8 mm base plates over a raised 150 mm RCC pedestal on the column or beam line with 4 chemical anchors of 12 mm, 100 mm deep; on ground: 450×450×600 mm M20 footings with J-bolts.', who: 'Crew lead', d: 1, w: 3, b: '2 men · 6 bases a day; anchors and pedestals gain strength for 3 days (footings 7)', rule: 'anchor pull-out or torque check before the frame is loaded' },
+        { t: 'Reseal every terrace penetration: PU sealant around anchors, a waterproof coating collar 150 mm up the pedestal, tested with water.', who: 'Supervisor', d: 0.5, p: 1, b: 'applicator · 2 h', chk: 'no seepage in the room below after a 24 h pond around the pedestals' }
+      ] },
+      { name: 'Fabricate & erect', steps: [
+        { t: 'Cut and tack-weld columns, rafters and ties on the ground; clean to bare metal and apply one coat of zinc phosphate or red-oxide primer before erection.', who: 'Crew lead', d: 1, b: 'welder + fabricator + helper · about 250 kg of light steel per day' },
+        { t: 'Erect columns plumb with temporary bracing, fix rafters to slope, weld or bolt purlins at the marked spacing with the top faces in one plane; full-weld all joints (6 mm fillet), grind and touch up.', who: 'Crew lead', d: 2, id: 'frame', b: '2 fabricators + welder + 2 helpers · 400 sqft frame in 2 days', chk: 'columns plumb within 5 mm; purlin tops in line under a string; slope as drawn' },
+        { t: 'Add wind bracing: knee braces at each column, cross bracing in one end bay, and a tie at the eaves; then two coats of enamel or PU paint on all steel.', who: 'Crew lead', d: 1, w: 1, b: '2 men · 1 day including paint; paint dries overnight', rule: 'no sheeting until bracing is complete and welds are inspected' }
+      ] },
+      { name: 'Sheet & drain', steps: [
+        { t: 'Lay sheets from the lowest eave corner opposite the prevailing wind, square the first sheet (3-4-5), side lap one full corrugation, end lap 200 mm (300 mm on slopes flatter than 5°) with butyl tape in the laps.', who: 'Crew lead', d: 1, id: 'sheet', b: '3 men · about 500 sqft per day', chk: 'alignment checked every third sheet; overhang 50–75 mm into the gutter' },
+        { t: 'Fix with self-drilling screws with EPDM washers through the crest into every purlin (every crest at eaves, ridge and end laps; alternate crests elsewhere), tight enough to seat the washer, not crush it. Cut sheets with a nibbler or shear, not an abrasive disc; sweep off swarf the same day.', who: 'Crew lead', d: 0.5, b: 'about 6–8 screws per sqm · 2 men · 4 h', rule: 'no abrasive cutting on coated sheet; swarf swept before leaving or it rusts the roof' },
+        { t: 'Fit ridge or wall flashing chased 25 mm into the parapet and sealed, eaves gutter with a fall of 1 in 200 and a downpipe every 6–8 m, bird mesh or foam fillers at the corrugations.', who: 'Crew lead', d: 0.5, b: '2 men · 4 h' },
+        { t: 'Hose test the whole roof for 20 minutes: check laps, flashing, screws and the room below; hand over the engineer\'s drawing, paint and sheet warranty.', who: 'Supervisor', d: 0.5, p: 1, b: 'supervisor + helper · 2 h', chk: 'no drip at any lap, screw or flashing' }
+      ] }
+    ],
+    prec: { before: ['Polycarbonate needs closer purlins (600–900 mm), UV side up and oversize holes for expansion', 'Use 0.47–0.50 mm (TCT) sheet at least; thinner sheet dents and lifts in wind', 'Order sheets in single lengths from eave to ridge where transport allows: fewer laps, fewer leaks', 'In monsoon, plan terrace anchoring only with dry days for the waterproofing repair'], during: ['Earth the welding set; keep a fire watch and a bucket of sand, remove or wet anything that can burn below', 'Stack sheets flat on battens, tied down; a loose sheet in wind is a blade', 'No erection or sheeting in rain or wind you can lean on'], after: ['Recheck screw tightness after the first monsoon month', 'Touch up any scratched coating with the maker\'s paint', 'Clear the gutter before and after every monsoon'] },
+    never: ['Never anchor a shed to a parapet wall or a bare slab between beams', 'Never walk on sheets between purlins or on a wet roof', 'Never weld on galvanised or painted steel without ventilation and a mask'],
+    qc: ['Frame plumb and square; slope as drawn', 'All joints fully welded, ground, primed and painted (minimum 2 coats over primer)', 'Laps and screw pattern as specified; washers seated', 'Hose test dry; terrace penetrations dry below'],
+    mat: ['MS hollow sections (IS 4923, YSt 240/310) and base plates; chemical anchors 12 mm', 'Colour-coated galvalume / PPGL sheet 0.47–0.50 mm TCT (AZ150) or multiwall polycarbonate 6–10 mm', 'Self-drilling screws 5.5×55/65 mm with EPDM washers, butyl tape, PU sealant, foam fillers', 'Zinc phosphate primer, enamel or PU paint; gutter, downpipe and flashing'],
+    tools: ['Welding set with earth clamp, chop saw, grinder', 'Screw gun with depth stop, sheet nibbler or shear', 'Laser and spirit level, string, measuring tape, torque wrench', 'Scaffold, crawl boards, harness and lifeline'],
+    safety: ['Full-body harness clipped to a lifeline for everyone above 2 m; crawl boards on purlins', 'Welding screen, gauntlets, apron and helmet; hot-work permit, extinguisher and fire watch', 'Area below barricaded during erection and sheeting', 'Sheets lifted with ropes by two people, never carried up a ladder in wind'],
+    exit: ['Hose test passed and photographed', 'Terrace waterproofing made good and tested', 'Drawing, warranties and maintenance note handed over'],
+    defects: [['Leak at screws', 'Crest fixing, EPDM washers, correct torque'], ['Leak at laps', 'Minimum slope, 200–300 mm end laps with butyl tape, one full corrugation side lap'], ['Seepage into the room below', 'Pedestal and collar at every anchor; pond test before sheeting'], ['Sheets rattling or lifting in wind', 'Purlin spacing, screws at every crest on edges, bracing'], ['Rust streaks in one season', 'No abrasive cutting; swarf swept; cut edges touched up']]
+  }
+};
+
+// ===== Process library v4 · 2 of N: newer methods now common on Indian sites =====
+Object.assign(LIB40_NEW, {
+  drywall: {
+    code: 'PL-37', cat: 'shell', only: 'drywall', onlyLabel: 'add it for gypsum or cement-board partitions and wall linings', owner: 'Site supervisor', crew: '2 drywall fixers + 1 helper', deps: [['elec.conduit', 'SS', 0]],
+    scope: 'Dry construction: metal-stud partitions and wall linings in gypsum board (dry rooms), moisture-resistant board or fibre-cement board (wet and semi-wet rooms), with acoustic infill. No water, no curing, a wall in two days.',
+    entry: ['Partition layout, heights, door positions and the list of wall-hung loads (TV, basin, cabinets) from the designer', 'Floor finish level known; ceiling slab clean; MEP first-fix routes marked', 'Boards stored flat on battens, dry; studs and tracks of the specified gauge on site'],
+    brief: ['Track on the floor and slab first, on a line the designer has signed. Studs at 600 mm centres, 400 mm where tiles or heavy units go.', 'Every wall-hung load needs a plywood or steel noggin inside the wall before you close it. Ask for the list.', 'One side boarded, then services and insulation, then inspection, then the second side.', 'Board joints staggered, never at a door corner. Screws 300 mm apart, heads just below the paper, not through it.', 'Keep 10 mm off the floor and seal it. Gypsum never touches a wet floor.'],
+    procs: [
+      { name: 'Frame', steps: [
+        { t: 'Mark the wall on floor and slab with a laser; fix floor and ceiling tracks at 600 mm with anchor fasteners over a foam sealant strip; leave a deflection gap or use a deflection head under long-span slabs.', who: 'Crew lead', d: 0.5, p: 1, b: '2 fixers · 80 rft of track in 3 h', rule: 'designer signs the track line before studs go in' },
+        { t: 'Stand studs at 600 mm c/c (400 mm for tiled, tall or heavy-load walls), box or double the studs at door jambs with timber or steel inserts, fix a head track over openings.', who: 'Crew lead', d: 0.5, id: 'stud', r: ['rooms', 6], b: '2 fixers · about 250 sqft of framing per day', chk: 'studs plumb within 3 mm; door opening square and to size' },
+        { t: 'Fix 12–18 mm plywood or steel noggins between studs wherever a TV, basin, shelf, cabinet, grab bar or AC is to hang; photograph their positions with a tape in frame.', who: 'Crew lead', d: 0.5, p: 1, b: '1 fixer · 4 noggins per hour', rule: 'no boarding until the load list is ticked off against noggins' }
+      ] },
+      { name: 'Services & close', steps: [
+        { t: 'Board one side (12.5 mm, vertical, staggered joints, screws at 300 mm, 10 mm clear of the floor); electrician and plumber run conduits and pipes through the stud punch-outs with grommets.', who: 'Crew lead', d: 1, r: ['rooms', 5], b: '2 fixers · about 300 sqft of single-layer board per day' },
+        { t: 'Fill the cavity with 50 mm glass or mineral wool (48 kg/m³) for bedrooms, toilets and offices; inspect and photograph services before closing.', who: 'Supervisor', d: 0.5, p: 1, b: '1 helper · 200 sqft per hour', rule: 'supervisor sign-off of the open side: services tested, noggins in, insulation full' },
+        { t: 'Board the second side with joints offset from the first; use moisture-resistant (green) board in kitchens and toilets and fibre-cement board behind tiles in showers, with a waterproof coating before tiling.', who: 'Crew lead', d: 1, id: 'board', r: ['rooms', 5], b: '2 fixers · about 300 sqft per day' }
+      ] },
+      { name: 'Joint & finish', steps: [
+        { t: 'Tape and fill joints in three coats (paper tape bedded in compound, then two widening coats), fill screw heads, fix metal corner beads; sand lightly between coats.', who: 'Crew lead', d: 1, w: 1, b: '1 finisher · about 250 sqft of wall per day; each coat dries 6–24 h', chk: 'no joint visible under a raking torch; corners straight' },
+        { t: 'Seal the perimeter with acrylic or acoustic sealant, prime the whole surface before putty or paint.', who: 'Crew lead', d: 0.5, b: '1 man · 3 h' }
+      ] }
+    ],
+    prec: { before: ['Do not use plain gypsum board in showers, balconies or on external walls', 'Check the wall height against stud size: 50 mm studs to about 3 m, 70 mm above that or double them', 'A partition is not a structural wall: no lofts or heavy stone on it without an engineered frame'], during: ['Cut boards with a knife and snap; saws make dust', 'Do not screw closer than 10 mm from a board edge', 'Protect board edges and stacked boards from water and mopping'], after: ['Heavy items only on the noggin positions (keep the photos in the handover file)', 'Light items with drywall anchors, 10–20 kg each as rated'] },
+    never: ['Never close the second side without the supervisor\'s inspection', 'Never run a board joint from the corner of a door opening', 'Never let gypsum board sit in contact with a floor that gets wet'],
+    qc: ['Plumb within 3 mm in full height; flat within 3 mm in 2 m', 'Screw pattern 300 mm, heads flush', 'Noggins photographed for every hung load', 'Joints invisible after primer'],
+    mat: ['GI studs and tracks 0.5–0.55 mm (48/50 or 70 mm), IS 277 coating', 'Gypsum board 12.5 mm (IS 2095): regular, MR or fire-rated; fibre-cement board 8–10 mm for wet zones', 'Drywall screws 25/35 mm, anchor fasteners, paper tape, jointing compound, corner beads', 'Glass / mineral wool 50 mm, acoustic sealant, plywood for noggins'],
+    tools: ['Laser level, stud crimper, tin snips', 'Screw gun with depth clutch', 'Board lifter, T-square, knife, rasp', 'Jointing knives 100/200/300 mm, sanding pole with vacuum'],
+    safety: ['Gloves for cut studs: edges are sharp', 'Mask and goggles for wool infill and sanding', 'Mobile scaffold with locked wheels for work above 2 m', 'Boards carried on edge by two people'],
+    exit: ['Joints finished and primed', 'Noggin photos in the project file', 'Released to putty, paint or tiling'],
+    defects: [['Cracks at joints', 'Paper tape in three coats; stagger joints; none at door corners'], ['Wall drums or flexes', 'Stud spacing and gauge for the height; boxed jambs'], ['Board swells at the bottom', '10 mm floor gap, sealant, MR board in wet rooms'], ['Fittings pull out', 'Noggins planned from the load list']]
+  },
+  gypla: {
+    code: 'PL-38', cat: 'fin', only: 'gypla', onlyLabel: 'add it when walls get gypsum plaster or POP punning', owner: 'Site supervisor', crew: '2 gypsum applicators + 1 helper', deps: [['civil.plaster', 'FS', 0], ['elec.rough', 'FS', 0]],
+    scope: 'Gypsum plaster (6–13 mm) directly on brick, block or RCC, and POP punning on cement plaster, to give level, paint-ready internal walls and ceilings without water curing.',
+    entry: ['Masonry at least 14 days old and dry; no active damp, leaks fixed', 'All chasing, conduits, boxes and pipe pressure tests finished and closed', 'Bags within shelf life (3–4 months from manufacture), stored dry and off the floor'],
+    brief: ['Dry internal walls only. Never bathrooms, kitchens\' wet walls, balconies or any wall with damp.', 'Level dots and screeds first with a laser; thickness 6 mm minimum, 13 mm maximum in one coat.', 'Mix only what you can use in 20 minutes. Never add water to a mix that has started to set.', 'RCC and smooth surfaces get a bond coat. Mesh over every joint between materials and over every chase.', 'No curing with water. Let it dry white before putty or primer.'],
+    procs: [
+      { name: 'Prepare', steps: [
+        { t: 'Clean off dust, oil and loose mortar; fix fibre mesh over chases and brick–RCC joints; apply bonding agent on RCC, columns and ceilings.', who: 'Crew lead', d: 0.5, r: ['area', 2500], b: '1 helper · about 400 sqft per hour' },
+        { t: 'Set level dots (bull marks) at 1.2–1.5 m with a laser and string, join them into vertical screeds; check corners for square and openings for size.', who: 'Crew lead', d: 0.5, r: ['area', 2500], p: 1, b: '2 applicators · 3 h per room', chk: 'dots in one plane; thickness between 6 and 13 mm everywhere' }
+      ] },
+      { name: 'Apply', steps: [
+        { t: 'Mix gypsum into clean water (about 1 bag to 16–18 L), apply between screeds, rule off with an aluminium straight edge, fill hollows, then trowel to a smooth finish as it stiffens.', who: 'Crew lead', d: 1, id: 'coat', r: ['area', 450], b: '2 applicators + 1 helper · about 450 sqft of wall area per day', chk: 'flat within 2 mm under a 2 m straight edge; corners true' },
+        { t: 'Form corners, jambs and window reveals with corner beads or a straight edge; cut a 3 mm groove where the plaster meets door frames and at wall–ceiling junctions if no cornice is planned.', who: 'Crew lead', d: 0.5, r: ['rooms', 4], b: '1 applicator · 2 h per room' },
+        { t: 'Let the plaster dry with windows open: about 3 days in dry weather, 7 or more in monsoon. Check with a moisture meter before primer.', who: 'Supervisor', d: 0, w: 3, b: 'drying time, not labour', rule: 'primer only on plaster that has dried uniformly white' }
+      ] }
+    ],
+    prec: { before: ['Thicker than 13 mm needed? Dub out with cement plaster first and let it cure', 'Fix all door frames, window sills and electrical boxes to level before plastering'], during: ['Clean tools and buckets between mixes: set gypsum in the bucket speeds up the next mix', 'Do not apply on a wall that sweats or is hot in direct sun'], after: ['No water washing; touch-ups in gypsum, not cement', 'Tiles are never fixed on gypsum plaster in wet zones'] },
+    never: ['Never use gypsum plaster on external or wet-area walls', 'Never re-temper a setting mix', 'Never paint before it is dry'],
+    qc: ['Flat within 2 mm in 2 m; plumb within 3 mm in a storey', 'No cracks, hollows or trowel marks', 'Corners and reveals square'],
+    mat: ['Gypsum plaster (IS 2547), bonding agent, fibre mesh', 'Corner beads, clean water'],
+    tools: ['Laser, 2 m and 3 m straight edges', 'Steel trowel, hawk, mixing drill and buckets'],
+    safety: ['Dust mask and goggles when opening and mixing bags', 'Platforms, not stacked buckets, for ceilings', 'Slurry never down a drain: it sets in the trap'],
+    exit: ['Dry and accepted by the painter', 'Released to putty and primer'],
+    defects: [['Peeling from RCC', 'Bond coat on every smooth surface'], ['Cracks over chases', 'Mesh and proper filling of the chase first'], ['Damp patches or mould', 'Fix the leak; gypsum is for dry walls only']]
+  },
+  spc: {
+    code: 'PL-39', cat: 'fin', only: 'spc', onlyLabel: 'add it for SPC, LVT, laminate or engineered-wood click floors', owner: 'Site supervisor', crew: 'Flooring team of 2', deps: [['paint.final', 'FS', 0]],
+    scope: 'Floating click floors: SPC and LVT planks, laminate and engineered wood over a level, dry base, with underlay, expansion gaps, profiles and skirting.',
+    entry: ['Painting, ceilings and wet trades finished; site broom-clean', 'Base dry (screed below 3% moisture by weight / 75% RH) and level within 3 mm in 2 m', 'Planks acclimatised in the room, flat in their boxes, for 48 hours'],
+    brief: ['The floor floats. Nothing is glued or nailed to the base, and nothing heavy pins it down at the edges.', '8–10 mm gap at every wall, pipe and door frame. The skirting hides it.', 'Lay along the longest wall or toward the main window. Stagger end joints by at least 300 mm.', 'Mix planks from three boxes so the pattern does not repeat.', 'Rooms longer than 8–10 m and every doorway get a T-profile.'],
+    procs: [
+      { name: 'Base', steps: [
+        { t: 'Check level with a 2 m straight edge and moisture with a meter; grind high spots and fill low spots with self-levelling compound (3–10 mm); let it dry.', who: 'Supervisor', d: 0.5, w: 1, r: ['area', 1500], p: 1, b: '2 men · 4 h per flat + overnight drying', rule: 'no planks on a base wetter than 3% or out of level by more than 3 mm' },
+        { t: 'Undercut door frames and architraves so planks slide under; vacuum; roll out 1–1.5 mm IXPE underlay with taped joints (skip if the plank has attached underlay), plus a 200 micron vapour barrier on ground floors.', who: 'Crew lead', d: 0.5, r: ['area', 1500], b: '2 men · 3 h per flat' }
+      ] },
+      { name: 'Lay', steps: [
+        { t: 'Snap a starting line, set 8–10 mm spacers at walls, click planks row by row with staggered joints, tap with a block, cut the last row to width keeping the gap.', who: 'Crew lead', d: 1, id: 'lay', r: ['area', 400], b: '2 installers · about 400 sqft per day including cuts', chk: 'no gaps or height difference at joints; pattern staggered' },
+        { t: 'Fit T-profiles at doors and long runs, reducers to tiles, end caps at sliding doors; fix skirting to the wall (never to the floor) and seal wet-room thresholds with silicone.', who: 'Crew lead', d: 0.5, r: ['rooms', 5], b: '2 men · 4 h per flat' },
+        { t: 'Cover with breathable protection until handover; fit felt pads under furniture; hand over the care note.', who: 'Supervisor', d: 0.5, p: 1, b: '1 helper · 2 h' }
+      ] }
+    ],
+    prec: { before: ['Laminate and engineered wood are not for bathrooms; SPC tolerates splashes, not standing water', 'Direct sun through glass heats SPC: use curtains or UV film and keep the gaps'], during: ['Do not hammer the click edge directly', 'Keep modular kitchen and wardrobe carcasses off a floating floor: lay around them'], after: ['Damp mop only, no steam, no wax', 'Chair castors need mats; furniture is lifted, not dragged'] },
+    never: ['Never lay on a damp or uneven base', 'Never close the expansion gap with filler or grout', 'Never fix skirting or cabinets through the floor'],
+    qc: ['Gaps of 8–10 mm maintained all round', 'Joints tight and flush', 'No bounce or hollow feel', 'Profiles straight and firmly fixed'],
+    mat: ['SPC 5–6.5 mm (0.3–0.5 mm wear layer), LVT, AC4 laminate or engineered wood', 'IXPE underlay, vapour barrier, self-levelling compound', 'T-profiles, reducers, end caps, skirting'],
+    tools: ['Plank cutter or fine-tooth saw, jigsaw, multi-tool for undercutting', 'Tapping block, pull bar, spacers, rubber mallet', 'Moisture meter, 2 m straight edge'],
+    safety: ['Mask when cutting and grinding the base', 'Knee pads; blades changed with the plug out'],
+    exit: ['Floor protected', 'Care note and spare box handed over'],
+    defects: [['Planks lifting or peaking', 'Expansion gaps, T-profiles, nothing pinning the floor'], ['Joints opening', 'Level base, acclimatise, lock each joint fully'], ['Hollow sound or bounce', 'Level within 3 mm; correct underlay thickness']]
+  },
+  seamless: {
+    code: 'PL-40', cat: 'fin', only: 'seamless', onlyLabel: 'add it for microcement or epoxy / PU seamless floors and walls', owner: 'Designer', crew: 'Specialist applicators, team of 2–3', deps: [['paint.primer', 'FS', 0]],
+    scope: 'Trowel-applied seamless finishes: microcement on floors, walls and bathrooms (2–3 mm) and self-levelling epoxy or PU floors (1–3 mm), applied by a trained system applicator in a fixed sequence of coats.',
+    entry: ['A 600×600 mm sample panel in the chosen colour and sheen approved and signed by the client', 'Base sound, dry (below 4% moisture) and crack-free; new screed at least 28 days old', 'All other trades out of the room; dust-free, 10–35 °C, no direct sun or draught', 'Wet areas waterproofed and tested first'],
+    brief: ['The approved sample panel is the standard. Colour, movement and sheen are matched to it, wall by wall.', 'It is only as good as the base: every crack, joint and hollow is treated before the first coat.', 'Thin coats, each fully dry and sanded before the next. No short cuts on drying.', 'One wall or one room in one go. A stop in the middle shows forever.', 'Nobody enters between coats. Foot traffic after 48 hours, furniture and water after 7 days.'],
+    procs: [
+      { name: 'Base & primer', steps: [
+        { t: 'Grind the surface, vacuum, cut out and fill cracks with epoxy mortar, honour structural and movement joints through the finish; on tiles fill the joints flush first.', who: 'Crew lead', d: 1, r: ['rooms', 3], b: '2 applicators · about 300 sqft per day', rule: 'moisture reading recorded before priming' },
+        { t: 'Apply the system primer and bed a fibreglass mesh (floors, tiled bases, wet areas) into the first base coat.', who: 'Crew lead', d: 0.5, w: 1, r: ['rooms', 3], b: '2 applicators · 4 h; dries 6–12 h' }
+      ] },
+      { name: 'Build & seal', steps: [
+        { t: 'Trowel two base coats and two fine finish coats of microcement (or pour and spike-roll self-levelling epoxy/PU in one lift), sanding with 80–120 grit and vacuuming between coats.', who: 'Crew lead', d: 2, id: 'coat', w: 1, r: ['rooms', 3], b: '2–3 applicators · about 150 sqft of 4-coat microcement per day; 12–24 h between coats', chk: 'matches the approved panel; no trowel ridges, pinholes or cold joints' },
+        { t: 'Seal with two coats of water-based PU sealer (matt or satin; anti-slip additive in showers and on stairs), 12 hours apart.', who: 'Crew lead', d: 1, w: 2, r: ['rooms', 4], b: '2 applicators · 1 day; light foot traffic after 48 h', rule: 'no water for 7 days after sealing' },
+        { t: 'Protect with breathable sheet (never plastic taped to the finish), hand over the maintenance note and reseal interval (2–3 years in wet areas).', who: 'Supervisor', d: 0.5, p: 1, b: '1 helper · 2 h' }
+      ] }
+    ],
+    prec: { before: ['Hairline movement cracks will print through: tell the client in writing; movement joints are kept', 'Underfloor moisture or a ground-floor slab without a damp-proof layer needs an epoxy moisture barrier'], during: ['Same batch numbers for one room; weigh pigment, do not guess', 'Humidity above 80% or rain: stop sealing'], after: ['pH-neutral cleaner only; no acid, bleach or steam', 'Hot pans, hair dye and standing oil stain a sealed surface: wipe quickly'] },
+    never: ['Never apply on a damp, new (under 28 days) or hollow base', 'Never recoat before the last coat is dry', 'Never tape plastic or masking tape onto the fresh finish'],
+    qc: ['Thickness 2–3 mm (as specified for epoxy)', 'Colour and texture match the signed panel', 'No pinholes, blisters or roller lines in the sealer', 'Slip resistance in wet zones tested with water'],
+    mat: ['Microcement system (primer, base, finish, pigment, PU sealer) from one manufacturer', 'Epoxy / PU self-levelling system and moisture barrier', 'Fibreglass mesh 60–160 gsm, epoxy crack filler'],
+    tools: ['Floor grinder with vacuum, orbital sander', 'Flexible steel trowels, spiked roller, notched squeegee', 'Moisture meter, weighing scale, low-speed mixer'],
+    safety: ['Organic-vapour respirator and gloves for epoxy, PU and solvent sealers', 'Ventilate; no flame or smoking; store resins away from the board', 'Spiked shoes on wet epoxy; knee pads'],
+    exit: ['Cured and protected', 'Maintenance note signed by the client'],
+    defects: [['Cracks printing through', 'Treat cracks and joints, mesh, respect movement joints'], ['Blisters or peeling', 'Moisture test and barrier; dry between coats'], ['Patchy colour', 'One batch, one pass per surface, trained applicator'], ['Stains', 'Two full sealer coats; reseal on schedule']]
+  },
+  terrace: {
+    code: 'PL-41', cat: 'wet', only: 'terrace', onlyLabel: 'add it for terrace, balcony or podium waterproofing', owner: 'Site supervisor', crew: '3 applicators from the waterproofing vendor', deps: [['survey', 'FS', 0]],
+    scope: 'Re-waterproofing an exposed terrace or large balcony: surface repair, falls, coves, a liquid PU / hybrid or APP membrane, a 48-hour pond test and protection. Time below is for a 600 sqft terrace.',
+    entry: ['Leak survey done from the room below; source marked on a sketch', 'Dry weather window of 5–7 days; never started in the monsoon without a cover', 'Society consent for common terraces; drain outlets working'],
+    brief: ['Find the leak before you coat: cracks, parapet junction, drain mouths, pipe sleeves, door thresholds.', 'Water must run to the outlet at 1 in 100. A flat terrace leaks under any membrane.', 'Coves at every wall junction, membrane 300 mm up the parapet and into the drain mouth.', 'Dry surface, right thickness, two coats at right angles, mesh on joints.', 'It is not finished until it has held water for 48 hours.'],
+    procs: [
+      { name: 'Prepare', steps: [
+        { t: 'Remove loose screed, old brickbat coba where it is hollow or saturated, algae and old coatings by grinding or water-jetting; let the slab dry.', who: 'Crew lead', d: 2, w: 1, b: '3 men · about 300 sqft of removal per day', chk: 'surface sound on tapping, moisture below 6%' },
+        { t: 'Open cracks into a V (5×5 mm), fill with polymer mortar or PU sealant; inject non-moving slab cracks; grout around pipe sleeves and fix drain outlets with a clamp or collar.', who: 'Crew lead', d: 1, b: '2 men · 1 day', p: 1 },
+        { t: 'Lay a screed to falls of 1 in 100 toward the outlets (polymer-modified, minimum 25 mm at the outlet), form 50×50 mm coves at all upstands, cure 7 days.', who: 'Crew lead', d: 1, w: 7, b: 'mason + 2 helpers · 1 day; 7 days cure and dry', rule: 'falls checked with water before any membrane: no pond deeper than 3 mm' }
+      ] },
+      { name: 'Membrane & test', steps: [
+        { t: 'Prime, then apply liquid PU or hybrid membrane in two coats at right angles to a total of 1.5 mm dry film (about 1.8–2 kg/sqm), with polyester fleece in the first coat over cracks, coves and around outlets; carry 300 mm up the parapet into a chase.', who: 'Crew lead', d: 1, id: 'coat', w: 1, b: '3 applicators · 600 sqft per coat per day; 12–24 h between coats', chk: 'wet-film gauge readings recorded; no pinholes' },
+        { t: 'Block the outlets and pond 50 mm of water for 48 hours; mark the level, inspect the rooms below and the parapet outside.', who: 'Supervisor', d: 0.5, id: 'pond', w: 2, p: 1, b: 'supervisor · 1 h + 48 h test', rule: 'no protection screed or tile until the 48-hour pond test passes and is photographed' },
+        { t: 'Protect with a geotextile and 40 mm screed with joints at 3 m, heat-reflective tiles, or a UV-stable top coat for exposed systems; seal the parapet top and coping.', who: 'Crew lead', d: 1.5, w: 2, b: 'mason + 2 helpers · 400 sqft per day' }
+      ] }
+    ],
+    prec: { before: ['Do not coat over a wet slab: trapped water blisters the membrane in the first summer', 'Tanks, AC units, solar frames and dish antenna legs are raised on pedestals and detailed, not coated around'], during: ['No application if rain is expected within 12 hours or the surface is above 40 °C', 'Foot traffic only in clean soft shoes on the membrane'], after: ['No drilling or anchoring into the terrace without a sealed pedestal detail', 'Clear outlets before every monsoon'] },
+    never: ['Never skip the pond test', 'Never terminate the membrane on the face of the parapet without a chase or flashing', 'Never apply on a damp surface or in rain'],
+    qc: ['Falls 1 in 100, no ponding above 3 mm', 'Dry film 1.5 mm; upturn 300 mm', '48-hour pond test dry below', 'Outlets, sleeves and thresholds detailed'],
+    mat: ['PU / hybrid liquid membrane with primer (or 4 mm APP membrane, torch-applied by a trained crew)', 'Polyester fleece, polymer mortar, PU sealant, injection grout', 'Geotextile, screed materials or reflective tiles'],
+    tools: ['Grinder or water jet, moisture meter, wet-film gauge', 'Rollers, squeegee, brushes; gas torch for APP', 'Outlet plugs for the pond test'],
+    safety: ['Harness near parapets lower than 1 m and on sloping roofs', 'Solvent primers and torches: no flame near resins, extinguisher at hand, hot-work permit', 'Sun: water, shade breaks, work early and late in summer'],
+    exit: ['Pond test record with photos', 'Warranty from the applicator (typically 5–10 years)'],
+    defects: [['Blisters', 'Dry slab, primer, no application in heat or damp'], ['Leak at the parapet junction', 'Cove, 300 mm upturn, chase and sealant'], ['Leak at outlets', 'Membrane dressed into the outlet with a clamp'], ['Ponding', 'Correct the falls before the membrane']]
+  },
+  repair: {
+    code: 'PL-42', cat: 'civil', only: 'repair', onlyLabel: 'add it for crack, damp or concrete (spalling) repairs', owner: 'Project manager', crew: '1 repair mason + 2 helpers, structural consultant on call', deps: [['survey', 'FS', 0]],
+    scope: 'Making an old home sound before finishes: plaster and wall cracks, rising and penetrating damp, and spalled concrete with rusted steel in slabs, beams and chajjas.',
+    entry: ['Defect survey with photos, crack widths and locations marked on plan', 'Structural consultant\'s written method for any crack wider than 2 mm, any diagonal crack near a beam or column, or any exposed steel', 'Leak sources (pipes, terrace, neighbour\'s wet area, external wall) identified and fixed or in hand'],
+    brief: ['Find the cause first. A crack or damp patch that is only covered will be back in one monsoon.', 'Remove everything loose until you reach sound, clean material. Half measures fail.', 'Rusted steel is cleaned to bright metal all the way round, then coated the same day.', 'Repair mortars are factory-made polymer mortars, mixed and applied exactly as the bag says.', 'Props stay until the engineer says they come out.'],
+    procs: [
+      { name: 'Diagnose', steps: [
+        { t: 'Map and measure every crack (width gauge), tap plaster and slab soffits for hollowness, take moisture readings; classify: hairline plaster cracks, joint cracks, structural cracks, damp.', who: 'Project manager', d: 0.5, p: 1, b: 'PM + supervisor · 3 h per flat', rule: 'engineer inspects before any work on structural cracks or spalled concrete' }
+      ] },
+      { name: 'Cracks & damp', steps: [
+        { t: 'Plaster cracks: open to a V of 6 mm, prime, fill with polymer crack filler; joint cracks between masonry and RCC: cut back plaster 150 mm each side, fix mesh, re-plaster in polymer mortar.', who: 'Crew lead', d: 1, r: ['rooms', 3], b: '1 mason + 1 helper · about 40 rft of joint repair per day' },
+        { t: 'Non-moving structural cracks: fix ports at 200–300 mm, seal the surface, inject low-viscosity epoxy from the bottom port upward until it shows at the next.', who: 'Crew lead', d: 1, w: 1, b: 'specialist pair · about 15 rft per day; cures 24 h', rule: 'only to the engineer\'s method' },
+        { t: 'Damp walls: fix the source, hack off plaster 300 mm beyond the patch, let the wall dry, apply cementitious crystalline or polymer waterproof coating, re-plaster with waterproofing admixture; for rising damp inject a chemical damp-proof course at 150 mm above floor.', who: 'Crew lead', d: 1, w: 5, r: ['rooms', 3], b: '1 mason + 1 helper · about 80 sqft per day; drying 5–7 days', chk: 'moisture below 12% before putty' }
+      ] },
+      { name: 'Concrete repair', steps: [
+        { t: 'Prop the member as instructed; break out loose and delaminated concrete to 20 mm behind the bars with a light hammer; saw-cut the edges square.', who: 'Crew lead', d: 1, p: 1, b: '2 men · about 20 sqft of breakout per day', rule: 'props in place before breakout' },
+        { t: 'Clean bars to bright metal (wire brush or grinder), add bars where more than 20% section is lost as the engineer directs, coat with zinc-rich primer or rust converter the same day.', who: 'Crew lead', d: 0.5, b: '1 man · 4 h' },
+        { t: 'Apply bonding agent and build up polymer-modified repair mortar in layers of up to 20 mm (micro-concrete in formwork for deep sections), cure 7 days, then an anti-carbonation coating.', who: 'Crew lead', d: 1, w: 7, b: '1 mason + 1 helper · about 20 sqft per day', chk: 'no hollow sound; engineer signs before props are removed' }
+      ] }
+    ],
+    prec: { before: ['Tell the client and the neighbour below before working on a slab or shared wall', 'Old wiring and pipes often run through the defects: isolate first'], during: ['Do not break out more concrete in a day than can be repaired within the week', 'No vibration or loading near a fresh repair'], after: ['Monitor injected cracks with a tell-tale for 3 months', 'Repaint only when moisture readings are normal'] },
+    never: ['Never plaster or paint over rusted steel or active damp', 'Never remove props without the engineer\'s sign-off', 'Never use plain cement-sand mortar for structural repairs'],
+    qc: ['All loose material removed; edges square', 'Steel coated same day', 'Repair sound on tapping after cure', 'Moisture readings recorded before finishes'],
+    mat: ['Polymer-modified repair mortar, micro-concrete, bonding agent', 'Epoxy injection resin and ports, crack filler, fibre mesh', 'Zinc-rich primer / rust converter, crystalline waterproofing, damp-proof injection cream, anti-carbonation paint'],
+    tools: ['Crack width gauge, moisture meter, tapping rod', 'Light breaker, grinder, wire brush, injection pump', 'Acrow props, formwork'],
+    safety: ['Props and barricade below any overhead breakout; nobody underneath', 'Goggles, helmet and mask; gloves for epoxy', 'Harness for chajja and external work'],
+    exit: ['Engineer\'s completion note for structural items', 'Moisture and crack records in the project file', 'Released to plaster, putty and paint'],
+    defects: [['Crack reappears', 'Treat the cause; mesh at joints; injection only for non-moving cracks'], ['Repair mortar falls off', 'Sound substrate, bond coat, layers within thickness limit, cure'], ['Damp returns', 'Source not fixed: recheck pipes, terrace, external wall']]
+  },
+  ext: {
+    code: 'PL-43', cat: 'fin', only: 'ext', onlyLabel: 'add it for exterior painting, texture or facade repair', owner: 'Site supervisor', crew: '3 painters + 1 helper on certified scaffold or rope access', deps: [['survey', 'FS', 0]],
+    scope: 'Exterior walls of a bungalow, row house or a flat\'s balconies and external faces: crack and plaster repair, waterproof putty or texture, primer and exterior emulsion. Time below is for 1,500 sqft of wall.',
+    entry: ['Dry season, or a 5-day dry forecast; walls dry for a week after rain', 'Scaffold erected, tied and tagged by a competent person, or licensed rope-access crew', 'Society consent and colour approval; neighbours and parking below informed'],
+    brief: ['Outside work is height work. Harness on, anchored, before your feet leave the floor.', 'Wash, scrape and repair first. Paint does not fix cracks or damp.', 'Exterior-grade products only: no interior putty, no POP outside.', 'Two full coats over primer, in shade where possible, never on a hot or damp wall.', 'Windows, AC units, cars and plants below are covered before you open a can.'],
+    procs: [
+      { name: 'Access & prepare', steps: [
+        { t: 'Erect and inspect scaffold (base plates, ties every 4 m, guard rails, full platforms, safety net) or set up rope access with two independent anchors; barricade below.', who: 'Supervisor', d: 1, p: 1, b: 'scaffold crew of 3 · 1 day for a two-storey face', rule: 'scaffold tagged safe by the supervisor before anyone climbs' },
+        { t: 'Pressure-wash at 100–150 bar, treat algae with biocide, scrape loose paint, tap and cut out hollow plaster.', who: 'Crew lead', d: 1, w: 1, b: '2 men · 1,500 sqft per day; dries 24 h' },
+        { t: 'Fill cracks (hairline with acrylic crack filler; above 3 mm open to a V and fill with polymer mortar and mesh), re-plaster cut-outs in 1:4 with waterproofing admixture, seal around windows and pipes with PU sealant.', who: 'Crew lead', d: 1.5, w: 3, b: '1 mason + 2 painters · 1.5 days; patches cure 3 days' }
+      ] },
+      { name: 'Coat', steps: [
+        { t: 'Apply one coat of exterior primer (and waterproof cement putty or texture where specified: 1–1.5 mm putty in two coats, or roller / trowel texture).', who: 'Crew lead', d: 1.5, w: 1, b: '3 painters · about 1,000 sqft per day for primer, 500 for texture', chk: 'uniform, no chalking when rubbed' },
+        { t: 'Apply two coats of exterior emulsion (elastomeric on crack-prone walls) by roller, 4–6 hours apart, working top to bottom and finishing each wall to a natural break.', who: 'Crew lead', d: 2, id: 'coat', b: '3 painters · about 750 sqft of two-coat work per day', chk: 'full opacity, no lap marks or runs; film thickness as the data sheet' },
+        { t: 'Paint grills and pipes, remove masking, clean glass and floors, dismantle scaffold from the top down, make good tie holes.', who: 'Crew lead', d: 1, p: 1, b: '3 men · 1 day' }
+      ] }
+    ],
+    prec: { before: ['Moisture meter reading below 15% on plaster before primer', 'New plaster cures 28 days before paint'], during: ['Stop for rain, wind and surface temperatures above 40 °C', 'Never over-thin paint; one batch per elevation'], after: ['Keep sprinklers and washing off the wall for 7 days', 'Inspect sealant at windows every two years'] },
+    never: ['Never work outside without an anchored harness and a second person', 'Never paint over damp, algae or loose paint', 'Never use bamboo or untied scaffold above one storey'],
+    qc: ['Cracks filled and invisible after two coats', 'Uniform colour and sheen', 'No overspray on windows, floors or neighbours\' property', 'Sealant continuous around openings'],
+    mat: ['Exterior primer, weatherproof / elastomeric emulsion, texture', 'Waterproof cement putty, acrylic crack filler, polymer mortar, PU sealant', 'Biocide wash, masking film'],
+    tools: ['Pressure washer, scrapers, rollers and extension poles', 'Certified steel scaffold with nets, or rope-access kit', 'Moisture meter'],
+    safety: ['Full-body harness with double lanyard on an independent lifeline', 'Helmet with chin strap; tools on lanyards', 'Exclusion zone and signage below; no work above people', 'No work near overhead lines closer than 3 m'],
+    exit: ['Scaffold removed, site clean', 'Paint warranty registered with batch numbers'],
+    defects: [['Peeling', 'Dry wall, remove loose paint, primer'], ['Cracks showing', 'Proper filling with mesh; elastomeric top coats'], ['Algae returning', 'Biocide wash and anti-algal paint'], ['Patchy colour', 'One batch, wet edge, shade working']]
+  }
+});
+
+// ===== Process library v4 · 3 of N: rewrite of survey, civil, plumbing, gas, electrical =====
+const LIB40_UP = {
+  survey: {
+    scope: 'Takes possession of the site, records its condition, measures it against the drawings, sets levels and protects everything that stays. Nothing else starts until this is signed.',
+    brief: ['Today nothing is broken, drilled or removed. We record, measure and protect.', 'Every crack, stain, scratch and broken thing that is already there goes on video, with the client in frame where possible.', 'Measure everything twice. The drawing is wrong until the site proves it right.', 'The one-metre level line on every wall is the reference for every trade after us. Do not rub it off.', 'Lift, lobby and the neighbours are part of the site. Protect them and be polite.'],
+    procs: [
+      { name: 'Possession & condition record', steps: [
+        { t: 'Collect keys against a signed handover note; confirm society permission, work hours, lift booking, parking for material vehicles and the debris route; paste the notice at the door.', who: 'Project manager', d: 0.5, b: 'PM · 2 h', rule: 'no worker enters before the society permission is on paper' },
+        { t: 'Walk the flat with the client; record every existing crack, leak, damp patch, damaged tile, door, window and every fixture that stays or is salvaged; client signs the condition report.', who: 'Project manager', d: 0.5, b: 'PM + supervisor · 2 h per flat', chk: 'condition report signed by the client' },
+        { t: 'Video and photograph every room, ceiling, wet area, the lobby, lift and the flat below\'s ceiling where accessible; upload to 03 Site Photos with the date.', who: 'Supervisor', d: 0.5, p: 1, b: 'supervisor · 1.5 h', rule: 'nothing is touched before the condition video is uploaded' },
+        { t: 'Test what exists: water pressure and flow at each tap, every drain with two buckets, each bathroom floor ponded 2 hours if it stays, meter and main breaker rating, earthing with a tester, RCCB trip.', who: 'Supervisor', d: 0.5, b: 'supervisor + plumber + electrician · 3 h', chk: 'readings entered in the survey sheet' }
+      ] },
+      { name: 'Measure, level & verify', steps: [
+        { t: 'Laser-measure every room, opening, beam drop, column, sill and shaft; check walls for plumb and corners for square; record slab-to-slab heights at four points per room.', who: 'Designer', d: 0.5, r: ['area', 1200], b: 'designer + helper · about 1,200 sqft per half day' },
+        { t: 'Transfer one datum through the flat with a rotary laser and mark a level line at 1000 mm above finished floor on every wall; mark beam and column positions on the floor.', who: 'Supervisor', d: 0.5, b: 'supervisor + helper · 3 h', chk: 'level line closes within 3 mm around the flat' },
+        { t: 'Compare site with the drawings; mark every deviation in red; designer issues a revised layout and the trades get the new revision.', who: 'Designer', d: 0.5, rule: 'demolition marking waits for the revised layout sign-off' },
+        { t: 'Locate services: scan walls and floors for pipes and conduits, find the stack and shaft positions, the gas line, structural members and the neighbours\' wet areas; mark no-drill zones.', who: 'Supervisor', d: 0.5, p: 1, b: 'supervisor · 2 h with a detector' }
+      ] },
+      { name: 'Mobilise & protect', steps: [
+        { t: 'Protect lift (ply or foam on walls and floor), lobby, main door, retained flooring (floor guard under 3 mm corrugated sheet, taped joints), windows, and seal drains.', who: 'Supervisor', d: 0.5, b: '2 helpers · 4 h', chk: 'photos of protection before material arrives' },
+        { t: 'Set up the site: temporary board with 30 mA RCCB, lights, drawing rack with the current set, site board with rules and phone numbers, first-aid kit, 2 extinguishers, drinking water, lockable store, labour register.', who: 'Supervisor', d: 0.5, p: 1, b: 'electrician + helper · 3 h' },
+        { t: 'Hold the kick-off toolbox talk: sequence, hold points, site rules, who signs what; every trade lead signs the attendance.', who: 'Project manager', d: 0.5, b: 'PM · 1 h', rule: 'no trade starts without attending the kick-off talk' }
+      ] }
+    ],
+    prec: { before: ['Read the society\'s renovation rules: deposit, hours, debris, lift use, labour ID', 'Check the builder\'s as-built drawings for post-tensioned slabs and concealed lines'], during: ['Ask the neighbours below about existing leaks and photograph them with their permission', 'Do not trust old drawings for electrical load: read the meter and cable size'], after: ['Keep one printed, signed drawing set on site; old revisions are removed', 'Re-check protection every Monday'] },
+    never: ['Never start demolition on the possession day', 'Never work from a drawing that has not been checked against the site', 'Never leave the flat with water or power on and unattended'],
+    safety: ['Helmet and shoes from day one, even for measuring', 'Open shafts, missing grills and balcony edges barricaded before anything else', 'Test the temporary board\'s RCCB before any tool is plugged in', 'Emergency numbers and the nearest hospital on the site board']
+  },
+  civil: {
+    scope: 'Demolition, new block and brick walls, openings, plaster and floor screeds for a full home: everything that changes the shell before services and finishes.',
+    brief: ['Only what is marked goes. Beams, columns, slabs and shaft walls are never cut, chased or hammered.', 'Water capped, power isolated, gas shut before the first blow.', 'Break from the top down and bag as you go. Debris leaves every second day.', 'New walls: 1.2 m a day, tied to the old wall, mesh on every joint, cured 7 days.', 'Plaster and screed are checked with a straight edge and water, not by eye.'],
+    procs: [
+      { name: 'Demolition', steps: [
+        { t: 'Mark everything to be removed in red paint from the approved drawing; cap water inlets, isolate circuits at the DB and tag them, shut the gas valve; power for tools only from the temporary RCCB board.', who: 'Supervisor', d: 0.5, b: 'supervisor + plumber + electrician · 3 h', rule: 'never demolish an uncapped wet area or a live circuit' },
+        { t: 'Strip doors, shutters, fittings, sanitaryware, wiring devices and salvage first; stack what the client keeps.', who: 'Crew lead', d: 0.5, r: ['rooms', 6], b: '2 labour · about 3 rooms per half day' },
+        { t: 'Demolish floor and wall tiles down to the bed with breakers held at a low angle; saw-cut boundaries next to retained finishes; no damage to the RCC slab.', who: 'Crew lead', d: 1, r: ['area', 450], id: 'demo', b: '4 labour · about 450 sqft of carpet area per day including bagging (≈26 productive hours)', chk: 'slab exposed, no gouges over 10 mm, no steel exposed' },
+        { t: 'Take down marked walls course by course from the top, lofts and counters after propping; remove windows and sills scheduled for change.', who: 'Crew lead', d: 1, r: ['rooms', 4], p: 1, b: '4 labour · about 4 rooms of walls, lofts and counters per day', rule: 'structural note in hand for anything other than a half-brick partition' },
+        { t: 'Bag and clear debris every second working day through the agreed route to an authorised C&D collection; sweep and inspect the slab, shafts and the flat below.', who: 'Supervisor', d: 0.5, b: '1 brass (100 cft) ≈ 110 bags ≈ 2 labour · 4 h to ground', chk: 'site broom-clean, no debris in the lobby or ducts, disposal slip filed' }
+      ] },
+      { name: 'Masonry & openings', steps: [
+        { t: 'Set out new walls on the floor, hack to the slab, cast 100 mm RCC kerbs under wet-area walls; build in AAC block 100/150 mm with thin-bed adhesive, ties into existing walls every third course.', who: 'Crew lead', d: 1, r: ['rooms', 4], id: 'mason', b: '2 masons + 1 helper · about 220 sqft of 100 mm AAC per day; max 1.2 m height a day', chk: 'plumb within 3 mm in 2 m; lines as marked' },
+        { t: 'Cut and frame new openings after propping; lintels with 150 mm bearing (precast up to 1.2 m, cast in situ above); stop walls 15 mm below the slab and pack after 7 days.', who: 'Crew lead', d: 1, w: 3, p: 1, b: '2 masons · 1 day; lintels gain strength 3 days', rule: 'structural sign-off for any opening in an RCC or load-bearing wall' },
+        { t: 'After services: fill chases with polymer mortar, fix 150 mm mesh over chases and every joint between block, brick and RCC.', who: 'Crew lead', d: 0.5, b: '1 mason + 1 helper · 4 h per flat' }
+      ] },
+      { name: 'Plaster & screed', steps: [
+        { t: 'Internal plaster 12 mm (1:4) in two coats on level dots; bond coat on RCC; corners with a straight edge; cure by spraying 3 times a day for 7 days.', who: 'Crew lead', d: 1, r: ['area', 600], id: 'plaster', w: 2, b: '2 masons + 1 helper · about 240 sqft of wall per day (≈2 labour-hours per sqm); rate shown per sqft of carpet area', chk: 'plumb within 3 mm in 2 m, no hollow sound on tapping' },
+        { t: 'Floor screed 40–50 mm (1:4, stiff mix) on a bond slurry where the bed is broken; level pads from the datum; falls of 1 in 100 to drains in wet areas; cure 7 days.', who: 'Crew lead', d: 1, r: ['area', 900], w: 2, b: '2 masons + 2 helpers · about 450 sqft of screed per day', rule: 'screed cured 7 days before tile adhesive; wet areas get waterproofing first', chk: 'level within 3 mm in 3 m; falls proven with water' }
+      ] }
+    ],
+    prec: { before: ['Know what is behind and below every wall and floor to be broken', 'Old buildings: check for asbestos-cement sheets and pipes; removed whole and wet by a specialist', 'Confirm the slab is not post-tensioned before any core or anchor'], during: ['No breaker within 300 mm of a column or beam, or on a wall shared with a neighbour', 'Never load a slab with more than half a room of debris or stacked blocks', 'Discard mortar after 2 hours; do not re-temper'], after: ['Exposed steel cleaned and coated the same day', 'No chasing in new walls for 7 days; no paint on new plaster for 3–4 weeks'] },
+    never: ['Never cut, core or chase a beam, column, shear wall or slab without the engineer\'s drawing', 'Never throw debris from a window or into a duct', 'Never build over tile or paint without hacking to the slab'],
+    safety: ['Goggles, dust mask, gloves, ear plugs and safety shoes for every worker in demolition', 'No demolition near live circuits; RCCB board for all tools', 'Props under lintels, lofts and walls being opened; nobody works below', 'Debris bagged and lifted, never thrown; lobby and lift protected', 'Work hours as per society notice']
+  },
+  plumb: {
+    scope: 'Water supply, drainage and sanitary fit-off: marking, concealed lines, pressure and flow tests before anything is closed, and fixtures after paint.',
+    brief: ['Heights are measured from the finished floor line, and depths from the finished tile face, never from raw brick.', 'Hot on the left, cold on the right, 150 mm apart, level.', 'No joint is buried inside a floor. Every drain runs downhill at 1 in 40 or better.', 'Nothing gets closed, plastered or waterproofed until the pressure test has held for 24 hours and the photo is up.', 'Every open pipe end is capped the minute it is cut.'],
+    procs: [
+      { name: 'Supply & drainage rough-in', steps: [
+        { t: 'Mark routes and every fixture point on the wall against the fixture cut-sheets: basin 550 mm waste / 600 mm inlets, WC inlet 200 mm, shower mixer 1000–1100 mm, shower head 2100 mm, geyser 2100 mm; depths set to the finished tile line.', who: 'Supervisor', d: 0.5, b: 'supervisor + plumber · 1.5 h per bathroom', rule: 'designer signs fixture heights on the wall before chasing' },
+        { t: 'Chase with a wall chaser (not a breaker), lay CPVC hot and cold lines (SDR 11) with solvent cement, clamps every 600 mm, sleeves through walls, insulation on hot lines in external walls; no joints inside the floor.', who: 'Crew lead', d: 1, r: ['baths', 1], b: '1 plumber + 1 helper · 1 bathroom per day', chk: 'lines plumb and clamped; outlets 150 mm apart and level' },
+        { t: 'Lay UPVC/SWR drainage with a 1 in 40 fall, 45° bends instead of sharp 90s, cleanouts at changes of direction, deep-seal floor traps set to the finished floor level; kitchen line with a grease-friendly 75 mm run.', who: 'Crew lead', d: 0.5, r: ['wet', 2], p: 1, b: '1 plumber + 1 helper · 2 wet areas per half day' },
+        { t: 'Fix concealed cistern frames, diverters and mixer bodies plumb and to the tile-face depth with the maker\'s depth gauge; protect with their covers.', who: 'Crew lead', d: 0.5, r: ['baths', 2], b: '1 plumber · 2 bathrooms per half day', chk: 'body depth within the maker\'s min–max marks' }
+      ] },
+      { name: 'Test & close', steps: [
+        { t: 'Plug all outlets and pressure-test supply lines at 10 kg/cm² (1.5 times working) for 24 hours; photograph the gauge at start and end; a drop of more than 0.5 kg/cm² fails.', who: 'Supervisor', d: 0.5, w: 1, id: 'test', b: 'plumber · 2 h + 24 h hold', rule: 'no chase closed and no waterproofing until the pressure test is signed' },
+        { t: 'Flow-test every drain with two buckets poured at once and a ball test on long runs; check traps hold a water seal and nothing backs up; fill the stack connections and watch the ceiling below.', who: 'Supervisor', d: 0.5, p: 1, b: 'plumber + supervisor · 1 h per wet area' },
+        { t: 'Photograph every wall with a tape in frame (pipe-route record), then close chases with polymer mortar and mesh; grout around pipes through slabs with non-shrink grout; hand wet areas to waterproofing.', who: 'Crew lead', d: 0.5, b: '1 mason · 3 h per 2 bathrooms', chk: 'pipe-route photos uploaded' }
+      ] },
+      { name: 'Fit-off', steps: [
+        { t: 'Fix sanitaryware, CP fittings, health faucets, traps and accessories after final paint: silicone at every wall and floor joint, WC on its fixing kit (no white cement), drill tiles with diamond bits through the joint where possible.', who: 'Crew lead', d: 0.5, r: ['baths', 1.5], id: 'cp', g: [['paint.final', 'FS', 0]], b: '1 plumber + 1 helper · 1.5 bathrooms per half day', rule: 'CP and sanitaryware only after final paint, to avoid scratches' },
+        { t: 'Connect RO, geyser (with pressure-relief valve and non-return valve), dishwasher and washing machine; flush lines before fitting aerators; check hot/cold orientation, flow and every joint dry after 30 minutes under pressure.', who: 'Crew lead', d: 0.5, p: 1, b: '1 plumber · 3 h', chk: 'every fixture run 5 minutes; no drip, no hammer, drains clear' }
+      ] }
+    ],
+    prec: { before: ['Check the building\'s pressure: above 3.5 kg/cm² needs a pressure-reducing valve; below 1 kg/cm² may need a pump for rain showers and diverters', 'Confirm fixture models before marking: concealed bodies differ by brand'], during: ['Solvent cement: clean, prime, full coat, quarter-turn, hold 30 seconds; no pressure for 24 hours', 'Keep 150 mm between plumbing and electrical chases; never share a chase', 'Never reduce pipe size along a drain run'], after: ['Cap or plug every outlet until fit-off', 'Leave the pipe-route photos in the handover pack'] },
+    never: ['Never close a chase before the 24-hour pressure test', 'Never bury a threaded or solvent joint in a floor', 'Never connect a drain to a rainwater or vent stack'],
+    safety: ['Wall chaser with vacuum and goggles; mask for chasing', 'Solvent cement and primer used with windows open, away from flame', 'Isolate the inlet and drain the line before cutting into live plumbing', 'No hot work near CPVC or insulation']
+  },
+  gas: {
+    brief: ['Only the gas company\'s authorised fitter touches the line. Our job is to plan, protect and witness.', 'The line stays visible or in a ventilated sleeve. Never inside a sealed cabinet, wall or false ceiling.', 'Shut the meter valve before any kitchen work begins and tag it.', 'Every joint is soap-tested and the commissioning slip is filed.'],
+    prec: { before: ['Apply to the gas company early: modification approvals take 1–3 weeks', 'Plan the hob position within the permitted hose length (usually up to 1.5 m)'], during: ['No welding, grinding or open flame in the kitchen while the line is open', 'Keep electrical points at least 300 mm from the gas line and never directly above the hob'], after: ['Show the client the isolation valve and keep it reachable inside the cabinet', 'Fit a gas-leak detector where the client agrees'] },
+    never: ['Never let a plumber or carpenter cut, bend or extend a gas line', 'Never box in a gas pipe without ventilation', 'Never test for leaks with a flame'],
+    safety: ['Meter valve shut and tagged during all kitchen works', 'No smoking or hot work in the kitchen; extinguisher at the door', 'Ventilation open during testing', 'Leak smell: stop, open windows, no switches, call the agency']
+  },
+  elec: {
+    scope: 'Complete rewiring or extension: load schedule, conduits, wiring, distribution board, earthing and testing, ceiling loops and fit-off, to IS 732 and the National Electrical Code.',
+    brief: ['The load schedule and the marked wall are the drawing. No point is added by word of mouth.', 'Conduits run vertical or horizontal only, never diagonal, so the next person can find them.', 'One circuit, one neutral. Colours: red/yellow/blue phase, black neutral, green earth, everywhere.', 'No joints inside conduits. Joints only in boxes, with connectors.', 'Every circuit is megger-tested and labelled before a single chase is closed.'],
+    procs: [
+      { name: 'Design & marking', steps: [
+        { t: 'Prepare the load schedule: every point, circuit, wire size and breaker; check sanctioned load and main cable; plan separate circuits for each AC, geyser, hob/oven, kitchen sockets and a 30 mA RCBO for wet areas.', who: 'Supervisor', d: 0.5, b: 'supervisor + electrician · 3 h', rule: 'load schedule approved before material is ordered' },
+        { t: 'Mark every point, switchboard and DB on the wall at the agreed heights (switches 1200 mm, sockets 300 mm, counter sockets 150 mm above the counter, bedside 600 mm, AC 2100 mm); designer walks each room with the furniture layout and signs.', who: 'Supervisor', d: 0.5, b: 'supervisor + designer · 2 h per flat', rule: 'points marked and signed before any chasing' }
+      ] },
+      { name: 'Rough-in', steps: [
+        { t: 'Chase with a wall chaser and lay heavy-gauge PVC conduits (25 mm power, 20 mm lights) with metal boxes set to the plaster line; max two bends between pull points; no conduit across wet-area floors; 150 mm clear of plumbing.', who: 'Crew lead', d: 1, r: ['pts', 60], id: 'conduit', b: '2 electricians + 1 helper · about 60 points per day', chk: 'boxes level and flush; conduits clipped every 600 mm' },
+        { t: 'Pull FRLS / HRFR copper wire: 1.5 sq mm lights, 2.5 sq mm for 6/16 A sockets, 4 sq mm for AC and geyser, 6 sq mm for hob/oven where rated; separate neutral per circuit, earth to every box; conduit fill under 40%.', who: 'Crew lead', d: 1, r: ['pts', 90], id: 'rough', b: '2 electricians + 1 helper · about 90 points per day' },
+        { t: 'Install the DB at 1500–1800 mm: isolator, RCCB/RCBOs (30 mA), MCBs sized to wire, surge protector where specified; dress and ferrule every wire; label every circuit at both ends.', who: 'Crew lead', d: 0.5, b: '1 electrician · 4 h', chk: 'DB chart matches the load schedule' },
+        { t: 'Check earthing: continuity to every point, earth resistance at the pit or building bar (target under 5 ohm, never above 10); bond metal pipes and geysers in bathrooms.', who: 'Supervisor', d: 0.5, p: 1, b: 'electrician with earth tester · 2 h' },
+        { t: 'Insulation-test every circuit at 500 V (minimum 1 megohm, expect 50+), continuity and polarity tests; record against the DB schedule; photograph conduit routes with a tape in frame.', who: 'Supervisor', d: 0.5, b: 'electrician + supervisor · 3 h per flat', rule: 'chases close only after test sheet is signed' }
+      ] },
+      { name: 'Ceiling loops', steps: [
+        { t: 'Route ceiling wiring in conduit or flexible conduit clipped to the slab (never lying on the grid), leave 300 mm labelled loops at every light, fan, sensor and driver point; fan hooks and heavy fittings anchored to the slab.', who: 'Crew lead', d: 1, r: ['rooms', 4], id: 'ceilwire', g: [['ceil.frame', 'FS', 0]], b: '2 electricians · about 4 rooms per day', rule: 'no ceiling boarding until the loop check is signed' }
+      ] },
+      { name: 'Fit-off & commissioning', steps: [
+        { t: 'Fix switch modules, sockets and plates level after final paint; hang lights and fans (balanced, safety wire on heavy fittings); drivers accessible, not buried.', who: 'Crew lead', d: 1, r: ['pts', 120], id: 'fit', g: [['paint.final', 'FS', 0]], b: '2 electricians + 1 helper · about 120 points per day' },
+        { t: 'Commission: RCCB trip test on every board (button and tester), socket polarity, voltage at the farthest point, each circuit loaded with its appliance for 30 minutes, thermal check of the DB; hand over the as-built DB chart and route photos.', who: 'Supervisor', d: 0.5, b: 'electrician + supervisor · 3 h', chk: 'all RCCBs trip under 30 mA / 40 ms; no breaker or joint warm to touch' }
+      ] }
+    ],
+    prec: { before: ['Old buildings: check the earthing exists and the main cable can carry the new load before promising induction hobs and 4 ACs', 'Agree DB location early: not inside a wardrobe, not in a wet area'], during: ['Switch off, lock and test dead before touching an existing circuit', 'Keep data and TV cables 300 mm from power runs or in separate conduits', 'Aluminium wire is never used inside the home'], after: ['Cover open boxes and coil ends until fit-off', 'Do not megger with electronics, drivers or smart switches connected'] },
+    never: ['Never energise a circuit that has not been insulation-tested', 'Never make a joint inside a conduit or tape a joint in a ceiling', 'Never bypass or remove an RCCB to stop nuisance tripping: find the fault'],
+    safety: ['Work dead: isolate, tag, test before touch; only the electrician removes his own tag', 'Insulated tools, tested voltage detector, rubber-soled shoes', 'Wall chaser with vacuum, goggles and mask', 'Ladders non-conductive (fibreglass or dry wood) for electrical work', 'Temporary site board with 30 mA RCCB, tested weekly']
+  }
+};
+
+// ===== Process library v4 · 4 of N: ELV, automation, AC, fire, waterproofing, tiling, stone, ceilings, acoustics =====
+Object.assign(LIB40_UP, {
+  elv: {
+    brief: ['Data, TV and CCTV cables never share a conduit with power, and stay 300 mm away from it.', 'Every cable is one unbroken run from the rack to the point, labelled at both ends.', 'Leave 1 m of slack at the rack and 300 mm at each point. Bend gently, never kink.', 'Test every run before the ceiling closes and again after devices go on.'],
+    prec: { before: ['Fix access-point positions from the furniture plan: ceiling centre of the zone, not inside a cabinet', 'Confirm the internet entry point and rack location with a power socket and ventilation'], during: ['CAT6 runs stay under 90 m; pull by hand, no more than 11 kg force', 'Keep cables out of AC drain and plumbing routes'], after: ['Cap and bag cable ends until devices are fixed', 'Hand over the network map and passwords in a sealed note'] },
+    never: ['Never join a CAT6 or coaxial cable mid-run', 'Never run low-voltage cable in the same conduit as 230 V'],
+    safety: ['Work only on isolated circuits near power', 'Ladder held or tied for ceiling work', 'Goggles when drilling overhead']
+  },
+  auto: {
+    brief: ['Every smart switch box needs a neutral and a 75 mm deep back box. Check before the wall closes.', 'Label each circuit and data run at both ends so the integrator can commission without opening walls.', 'Devices go on only after final paint and on the client\'s own Wi-Fi and account.'],
+    prec: { before: ['Freeze the device list and scenes before electrical rough-in', 'Check Wi-Fi coverage at every device position'], during: ['Keep drivers and hubs accessible and ventilated', 'Curtain-motor points on the correct side of the track'], after: ['Client\'s account owns the devices; remove installer access after handover', 'Leave a manual override for every automated circuit'] },
+    never: ['Never bury a hub, relay or driver behind a fixed panel', 'Never commission on the installer\'s personal account'],
+    safety: ['Isolate circuits before fitting modules', 'No load beyond the module\'s rating (check geyser and AC modules)']
+  },
+  hvac: {
+    scope: 'Split and ducted air-conditioning: load check, copper and drain piping, nitrogen pressure test before ceilings close, mounting, vacuum and commissioning.',
+    brief: ['Pipe sizes and maximum lengths come from the maker\'s chart for that exact model. Do not guess.', 'Drain pipes fall 1 in 100 all the way, with no dips. A flat drain is a leaking ceiling in June.', 'Copper is brazed with nitrogen flowing, capped at once, and holds nitrogen pressure for 24 hours before any ceiling closes.', 'Vacuum to 500 microns and hold before gas is released. No "purging with gas".', 'Outdoor units get air on all sides and a way to reach them for service.'],
+    procs: [
+      { name: 'Plan & rough-in', steps: [
+        { t: 'Confirm tonnage per room (heat-load: area, sun, glass, top floor), indoor and outdoor unit positions, pipe route and length, drain route to a proper outlet, service access and power points with the vendor.', who: 'Supervisor', d: 0.5, b: 'vendor + designer · 2 h per flat', rule: 'unit positions and drain outlets signed by the designer before core cutting' },
+        { t: 'Core-cut wall sleeves sloping outward, fix ODU stands or brackets with anchor bolts and anti-vibration pads, cut exhaust openings.', who: 'Crew lead', d: 0.5, p: 1, b: '2 technicians · 4 units per half day' },
+        { t: 'Lay soft-drawn copper of the maker\'s size with 9–13 mm nitrile insulation on both lines separately, supports every 1.2 m, minimum bends; 25 mm rigid PVC drain at 1 in 100, insulated where it crosses ceilings; communication cable alongside.', who: 'Crew lead', d: 1, r: ['rooms', 3], id: 'pipe', b: '2 technicians · about 3 rooms per day', chk: 'no kinks, joints brazed with nitrogen purge, drain proven with a bottle of water' },
+        { t: 'Pressure-test copper with dry nitrogen at 400 psi (R32/R410A lines), soap-check every joint, hold 24 hours; photograph the gauge; cap and tape the ends.', who: 'Supervisor', d: 0.5, w: 1, b: 'technician · 1 h + 24 h hold', rule: 'no ceiling boarding over copper until the nitrogen test is signed' }
+      ] },
+      { name: 'Install & commission', steps: [
+        { t: 'Mount indoor units level on their plates after final paint, connect flare joints with a torque wrench, mount ODUs with clearances as per the manual (typically 300 mm behind, 600 mm in front).', who: 'Crew lead', d: 0.5, r: ['rooms', 3], g: [['paint.final', 'FS', 0]], b: '2 technicians · about 3 units per half day' },
+        { t: 'Evacuate each system with a vacuum pump to 500 microns and hold 15 minutes, then release refrigerant; add charge only by weight for extra pipe length.', who: 'Crew lead', d: 0.5, b: '30–45 minutes per unit', rule: 'micron gauge reading recorded for every unit' },
+        { t: 'Commission: supply-return temperature difference of 8–12 °C after 15 minutes, drain test with 2 litres of water, current draw against the nameplate, no vibration or rattle; demo remote, timer and filter cleaning to the client.', who: 'Supervisor', d: 0.5, b: 'technician + supervisor · 20 minutes per unit', chk: 'commissioning sheet signed; warranty cards registered' }
+      ] }
+    ],
+    prec: { before: ['Each AC on its own circuit with correctly rated MCB and wire', 'Check the society\'s rules for ODU positions and facade drilling'], during: ['Keep copper ends capped: moisture and dust kill compressors', 'Never run the drain uphill into a trap or into a rainwater pipe without an air break'], after: ['Access panels under every concealed joint and drain pump', 'First service at 3 months is booked at handover'] },
+    never: ['Never close a ceiling over untested copper or an untested drain', 'Never release gas without a recorded vacuum', 'Never mount an outdoor unit where it cannot be reached safely'],
+    safety: ['Harness and a second person for any work on outside ledges and ODU brackets', 'Brazing: hot-work permit, extinguisher, shield on finishes', 'Nitrogen cylinders upright, chained, with a regulator', 'Refrigerant handled only by the certified technician; ventilate the room']
+  },
+  fire: {
+    brief: ['Only the building\'s approved fire contractor alters sprinklers, detectors or the panel.', 'The system is isolated with the facility team\'s written permit and restored the same day.', 'No head is painted, boxed in or closer to a partition than the code allows.'],
+    prec: { before: ['Get the landlord\'s fit-out guidelines and the approved reflected ceiling plan', 'Book the facility team for isolation and witness tests'], during: ['Fire watch while any zone is isolated', 'Protect heads with caps until ceilings are painted'], after: ['Remove every protective cap', 'File the completion certificate with the handover pack'] },
+    never: ['Never isolate a fire zone without a permit', 'Never paint or cover a sprinkler head or detector'],
+    safety: ['Permit to work from the building', 'Height work rules for ceiling voids', 'Extinguishers in place while the system is down']
+  },
+  wp: {
+    scope: 'Waterproofing of bathrooms, kitchens\' wet walls, balconies and utility areas: surface preparation, coves, membrane to the right height and thickness, a 72-hour pond test and protection before tiling.',
+    brief: ['The pressure test must be signed before you start, and the pond test before the tiler starts. No exceptions for a late job.', 'Clean, sound, slightly damp surface for cement-based systems; dry for PU.', 'Coves at every corner, fabric at corners, drains and pipe sleeves.', 'Two coats at right angles, the second only when the first is touch-dry. Floor plus 300 mm up the walls, full height in the shower, 150 mm past the door threshold.', 'Do not walk on it in shoes. Do not let anyone chase, drill or nail after you.'],
+    procs: [
+      { name: 'Prepare', steps: [
+        { t: 'Strip to the bare slab and sound plaster, remove laitance and dust, grout around every pipe and trap with non-shrink grout, fill cracks; check the sunk slab or floor for falls.', who: 'Crew lead', d: 0.5, r: ['wet', 4], b: '2 applicators · about 4 wet areas per half day', chk: 'no loose material; pipes rigid in their sleeves' },
+        { t: 'Form 50 mm coves in polymer mortar at every wall-floor and wall-wall junction and around pipes; fix the floor trap and drain collar at the membrane level.', who: 'Crew lead', d: 0.5, r: ['wet', 4], w: 1, b: '2 applicators · about 4 wet areas per half day; coves set overnight' }
+      ] },
+      { name: 'Apply', steps: [
+        { t: 'Prime, then apply a 2-component polymer-cement or liquid PU membrane in 2 coats at right angles (total about 1.5 mm, 1.5–2 kg/sqm), reinforcing fabric bedded at coves, corners, drains and sleeves; walls to 300 mm, shower walls to 2100 mm, and behind the basin and WC.', who: 'Crew lead', d: 0.5, r: ['wet', 3], w: 1, id: 'coat', b: '2 applicators · about 3 wet areas per half day; 4–6 h between coats, 24 h before water', chk: 'no pinholes or bare patches; coverage by weight of material used' }
+      ] },
+      { name: 'Test & protect', steps: [
+        { t: 'Plug the drain, pond 50 mm of water above the highest point, mark the level with tape, check daily for 72 hours; inspect the ceiling below and the outer walls with the neighbour\'s consent.', who: 'Supervisor', d: 0.5, w: 3, id: 'pond', b: 'supervisor · 15 minutes a day for 3 days', rule: 'bathroom tiling waits for the ponding pass' },
+        { t: 'Drain, let it dry, lay a 20 mm protective screed (or sand-broadcast the last coat for direct tiling); photograph the membrane with the date; release to tiling.', who: 'Crew lead', d: 0.5, w: 1, b: '1 mason + 1 helper · 3 wet areas per half day', chk: 'pond test photos (start, 72 h, flat below) uploaded' }
+      ] }
+    ],
+    prec: { before: ['All chasing, core cuts, pipes and conduits in the wet area are finished and tested first', 'In old buildings waterproof the sunk portion and the top screed both (two layers)'], during: ['Mix by the maker\'s ratio with a drill mixer; use within the pot life', 'No application on a hot, dusty or running-wet surface'], after: ['Any later hole in the membrane is patched with fabric and re-tested', 'Tile with adhesive, not thick mortar hammered onto the membrane'] },
+    never: ['Never skip or shorten the pond test', 'Never stop the membrane at the door line: carry it 150 mm outside under the threshold', 'Never let another trade chase or drill a waterproofed surface without the supervisor'],
+    safety: ['Rubber gloves and goggles: cement systems burn skin and eyes', 'Respirator and ventilation for solvent primers and PU', 'No flame near solvent products', 'Wet floors signed and barricaded during the pond test']
+  },
+  tile: {
+    scope: 'Floor and wall tiling for the whole home: layout, adhesive fixing of vitrified, ceramic and large-format tiles and slabs, wet areas over tested waterproofing, grout and protection.',
+    brief: ['Dry-lay and get the layout signed before any adhesive is mixed.', 'Adhesive on a combed bed, back-butter anything 600 mm or bigger. No cement slurry, no dabs.', 'Spacers in every joint. Levelling clips on big tiles. Check with a straight edge every row.', 'Movement joints at the perimeter and every 4–5 m. They are not optional.', 'Bathroom floors fall to the trap at 1 in 100. Prove it with water before grouting.'],
+    procs: [
+      { name: 'Check, layout & dry areas', steps: [
+        { t: 'Check tiles on arrival: batch, shade, calibre and warpage; reject mixed batches; check the screed (cured 7 days, level within 3 mm in 2 m, clean).', who: 'Supervisor', d: 0.5, b: 'supervisor + tiler · 2 h', chk: 'one batch per continuous area; quantity includes 8–10% wastage' },
+        { t: 'Dry-lay each room from the centre line or the main sight line; fix where cuts fall (never under a third of a tile at the door), joint lines through doorways, and the pattern for veined tiles.', who: 'Supervisor', d: 0.5, b: 'tiler + designer · 30 minutes per room', rule: 'designer approves the dry-lay before any adhesive' },
+        { t: 'Lay floor tiles on C2 adhesive with a 10–12 mm notched trowel, back-buttered for 600 mm and above, 2 mm joints with spacers and levelling clips; large-format slabs (1200×2400) with S1 adhesive, suction lifters and two fixers; 5–8 mm perimeter gap.', who: 'Crew lead', d: 1, r: ['area', 300], id: 'floor', b: '2 tilers + 2 helpers · about 300 sqft per day for 600×1200 (≈200 for slabs, 400 for 600×600)', chk: 'lippage under 1 mm; coverage 90%+ on a lifted tile; no hollow sound' },
+        { t: 'Skirting and dado aligned to floor joints, flush or recessed as detailed; mitre or trim at external corners.', who: 'Crew lead', d: 0.5, r: ['area', 800], b: '1 tiler + 1 helper · about 120 rft of skirting per day' }
+      ] },
+      { name: 'Wet areas', steps: [
+        { t: 'Bathroom floors at 1 in 100 fall to the trap (shower 1 in 60), walls from a levelled batten to the ceiling line, niches and external corners mitred or trimmed, holes core-drilled; 100% adhesive contact.', who: 'Crew lead', d: 1.5, r: ['baths', 1], id: 'wet', g: [['wp', 'FS', 0]], b: '2 tilers + 2 helpers · about 1 bathroom (220–260 sqft of wall and floor) in 1.5 days', chk: 'water runs to the trap from every corner; no ponding' },
+        { t: 'Kitchen dado behind counters to the agreed height after the counter height is frozen; socket cut-outs neat and covered by plates.', who: 'Crew lead', d: 0.5, p: 1, b: '1 tiler + 1 helper · 4 h per kitchen' }
+      ] },
+      { name: 'Grout & protect', steps: [
+        { t: 'After 24 hours remove clips and spacers, clean joints to two-thirds depth; grout with epoxy in wet areas and kitchens, polymer cement grout elsewhere; flexible sealant in movement and corner joints; clean residue the same day.', who: 'Crew lead', d: 1, r: ['area', 700], w: 1, b: '2 tilers · about 700 sqft of floor area per day (epoxy: half that)' },
+        { t: 'Tap-test the whole floor, replace hollow tiles, then protect with floor guard and corrugated sheet taped at joints; no trolleys without boards.', who: 'Supervisor', d: 0.5, id: 'done', b: 'supervisor + helper · 3 h per flat', chk: 'tap-test record; protection photographed' }
+      ] }
+    ],
+    prec: { before: ['Screed younger than 7 days or wet-area waterproofing untested: do not start', 'Order all tiles for one area in one lot; keep 2% for the client\'s spares'], during: ['Mix adhesive with a drill mixer, let it slake 5 minutes, use within pot life, never re-wet', 'Lay veined and directional tiles by the arrows on the back', 'Door frames and shutters are checked for clearance over the finished floor'], after: ['No walking for 24 hours, no heavy load for 7 days', 'Acid is never used to clean; use the grout maker\'s cleaner'] },
+    never: ['Never fix on cement slurry or spot-bond with dabs', 'Never butt-joint tiles', 'Never tile a wet area before the pond test is passed'],
+    safety: ['Wet cutting only; goggles, mask and ear plugs at the cutter', 'Cutter on an RCCB socket; water kept away from plugs', 'Two people and suction lifters for slabs; knee pads', 'Epoxy grout with gloves and ventilation']
+  },
+  stone: {
+    brief: ['Templates are made on site after the base is fixed and levelled. Never cut stone from a drawing.', 'Two people carry a slab on edge, never flat.', 'Joints are tight, colour-matched and in the places the designer marked.', 'Seal natural stone on all six sides before fixing in wet areas.'],
+    prec: { before: ['Client approves the actual slabs (veins, patches, shade) at the yard, signed on the slab', 'Check carcass and bracket strength for the stone weight: granite 18 mm weighs about 5 kg per sqft'], during: ['Hob and sink cut-outs get rounded corners and reinforcing rods on long cut-outs', 'Use non-staining adhesive under light marble'], after: ['No one sits or stands on a counter; cantilevers beyond 250 mm need support', 'Reseal natural stone yearly'] },
+    never: ['Never template a countertop before carcasses are levelled', 'Never dry-cut stone indoors'],
+    safety: ['Wet cutting, mask and goggles: stone dust causes silicosis', 'Gloves and safety shoes; slabs stored on A-frames, strapped', 'Clear route before carrying; no lifting alone']
+  },
+  ceil: {
+    scope: 'Gypsum and grid false ceilings: level setting-out, suspension from the slab, framing, boarding after services are tested, jointing, coves and access panels.',
+    brief: ['The drop is set by the tallest thing above: AC unit, duct, cove light, sprinkler. Check before you fix the perimeter.', 'Hangers go into the slab with metal anchors at 1200 mm or less. Never into a pipe, conduit, wooden plug or the wall plaster alone.', 'Fans, chandeliers and heavy lights hang from the slab on their own hooks, not from the ceiling frame.', 'No board goes up until electrical loops, AC pipes and drains are signed.', 'An access panel under every AC unit, valve, driver and junction.'],
+    procs: [
+      { name: 'Set out & frame', steps: [
+        { t: 'Laser the level line at the agreed drop on all walls, mark light, fan, AC, cove and access-panel positions on the floor and transfer to the slab; check clearances with the AC and electrical leads.', who: 'Supervisor', d: 0.5, b: 'supervisor + fixer · 3 h per flat', rule: 'drop and layout signed by the designer before perimeter channels' },
+        { t: 'Fix GI perimeter channels at 450 mm fixings, soffit cleats and hangers to the slab with metal anchors at 1200 mm, intermediate channels at 1200 mm and ceiling sections at 450 mm; extra framing around lights, panels and cove ends.', who: 'Crew lead', d: 1, r: ['area', 400], id: 'frame', b: '3 fixers + 1 helper · about 400 sqft of framing per day', chk: 'frame level within 3 mm in 3 m; hangers vertical; pull test on sample anchors' }
+      ] },
+      { name: 'Board & finish', steps: [
+        { t: 'Fix 12.5 mm gypsum boards across the sections (moisture-resistant in kitchens, toilets and balconies), joints staggered, screws at 200 mm and 10–15 mm from edges; cut openings for lights and panels.', who: 'Crew lead', d: 1, r: ['area', 450], id: 'board', g: [['elec.ceilwire', 'FS', 0], ['hvac.pipe', 'FS', 0]], b: '3 fixers + 1 helper · about 450 sqft per day', rule: 'no boarding until electrical loops and AC piping are signed' },
+        { t: 'Paper-tape and fill joints in three coats, fill screw heads, form coves with a shadow gap or corner bead, fix access panels; sand with a vacuum sander.', who: 'Crew lead', d: 1, r: ['area', 500], w: 1, b: '2 finishers · about 500 sqft per day; coats dry 6–24 h each', chk: 'no joint or screw visible under a raking light' }
+      ] }
+    ],
+    prec: { before: ['Fix leaks from the slab above first; a stained ceiling is a leak, not a paint job', 'Store boards flat and dry, off the floor'], during: ['Keep a 10 mm shadow gap or flexible joint at long walls and where the ceiling meets columns', 'Do not rest anything on the grid: cables are clipped to the slab'], after: ['Lights are cut with a hole saw, not a knife', 'No storage, AC drain trays or loose drivers lying on the boards'] },
+    never: ['Never hang a fan or heavy fitting from the ceiling frame', 'Never fix hangers into wooden plugs or plastic sleeves in the slab', 'Never close a ceiling over untested services'],
+    safety: ['Mobile scaffold with locked wheels and guard rails; no work from stacked tables', 'Goggles and mask for overhead drilling and sanding', 'Check for conduits and pipes before drilling the slab', 'Boards lifted by two people or a board lifter']
+  },
+  acou: {
+    brief: ['Sound leaks through gaps. Every joint, box and pipe hole is sealed before boarding.', 'Insulation fills the full cavity with no slumping.', 'The door is the weak point: solid core, seals on all four sides.'],
+    prec: { before: ['Agree the target (speech privacy or home theatre) and the loudest allowed level for neighbours', 'Plan speaker, screen and seat positions before framing'], during: ['Stagger back boxes on either side of a wall; never back to back', 'Keep panels off damp walls'], after: ['Do not drill through isolated walls for later cables; use the spare conduits'] },
+    never: ['Never leave an unsealed gap at the floor, ceiling or around boxes', 'Never fix isolation walls rigidly to the structure where resilient mounts are specified'],
+    safety: ['Mask, goggles and gloves when handling mineral wool', 'Scaffold rules for wall and ceiling panels', 'Fabric panels kept away from hot lights']
+  }
+});
+
+// ===== Process library v4 · 5 of N: windows, grills, fabrication, anti-termite, carpentry, modular, pooja, paint =====
+Object.assign(LIB40_UP, {
+  win: {
+    brief: ['Measure the finished opening at three heights and three widths, and both diagonals. The smallest size is the size.', 'Frames sit on packers, plumb and square, anchored every 450–600 mm and 150 mm from each corner.', 'The gap is filled with PU foam, then sealed outside with weather silicone on a backer rod. Cement in the gap is not a seal.', 'Drain holes in the track stay open. Every window is hose-tested before the painter arrives.'],
+    prec: { before: ['Sill slopes outward 1 in 20 with a drip groove; fix it before the window, not after', 'Glass thickness and toughening follow the size and floor height: toughened or laminated for doors, low sills and large panes'], during: ['Keep protective film on until painting is over, then remove it within a month', 'Dissimilar metals are separated; SS screws only'], after: ['Tracks vacuumed, rollers adjusted, locks checked from inside and out', 'No cement or putty washing on aluminium: it stains'] },
+    never: ['Never fix a window frame into bare brick without anchors or with wooden plugs', 'Never block the track\'s drain holes with sealant', 'Never install external glazing from outside without harness and a second person'],
+    safety: ['Harness anchored inside the room for any reach outside the opening', 'Glass carried upright with suction lifters and gloves; route cleared', 'Area below barricaded during removal of old windows and glazing', 'Broken glass swept and bagged at once']
+  },
+  grill: {
+    brief: ['Every anchor goes into concrete or solid masonry, never into plaster or the window frame.', 'Invisible-grill cables are 2–2.5 mm SS 316 with nylon coating, spaced 50 mm for children\'s rooms, never more than 100 mm.', 'One bedroom window per home stays openable from inside as a fire exit, with a key the family knows.'],
+    prec: { before: ['Society approval for the facade look', 'Coastal cities: SS 316 only, and MS grills hot-dip galvanised before paint'], during: ['Seal every anchor hole with PU sealant to keep water out of the wall', 'Tension cables evenly with a gauge'], after: ['Re-tension invisible grills at 6 months', 'Repaint MS at the first sign of rust'] },
+    never: ['Never leave a home with every window grilled shut and no fire exit', 'Never anchor a safety grill into a window frame'],
+    safety: ['Harness anchored inside for all work at openings', 'Welding only with hot-work permit and fire watch', 'Barricade below']
+  },
+  fab: {
+    brief: ['Railings are 1000 mm high minimum (1100 mm on balconies above the ground floor), with no gap a 100 mm ball can pass and nothing a child can climb.', 'Base plates are anchored into concrete with chemical anchors, not into tile or screed.', 'Welds are full, ground smooth and coated before they leave the workshop.'],
+    prec: { before: ['Structural glass railings follow the maker\'s tested system only', 'Take site measurements after tiling levels are known'], during: ['Protect tiles and glass from weld spatter and grinding sparks with blankets', 'Touch up every cut and weld on site the same day'], after: ['Load-check railings by leaning weight along the length', 'Stainless steel is cleaned with passivating cleaner, never steel wool'] },
+    never: ['Never fix a railing into tile, screed or brick-on-edge coping', 'Never weld on site without a hot-work permit and fire watch'],
+    safety: ['Welding PPE, screens and extinguisher', 'Harness at open edges until the railing is fully fixed', 'Temporary edge protection stays until the permanent railing is load-checked']
+  },
+  atc: {
+    brief: ['Treat before any wood touches the wall or floor.', 'Drill 12 mm holes at 300 mm along wall-floor junctions, inject, and seal each hole.', 'The home is aired for 4 hours and nobody eats or sleeps there that day.'],
+    prec: { before: ['Tell the client and neighbours; remove or cover food, utensils, pets and fish tanks', 'Find and fix damp: termites follow moisture'], during: ['Only licensed chemicals at the label dilution (IS 6313 Part 3 for existing buildings)', 'Keep chemicals away from water tanks and drains'], after: ['Warranty certificate with the treatment date goes in the handover pack', 'Annual inspection is booked'] },
+    never: ['Never fix carcasses against an untreated wall in a ground or lower floor home', 'Never spray near open food or water'],
+    safety: ['Applicator in gloves, goggles, respirator and overalls', 'Room ventilated and locked off for 4 hours', 'Empty containers taken away by the vendor']
+  },
+  carp: {
+    scope: 'Site carpentry: door frames and shutters, wardrobes, storage, TV and study units, panelling and loose joinery made on site in plywood with laminate, veneer or paint finishes.',
+    brief: ['Measure the finished site, not the drawing. Every unit gets a cutting list signed by the designer before a sheet is cut.', 'BWP ply (IS 710) in kitchens, toilets and against outer walls; edge-band every exposed edge on all four sides.', 'Carcasses stand on a plinth or legs with a back gap from the wall. Wood never sits on a wet floor or against a damp wall.', 'Glue is spread fully and pressed; nails only hold it while it sets. Screws, not nails, carry weight.', 'Shutter gaps are an even 2–3 mm. Hinges: 2 up to 900 mm, 3 up to 1600 mm, 4 up to 2100 mm, 5 above.'],
+    procs: [
+      { name: 'Measure & material', steps: [
+        { t: 'Take onsite measurements only after tiling and false ceiling are complete; check walls for plumb and floors for level at each unit; designer issues the final unit drawings and cutting list.', who: 'Designer', d: 0.5, b: 'designer + carpenter · 3 h per flat', rule: 'cutting list signed before any sheet is cut' },
+        { t: 'Check material on arrival: ply grade and brand marks (IS 710 / IS 303), thickness with a caliper, core gaps on a cut edge, laminate codes and batch, hardware against the list; stack flat on battens.', who: 'Supervisor', d: 0.5, p: 1, b: 'supervisor · 1.5 h', chk: 'material check sheet with photos of ISI marks' }
+      ] },
+      { name: 'Frames & carcasses', steps: [
+        { t: 'Fix door frames plumb, square and to the finished floor level with hold-fasts or anchor fasteners at 600 mm; make carcasses in 18 mm ply (backs 6–8 mm in grooves), glued and screwed, inner laminate pressed before assembly, 75–100 mm plinth.', who: 'Crew lead', d: 1, r: ['rooms', 1.5], id: 'carcass', g: [['paint.primer', 'FS', 0]], b: '2 carpenters + 1 helper · about 1.5 rooms of carcass work per day (a 7×7 ft wardrobe carcass ≈ 2 days)', rule: 'primer coat on walls before carcasses go against them', chk: 'diagonals equal within 2 mm; carcass plumb and level; anchored to the wall' },
+        { t: 'Make shutters and drawer fronts: laminate or veneer pressed with full glue spread and cured under weight for 24 hours, balanced with a backing laminate; edges banded or lipped.', who: 'Crew lead', d: 1, r: ['rooms', 2], w: 1, b: '2 carpenters · about 2 rooms of shutters per day; press 24 h', chk: 'no bubbles or open edges; shutters flat within 2 mm' },
+        { t: 'Hang shutters on soft-close hinges, fit drawer channels square and level, internal fittings (hanging rods, pull-outs, locks), loft and filler panels scribed to the wall.', who: 'Crew lead', d: 1, r: ['rooms', 2.5], b: '2 carpenters · about 2.5 rooms per day' }
+      ] },
+      { name: 'Finish', steps: [
+        { t: 'Fit handles and locks, align gaps to 2–3 mm, trim and seal laminate edges, silicone at wall and counter junctions, clean off glue; snag walk with the designer.', who: 'Crew lead', d: 0.5, r: ['rooms', 3], id: 'done', b: '1 carpenter + 1 helper · about 3 rooms per half day', chk: 'every shutter and drawer opened 10 times; no rub, sag or rattle' }
+      ] }
+    ],
+    prec: { before: ['Anti-termite treatment and wall primer are done first', 'Moisture meter on the wall: above 15%, fix the damp before any unit goes there'], during: ['Keep 10–15 mm off outer walls with a ventilated back in damp cities', 'Solvent adhesives: open windows, no flame, no smoking', 'Leave access to every switch, valve and junction box behind units'], after: ['Protect finished shutters with film or foam until handover', 'No wet mopping against plinths for a week'] },
+    never: ['Never build a unit over an untested pipe, an electrical joint or a damp wall', 'Never use commercial MR ply where BWP is specified', 'Never fix heavy wall units on plugs in AAC or gypsum without proper anchors'],
+    safety: ['Saws and routers with guards and RCCB power; blades changed with the plug out', 'Goggles, mask and ear plugs for cutting and sanding', 'Adhesive and thinner stored in a ventilated corner away from the board; extinguisher at the door', 'Sawdust and offcuts cleared daily: they are the biggest fire load on site']
+  },
+  mod: {
+    scope: 'Factory-made modular kitchens, wardrobes and storage: site-verified cutlist, production, delivery, and installation of carcasses, shutters, hardware and appliances.',
+    brief: ['The factory makes exactly what the cutlist says. The cutlist is checked against the finished site by two people before release.', 'Boxes are checked against the packing list at the door. Damaged panels are refused or noted on the delivery slip.', 'Carcasses are levelled on their legs and anchored to the wall before anything else is fixed.', 'Base units and tall units are screwed to each other through the sides; wall units hang on rails with rated anchors.', 'Hob, sink and chimney cut-outs follow the appliance in hand, not the catalogue.'],
+    procs: [
+      { name: 'Freeze & produce', steps: [
+        { t: 'Validate the cutlist against final site measurements (wall-to-wall at three heights, floor level, beam and pipe positions, switch and plumbing points, appliance sizes); freeze at the tiling milestone.', who: 'Designer', d: 0.5, b: 'designer + supervisor · 3 h', rule: 'release the order only after every cutlist check is cleared' },
+        { t: 'Release the order to the panel factory with the signed cutlist, edge-band and hardware list, finish codes and the delivery sequence.', who: 'Procurement lead', d: 0.5, b: 'procurement · 2 h' },
+        { t: 'Factory cutting on a beam saw, edge banding on all four edges, CNC boring for hinges and minifix, panel labelling and packing by unit.', who: 'Factory', d: 4, r: ['mod', 250], b: 'factory line · about 250 sqft of modular per day after a 4-day queue and material lead' },
+        { t: 'Dispatch and site delivery; check every box against the packing list, inspect faces and edges, stack flat on battens in a dry room away from windows.', who: 'Supervisor', d: 1, b: 'supervisor + 2 helpers · 1 day including shifting to the floor', rule: 'site must be primer-ready and clean before delivery' }
+      ] },
+      { name: 'Install', steps: [
+        { t: 'Assemble carcasses, set base units on adjustable legs to one laser line, join units through the sides, anchor to the wall; hang wall units on rails; leave service gaps and cut-outs for pipes and sockets neatly sealed.', who: 'Crew lead', d: 2, r: ['mod', 150], id: 'carcass', g: [['paint.primer', 'FS', 0]], b: '2 installers · about 150 sqft of modular per day', rule: 'level carcasses before any countertop or shutter', chk: 'base line level within 2 mm over the run; wall units plumb' },
+        { t: 'Fix shutters, drawers, baskets and lift-ups; align gaps to 2–3 mm; set soft-close and lift-up tension.', who: 'Crew lead', d: 1, r: ['mod', 300], b: '2 installers · about 300 sqft per day' },
+        { t: 'Fit fillers, skirting with a seal to the floor, loft closing, cornice and light pelmets; appliance cut-outs from the actual appliance; sink and hob sealed.', who: 'Crew lead', d: 1, b: '2 installers · 1 day per home' },
+        { t: 'Snag every unit against the drawing: operation, alignment, scratches, edge-band, hardware count; clean; hand over warranty cards and care note.', who: 'Supervisor', d: 0.5, id: 'done', b: 'supervisor + installer · 3 h', chk: 'snag list closed; photos of each unit open and shut' }
+      ] }
+    ],
+    prec: { before: ['Plumbing and electrical points are frozen against the kitchen drawing before tiling', 'Wall behind the kitchen is plumb within 5 mm, or the cutlist allows for fillers'], during: ['Sink unit base gets an aluminium or PVC liner; edges near the sink and dishwasher are sealed', 'Keep 50 mm between the hob and any side panel; chimney at the maker\'s height (650–750 mm)'], after: ['Countertop is templated only now', 'Shutters stay in their film until final cleaning'] },
+    never: ['Never release a cutlist that has not been checked on the finished site', 'Never hang wall units on plastic plugs', 'Never cut a panel on site without sealing the cut edge'],
+    safety: ['Two people to lift tall units and stone-ready carcasses', 'Wall units supported until the rail anchors are tight', 'Drills on RCCB power; check for pipes and conduits before drilling tiles', 'Packing material removed daily']
+  },
+  pooja: {
+    brief: ['Nothing that burns sits above or within 300 mm of the diya ledge: stone, tile or metal only there.', 'A vent gap at the top lets smoke and heat out.', 'Lights and drivers are reachable, on their own switch, away from the flame.'],
+    prec: { before: ['Ask the family about idol sizes, direction and daily rituals before the drawing is frozen'], during: ['Back-lit panels need ventilation and a serviceable driver'], after: ['Show the family the safe place for diya and incense'] },
+    never: ['Never place laminate, veneer or fabric directly above the diya ledge', 'Never run exposed wiring inside the unit'],
+    safety: ['Fire-safe ledge materials', 'LED strips and drivers rated and ventilated']
+  },
+  paint: {
+    scope: 'Interior painting of walls and ceilings: surface check, crack and damp repair, putty, primer before joinery, and finish coats after joinery, with sheen and colour signed on samples.',
+    brief: ['Paint hides nothing. Cracks, damp and undulations are fixed before putty, not after.', 'Thin coats. Putty is two coats of about 1 mm each, sanded. Thick putty cracks and peels.', 'Primer goes on before the carpenter arrives; finish coats after he leaves and the site is dusted.', 'Each wall is finished corner to corner in one go, wet edge kept, same batch number.', 'Mask everything that is not being painted. Remove tape while the paint is still soft.'],
+    procs: [
+      { name: 'Prepare & prime', steps: [
+        { t: 'Check walls: moisture meter under 12–15%, new plaster cured 3–4 weeks, no efflorescence; scrape loose paint, wash, treat damp at its source, open and fill cracks with crack filler and mesh tape.', who: 'Supervisor', d: 0.5, b: 'supervisor + painter · 3 h per flat', rule: 'no putty on a wall that reads damp' },
+        { t: 'Two coats of polymer wall putty (about 1 mm each) with a wide blade, checked with a straight edge and raking light, sanded with 180–220 grit between coats; dust wiped off.', who: 'Crew lead', d: 1.5, r: ['area', 400], b: '3 painters + 1 helper · about 1,000 sqft of wall per day per coat; rate shown per sqft of carpet area for both coats with sanding', chk: 'no undulation under a 1 m straight edge; no pinholes' },
+        { t: 'One coat of water-based primer on walls and ceilings after debris clearing, before carpentry; touch up putty defects the primer reveals.', who: 'Crew lead', d: 1, r: ['area', 900], w: 1, id: 'primer', b: '3 painters · about 2,200 sqft of wall per day' }
+      ] },
+      { name: 'Final coats', steps: [
+        { t: 'Brush out a 1×1 m sample of each colour on its wall; designer and client sign it in daylight and under the room\'s lights.', who: 'Designer', d: 0.5, b: 'painter · 2 h', rule: 'colour samples signed on the wall before bulk paint is tinted' },
+        { t: 'Mask switches, frames, floors and joinery; two finish coats of emulsion (thinned as per the data sheet) by roller with brush cut-ins, ceilings first, 4–6 hours between coats, after carpentry, modular and fixtures are mounted.', who: 'Crew lead', d: 1.5, r: ['area', 450], id: 'final', g: [['mod.done', 'FS', 0], ['carp.done', 'FS', 0]], b: '3 painters + 1 helper · about 1,100 sqft of wall for two coats per day', rule: 'final coats only after joinery is in, so dust does not sit in wet paint', chk: 'uniform colour and sheen under a raking light; no roller marks, runs or misses' },
+        { t: 'Textures, feature walls and enamel or PU on doors and trims; remove masking; final touch-up walk with the designer; leave labelled touch-up paint with batch numbers.', who: 'Designer', d: 0.5, b: 'painter + designer · 4 h' }
+      ] }
+    ],
+    prec: { before: ['Fix leaks and damp before painting: bathrooms next door, windows, terrace above', 'Buy all the paint for a colour in one tinting batch'], during: ['No painting below 10 °C or above 40 °C, or with humidity above 80%', 'Ventilate; keep dust-making trades out of rooms being painted', 'Do not over-thin: follow the data sheet'], after: ['Walls cure 2–3 weeks before washing or scrubbing', 'Keep the leftover paint for touch-ups'] },
+    never: ['Never paint over damp, flaking paint or uncured plaster', 'Never use POP or interior putty on walls that get wet', 'Never spray solvent paints near a flame or without a respirator'],
+    safety: ['Mask and goggles for sanding; vacuum sanders where possible', 'Mobile scaffold or platform ladders for ceilings; no stacked buckets', 'Solvent enamels and PU: ventilation, respirator, no flame, rags in a closed metal bin', 'Lead-free paints only']
+  }
+});
+
+// ===== Process library v4 · 6 of N: polish, wall finishes, wood floors, glass, fixtures, soft furnishing, styling, deck, cleaning, handover =====
+Object.assign(LIB40_UP, {
+  polish: {
+    scope: 'Clear and coloured coatings on veneer, solid wood and MDF: melamine, PU (clear and pigmented) and duco, built up in sealed, sanded coats in a dust-free enclosure.',
+    brief: ['The approved sample board (same veneer, same stain, same sheen) hangs in the room. Match it.', 'Sand with the grain, step by step: 120, 180, 240, then 320–400 between coats. Scratches left now show forever.', 'Thin coats, each one dry and flatted before the next. No coat on a dusty or damp day.', 'Respirator on, windows open, nothing that sparks or burns in the room.'],
+    procs: [
+      { name: 'Prepare', steps: [
+        { t: 'Make a sample board of the full system on the actual veneer or MDF; designer and client sign it.', who: 'Designer', d: 0.5, w: 1, b: 'polisher · 2 h + overnight dry', rule: 'no polishing before the sample board is signed' },
+        { t: 'Build a dust enclosure with plastic sheet, mask hardware, glass, laminate and floors; sand to 180–240 grit, vacuum and tack-cloth; fill nail holes and joints with matching filler; stain to the sample.', who: 'Crew lead', d: 1, r: ['rooms', 3], w: 1, b: '2 polishers · about 3 rooms of shutters and panels per day (≈150 sqft)' }
+      ] },
+      { name: 'Build & finish', steps: [
+        { t: 'Apply 2 coats of PU sealer (or a base coat and putty for pigmented PU / duco on MDF), flatting with 320 grit between coats until the grain is full and the surface is level.', who: 'Crew lead', d: 1, r: ['rooms', 3], w: 1, b: '2 polishers · about 150 sqft per coat-day; 6–8 h between coats' },
+        { t: 'Spray 2 top coats of PU in the signed sheen (matt 10–20, satin 30–50, high gloss with buffing) at the maker\'s mix ratio; cure 24–48 hours before handling, 7 days to full hardness.', who: 'Crew lead', d: 1, r: ['rooms', 3], w: 2, b: '2 polishers · about 150 sqft per day; cure 48 h', chk: 'even sheen, no orange peel, runs, dust nibs or sanding scratches under a raking light' }
+      ] }
+    ],
+    prec: { before: ['Veneer is matched and sequenced before pressing; a wrong sheet cannot be polished right', 'All dust-making work in the home stops while top coats are sprayed'], during: ['Mix base and hardener by measure and use within pot life', 'Humidity above 75% causes blushing: stop'], after: ['No masking tape on fresh PU for 7 days', 'Clean with a soft damp cloth only'] },
+    never: ['Never spray solvent coatings near a flame, heater or live socket sparks', 'Never recoat before the previous coat has dried and been flatted', 'Never polish over glue squeeze-out or dust'],
+    safety: ['Organic-vapour respirator, goggles and gloves for everyone in the room', 'Cross-ventilation with an exhaust fan placed outside the spray zone; no smoking in the home', 'Thinner and PU stored sealed, away from the board; solvent rags in a closed metal bin', 'Extinguisher at the door; compressor on RCCB power']
+  },
+  wall: {
+    scope: 'Decorative wall finishes: wallpaper, fluted and louvre panels (PVC, WPC, MDF, charcoal), fabric and leatherette panels and stone or tile-look sheets on levelled, dry walls.',
+    brief: ['Dry, smooth, primed wall first. Moisture above 12% or fresh paint under 2 weeks: stop.', 'Start from a plumb line, not from the corner. Corners are never plumb.', 'Same batch for one wall, pattern matched at eye level.', 'Panels go on a levelled frame or full adhesive bed with hidden fixings, and can come off to reach any switch or junction behind.'],
+    procs: [
+      { name: 'Prepare', steps: [
+        { t: 'Check moisture and flatness; fill and sand; apply wallpaper primer or sizing; check rolls and panels for batch, shade and damage; mark a plumb start line from the centre of the wall or its focal point.', who: 'Crew lead', d: 0.5, b: '2 fixers · 2 h per wall', rule: 'moisture reading recorded before fixing' },
+        { t: 'For panels: fix a levelled frame of treated battens or GI channel at 400–600 mm, or prepare the wall for full adhesive; plan joints, end trims, socket cut-outs and lighting grooves on the wall.', who: 'Crew lead', d: 0.5, r: ['rooms', 4], b: '2 fixers · about 2 feature walls per half day' }
+      ] },
+      { name: 'Install', steps: [
+        { t: 'Hang wallpaper strip by strip with the maker\'s adhesive (paste the wall for non-woven), butt joints matched, air brushed out from the centre, trimmed with a fresh blade at ceiling, skirting and sockets.', who: 'Crew lead', d: 1, r: ['rooms', 3], b: '2 fixers · about 3 walls (300–350 sqft) per day', chk: 'no bubbles, lifted edges or visible joints from 1.5 m' },
+        { t: 'Fix panels plumb with concealed clips, pins and adhesive, 2–3 mm movement gap at ends, mitred or trimmed corners; fabric panels stretched evenly over foam on removable boards.', who: 'Crew lead', d: 1, r: ['rooms', 3], b: '2 fixers · about 120 sqft of panelling per day', chk: 'joints tight and straight; flutes aligned across joints' }
+      ] }
+    ],
+    prec: { before: ['No wallpaper on external walls with damp history or in bathrooms without a rated product', 'Order 10–15% extra for pattern repeat'], during: ['Wipe adhesive off the face at once with a clean damp sponge', 'Keep AC off and windows shut while paper dries'], after: ['No tape on wallpaper, ever', 'Keep the batch label for repairs'] },
+    never: ['Never hang paper on a damp or unprimed wall', 'Never cover a junction box or valve without an access detail'],
+    safety: ['Sharp blades: snap off into a blade bin', 'Platform ladder for high walls', 'Solvent adhesives with ventilation']
+  },
+  wood: {
+    scope: 'Solid and engineered wooden flooring fixed by glue-down or on battens, with sanding and finishing where site-finished. (Floating click floors are in the SPC and click flooring process.)',
+    brief: ['Wood moves. 10–12 mm gap at every wall and fixed object, covered by skirting.', 'Base dry (under 3% moisture), level within 3 mm in 2 m, clean.', 'Boxes rest open in the room for 48–72 hours before laying.', 'Lay toward the light, joints staggered 300 mm or more, mix boards from several boxes.'],
+    procs: [
+      { name: 'Base', steps: [
+        { t: 'Test base moisture and level; grind or fill with self-levelling compound; on ground floors apply an epoxy moisture barrier; acclimatise boards 48–72 hours.', who: 'Supervisor', d: 0.5, w: 2, r: ['area', 1500], b: '2 men · 4 h + 48 h acclimatisation', rule: 'moisture and level readings recorded before laying' }
+      ] },
+      { name: 'Lay & finish', steps: [
+        { t: 'Glue down with flexible MS-polymer adhesive using a notched trowel (or secret-nail to treated battens at 300 mm), spacers at walls, joints staggered; roll and weight; no traffic for 24 hours.', who: 'Crew lead', d: 1, r: ['area', 600], w: 1, b: '2 installers · about 300 sqft of glue-down per day; rate shown per sqft of carpet area', chk: 'no hollow spots, gaps or height difference at joints' },
+        { t: 'Site-finished floors: sand in three grits, fill, and apply sealer plus 2 coats of water-based PU or hardwax oil; fit thresholds, reducers and skirting fixed to the wall.', who: 'Crew lead', d: 1, r: ['area', 800], w: 2, b: '2 installers · about 400 sqft per day; cure 48 h before furniture' }
+      ] }
+    ],
+    prec: { before: ['Not for bathrooms or below-grade rooms; keep away from balcony door thresholds that take rain', 'All wet trades and painting finished'], during: ['Wipe adhesive off the face immediately', 'Keep room temperature and humidity steady'], after: ['Felt pads under furniture; no wet mopping, no steam', 'Maintain 40–60% humidity; expect seasonal hairline gaps'] },
+    never: ['Never lay on a damp or new (under 28 days) screed', 'Never close the perimeter gap'],
+    safety: ['Dust extraction and mask when sanding; sanding dust is flammable', 'Ventilation for adhesives and finishes', 'Knee pads']
+  },
+  glass: {
+    scope: 'Shower enclosures, glass partitions, mirrors, back-painted and fluted glass: site-measured, factory toughened, installed with rated hardware.',
+    brief: ['Toughened glass cannot be cut or drilled after toughening. Every hole and notch is on the measurement sheet.', 'Measure after tiling, at top, middle and bottom. Walls are not plumb.', 'Glass never touches metal or tile directly: gaskets and setting blocks everywhere.', 'Mirrors go on mirror-safe adhesive plus mechanical support, on a dry wall.'],
+    procs: [
+      { name: 'Measure & order', steps: [
+        { t: 'Measure openings after tiling at three points each way and for plumb; fix door swing, handle side, hinge positions clear of tile joints, and threshold; client signs glass type, thickness (8–10 mm toughened for showers, 12 mm for partitions) and hardware finish.', who: 'Crew lead', d: 0.5, w: 4, b: 'vendor technician · 30 minutes per opening; toughening lead time 4+ days', rule: 'measurement sheet signed before the order: no changes after toughening' }
+      ] },
+      { name: 'Install', steps: [
+        { t: 'Install shower glass and partitions with SS 304/316 hardware into wall anchors (drilled through tile with diamond bits, sealed), on setting blocks, with door seals and a threshold strip; silicone inside-out, cure 24 hours before water.', who: 'Crew lead', d: 0.5, r: ['baths', 2], g: [['paint.final', 'FS', 0]], b: '2 fitters · about 2 enclosures per half day', chk: 'door self-closes or stays as designed, gaps even 3–5 mm, no water outside after a 5-minute shower test' },
+        { t: 'Fix mirrors and back-painted glass on a flat, dry, primed surface with neutral mirror adhesive and a bottom J-channel or clips; edges polished; sockets cut out before toughening.', who: 'Crew lead', d: 0.5, p: 1, b: '2 fitters · 6–8 mirrors per half day' }
+      ] }
+    ],
+    prec: { before: ['Check the delivery for the toughening stamp on every pane', 'Safety film or laminated glass for overhead and full-height panes near children'], during: ['Carry upright, rest on wood or rubber, never on tile or stone', 'Acid silicone damages mirror backing: neutral cure only'], after: ['No hard water left to dry on glass; squeegee note in the care guide', 'Re-tighten hinges at 1 month'] },
+    never: ['Never use annealed (non-toughened) glass in a shower, door or below 900 mm from the floor', 'Never force glass into a tight opening'],
+    safety: ['Cut-resistant gloves, sleeves and safety shoes; suction lifters', 'Two people for any pane above 1 sqm; route cleared', 'Broken toughened glass: clear the area, sweep and vacuum']
+  },
+  fix: {
+    scope: 'Final fix of appliances, bathroom accessories, hardware and tracks, with brand commissioning and client demonstrations.',
+    brief: ['Read the installation manual of the exact model before unpacking: clearances, power, water and vent sizes.', 'Check behind the tile for pipes and conduits with the route photos before drilling.', 'Drill tiles with a diamond bit at slow speed, through the joint where you can, and seal every hole.', 'Every appliance is run through one full cycle and its warranty registered.'],
+    procs: [
+      { name: 'Fit-off', steps: [
+        { t: 'Inspect appliances on delivery for damage and model; install hob (gas by the authorised fitter), chimney at 650–750 mm above the hob with the shortest duct and an outside flap, oven and microwave with ventilation gaps, dishwasher and washer with inlet, drain loop and level feet.', who: 'Crew lead', d: 1, b: 'electrician + plumber + helper · 1 day per kitchen and utility', chk: 'each appliance run for one cycle; no leak, trip or vibration' },
+        { t: 'Fix curtain tracks and rods into solid backing, towel rails, robe hooks, paper holders, soap dishes, shower shelves, door stoppers, tower bolts and magnetic catches at the marked heights.', who: 'Crew lead', d: 0.5, r: ['rooms', 4], p: 1, b: '1 fitter + 1 helper · about 4 rooms per half day', chk: 'each accessory pulled by hand; level; holes sealed' },
+        { t: 'Book brand demos and register warranties; label isolation valves and MCBs for each appliance; collect manuals into the handover pack.', who: 'Supervisor', d: 0.5, b: 'supervisor · 2 h' }
+      ] }
+    ],
+    prec: { before: ['Appliances stay boxed until paint and cleaning dust are over', 'Check voltage and earthing at each appliance socket'], during: ['Protect counters and floors with blankets while sliding appliances in', 'Chimney duct: maximum two bends, no reduction in diameter'], after: ['Leave transit bolts of the washing machine with the client', 'First run of the oven and chimney with windows open'] },
+    never: ['Never drill a bathroom wall without checking the pipe-route photos', 'Never connect gas appliances without the authorised fitter'],
+    safety: ['Isolate power and water before connecting', 'Two people to lift ovens, washers and fridges', 'Goggles for tile drilling']
+  },
+  soft: {
+    brief: ['Measure after windows, tracks and floor finishes are in: width of the track, drop to the floor at three points.', 'Tracks are fixed into solid backing or the slab, 100–150 mm beyond the window each side.', 'Fabric is checked for shade, pattern direction and flaws before cutting; curtains are steamed and dressed after hanging.'],
+    prec: { before: ['Motorised tracks need a power point on the correct side', 'Allow for the AC unit, pelmet depth and window handles'], during: ['Clean hands or gloves on light fabrics', 'Blinds inside the recess need 10 mm clearance each side'], after: ['Show the client how to remove hooks and wash or dry-clean', 'Child-safe cord tensioners on all corded blinds'] },
+    never: ['Never fix a curtain track into gypsum board alone', 'Never leave looped blind cords within a child\'s reach'],
+    safety: ['Platform ladder; second person for long tracks', 'Check for conduits above windows before drilling']
+  },
+  loose: {
+    brief: ['Furniture comes in only after cleaning dust is over and floors are protected along the route.', 'Check every piece against the order for damage before the delivery team leaves.', 'Lift, never drag. Felt pads on every leg before it touches the floor.', 'Heavy mirrors, art and shelves go on rated anchors into solid wall.'],
+    prec: { before: ['Measure lift, staircase and door clearances for large sofas, beds and marble tops', 'Book the service lift and inform security'], during: ['Unpack in one room and remove packaging the same day', 'Tall bookcases and wardrobes are fixed back to the wall with anti-tip brackets'], after: ['Photograph each room for the portfolio and the handover record', 'Leave care notes for leather, marble and veneer'] },
+    never: ['Never drag furniture across a finished floor', 'Never hang heavy items on plugs in gypsum or AAC without proper anchors'],
+    safety: ['Two-person lifts and trolleys for heavy pieces', 'Clear routes; corner guards on walls and lift']
+  },
+  deck: {
+    brief: ['The waterproofing below is never drilled, nailed or cut.', 'Decks sit on pedestals or click bases with a clear path for water to the drain and a removable tile over it.', 'Planters stand on feet with drainage, never soil against a wall.'],
+    prec: { before: ['Balcony pond-test record seen before decking', 'Check the slab load for large planters: wet soil weighs about 1,600 kg per cubic metre'], during: ['5 mm expansion gap at walls for WPC and wood', 'Keep drain covers reachable'], after: ['Lift two tiles each monsoon to clean the drain', 'Oil natural wood decks twice a year'] },
+    never: ['Never drill into a waterproofed balcony slab', 'Never block the balcony drain or raise the floor above the door threshold'],
+    safety: ['Harness where railings are low or removed', 'Do not stack material on balcony edges']
+  },
+  clean: {
+    scope: 'Post-construction deep cleaning in the right order and with the right chemical for each surface, so finishes are handed over undamaged.',
+    brief: ['Top to bottom, dry before wet, back room to front door.', 'Test every chemical on a hidden spot first. No acid on marble, grout, steel or glass coatings.', 'Scrape nothing with steel on glass, steel or laminate: plastic blades and microfibre only.', 'Drains get covers before washing and are flushed at the end.'],
+    procs: [
+      { name: 'Clean', steps: [
+        { t: 'Remove protection, tape and stickers; vacuum ceilings, AC grilles, tops of wardrobes, inside every cabinet and drawer, tracks and electrical boxes with a HEPA vacuum.', who: 'Crew lead', d: 0.5, r: ['area', 2000], b: '4 cleaners · about 2,000 sqft per half day' },
+        { t: 'Wet-clean glass, frames, fittings, sanitaryware and cabinets with neutral cleaners; remove paint, adhesive and grout haze with the right remover; machine-scrub and mop floors; polish steel and CP.', who: 'Crew lead', d: 1, r: ['area', 1500], b: '4 cleaners · about 1,500 sqft per day', chk: 'white-glove check on shelves, tracks and skirting tops; no haze on tiles or glass' },
+        { t: 'Flush all drains and traps, clean AC filters, run taps to clear debris from aerators, deodorise; final walk with the supervisor.', who: 'Supervisor', d: 0.5, p: 1, b: 'supervisor + 1 cleaner · 2 h' }
+      ] }
+    ],
+    prec: { before: ['All trades finished and tools out; snag repairs done first', 'Switch off and cover open electrical points before wet cleaning'], during: ['Change mop water every room', 'Never mix bleach with acid or ammonia cleaners'], after: ['Keep windows open to dry; lay fresh protection on the entry route until handover'] },
+    never: ['Never use acid on natural stone, cement grout or stainless steel', 'Never wash slurry or paint water into a drain'],
+    safety: ['Gloves and goggles for chemicals; labels kept on bottles', 'Wet-floor signs; non-slip shoes', 'Ladders and harness rules for high glass; no cleaning outside windows without anchorage']
+  },
+  hand: {
+    scope: 'Snagging, testing, documents and the client handover, followed by the defects-liability visits.',
+    brief: ['The client sees the home only after our own snag list is closed.', 'Test everything that moves, flows, switches or locks, in every room, and write it down.', 'The handover pack is complete on the day: warranties, drawings, route photos, care guide, spare materials.', 'Open points get a name and a date, in writing, before the keys change hands.'],
+    procs: [
+      { name: 'Snag & test', steps: [
+        { t: 'Internal snag walk room by room with a checklist: paint under raking light, tile tap-test, silicone lines, shutter gaps and operation, switch plates level, door and window operation, locks and keys.', who: 'Project manager', d: 0.5, b: 'PM + supervisor · 3 h per flat', rule: 'client sees the flat only after the internal snag list is closed' },
+        { t: 'Functional tests: every tap, flush, drain and trap; geyser and RO; every light, fan, socket (tester) and RCCB trip; each AC for 20 minutes with drain check; appliances; Wi-Fi, CCTV and automation scenes.', who: 'Supervisor', d: 0.5, p: 1, b: 'supervisor + electrician + plumber · 4 h', chk: 'test sheet complete, with readings and photos' },
+        { t: 'Close the internal snag list with trade leads; re-inspect each item; touch-up and final clean of affected rooms.', who: 'Supervisor', d: 1, b: 'trade leads as needed · 1 day' }
+      ] },
+      { name: 'Handover', steps: [
+        { t: 'Client walkthrough with a live snag list; demonstrate DB, isolation valves, appliances, AC, automation and care of each finish; agree dates for anything open.', who: 'Project manager', d: 0.5, b: 'PM + designer · 2–3 h', chk: 'client signs the snag list with dates' },
+        { t: 'Hand over keys, warranty pack, as-built drawings, DB chart, pipe and conduit route photos, appliance manuals, paint codes and leftover paint, spare tiles and laminate, maintenance guide; final account and handover certificate signed.', who: 'Project manager', d: 0.5, b: 'PM · 2 h', rule: 'handover certificate signed by both sides' },
+        { t: 'Defects-liability service: visits at 1 month, 6 months (after the first monsoon) and 12 months; record and close issues.', who: 'Project manager', d: 0, b: 'supervisor · 2 h per visit, scheduled outside the project days' }
+      ] }
+    ],
+    prec: { before: ['Collect every vendor\'s warranty card and invoice copies during the job, not at the end', 'Remove contractor access: keys, lock codes, Wi-Fi and app logins'], during: ['Never argue a snag with the client on the walk: note it, review it after'], after: ['Send the handover pack as a PDF the same day', 'Ask for the review and referral at the 1-month visit, not on handover day'] },
+    never: ['Never hand over with an untested RCCB, an unresolved leak or a missing warranty', 'Never promise a date for an open snag without the trade lead\'s confirmation'],
+    safety: ['Site rules stay in force until the last worker leaves', 'Temporary board removed and permanent DB checked before handover', 'Emergency numbers and isolation points shown to the family']
+  }
+});
+
+Object.keys(LIB40_NEW).forEach(k => { LIB[k] = LIB40_NEW[k]; });
+if (typeof LIB40_UP !== 'undefined') Object.keys(LIB40_UP).forEach(k => { if (LIB[k]) Object.assign(LIB[k], LIB40_UP[k]); });
+const LIB_ORDER = ['survey', 'civil', 'demo_small', 'masonry', 'repair', 'plumb', 'gas', 'elec', 'elv', 'auto', 'hvac', 'fire', 'wp', 'terrace', 'tile', 'tilefix', 'stone', 'ceil', 'drywall', 'acou', 'win', 'grill', 'fab', 'shed', 'atc', 'carp', 'mod', 'pooja', 'gypla', 'paint', 'ext', 'spc', 'seamless', 'polish', 'wall', 'wood', 'glass', 'fix', 'soft', 'loose', 'deck', 'clean', 'hand'];
 // Photos each library step asks for before it can be signed off: written per step when the studio edits it,
 // otherwise worked out from what the step does (site practice for Indian fit-outs).
 const PHOTO_RULES = [
@@ -11153,6 +12116,8 @@ class Component extends DCLogic {
 
     // ---- AirUP Network (preview) ----
     out.isNetwork = !AC2 && V === 'network';
+    if (S.auth && !self._matOff && Date.now() - (self._matTry || 0) > 120000) { self._matTry = Date.now(); setTimeout(() => self.matLoad(), 1500); }
+    out.mt = self.matView();
 
     out.nw = {};
     if (out.isNetwork) {
@@ -16599,6 +17564,73 @@ class Component extends DCLogic {
     try { const { error } = await c.from('space_personal').upsert({ space_id: S.cloudId, user_id: S.auth.id, state: st, updated_at: new Date().toISOString() }, { onConflict: 'space_id,user_id' }); if (error) throw error; return true; } catch (e) { if (!first || this._pers) { clearTimeout(this._persT); this._persT = setTimeout(() => this.persSave(), 20000); } return false; }
   }
   // the owner is told once, on Home and in Team, that the database step is still open
+
+  // ===== v40 · materials desk =====
+  matHash(e) { let h = 5381; const s = String(e || '').trim().toLowerCase(); for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); }
+  matCity() { return (this.state.brand || {}).matCity || 'Pune'; }
+  matSeen() { try { return JSON.parse(localStorage.getItem('airup:matseen') || '{}') || {}; } catch (e) { return {}; } }
+  matMark(id) { const m = this.matSeen(); m[id] = 1; try { localStorage.setItem('airup:matseen', JSON.stringify(m)); } catch (e) {} this.setState({ matTick: (this.state.matTick || 0) + 1 }); }
+  async matCall(fn, a) { const c = this.sb(); if (!c) return null; try { const r = await c.rpc(fn, a || {}); if (r.error) { if (this.noFn(r.error, fn)) this._matOff = true; this._matErr = String(r.error.message || ''); return null; } return r.data; } catch (e) { return null; } }
+  async matLoad(force) {
+    const S = this.state; if (!this.sb() || !S.auth || this._matBusy) return; if (!force && Date.now() - (this._matAt || 0) < 120000) return; this._matAt = Date.now(); this._matBusy = true;
+    try {
+      const adm = await this.matCall('mat_admin'); if (this._matOff) { this.setState({ matOff: true }); return; }
+      const up = { matOff: false, matAdmin: adm === true, matLoaded: true };
+      up.matMine = (await this.matCall('mat_mine')) || [];
+      if (this.is('O') || adm === true) up.matLive = (await this.matCall('mat_live', { c: this.matCity() })) || [];
+      if (adm === true) up.matDesk = (await this.matCall('mat_desk')) || [];
+      this.setState(up);
+    } finally { this._matBusy = false; }
+  }
+  async matSend() {
+    const f = Object.assign({}, this.state.matForm || {}); if (!String(f.name || '').trim()) { this.toast('Give the material a name first'); return; }
+    if (!f.city) f.city = this.matCity();
+    const id = await this.matCall('mat_submit', { p: f });
+    if (!id) { this.toast(this._matOff ? 'The materials desk is not switched on yet' : (this._matErr || 'Could not send. Check your connection and try again.')); return; }
+    this.setState({ matForm: {}, matFormOpen: false }); this.toast('Sent to the AirUP materials desk. Studios see it only after it is approved.'); this.matLoad(true);
+  }
+  async matDecide(id, ok) { const r = await this.matCall('mat_decide', { i: id, ok: !!ok }); if (r !== true) { this.toast('Could not save that decision'); return; } this.toast(ok ? 'Approved. Owners and co-founders in that city can see it now.' : 'Rejected. Nobody else sees it.'); this.matLoad(true); }
+  async matPaste() {
+    let arr = null; try { arr = JSON.parse(this.state.matPasteTxt || ''); } catch (e) {} if (!Array.isArray(arr) || !arr.length) { this.toast('Paste the list the materials agent prepared (it starts with [ and ends with ])'); return; }
+    let n = 0; for (const x of arr.slice(0, 40)) { if (x && x.name && await this.matCall('mat_submit', { p: Object.assign({}, x, { kind: 'scout' }) })) n++; }
+    this.setState({ matPasteTxt: '', matPasteOpen: false }); this.toast(n + ' found materials added to the desk, waiting for your approval'); this.matLoad(true);
+  }
+  matShareToggle(x, h) {
+    if (!this.is('O')) return;
+    this.setState(s => { const b = Object.assign({}, s.brand), list = (b.matShare || []).slice(); let i = list.findIndex(y => y.id === x.id);
+      if (i < 0) { list.unshift({ id: x.id, it: x.it, city: x.city, kind: x.kind, to: [], at: Date.now() }); i = 0; }
+      const to = (list[i].to || []).slice(), k = to.indexOf(h); if (k > -1) to.splice(k, 1); else to.push(h); list[i] = Object.assign({}, list[i], { to: to });
+      b.matShare = list.filter(y => y.to.length).slice(0, 30); return { brand: b }; });
+  }
+  matView() {
+    const self = this, S = this.state, boss = !!S.auth && this.is('O'), seen = this.matSeen(), shares = ((S.brand || {}).matShare || []);
+    const myH = S.auth ? this.matHash(S.auth.email) : '', team = []; (S.extraPeople || []).concat(S.teamRows || []).forEach(r => { if (!r || !r.email || !r.name) return; const h = self.matHash(r.email); if (h === myH || /client/i.test(r.role || '') || team.some(t => t.h === h)) return; team.push({ name: r.name, role: r.role || '', h: h }); });
+    const row = (x, mode) => { const it = x.it || {}, sh = shares.find(s => s.id === x.id), open = S.matShareOpen === x.id, n = sh ? sh.to.length : 0;
+      return { id: x.id, name: it.name || 'Material', cat: it.cat || 'Material', what: it.what || '', hasWhat: !!it.what, use: it.use || '', hasUse: !!it.use,
+        price: it.price ? (/^[\d.,\s-]+$/.test(String(it.price)) ? '₹' + it.price : String(it.price)) + (it.unit ? ' / ' + it.unit : '') : '', hasPrice: !!it.price,
+        from: [it.brand, it.vendor, it.area].filter(Boolean).join(' · '), hasFrom: !!(it.brand || it.vendor || it.area), phone: it.phone || '', hasPhone: !!it.phone, call: () => { try { location.href = 'tel:' + String(it.phone).replace(/[^\d+]/g, ''); } catch (e) {} },
+        hasLink: /^https?:\/\//.test(it.link || ''), openLink: () => { try { window.open(it.link, '_blank', 'noopener'); } catch (e) {} }, till: it.till ? 'Offer runs till ' + it.till : '', hasTill: !!it.till,
+        src: x.kind === 'scout' ? 'Found by the AirUP materials desk' : 'Shared by a Network vendor', city: x.city || '', mat: self.matOf('m' + x.id), fresh: mode === 'live' && !seen[x.id] ? '1' : '0',
+        status: x.status === 'live' ? 'Live for studios' : x.status === 'rejected' ? 'Not approved' : 'Waiting for review', stK: x.status || '', by: x.by || '',
+        canShare: mode === 'live' && boss, shareOpen: open, shareLabel: n ? 'Shared with ' + n : 'Share with team', toggleShare: () => self.setState({ matShareOpen: open ? null : x.id }),
+        team: team.map(t => ({ name: t.name, role: t.role, on: sh && sh.to.indexOf(t.h) > -1 ? '1' : '0', pick: () => self.matShareToggle(x, t.h) })), noTeam: !team.length,
+        later: () => self.matMark(x.id), canLater: mode === 'live' && !seen[x.id], approve: () => self.matDecide(x.id, true), reject: () => self.matDecide(x.id, false), pending: x.status === 'pending' }; };
+    const live = boss ? (S.matLive || []) : [], forMe = boss ? [] : shares.filter(x => (x.to || []).indexOf(myH) > -1);
+    const fresh = live.find(x => !seen[x.id]), F = S.matForm || {}, set = k => e => self.setState({ matForm: Object.assign({}, S.matForm, { [k]: e.target.value }) });
+    const fld = (k, label, ph, wide) => ({ label: label, ph: ph, value: F[k] || '', on: set(k), span: wide ? '1 / -1' : 'auto' });
+    const desk = S.matAdmin ? (S.matDesk || []) : [];
+    return { on: !!S.auth && !S.matOff, boss: boss, city: this.matCity(), cities: MAT_CITIES.map(c => ({ v: c, label: c })), onCity: e => { if (!boss) return; self.brandSet('matCity', e.target.value); self._matAt = 0; setTimeout(() => self.matLoad(true), 50); },
+      live: live.map(x => row(x, 'live')), hasLive: live.length > 0, noLive: boss && !live.length, liveLine: live.length ? live.length + (live.length === 1 ? ' material' : ' materials') + ' approved for ' + this.matCity() : '',
+      forMe: forMe.map(x => row(x, 'shared')), hasForMe: forMe.length > 0,
+      card: fresh ? row(fresh, 'live') : {}, cardShow: !!fresh && S.view !== 'network' && S.product !== 'ac' && !S.win, cardGo: () => self.setState({ product: 'up', view: 'network' }), cardShare: () => { self.setState({ product: 'up', view: 'network', matShareOpen: fresh.id }); },
+      formOpen: !!S.matFormOpen, formShut: !S.matFormOpen, openForm: () => self.setState({ matFormOpen: true, matForm: Object.assign({ city: self.matCity() }, S.matForm) }), closeForm: () => self.setState({ matFormOpen: false }), send: () => self.matSend(),
+      fields: [fld('name', 'Material or product', 'Fluted charcoal panel, 8 ft × 4 in', true), fld('what', 'What it is', 'What it is made of, sizes, finishes', true), fld('use', 'Best used for', 'TV walls, ceilings; replaces veneer fluting', true),
+        fld('price', 'Price', '185'), fld('unit', 'Per', 'sqft / sheet / piece'), fld('brand', 'Brand', ''), fld('vendor', 'Shop or vendor', ''), fld('area', 'Area', 'Timber Market, Pune'), fld('phone', 'Phone', ''), fld('link', 'Link (catalogue or photo)', 'https://'), fld('till', 'Offer till (optional)', '2027-01-31')],
+      cat: F.cat || MAT_CATS[0], cats: MAT_CATS.map(c => ({ v: c, label: c })), onCat: set('cat'), fcity: F.city || this.matCity(), onFcity: set('city'),
+      mine: (S.matMine || []).map(x => row(x, 'mine')), hasMine: (S.matMine || []).length > 0,
+      admin: !!S.matAdmin, desk: desk.filter(x => x.status === 'pending').map(x => row(x, 'desk')), deskDone: desk.filter(x => x.status !== 'pending').slice(0, 20).map(x => row(x, 'desk')), deskLine: desk.filter(x => x.status === 'pending').length + ' waiting for your decision', deskEmpty: !desk.some(x => x.status === 'pending'),
+      pasteOpen: !!S.matPasteOpen, togglePaste: () => self.setState({ matPasteOpen: !S.matPasteOpen }), pasteTxt: S.matPasteTxt || '', onPaste: e => self.setState({ matPasteTxt: e.target.value }), paste: () => self.matPaste() };
+  }
   async accessCheck() {
     const c = this.sb(), S = this.state; if (!c || !S.auth || !S.cloudId || !this.is('O') || this.isMember()) return; if (Date.now() - (this._acAt || 0) < 600000 && this.state.accessNeed !== true) return; this._acAt = Date.now();
     try { const { error } = await c.rpc('my_spaces'); this.setState({ accessNeed: this.noFn(error, 'my_spaces') }); } catch (e) {}
@@ -17853,7 +18885,7 @@ class Component extends DCLogic {
     let n = 0;
     return L.procs.reduce((a, pr) => a.concat(pr.steps.map(s => ({
       n: String(++n).padStart(2, '0'), text: s.t, rule: s.rule || '', check: s.chk || '', who: s.who || 'Crew lead', proc: pr.name,
-      d: s.d, r: s.r || null, w: s.w || 0, p: s.p || 0, g: s.g || null, id: s.id || null, dur: libDurLabel(s), ph: s.ph || null
+      d: s.d, r: s.r || null, w: s.w || 0, p: s.p || 0, g: s.g || null, id: s.id || null, dur: libDurLabel(s), ph: s.ph || null, b: s.b || ''
     }))), []);
   }
   writeKb(id, steps) { this.setState(s => ({ plEdits: Object.assign({}, s.plEdits, { [id]: steps.map((x, j) => Object.assign({}, x, { n: String(j + 1).padStart(2, '0'), dur: libDurLabel(x) })) }) })); }
@@ -17920,6 +18952,8 @@ class Component extends DCLogic {
     const gateLabel = ([ref, ty, lag]) => ty === 'SS' ? whatOf(ref) + ' to have started' + (lag ? ' ' + lag + ' days' : '') : whatOf(ref) + ' to finish' + (lag ? ' + ' + lag + ' days' : '');
     const visible = allIds.filter(id => (cat === 'all' || LIB[id].cat === cat) && tradeMatch(id));
     return {
+      rules: SITE_RULES.map(g => ({ title: g.title, items: g.items.map(x => ({ text: x })) })), rulesShow: !!S.libRules, rulesOpen: S.libRules ? '1' : '0',
+      rulesLine: SITE_RULES.length + ' groups · ' + SITE_RULES.reduce((a, g) => a + g.items.length, 0) + ' rules that apply to every trade, every day', toggleRules: () => self.setState({ libRules: !S.libRules }),
       intro: 'The studio standard for every trade on an interior fit-out: entry criteria, method, crew, hold points, acceptance checks, materials, safety and handover. Each step is timed from a base and a rate, so the same library schedules a 1BHK or a villa. The master sequence, every execution plan, every work brief and the scope reader follow it.',
       hasEdits: editing && Object.keys(edits).length > 0,
       resetAll: () => this.resetKb(null),
@@ -17978,7 +19012,7 @@ class Component extends DCLogic {
             n: s.n, text: s.text, who: s.who, rule: s.rule, check: s.check, d: s.d, w: s.w || 0,
             photos: libStepPhotos(s).join(' · '), photosEdit: libStepPhotos(s).join('\n'), onPhotos: e => self.setKbStep(id, i, 'ph', String(e.target.value || '').split('\n').map(x => x.trim()).filter(Boolean)),
             editing: editing, reading: !editing,
-            hasRule: !!s.rule, hasCheck: !!s.check, par: !!s.p,
+            hasRule: !!s.rule, hasCheck: !!s.check, par: !!s.p, basis: s.b || '', hasBasis: !!s.b,
             gate: !!gate, gateLabel: 'waits for ' + gate,
             nFg: st && R.critStep[id + ':' + i] ? 'var(--ac)' : 'var(--fnt)',
             daysLabel: st ? fmtD(st.days) + (st.w ? ' + ' + st.w + 'd wait' : '') : fmtD(libStepDays(s, R.q, crews)),
@@ -18000,7 +19034,7 @@ class Component extends DCLogic {
           anchor: 'pl-' + id, name: TRADE_NAME[id] || id, code: L.code, dot: TRADE_COLOR[id] || 'var(--fnt)',
           short: L.code.replace('PL-', ''),
           brd: open ? 'color-mix(in srgb,var(--ac) 40%,var(--ln))' : 'var(--ln)',
-          crit: crit, edited: !!edits[id], optional: !!L.only,
+          crit: crit, edited: !!edits[id], optional: !!L.only, optLabel: L.only === 'office' ? 'commercial only' : 'optional',
           meta: L.procs.length + (L.procs.length === 1 ? ' process · ' : ' processes · ') + steps.length + ' steps · ' + steps.filter(s => s.rule).length + ' hold points · owner: ' + L.owner,
           daysLabel: inRun ? fmtD(work) + ' of work' : 'not in this project',
           window: inRun ? dayRange(T.es, T.ef) + ' · spans ' + fmtD(span) : (L.onlyLabel || 'commercial fit-outs only'),
@@ -18041,6 +19075,8 @@ class Component extends DCLogic {
           defects: (L.defects || []).map(x => ({ bad: x[0], fix: x[1] })),
           mat: (L.mat || []).map(x => ({ text: x })), tools: (L.tools || []).map(x => ({ text: x })),
           safety: (L.safety || []).map(x => ({ text: x })), exit: (L.exit || []).map(x => ({ text: x })),
+          brief: (L.brief || []).map(x => ({ text: x })), hasBrief: !!(L.brief && L.brief.length), never: (L.never || []).map(x => ({ text: x })), hasNever: !!(L.never && L.never.length),
+          prec: L.prec ? [['Before', L.prec.before], ['While working', L.prec.during], ['After', L.prec.after]].filter(x => x[1] && x[1].length).map(x => ({ when: x[0], items: x[1].map(y => ({ text: y })) })) : [], hasPrec: !!L.prec,
           releases: releasesOf(id).length ? 'Releases: ' + releasesOf(id).join(', ') + '.' : 'Last trade: releases the site to the client.'
         };
       })
@@ -18333,7 +19369,7 @@ class Component extends DCLogic {
           text: s.rule ? 'Hold point: ' + s.rule : 'Check and photograph: ' + s.text,
           note: 'supervisor signs this off before the next step opens'
         })).concat([{ n: String((rules.length || steps.slice(0, 2).length) + 1).padStart(2, '0'), text: 'Photograph the finished work and upload to 03 Site Photos before the crew leaves.', note: '' }]) },
-        { num: '04', title: 'Safety on site', items: (LB ? LB.safety : ['Standard PPE for every worker']).map((x, i) => ({ n: String(i + 1).padStart(2, '0'), text: x, note: '' })) },
+        { num: '04', title: 'Safety on site', items: (LB && LB.brief ? LB.brief.map(x => [x, 'told to the crew on day one']) : []).concat((LB ? LB.safety : ['Standard PPE for every worker']).map(x => [x, ''])).concat(LB && LB.prec ? [].concat((LB.prec.before || []).map(x => [x, 'precaution · before']), (LB.prec.during || []).map(x => [x, 'precaution · while working']), (LB.prec.after || []).map(x => [x, 'precaution · after'])) : []).concat(LB && LB.never ? LB.never.map(x => [x, 'never · stop work if seen']) : []).concat(SITE_RULES.filter(g => g.k === 'ppe' || g.k === 'stop').reduce((a, g) => a.concat(g.items.map(x => [x, g.title.toLowerCase()])), [])).map((x, i) => ({ n: String(i + 1).padStart(2, '0'), text: x[0], note: x[1] })) },
         { num: '05', title: 'Acceptance criteria', items: (LB ? LB.qc : []).concat(steps.filter(s => s.check).map(s => s.check)).map((x, i) => ({ n: String(i + 1).padStart(2, '0'), text: x, note: 'record with a photo in 03 Site Photos' })) },
         { num: '06', title: 'Handover from this trade', items: [
           { n: '01', text: after ? 'Released to ' + (TRADE_NAME[after] || after) + ' once the gates above are signed.' : 'Released to the snag list and handover pack.', note: '' },

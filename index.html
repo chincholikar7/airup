@@ -1299,6 +1299,21 @@ html[data-lite] [data-r="pane"] h1[data-r="h1"]::after{animation:none}
   [data-r="sitehead"] input[data-aira="address"]:focus,[data-r="sitehead"] input[inputmode="tel"]:focus{background:var(--s2)!important;border-color:var(--ac)!important;color:var(--tx)!important}
   [data-r="sitehead"]{margin-bottom:10px!important}
 }
+
+/* ===== v39.1 · days on tasks ===== */
+[data-r="daystrip"]{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+[data-r="daystrip"] b{font:600 19px/1.1 'Plus Jakarta Sans',sans-serif;color:var(--tx);letter-spacing:-.01em}
+[data-r="daystrip"] b small{font:500 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--mut);margin-left:5px}
+[data-r="daystrip"] span{font-size:12px;color:var(--mut);white-space:nowrap}[data-r="daystrip"] span i{font-style:normal;color:var(--tx2);font-weight:600}
+[data-r="daystrip"] [data-r="daybar"]{flex:1 1 160px;min-width:120px;height:6px;border-radius:3px;background:var(--trk);overflow:hidden}
+[data-r="daystrip"] [data-r="daybar"]>div{height:100%;border-radius:3px;background:var(--ac)}
+[data-r="tday"]{display:flex;flex-direction:column;gap:4px;min-width:0}
+[data-r="tday"]>span:first-child{font:500 11.5px/1.2 'Plus Jakarta Sans',sans-serif;color:var(--tx2);white-space:nowrap}
+[data-r="tday"]>span:first-child i{font-style:normal;color:var(--fnt);font-weight:400;margin-right:6px}
+[data-r="tday"]>span+span{align-self:flex-start;font:600 10px/1 'Plus Jakarta Sans',sans-serif;padding:3px 7px;border-radius:999px;white-space:nowrap}
+[data-r="tday"]>span[data-k="now"]{background:var(--acs);color:var(--ac)}[data-r="tday"]>span[data-k="late"]{background:rgba(209,85,74,.14);color:#d1554a}[data-r="tday"]>span[data-k="soon"]{background:var(--chip);color:var(--tx3)}[data-r="tday"]>span[data-k=""]{display:none}
+[data-r="trow"][data-now="1"]{box-shadow:inset 3px 0 0 var(--ac)}
+[data-r="sitegroups"]{margin:0 0 0 -6px}
 </style><script defer src="vendor/supabase.js"></script></helmet>
 <template id="__bundler_thumbnail">
 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
@@ -2609,6 +2624,7 @@ html[data-lite] [data-r="pane"] h1[data-r="h1"]::after{animation:none}
 <button type="button" onClick="{{ ba.go }}" data-r="tap" style="height:32px;padding:0 14px;border-radius:999px;border:none;background:var(--ac);color:#fff;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap">{{ ba.goLabel }}</button>
 </div>
 </sc-if>
+<sc-if value="{{ days.show }}" hint-placeholder-val="{{ false }}"><div data-r="daystrip"><b>{{ days.title }}<small>{{ days.of }}</small></b><div data-r="daybar"><div style="width:{{ days.pct }}"></div></div><span>Today <i>{{ days.today }}</i></span><span>Started <i>{{ days.start }}</i></span><span>{{ days.endLabel }} <i>{{ days.end }}</i></span></div></sc-if>
 <div style="animation:fadeup .2s ease">
 <div data-r="taskbar" style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
 <sc-for list="{{ taskFilters }}" as="f" hint-placeholder-count="4">
@@ -2621,8 +2637,8 @@ html[data-lite] [data-r="pane"] h1[data-r="h1"]::after{animation:none}
 </sc-if>
 </div>
 <div style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;overflow-x:auto;overflow-y:hidden">
-<div style="min-width:860px;display:flex;gap:12px;padding:9px 16px;border-bottom:1px solid var(--ln);font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fnt)">
-<span style="width:17px;flex:none"></span><span style="flex:1 1 240px;min-width:240px">Task</span><span style="width:130px">Trade</span><span style="width:120px">Assignee</span><span style="width:70px">Day</span><span style="width:84px">Status</span>
+<div style="min-width:980px;display:flex;gap:12px;padding:9px 16px;border-bottom:1px solid var(--ln);font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fnt)">
+<span style="width:17px;flex:none"></span><span style="flex:1 1 240px;min-width:240px">Task</span><span style="width:130px">Trade</span><span style="width:120px">Assignee</span><span style="width:190px">Start and finish</span><span style="width:84px">Status</span>
 </div>
 <sc-for list="{{ taskGroups }}" as="g" hint-placeholder-count="3">
 <div>
@@ -2634,7 +2650,7 @@ html[data-lite] [data-r="pane"] h1[data-r="h1"]::after{animation:none}
 </div>
 <sc-for list="{{ g.tasks }}" as="t" hint-placeholder-count="4">
 <div style="border-bottom:1px solid var(--sunk)">
-<div style="min-width:860px;display:flex;gap:12px;align-items:center;padding:10px 16px;transition:.12s" style-hover="background:var(--s2)">
+<div data-r="trow" data-now="{{ t.nowAttr }}" style="min-width:980px;display:flex;gap:12px;align-items:center;padding:10px 16px;transition:.12s" style-hover="background:var(--s2)">
 <div onClick="{{ t.toggle }}" style="width:16px;height:16px;flex:none;border-radius:4px;border:1px solid {{ t.brd }};background:{{ t.bg }};color:#ffffff;display:grid;place-items:center;font:600 9px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap">{{ t.tick }}</div>
 <div style="flex:1 1 240px;min-width:240px">
 <sc-if value="{{ t.reading }}" hint-placeholder-val="{{ true }}">
@@ -2657,9 +2673,9 @@ html[data-lite] [data-r="pane"] h1[data-r="h1"]::after{animation:none}
 </select>
 </sc-if>
 </div>
-<div style="width:70px;flex:none">
+<div style="width:190px;flex:none">
 <sc-if value="{{ t.reading }}" hint-placeholder-val="{{ true }}">
-<span style="font:400 10.5px/1 'Plus Jakarta Sans',sans-serif;color:var(--mut)">D{{ t.day }}</span>
+<div data-r="tday" title="{{ t.dayTip }}"><span><i>{{ t.dayNo }}</i>{{ t.dates }}</span><span data-k="{{ t.relK }}">{{ t.rel }}</span></div>
 </sc-if>
 <sc-if value="{{ t.editing }}" hint-placeholder-val="{{ false }}">
 <input value="{{ t.dayVal }}" onChange="{{ t.onDay }}" style="width:100%;background:var(--s2);border:1px solid var(--ln2);border-radius:6px;padding:5px 6px;color:var(--tx);font-family:inherit;font-size:11px;text-align:right;outline:none">
@@ -7059,7 +7075,7 @@ const LEADS = { hook: '' };
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
 // both come from the release number the build is made with (sw.js carries the same one), so the label can never stay behind
-const BUILD = 'v39 · 26 Dec 2026', BUILD_ID = 'airup-v39';
+const BUILD = 'v39.1 · 26 Dec 2026', BUILD_ID = 'airup-v39-1';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -19315,7 +19331,13 @@ class Component extends DCLogic {
     const kbEditing = S.role === 'owner' && S.editKb;
 
     const tasks = this.liveTasks(site.id).map(t => Object.assign({}, t, { status: this.taskStatus(t) }));
+    // v39.1: a task starts on its planned day and has until the next step of its phase begins (or the phase ends)
+    const D_START = self.projStartOf(site), D_NOW = (!S.seeded || (S.userSites || []).some(u => u.id === site.id)) ? (self.workDayNow(site) || 0) : (site.day || 0);
+    let D_ENDM = null; const dEndAll = () => D_ENDM || (D_ENDM = (function () { const m = {}, by = {}; tasks.forEach(t => { (by[t.ph] = by[t.ph] || []).push(self.taskDayOf(t)); });
+      tasks.forEach(t => { const d = self.taskDayOf(t), ph = SITE_PHASES.find(p => p.num === t.ph), later = by[t.ph].filter(x => x > d).sort((a, b) => a - b)[0]; m[t.id] = Math.max(d, later ? later - 1 : ph ? Math.max(d, ph.e) : d); }); return m; })());
+    const dFmt = n => { try { return self.wdAdd(D_START, Math.max(0, n - 1)).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); } catch (e) { return ''; } };
     const visible = S.taskFilter === 'all' ? tasks
+      : S.taskFilter === 'week' ? tasks.filter(t => t.status !== 'done' && self.taskDayOf(t) <= D_NOW + 5)
       : S.taskFilter === 'mine' ? tasks.filter(t => self.taskWhoOf(t) === MYKEY)
       : S.taskFilter === 'open' ? tasks.filter(t => t.status !== 'done')
       : tasks.filter(t => t.status === 'blocked');
@@ -19361,8 +19383,12 @@ class Component extends DCLogic {
         fg: done ? FAINT : TXT, deco: done ? 'line-through' : 'none',
         tradeName: TRADE_NAME[t.trade], assignee: self.person(who).name, initials: self.person(who).initials, day: tday,
         statusLabel: stat[0], stBg: stat[1], stFg: stat[2],
-        subLine: m.subs.length ? nDone + '/' + m.subs.length + ' subtasks · ' + self.person(who).role : self.person(who).role,
+        subLine: (PHONE ? 'Day ' + tday + ' · ' + dFmt(tday) + (dEndAll()[t.id] > tday ? ' → ' + dFmt(dEndAll()[t.id]) : '') + ' · ' : '') + (m.subs.length ? nDone + '/' + m.subs.length + ' subtasks · ' + self.person(who).role : self.person(who).role),
         whoKey: who, stKey: t.status, dayVal: String(tday),
+        dayNo: 'Day ' + tday + (dEndAll()[t.id] > tday ? '–' + dEndAll()[t.id] : ''), dates: dFmt(tday) + (dEndAll()[t.id] > tday ? ' → ' + dFmt(dEndAll()[t.id]) : ''),
+        dayTip: 'Planned to start on project day ' + tday + ' (' + dFmt(tday) + ')' + (dEndAll()[t.id] > tday ? ' and to be finished by day ' + dEndAll()[t.id] + ' (' + dFmt(dEndAll()[t.id]) + ')' : '') + '. Sundays are not counted.',
+        rel: done || !D_NOW ? '' : D_NOW > dEndAll()[t.id] ? (D_NOW - dEndAll()[t.id]) + (D_NOW - dEndAll()[t.id] === 1 ? ' day late' : ' days late') : D_NOW >= tday ? (dEndAll()[t.id] === D_NOW ? 'finish today' : 'on now · ' + (dEndAll()[t.id] - D_NOW) + (dEndAll()[t.id] - D_NOW === 1 ? ' day left' : ' days left')) : tday - D_NOW === 1 ? 'starts tomorrow' : 'starts in ' + (tday - D_NOW) + ' days',
+        relK: done || !D_NOW ? '' : D_NOW > dEndAll()[t.id] ? 'late' : D_NOW >= tday ? 'now' : 'soon', nowAttr: !done && D_NOW && D_NOW >= tday && D_NOW <= dEndAll()[t.id] ? '1' : '0',
         onWho: e => self.setTaskField(t.id, 'who', e.target.value),
         onStatus: e => self.setTaskField(t.id, 'st', e.target.value),
         onDay: e => self.setTaskField(t.id, 'day', parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10) || 0),
@@ -21977,11 +22003,13 @@ class Component extends DCLogic {
       sendChat: () => self.sendMsg(),
       onChatPhoto: e => self.onChatPhoto(e, site.id),
 
-      get taskFilters() { return 'taskFilters' in __lz ? __lz.taskFilters : (__lz.taskFilters = ([['all', 'All tasks'], ['open', 'Open'], ['mine', 'Assigned to my team'], ['blocked', 'Blocked']].map(([k, label]) => ({
+      get taskFilters() { return 'taskFilters' in __lz ? __lz.taskFilters : (__lz.taskFilters = ([['all', 'All tasks'], ['week', 'Due this week'], ['open', 'Open'], ['mine', 'Assigned to my team'], ['blocked', 'Blocked']].map(([k, label]) => ({
         label: label, brd: S.taskFilter === k ? 'var(--ac)' : 'var(--ln2)',
         bg: S.taskFilter === k ? 'var(--acs)' : 'transparent', fg: S.taskFilter === k ? AC : 'var(--mut)',
         open: () => self.setState({ taskFilter: k })
       })))); },
+      days: (function () { if (S.view !== 'site' || !D_NOW) return { show: false }; const total = Math.max(1, site.days || 1), over = D_NOW > total;
+        return { show: true, title: 'Day ' + D_NOW, of: 'of ' + total + (over ? ' · ' + (D_NOW - total) + ' over' : ' · ' + (total - D_NOW) + ' to go'), pct: Math.min(100, Math.round(D_NOW / total * 100)) + '%', today: dFmt(D_NOW), start: dFmt(1), endLabel: 'Handover planned', end: dFmt(total) }; })(),
       canEditTask: canEditTask,
       get peopleOpts() { return 'peopleOpts' in __lz ? __lz.peopleOpts : (__lz.peopleOpts = ([{ value: '', label: 'Unassigned' }].concat(STAFF_ALL.map(p => ({ value: p.key, label: p.name }))))); },
       get statusOpts() { return 'statusOpts' in __lz ? __lz.statusOpts : (__lz.statusOpts = (ORDER.map(k => ({ value: k, label: st(k)[0] })))); },

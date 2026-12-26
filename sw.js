@@ -5,7 +5,7 @@
 //  • Book pages, covers, icons and the React/Supabase/font libraries: cache first,
 //    so they download once and the app opens fast and offline after that.
 // Bump VERSION whenever you want every installed copy to drop its old cache.
-const VERSION = 'airup-v38-2';
+const VERSION = 'airup-v39';
 const SHELL = ['./', './index.html', './support.js', './cutlist.dc.html', './vendor.html', './site-desk.dc.html', './manifest.webmanifest', './logo.png', './icon-192.png', './icon-512.png', './vendor/react.production.min.js', './vendor/react-dom.production.min.js', './vendor/supabase.js'];
 const LIBS = ['unpkg.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 

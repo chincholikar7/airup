@@ -1139,6 +1139,166 @@ body{background:transparent!important}
 @media (max-width:600px){[data-r="pulse"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important}[data-r="pulse"]>*{padding:12px!important;min-width:0}[data-r="pulse"]>*:last-child:nth-child(odd){grid-column:1/-1}[data-r="pulse"] [style*="font-size: 26px"],[data-r="pulse"] [style*="font-size:26px"]{font-size:22px!important}[data-r="pulse"] [style*="white-space: nowrap"]{white-space:normal!important}}
 @media (max-width:380px){[data-r="pulse"]{grid-template-columns:minmax(0,1fr)!important}}
 :is([data-theme="midnight"],[data-theme="paper"]) [style*="font:600"][style*="Source Serif"]{font-family:'Inter','Helvetica Neue',Arial,sans-serif!important;letter-spacing:-.02em}
+
+/* ===== v39 · the shell ===== */
+[data-ic]{display:inline-block;flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;vertical-align:-3px}
+[data-ic="home"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 11.2 12 4l8 7.2%22/%3E%3Cpath d=%22M6.2 9.6V20h11.6V9.6%22/%3E%3Cpath d=%22M10 20v-5.4h4V20%22/%3E%3C/svg%3E")}[data-ic="grid"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%224%22 y=%224%22 width=%226.6%22 height=%226.6%22 rx=%221.4%22/%3E%3Crect x=%2213.4%22 y=%224%22 width=%226.6%22 height=%226.6%22 rx=%221.4%22/%3E%3Crect x=%224%22 y=%2213.4%22 width=%226.6%22 height=%226.6%22 rx=%221.4%22/%3E%3Crect x=%2213.4%22 y=%2213.4%22 width=%226.6%22 height=%226.6%22 rx=%221.4%22/%3E%3C/svg%3E")}[data-ic="sun"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%223.6%22/%3E%3Cpath d=%22M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M5.8 18.2l1.5-1.5M16.7 7.3l1.5-1.5%22/%3E%3C/svg%3E")}[data-ic="spark"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z%22/%3E%3Cpath d=%22M18.5 16.5v4M16.5 18.5h4%22/%3E%3C/svg%3E")}[data-ic="rupee"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 5h10M7 9h10%22/%3E%3Cpath d=%22M7 5h3.2a4 4 0 0 1 0 8H7l7.5 7%22/%3E%3C/svg%3E")}[data-ic="doc"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 3.5h7l4 4V20.5H7z%22/%3E%3Cpath d=%22M14 3.5v4h4%22/%3E%3Cpath d=%22M9.8 12.5h5.4M9.8 16h5.4%22/%3E%3C/svg%3E")}[data-ic="hammer"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13.2 6.2l4.6 4.6%22/%3E%3Cpath d=%22M10 5l4.4-1.5 6 6L19 11l-2.3-.9-2.6 2.6%22/%3E%3Cpath d=%22M14.3 9.7 5 19%22/%3E%3C/svg%3E")}[data-ic="check"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.4%22/%3E%3Cpath d=%22M8.3 12.3l2.6 2.6 4.9-5.4%22/%3E%3C/svg%3E")}[data-ic="hex"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.2l7.6 4.4v8.8L12 20.8l-7.6-4.4V7.6z%22/%3E%3Cpath d=%22M4.6 7.8 12 12l7.4-4.2M12 12v8.6%22/%3E%3C/svg%3E")}[data-ic="chart"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 20h16%22/%3E%3Cpath d=%22M7 20v-6.5M12 20V6M17 20v-9.5%22/%3E%3C/svg%3E")}[data-ic="globe"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.4%22/%3E%3Cpath d=%22M3.6 12h16.8%22/%3E%3Cpath d=%22M12 3.6c2.6 2.4 3.9 5.2 3.9 8.4s-1.3 6-3.9 8.4c-2.6-2.4-3.9-5.2-3.9-8.4S9.4 6 12 3.6z%22/%3E%3C/svg%3E")}[data-ic="clock"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.4%22/%3E%3Cpath d=%22M12 7.2V12l3.2 2%22/%3E%3C/svg%3E")}[data-ic="book"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4.5 5.2c2.6-.8 5-.5 7.5 1v13c-2.5-1.5-4.9-1.800-7.500-1z%22/%3E%3Cpath d=%22M19.5 5.2c-2.600-.8-5-.5-7.500 1v13c2.500-1.500 4.900-1.800 7.500-1z%22/%3E%3C/svg%3E")}[data-ic="plug"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 3.500v4.500M15 3.500v4.500%22/%3E%3Cpath d=%22M6.500 8h11v3.500a5.500 5.500 0 0 1-11 0z%22/%3E%3Cpath d=%22M12 17v3.500%22/%3E%3C/svg%3E")}[data-ic="star"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.800l2.500 5.200 5.700.8-4.100 4 1 5.700L12 16.800l-5.100 2.700 1-5.700-4.100-4 5.700-.8z%22/%3E%3C/svg%3E")}[data-ic="gear"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.900%22/%3E%3Cpath d=%22M12 3.500l1.300 2.300 2.600-.5.800 2.500 2.500.9-.6 2.500 1.900 1.800-1.900 1.800.6 2.500-2.500.9-.8 2.500-2.600-.5L12 20.500l-1.300-2.300-2.600.5-.8-2.500-2.500-.9.6-2.500L3.500 12l1.900-1.800-.6-2.500 2.500-.9.8-2.500 2.600.5z%22/%3E%3C/svg%3E")}[data-ic="people"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228.500%22 r=%223.200%22/%3E%3Cpath d=%22M3.200 19.500c.5-3.300 2.800-5 5.800-5s5.300 1.700 5.800 5%22/%3E%3Cpath d=%22M15.500 5.600a3.200 3.200 0 0 1 0 5.800M17.500 14.800c1.800.7 3 2.300 3.300 4.700%22/%3E%3C/svg%3E")}[data-ic="shield"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.200l7 2.600v5.400c0 4.500-2.800 7.800-7 9.600-4.200-1.800-7-5.100-7-9.600V5.800z%22/%3E%3Cpath d=%22M9 12l2.200 2.200 3.900-4.300%22/%3E%3C/svg%3E")}[data-ic="trend"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 17.500l5.200-5.200 3.600 3.600L20 8.500%22/%3E%3Cpath d=%22M15 8.500h5v5%22/%3E%3C/svg%3E")}[data-ic="user"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228.300%22 r=%223.700%22/%3E%3Cpath d=%22M4.800 20c.7-3.800 3.500-5.800 7.200-5.800s6.500 2 7.200 5.800%22/%3E%3C/svg%3E")}[data-ic="list"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 6.500h11M9 12h11M9 17.500h11%22/%3E%3Cpath d=%22M4.200 6.500h.9M4.200 12h.9M4.200 17.500h.9%22/%3E%3C/svg%3E")}[data-ic="note"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 19l.9-3.800L16.300 4.800a2 2 0 0 1 2.900 2.900L8.800 18.100z%22/%3E%3Cpath d=%22M14.500 6.600l2.900 2.900%22/%3E%3C/svg%3E")}[data-ic="search"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2210.800%22 cy=%2210.800%22 r=%226.300%22/%3E%3Cpath d=%22M15.500 15.500 20.300 20.300%22/%3E%3C/svg%3E")}[data-ic="bell"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.700 2H4.800z%22/%3E%3Cpath d=%22M10 20.300a2.100 2.100 0 0 0 4 0%22/%3E%3C/svg%3E")}[data-ic="moon"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19.500 13.800A8 8 0 0 1 10.200 4.500a8 8 0 1 0 9.300 9.300z%22/%3E%3C/svg%3E")}[data-ic="help"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.400%22/%3E%3Cpath d=%22M9.500 9.600a2.600 2.600 0 1 1 3.700 2.400c-.8.400-1.200 1-1.200 1.900%22/%3E%3Cpath d=%22M12 16.800v.2%22/%3E%3C/svg%3E")}[data-ic="power"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.500v8%22/%3E%3Cpath d=%22M6.800 7a7.300 7.300 0 1 0 10.400 0%22/%3E%3C/svg%3E")}[data-ic="plus"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 5v14M5 12h14%22/%3E%3C/svg%3E")}[data-ic="leaf"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 19c0-8 5-13.500 14.500-14.500C19 13.500 14 19 5 19z%22/%3E%3Cpath d=%22M5 19c2.500-4.500 5.500-7.500 9.500-9.500%22/%3E%3C/svg%3E")}[data-ic="chev"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8.500 10l3.500 3.500 3.500-3.500%22/%3E%3C/svg%3E")}[data-ic="eye"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2.800 12c2.300-4.300 5.400-6.500 9.200-6.500s6.900 2.200 9.200 6.500c-2.300 4.300-5.400 6.500-9.200 6.500S5.100 16.300 2.800 12z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.800%22/%3E%3C/svg%3E")}[data-ic="layers"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 view%42ox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.800l8.500 4.500L12 12.800 3.500 8.300z%22/%3E%3Cpath d=%22M3.500 12.200l8.500 4.500 8.500-4.500M3.500 16l8.500 4.500 8.500-4.500%22/%3E%3C/svg%3E")}
+/* the studio's own block at the top of the menu: its mark, its name, like the title block of a drawing */
+[data-r="studiohead"]{display:flex;align-items:center;gap:11px;padding:14px 14px 13px;border-bottom:1px solid var(--ln);position:relative}
+[data-r="studiomark"]{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;overflow:hidden;background:var(--grad,var(--ac));color:#fff;font:700 13px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.02em;box-shadow:0 6px 16px -8px rgba(var(--glow),.8),inset 0 1px 0 rgba(255,255,255,.22)}
+[data-r="studiomark"][data-logo="1"]{background:#fff;box-shadow:0 0 0 1px var(--ln2)}
+[data-r="studiomark"] img{width:100%;height:100%;object-fit:contain;display:block}
+[data-r="studiohead"] input{font-size:14.5px!important;line-height:1.25}
+/* the menu in groups */
+[data-ind="nav"]{padding:8px 8px 10px!important;gap:1px!important}
+[data-r="navhead"]{display:flex;align-items:center;gap:6px;margin:10px 0 2px;padding:3px 9px;border:0;background:none;width:100%;box-sizing:border-box;text-align:left;font:600 10.5px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.02em;color:var(--fnt);cursor:pointer;border-radius:7px;transition:color .15s}
+[data-r="navhead"]:hover{color:var(--tx3)}
+[data-r="navhead"]:active{transform:none}
+[data-r="navhead"] [data-ic]{width:12px;height:12px;margin-left:auto;opacity:.7;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+[data-r="navhead"][data-shut="1"] [data-ic]{transform:rotate(-90deg)}
+[data-r="navhead"] b{font-weight:600;min-width:15px;height:15px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--chip);color:var(--tx3);font-size:9.5px;line-height:15px;text-align:center}
+[data-ind="nav"]>[data-on]{padding:6.5px 9px!important;gap:10px!important}
+[data-ind="nav"]>[data-on]>[data-ic]{width:16px;height:16px;opacity:.78}
+[data-ind="nav"]>[data-on="1"]>[data-ic]{opacity:1;color:var(--ac)}
+[data-r="navn"][data-n=""]{display:none}
+[data-r="navn"]{min-width:17px;height:17px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--chip);color:var(--tx3)!important;font:600 10px/17px 'Plus Jakarta Sans',sans-serif!important;text-align:center}
+[data-on="1"]>[data-r="navn"]{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)!important}
+[data-r="allsites"]{margin:2px 8px 14px;padding:8px 9px;border-radius:10px;font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;color:var(--tx3);cursor:pointer;display:flex;align-items:center;gap:8px}
+[data-r="allsites"]:hover{background:var(--act);color:var(--tx)}
+/* top bar: a search bar that says what it does, and one menu for the person */
+[data-r="tbsearch"] [data-r="tbsearchtx"],[data-r="tbsearch"] kbd{display:none}
+[data-r="mebtn"]{display:none}
+[data-r="tabbar"] [data-ic]{width:19px;height:19px}
+@media (min-width:901px){
+  [data-r="topbar"]>[data-r="swirltop"],[data-r="topbar"]>[data-aira="news"],[data-r="topbar"]>[data-r="tbtheme"],[data-r="topbar"]>[data-r="tbhelp"],[data-r="topbar"]>[title="Sign out"]{display:none!important}
+  [data-r="mebtn"]{display:grid;place-items:center;position:relative;width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--ln3);background:var(--act);color:var(--tx);font:700 10.5px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;padding:0;transition:border-color .15s,box-shadow .2s}
+  [data-r="mebtn"]:hover,[data-r="mebtn"][aria-expanded="true"]{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+  [data-r="mebtn"] i{position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--bg)}
+}
+@media (min-width:1180px){
+  [data-r="tbsearch"]{width:auto!important;min-width:230px;display:flex!important;align-items:center;gap:9px;padding:0 9px 0 11px!important;justify-content:flex-start;height:32px!important;border-radius:10px!important;background:color-mix(in srgb,var(--act) 60%,transparent)}
+  [data-r="tbsearch"] [data-r="tbsearchtx"]{display:block;flex:1;font:500 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--fnt);white-space:nowrap}
+  [data-r="tbsearch"] kbd{display:block;font:600 10px/1 'Plus Jakarta Sans',sans-serif;color:var(--mut);padding:4px 6px;border-radius:6px;border:1px solid var(--ln2);background:var(--surf)}
+}
+[data-r="memenu"]{position:fixed;top:62px;right:22px;z-index:500;width:268px;border-radius:16px;border:1px solid var(--ln2);background:var(--surf);box-shadow:0 24px 60px -18px rgba(var(--shadow),.55),0 2px 6px rgba(var(--shadow),.12);padding:8px;transform-origin:calc(100% - 60px) 0;animation:meIn .2s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes meIn{from{opacity:0;transform:scale(.94) translateY(-6px)}to{opacity:1;transform:none}}
+[data-r="memenu"] header{display:flex;align-items:center;gap:11px;padding:8px 8px 12px;margin-bottom:6px;border-bottom:1px solid var(--ln)}
+[data-r="memenu"] header>span{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--act);border:1px solid var(--ln3);font:700 12px/1 'Plus Jakarta Sans',sans-serif}
+[data-r="memenu"] header b{display:block;font-size:13px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-r="memenu"] header small{display:block;font-size:11px;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-r="memenu"] button{display:flex;align-items:center;gap:11px;width:100%;box-sizing:border-box;padding:9px 9px;border:0;border-radius:10px;background:none;color:var(--tx2);font:500 12.5px/1.2 'Plus Jakarta Sans',sans-serif;text-align:left;cursor:pointer}
+[data-r="memenu"] button:hover{background:var(--act);color:var(--tx)}
+[data-r="memenu"] button:active{transform:none}
+[data-r="memenu"] button [data-ic]{opacity:.8}
+[data-r="memenu"] button em{margin-left:auto;font-style:normal;font-size:10.5px;color:var(--fnt)}
+[data-r="memenu"] button em[data-new]{min-width:17px;height:17px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#e5484d;color:#fff;font-weight:700;font-size:10px;line-height:17px;text-align:center}
+[data-r="memenu"] hr{border:0;border-top:1px solid var(--ln);margin:6px 2px}
+[data-r="memenu"] button[data-out]:hover{background:rgba(229,72,77,.12);color:#e5484d}
+[data-r="mescrim"]{position:fixed;inset:0;z-index:499}
+@media (prefers-reduced-motion:reduce){[data-r="memenu"]{animation:none}[data-r="navhead"] [data-ic]{transition:none}}
+
+/* ===== v39 · pictures ===== */
+[data-r="gateart"]{display:none}
+@media (min-width:980px){
+  [data-r="gate"]{align-items:stretch!important;justify-content:flex-start!important;padding:16px!important;gap:16px}
+  [data-r="gate"]>[data-r="gatecol"]{flex:0 0 404px;margin:auto clamp(28px,6vw,110px)!important}
+  [data-r="gateart"]{display:block;flex:1 1 0;min-width:0;min-height:calc(100vh - 32px);border-radius:26px;position:sticky;top:16px;align-self:flex-start;overflow:hidden;background:#0b1020 url(art/signin.webp) 78% center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+  [data-r="gateart"]::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(180deg,transparent,rgba(8,12,24,.94) 78%)}
+  [data-r="gateart"] p{position:absolute;z-index:1;left:34px;bottom:30px;margin:0;max-width:19em;font:500 19px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:-.012em;color:#e8ecf5;text-wrap:balance}
+  [data-r="gateart"] p small{display:block;margin-top:8px;font:400 12.5px/1.5 'Plus Jakarta Sans',sans-serif;letter-spacing:0;color:#8791ab}
+}
+@media (max-width:979px){
+  [data-r="gate"]{flex-direction:column;align-items:center!important;justify-content:flex-start!important}
+  [data-r="gateart"]{display:block;order:-1;width:100%;max-width:404px;height:clamp(150px,26vh,230px);flex:none;border-radius:20px;margin-bottom:26px;background:#0b1020 url(art/signin.webp) 82% 42%/auto 168% no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+  [data-r="gateart"] p{display:none}
+  [data-r="gate"]>[data-r="gatecol"]{margin:0!important}
+}
+
+[data-es]{display:block;width:176px;height:148px;margin:2px auto 12px;border-radius:20px;background:#0d1225 center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+[data-theme="midnight"] [data-es]{box-shadow:none;background-color:transparent;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%);mask:radial-gradient(closest-side,#000 62%,transparent 100%)}
+[data-es="plot"]{background-image:url(art/e_plot.webp)}[data-es="desk"]{background-image:url(art/e_desk.webp)}[data-es="truck"]{background-image:url(art/e_truck.webp)}[data-es="clip"]{background-image:url(art/e_clip.webp)}[data-es="deal"]{background-image:url(art/e_deal.webp)}[data-es="chai"]{background-image:url(art/e_chai.webp)}
+[data-es][data-sm]{width:132px;height:111px;margin:0 0 8px}
+.vd-empty::before{content:"";display:block;width:176px;height:148px;border-radius:20px;background:#0d1225 url(art/e_truck.webp) center/cover no-repeat}
+[data-theme="midnight"] .vd-empty::before{background-color:transparent;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%);mask:radial-gradient(closest-side,#000 62%,transparent 100%)}
+
+[data-bdg]{width:60px;height:60px;flex:none;background:center/cover no-repeat;-webkit-mask:radial-gradient(closest-side,#000 88%,transparent 100%);mask:radial-gradient(closest-side,#000 88%,transparent 100%);transition:filter .4s,transform .3s cubic-bezier(.2,.9,.3,1.3)}
+[data-bdg][data-st="locked"]{filter:grayscale(1) brightness(.75) contrast(.9);opacity:.55}
+[data-bdg][data-st="going"]{filter:grayscale(.6) brightness(.92)}
+div:hover>[data-bdg][data-st="done"]{transform:rotate(-6deg) scale(1.08)}
+[data-bdg="brick"]{background-image:url(art/b_brick.webp)}[data-bdg="hat"]{background-image:url(art/b_hat.webp)}[data-bdg="flame"]{background-image:url(art/b_flame.webp)}[data-bdg="key"]{background-image:url(art/b_key.webp)}[data-bdg="plan"]{background-image:url(art/b_plan.webp)}[data-bdg="roller"]{background-image:url(art/b_roller.webp)}[data-bdg="deal"]{background-image:url(art/b_deal.webp)}[data-bdg="coins"]{background-image:url(art/b_coins.webp)}[data-bdg="camera"]{background-image:url(art/b_camera.webp)}[data-bdg="cabinet"]{background-image:url(art/b_cabinet.webp)}[data-bdg="rocket"]{background-image:url(art/b_rocket.webp)}[data-bdg="cup"]{background-image:url(art/b_cup.webp)}
+/* ===== v39 · daily work ===== */
+[data-mat]{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#1a2440 center/cover;font:700 12.5px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.03em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 4px 12px -6px rgba(var(--shadow),.6)}
+[data-mat="blueprint"]{background-image:url(art/t_blueprint.webp)}[data-mat="oak"]{background-image:url(art/t_oak.webp)}[data-mat="terrazzo"]{background-image:url(art/t_terrazzo.webp)}[data-mat="plaster"]{background-image:url(art/t_plaster.webp);color:#3a3327;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+[data-mat][data-sm]{width:34px;height:34px;border-radius:9px;font-size:10.5px}
+[data-r="projgrid"]{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:10px!important}
+[data-r="projq"]{flex:1 1 180px;max-width:300px;height:32px;margin-left:auto;padding:0 12px 0 32px;border-radius:999px;border:1px solid var(--ln2);background:var(--s2);color:var(--tx);font:500 12px/1 'Plus Jakarta Sans',sans-serif;outline:none;box-sizing:border-box}
+[data-r="projq"]:focus{border-color:var(--ac);background:var(--surf)}
+[data-r="projqwrap"]{position:relative;display:flex;flex:1 1 180px;justify-content:flex-end;min-width:150px}
+[data-r="projqwrap"]>i{position:absolute;right:calc(min(300px,100%) - 26px);top:9px;width:14px;height:14px;color:var(--fnt);pointer-events:none}
+/* project page: groups first, then the tabs of the group you are in */
+[data-r="sitegroups"]{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -6px}
+[data-r="sitegroups"]>button{flex:none;position:relative;border:0;background:none;padding:9px 12px 11px;font:500 13px/1 'Plus Jakarta Sans',sans-serif;color:var(--mut);cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0;transition:color .2s}
+[data-r="sitegroups"]>button:hover{color:var(--tx)}[data-r="sitegroups"]>button:active{transform:none}
+[data-r="sitegroups"]>button[data-on="1"]{color:var(--tx);font-weight:600}
+[data-r="sitegroups"]>button[data-on="1"]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:2px;background:var(--ac)}
+[data-r="sitegroups"]>button b{margin-left:6px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;display:inline-block;border-radius:8px;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac);font:700 9.5px/16px 'Plus Jakarta Sans',sans-serif;text-align:center;vertical-align:1px}
+[data-r="siteheadwrap"] [data-r="tabs"][data-few="1"]{display:none!important}
+[data-r="siteheadwrap"] [data-r="tabs"][data-grouped="1"]{padding:8px 0 9px!important;border-top:1px solid var(--ln)}
+[data-r="siteheadwrap"] [data-r="tabs"][data-grouped="1"]>[data-on]{padding:6px 12px!important;font-size:12px!important}
+@media (min-width:901px){[data-r="sitehead"] input[data-r="h1"]{flex:1 1 100%!important;order:-1;text-overflow:clip}}
+
+/* ===== v39 · the look ===== */
+[data-theme="midnight"]{--mut:#98a2bb;--fnt:#7a84a0;--tx3:#b3bcd0}
+[data-theme="paper"]{--mut:#5d6375;--fnt:#7d8192}
+:is([data-theme="midnight"],[data-theme="paper"]) [data-r="pane"] h1[data-r="h1"],:is([data-theme="midnight"],[data-theme="paper"]) [data-r="gatecol"] h1{font-family:'Fraunces','Source Serif 4',Georgia,serif!important;font-weight:500!important;font-size:clamp(27px,2.5vw,36px)!important;line-height:1.1!important;letter-spacing:-.022em!important;font-optical-sizing:auto;margin-bottom:10px!important}
+:is([data-theme="midnight"],[data-theme="paper"]) [data-r="pane"] input[data-r="h1"]{font-family:'Fraunces','Source Serif 4',Georgia,serif!important;font-weight:500!important;font-size:clamp(23px,2.1vw,30px)!important;letter-spacing:-.02em!important}
+/* the dimension line: what an architect draws under anything that has a size */
+[data-r="pane"] h1[data-r="h1"]::after{content:"";display:block;width:64px;height:7px;margin-top:12px;background:linear-gradient(var(--ac),var(--ac)) 0 50%/100% 1.5px no-repeat,linear-gradient(var(--ac),var(--ac)) 0 0/1.5px 100% no-repeat,linear-gradient(var(--ac),var(--ac)) 100% 0/1.5px 100% no-repeat;transform-origin:left;animation:dimIn .7s cubic-bezier(.2,.8,.2,1) .12s both}
+@keyframes dimIn{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){[data-r="pane"] h1[data-r="h1"]::after{animation:none}}
+html[data-lite] [data-r="pane"] h1[data-r="h1"]::after{animation:none}
+/* small labels speak in plain case */
+:is([data-theme="midnight"],[data-theme="paper"]) [data-r="pane"] [style*="text-transform: uppercase"]:not([style*="border-radius: 4px"]):not([style*="border-radius: 5px"]):not([style*="padding: 3px"]):not([style*="padding: 4px"]){text-transform:none!important;letter-spacing:.005em!important;font-size:12px!important;font-weight:600!important;color:var(--tx3)!important}
+/* cards: one soft surface, a lit top edge, no second outline */
+:is([data-theme="midnight"],[data-theme="paper"]) [data-r="pane"] [style*="border: 1px solid var(--ln); background: var(--surf)"]{border-radius:18px!important;border-color:color-mix(in srgb,var(--ln) 70%,transparent)!important}
+[data-theme="midnight"] [data-r="pane"] [style*="border: 1px solid var(--ln); background: var(--surf)"]{background:linear-gradient(180deg,color-mix(in srgb,var(--surf) 96%,#fff 0%),color-mix(in srgb,var(--surf) 78%,var(--bg)))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 18px 44px -34px rgba(0,0,0,.8)!important}
+[data-theme="paper"] [data-r="pane"] [style*="border: 1px solid var(--ln); background: var(--surf)"]{box-shadow:0 1px 0 #fff inset,0 14px 34px -26px rgba(60,50,30,.35)!important}
+/* fields: filled, quiet until used */
+:is([data-theme="midnight"],[data-theme="paper"]) [data-r="pane"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([data-r="h1"]),textarea,select)[style*="border: 1px solid var(--ln2)"]{border-radius:10px!important;transition:border-color .15s,box-shadow .2s,background-color .2s}
+:is([data-theme="midnight"],[data-theme="paper"]) [data-r="pane"] :is(input,textarea,select):focus-visible{box-shadow:0 0 0 3px var(--acs)!important;border-color:var(--ac)!important}
+/* the main button of a screen */
+:is([data-theme="midnight"],[data-theme="paper"]) [data-r="pane"] :is([data-r="tap"],button)[style*="background: var(--ac);"]{border-radius:999px!important;font-weight:600!important;letter-spacing:.005em}
+/* project page: the project's material runs behind its name */
+[data-r="siteheadwrap"]{overflow:hidden}
+[data-r="siteheadwrap"]>*{position:relative;z-index:1}
+[data-r="siteheadwrap"]::before{content:"";position:absolute;z-index:0;top:0;right:0;bottom:0;width:min(52%,620px);background:center/cover no-repeat;opacity:.34;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 85%);mask:linear-gradient(90deg,transparent,#000 85%)}
+[data-r="siteheadwrap"][data-hero="oak"]::before{background-image:url(art/t_oak.webp);opacity:.26}[data-r="siteheadwrap"][data-hero="terrazzo"]::before{background-image:url(art/t_terrazzo.webp);opacity:.5}[data-r="siteheadwrap"][data-hero="plaster"]::before{background-image:url(art/t_plaster.webp);opacity:.16}[data-r="siteheadwrap"][data-hero="blueprint"]::before{background-image:url(art/t_blueprint.webp);opacity:.8}
+[data-theme="paper"] [data-r="siteheadwrap"]::before{opacity:.22}
+@media (max-width:900px){[data-r="siteheadwrap"]::before{width:70%;opacity:.18}}
+
+/* ===== v39 · team at scale ===== */
+[data-r="pplbar"]{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 2px}
+[data-r="pplbar"] label{position:relative;flex:1 1 220px;max-width:340px}
+[data-r="pplbar"] label>i{position:absolute;left:12px;top:10px;width:14px;height:14px;color:var(--fnt)}
+[data-r="pplbar"] input{width:100%;height:34px;box-sizing:border-box;padding:0 12px 0 36px!important;border-radius:999px;border:1px solid var(--ln2);background:var(--s2);color:var(--tx);font:500 12.5px/1 'Plus Jakarta Sans',sans-serif;outline:none}
+[data-r="pplbar"] input:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+[data-r="pplbar"] button{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx3);font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap}
+[data-r="pplbar"] button[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+[data-r="pplbar"] small{margin-left:auto;font-size:11.5px;color:var(--mut)}
+[data-r="people"] .rl-item .rl-av{background:var(--act);box-shadow:inset 0 0 0 1px var(--ln3)}
+[data-r="people"] .rl-item .rl-av[data-in="1"]{box-shadow:inset 0 0 0 1px var(--ln3),0 0 0 2px var(--surf),0 0 0 3.5px #2f9a6a}
+[data-r="memenu"] header em{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 8px 3px 4px;border-radius:999px;background:rgba(224,165,58,.14);color:#e0a53a;font:600 10.5px/1 'Plus Jakarta Sans',sans-serif;font-style:normal}
+[data-r="memenu"] header em::before{content:"";width:16px;height:16px;border-radius:50%;background:url(art/b_flame.webp) center/135%}
+/* six numbers beside a name need room: under the name unless the screen is very wide */
+@media (min-width:761px) and (max-width:1700px){.rl-person>.rl-nums{grid-column:1/-1;order:4;justify-items:start;padding-left:44px}.rl-person>.rl-nums span{align-items:flex-start;text-align:left}}
+.rl-nums i{overflow-wrap:anywhere}
+/* project header: the address and phone read as text until you touch them */
+@media (min-width:901px){
+  [data-r="sitehead"] input[data-aira="address"],[data-r="sitehead"] input[inputmode="tel"]{background:transparent!important;border-color:transparent!important;padding:4px 6px!important;margin-left:-7px;color:var(--tx3)!important}
+  [data-r="sitehead"] input[data-aira="address"]:hover,[data-r="sitehead"] input[inputmode="tel"]:hover{border-color:var(--ln2)!important}
+  [data-r="sitehead"] input[data-aira="address"]:focus,[data-r="sitehead"] input[inputmode="tel"]:focus{background:var(--s2)!important;border-color:var(--ac)!important;color:var(--tx)!important}
+  [data-r="sitehead"]{margin-bottom:10px!important}
+}
 </style><script defer src="vendor/supabase.js"></script></helmet>
 <template id="__bundler_thumbnail">
 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
@@ -1175,19 +1335,22 @@ body{background:transparent!important}
 <div onClick="{{ p.open }}" style="height:26px;padding:0 9px;border-radius:999px;display:grid;place-items:center;font-size:10.5px;font-weight:{{ p.weight }};cursor:pointer;white-space:nowrap;background:{{ p.bg }};color:{{ p.fg }}">{{ p.label }}</div>
 </sc-for>
 </div>
-<div style="padding:16px 16px 12px;border-bottom:1px solid var(--ln)">
-<div style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;color:var(--fnt);text-transform:uppercase;margin-bottom:6px">{{ spaceKind }}</div>
+<div data-r="studiohead">
+<div data-r="studiomark" data-logo="{{ mark.has }}" aria-hidden="true"><sc-if value="{{ mark.logo }}" hint-placeholder-val="{{ false }}"><img src="{{ mark.logo }}" alt=""></sc-if><sc-if value="{{ mark.none }}" hint-placeholder-val="{{ true }}"><span>{{ mark.initials }}</span></sc-if></div>
+<div style="flex:1;min-width:0">
 <input value="{{ studioLabel }}" onChange="{{ onStudioName }}" disabled="{{ studioLocked }}" title="Rename your studio" style="width:100%;box-sizing:border-box;background:transparent;border:1px solid transparent;border-radius:6px;padding:2px 6px;margin:0 -6px;font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.015em;color:var(--tx);outline:none" style-hover="border-color:var(--ln2)" style-focus="border-color:var(--ac);background:var(--s2)">
-<div style="font:400 10px/1.4 'Plus Jakarta Sans',sans-serif;color:var(--fnt);margin-top:5px">{{ spaceMeta }}</div>
+<div style="font:400 10.5px/1.4 'Plus Jakarta Sans',sans-serif;color:var(--fnt);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ spaceMeta }}</div>
+</div>
 </div>
 
 <div data-ind="nav" style="position:relative;padding:10px 8px;display:flex;flex-direction:column;gap:1px">
 <div data-r="ind"></div>
 <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
-<div onClick="{{ n.open }}" data-on="{{ n.on }}" data-nav-icon="1" style="display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:6px;cursor:pointer;background:{{ n.bg }};color:{{ n.fg }};transition:.12s" style-hover="background:var(--act)">
-<span style="font:400 12px/1 'Plus Jakarta Sans',sans-serif;width:13px;text-align:center;opacity:.75">{{ n.icon }}</span>
+<sc-if value="{{ n.head }}" hint-placeholder-val="{{ false }}"><button type="button" data-r="navhead" data-shut="{{ n.shut }}" aria-expanded="{{ n.open2 }}" onClick="{{ n.fold }}"><span>{{ n.head }}</span><sc-if value="{{ n.sum }}" hint-placeholder-val="{{ false }}"><b>{{ n.sum }}</b></sc-if><i data-ic="chev"></i></button></sc-if>
+<div onClick="{{ n.open }}" data-on="{{ n.on }}" data-nav-icon="1" style="display:{{ n.disp }};align-items:center;gap:9px;padding:7px 9px;border-radius:6px;cursor:pointer;background:{{ n.bg }};color:{{ n.fg }};transition:.12s" style-hover="background:var(--act)">
+<i data-ic="{{ n.ic }}"></i>
 <span style="flex:1;font-size:12.5px;font-weight:{{ n.weight }}">{{ n.label }}</span>
-<span style="font:400 10px/1 'Plus Jakarta Sans',sans-serif;color:var(--fnt)">{{ n.count }}</span>
+<span data-r="navn" data-n="{{ n.count }}" style="font:400 10px/1 'Plus Jakarta Sans',sans-serif;color:var(--fnt)">{{ n.count }}</span>
 </div>
 </sc-for>
 </div>
@@ -1206,12 +1369,12 @@ body{background:transparent!important}
 
 <sc-if value="{{ showSites }}" hint-placeholder-val="{{ true }}">
 <div style="padding:14px 16px 6px;display:flex;align-items:center;justify-content:space-between">
-<span style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;color:var(--fnt);text-transform:uppercase">Sites</span>
-<span onClick="{{ goGenerate }}" style="font:400 10px/1 'Plus Jakarta Sans',sans-serif;color:var(--ac);cursor:pointer;display:{{ createDisplay }}">+ new</span>
+<span style="font:600 10.5px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.02em;color:var(--fnt)">On site now</span>
+<span onClick="{{ goGenerate }}" title="New project" style="font:600 10.5px/1 'Plus Jakarta Sans',sans-serif;color:var(--ac);cursor:pointer;display:{{ createDisplay }}">+ New</span>
 </div>
 <div data-ind="sites" style="position:relative;overflow-y:auto;padding:2px 8px 16px;display:flex;flex-direction:column;gap:2px">
 <div data-r="ind"></div>
-<sc-for list="{{ siteList }}" as="s" hint-placeholder-count="4">
+<sc-for list="{{ sideSites }}" as="s" hint-placeholder-count="4">
 <div onClick="{{ s.open }}" data-on="{{ s.on }}" style="padding:8px 9px;border-radius:6px;cursor:pointer;background:{{ s.bg }};transition:.12s" style-hover="background:var(--act)">
 <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px">
 <span style="width:5px;height:5px;border-radius:50%;flex:none;background:{{ s.dot }}"></span>
@@ -1225,6 +1388,7 @@ body{background:transparent!important}
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ moreSites }}" hint-placeholder-val="{{ false }}"><div data-r="allsites" onClick="{{ goProjects }}"><i data-ic="grid"></i>{{ moreSites }}</div></sc-if>
 </sc-if>
 <sc-if value="{{ isAcademy }}" hint-placeholder-val="{{ false }}">
 <div style="padding:14px 16px 6px"><span style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;color:var(--fnt);text-transform:uppercase">Continue reading</span></div>
@@ -1285,12 +1449,27 @@ body{background:transparent!important}
 </div>
 <div onClick="{{ swirl.show }}" title="Swirl · a two-minute break" data-r="swirltop" style="width:30px;height:30px;flex:none;border:1px solid var(--ln2);border-radius:7px;color:var(--mut);display:grid;place-items:center;font-size:14px;cursor:pointer">◌</div>
 <div onClick="{{ news.show }}" title="What's new in AirUP" data-r="tap" data-aira="news" style="position:relative;width:30px;height:30px;flex:none;border:1px solid var(--ln2);border-radius:7px;color:{{ news.iconFg }};display:grid;place-items:center;font-size:13px;cursor:pointer;transition:.14s;white-space:nowrap" style-hover="border-color:var(--ac);color:var(--ac)">✦<sc-if value="{{ news.hasUnseen }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#c73e34;color:#ffffff;font:700 9px/16px 'Plus Jakarta Sans',sans-serif;text-align:center;box-shadow:0 0 0 2px var(--surf)">{{ news.unseen }}</span></sc-if></div>
-<div onClick="{{ search.show }}" title="Search · Ctrl + K" data-r="tap" data-aira="search" style="width:30px;height:30px;flex:none;border:1px solid var(--ln2);border-radius:7px;color:var(--mut);display:grid;place-items:center;font-size:14px;cursor:pointer;transition:.14s;white-space:nowrap" style-hover="border-color:var(--ac);color:var(--ac)">⌕</div>
+<div onClick="{{ search.show }}" title="Search · Ctrl + K" data-r="tbsearch" data-aira="search" role="button" tabindex="0" style="width:30px;height:30px;flex:none;border:1px solid var(--ln2);border-radius:7px;color:var(--mut);display:grid;place-items:center;font-size:14px;cursor:pointer;transition:.14s;white-space:nowrap;box-sizing:border-box" style-hover="border-color:var(--ac);color:var(--ac)"><i data-ic="search"></i><span data-r="tbsearchtx">Search or jump to</span><kbd>{{ me.key }}</kbd></div>
 <div onClick="{{ toggleTheme }}" title="{{ themeHint }}" data-r="tbtheme" style="width:30px;height:30px;flex:none;border:1px solid var(--ln2);border-radius:7px;color:var(--mut);display:grid;place-items:center;font-size:13px;cursor:pointer;transition:.14s;white-space:nowrap" style-hover="border-color:var(--ac);color:var(--ac)">{{ themeIcon }}</div>
 <div onClick="{{ startTour }}" title="Show me how AirUP works" data-r="tbhelp" style="width:30px;height:30px;flex:none;border:1px solid var(--ln2);border-radius:7px;color:var(--mut);display:grid;place-items:center;font-size:13px;cursor:pointer" style-hover="border-color:var(--ac);color:var(--ac)">?</div>
 <div onClick="{{ doSignOut }}" data-r="tap" title="Sign out" style="display:{{ signOutDisplay }};align-items:center;gap:6px;height:30px;padding:0 10px;flex:none;border:1px solid var(--ln2);border-radius:7px;color:var(--mut);font:600 11px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap" style-hover="border-color:#c73e34;color:#c73e34"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="display:block;flex:none"><path d="M12 3v8"/><path d="M6.4 7.1a7.5 7.5 0 1 0 11.2 0"/></svg><span data-r="hidesm">Sign out</span></div>
 <div onClick="{{ aira.toggle }}"" style="display:flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid var(--ac);border-radius:7px;color:var(--ac);font:500 11px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap;flex:none;background:var(--acs)" style-hover="background:color-mix(in srgb,var(--ac) 16%,transparent)"><span>✦</span><span data-r="hidemd">AIRA</span></div>
+<button type="button" data-r="mebtn" onClick="{{ me.toggle }}" aria-haspopup="menu" aria-expanded="{{ me.openAttr }}" aria-label="Your menu" title="{{ me.name }}">{{ meInitials }}<sc-if value="{{ news.hasUnseen }}" hint-placeholder-val="{{ false }}"><i></i></sc-if></button>
 </div>
+<sc-if value="{{ me.open }}" hint-placeholder-val="{{ false }}">
+<div data-r="mescrim" onClick="{{ me.close }}"></div>
+<div data-r="memenu" role="menu">
+<header><span>{{ meInitials }}</span><div style="min-width:0"><b>{{ me.name }}</b><small>{{ me.line }}</small><sc-if value="{{ me.streak }}" hint-placeholder-val="{{ false }}"><em>{{ me.streak }}</em></sc-if></div></header>
+<button type="button" role="menuitem" onClick="{{ me.mySpace }}"><i data-ic="user"></i>My space</button>
+<button type="button" role="menuitem" onClick="{{ me.theme }}"><i data-ic="{{ me.themeIc }}"></i>{{ me.themeLabel }}</button>
+<button type="button" role="menuitem" onClick="{{ me.news }}"><i data-ic="bell"></i>What’s new<sc-if value="{{ news.hasUnseen }}" hint-placeholder-val="{{ false }}"><em data-new="1">{{ news.unseen }}</em></sc-if></button>
+<button type="button" role="menuitem" onClick="{{ me.rest }}"><i data-ic="leaf"></i>Take a two-minute break</button>
+<button type="button" role="menuitem" onClick="{{ me.tour }}"><i data-ic="help"></i>Show me around</button>
+<button type="button" role="menuitem" onClick="{{ me.settings }}"><i data-ic="gear"></i>Settings<em>{{ me.ver }}</em></button>
+<hr>
+<button type="button" role="menuitem" data-out="1" onClick="{{ me.out }}"><i data-ic="power"></i>Sign out</button>
+</div>
+</sc-if>
 
 <div data-r="pane" style="flex:1;overflow-y:auto;min-height:0">
 <sc-if value="{{ offline }}" hint-placeholder-val="{{ false }}">
@@ -1520,7 +1699,7 @@ body{background:transparent!important}
 <sc-for list="{{ awards.got }}" as="a" hint-placeholder-count="3">
 <div style="border:1px solid {{ a.brd }};background:var(--surf);border-radius:12px;padding:14px 15px;opacity:{{ a.op }};display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;align-items:center;gap:11px">
-<span style="width:38px;height:38px;flex:none;border-radius:11px;background:{{ a.iconBg }};color:{{ a.iconFg }};display:grid;place-items:center;font-size:17px">{{ a.icon }}</span>
+<span data-bdg="{{ a.art }}" data-st="{{ a.st }}" role="img" aria-label="{{ a.title }}"></span>
 <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;color:var(--tx)">{{ a.title }}</div><div style="font-size:10.5px;color:var(--fnt);margin-top:2px">{{ a.group }} · {{ a.xp }}</div></div>
 </div>
 <div style="font-size:11.5px;line-height:1.5;color:var(--mut)">{{ a.desc }}</div>
@@ -1538,7 +1717,7 @@ body{background:transparent!important}
 <sc-for list="{{ awards.going }}" as="a" hint-placeholder-count="3">
 <div style="border:1px solid {{ a.brd }};background:var(--surf);border-radius:12px;padding:14px 15px;opacity:{{ a.op }};display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;align-items:center;gap:11px">
-<span style="width:38px;height:38px;flex:none;border-radius:11px;background:{{ a.iconBg }};color:{{ a.iconFg }};display:grid;place-items:center;font-size:17px">{{ a.icon }}</span>
+<span data-bdg="{{ a.art }}" data-st="{{ a.st }}" role="img" aria-label="{{ a.title }}"></span>
 <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;color:var(--tx)">{{ a.title }}</div><div style="font-size:10.5px;color:var(--fnt);margin-top:2px">{{ a.group }} · {{ a.xp }}</div></div>
 </div>
 <div style="font-size:11.5px;line-height:1.5;color:var(--mut)">{{ a.desc }}</div>
@@ -1556,7 +1735,7 @@ body{background:transparent!important}
 <sc-for list="{{ awards.fresh }}" as="a" hint-placeholder-count="3">
 <div style="border:1px solid {{ a.brd }};background:var(--surf);border-radius:12px;padding:14px 15px;opacity:{{ a.op }};display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;align-items:center;gap:11px">
-<span style="width:38px;height:38px;flex:none;border-radius:11px;background:{{ a.iconBg }};color:{{ a.iconFg }};display:grid;place-items:center;font-size:17px">{{ a.icon }}</span>
+<span data-bdg="{{ a.art }}" data-st="{{ a.st }}" role="img" aria-label="{{ a.title }}"></span>
 <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;color:var(--tx)">{{ a.title }}</div><div style="font-size:10.5px;color:var(--fnt);margin-top:2px">{{ a.group }} · {{ a.xp }}</div></div>
 </div>
 <div style="font-size:11.5px;line-height:1.5;color:var(--mut)">{{ a.desc }}</div>
@@ -2066,7 +2245,7 @@ body{background:transparent!important}
 <div style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:16px 17px">
 <div style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:13px">Needs your sign-off</div>
 <sc-if value="{{ approvalsEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="font-size:11.5px;line-height:1.65;color:var(--mut);text-wrap:pretty">Nothing waiting. A phase lands here the moment every task inside it is ticked.</div>
+<div style="font-size:11.5px;line-height:1.65;color:var(--mut);text-wrap:pretty"><i data-es="clip" data-sm="1"></i>Nothing waiting. A phase lands here the moment every task inside it is ticked.</div>
 </sc-if>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ approvals }}" as="a" hint-placeholder-count="3">
@@ -2090,7 +2269,7 @@ body{background:transparent!important}
 
 <sc-if value="{{ isSite }}" hint-placeholder-val="{{ false }}">
 <div>
-<div data-r="siteheadwrap" style="padding:20px 28px 0;border-bottom:1px solid var(--ln);background:var(--bg);position:sticky;top:0;z-index:5">
+<div data-r="siteheadwrap" data-hero="{{ siteMat }}" style="padding:20px 28px 0;border-bottom:1px solid var(--ln);background:var(--bg);position:sticky;top:0;z-index:5">
 <div data-r="sitehead" style="display:flex;align-items:flex-start;gap:18px;margin-bottom:16px;flex-wrap:wrap">
 <div style="flex:1 1 320px;min-width:0">
 <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px">
@@ -2138,9 +2317,12 @@ body{background:transparent!important}
 </sc-if>
 </div>
 </div>
-<div data-r="tabs" data-ind="tabs" style="position:relative;display:flex;gap:4px;padding:6px 0 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none">
+<sc-if value="{{ siteGrouped }}" hint-placeholder-val="{{ false }}"><div data-r="sitegroups" role="tablist" aria-label="Parts of this project">
+<sc-for list="{{ siteGroups }}" as="g" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{ g.sel }}" data-on="{{ g.on }}" onClick="{{ g.open }}">{{ g.label }}<sc-if value="{{ g.n }}" hint-placeholder-val="{{ false }}"><b>{{ g.n }}</b></sc-if></button></sc-for>
+</div></sc-if>
+<div data-r="tabs" data-ind="tabs" data-grouped="{{ siteGroupedAttr }}" data-few="{{ siteFewAttr }}" style="position:relative;display:flex;gap:4px;padding:6px 0 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none">
 <div data-r="ind"></div>
-<sc-for list="{{ siteTabs }}" as="t" hint-placeholder-count="6">
+<sc-for list="{{ siteTabsIn }}" as="t" hint-placeholder-count="6">
 <div onClick="{{ t.open }}" data-r="tap" data-on="{{ t.on }}" style="flex:none;padding:8px 14px;font-size:12.5px;font-weight:{{ t.fw }};cursor:pointer;color:{{ t.fg }};background:{{ t.bg }};border-radius:999px;white-space:nowrap;transition:background-color .28s cubic-bezier(.2,.8,.2,1),color .28s,transform .16s" style-hover="color:var(--tx)">{{ t.label }}</div>
 </sc-for>
 </div>
@@ -3381,7 +3563,7 @@ Add photos or videos
 </div>
 </sc-for>
 <sc-if value="{{ filesEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="padding:34px 20px;text-align:center;font-size:11.5px;line-height:1.65;color:var(--mut);text-wrap:pretty">{{ filesEmptyLine }}</div>
+<div style="padding:34px 20px;text-align:center;font-size:11.5px;line-height:1.65;color:var(--mut);text-wrap:pretty"><i data-es="desk"></i>{{ filesEmptyLine }}</div>
 </sc-if>
 </div>
 </div>
@@ -3838,7 +4020,7 @@ Add photos or videos
 </div>
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-if value="{{ leaveEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="border:1px dashed var(--ln4);border-radius:10px;padding:20px;text-align:center;font-size:11.5px;color:var(--fnt);line-height:1.6">No leave requests yet.</div>
+<div style="border:1px dashed var(--ln4);border-radius:10px;padding:20px;text-align:center;font-size:11.5px;color:var(--fnt);line-height:1.6"><i data-es="chai"></i>No leave requests yet.</div>
 </sc-if>
 <sc-for list="{{ leaveRows }}" as="l" hint-placeholder-count="0">
 <div style="border:1px solid var(--ln);background:var(--surf);border-radius:10px;padding:13px 14px">
@@ -4509,7 +4691,8 @@ Choose files
 </div>
 <div style="border:1px solid var(--ln);background:var(--surf);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
 <div style="font-size:12.5px;font-weight:600;color:var(--tx)">Colour and footer</div>
-<label style="display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--mut)"><input type="color" value="{{ brandv.accent }}" onChange="{{ brandv.onAccent }}" aria-label="Letterhead colour" style="width:44px;height:32px;border:1px solid var(--ln2);border-radius:8px;background:transparent;padding:2px"> Letterhead colour</label>
+<label style="display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--mut)"><input type="color" value="{{ brandv.accent }}" onChange="{{ brandv.onAccent }}" aria-label="Studio colour" style="width:44px;height:32px;border:1px solid var(--ln2);border-radius:8px;background:transparent;padding:2px"> Studio colour</label>
+<div data-r="brandinapp" role="switch" aria-checked="{{ brandv.inAppAttr }}" onClick="{{ brandv.onInApp }}" style="display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:11.5px;line-height:1.5;color:var(--tx3);cursor:pointer"><span style="width:30px;height:18px;flex:none;margin-top:1px;border-radius:999px;background:{{ brandv.swBg }};position:relative;transition:background .2s"><span style="position:absolute;top:2px;left:{{ brandv.swLeft }};width:14px;height:14px;border-radius:50%;background:#fff;transition:left .22s cubic-bezier(.2,.9,.3,1.2)"></span></span><span>Use it in AirUP too, for the whole team. Buttons, links and the menu take your studio’s colour; anyone can still pick their own under Appearance.</span></div>
 <input value="{{ brandv.footer }}" onChange="{{ brandv.onFooter }}" placeholder="Footer line, e.g. www.yourstudio.in · Pune" aria-label="Document footer" style="height:34px;background:var(--s2);border:1px solid var(--ln2);border-radius:9px;padding:0 10px;color:var(--tx);font-family:inherit;font-size:12.5px">
 </div>
 </div>
@@ -4905,6 +5088,7 @@ Choose files
 </sc-if>
 
 <sc-if value="{{ isProjects }}" hint-placeholder-val="{{ false }}">
+<div data-r="pad" style="padding:26px 28px 70px;max-width:1100px;animation:fadeup .22s ease">
 <div data-r="dashhead" style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap">
 <div style="min-width:0">
 <h1 data-r="h1" style="margin:0 0 4px;font-size:26px;font-weight:600;letter-spacing:-.025em">Projects</h1>
@@ -4916,14 +5100,16 @@ Choose files
 <sc-for list="{{ projects.filters }}" as="f" hint-placeholder-count="3">
 <div onClick="{{ f.pick }}" data-r="tap" style="flex:none;height:30px;padding:0 13px;border-radius:999px;border:1px solid {{ f.brd }};background:{{ f.bg }};color:{{ f.fg }};font-size:12px;font-weight:{{ f.weight }};cursor:pointer;white-space:nowrap">{{ f.label }}</div>
 </sc-for>
+<sc-if value="{{ projects.many }}" hint-placeholder-val="{{ false }}"><label data-r="projqwrap"><i data-ic="search"></i><input data-r="projq" value="{{ projects.q }}" onChange="{{ projects.onQ }}" placeholder="Find a project or client" aria-label="Find a project or client"></label></sc-if>
 </div>
 <sc-if value="{{ projects.empty }}" hint-placeholder-val="{{ false }}">
-<div style="border:1px dashed var(--ln3);border-radius:14px;padding:26px 18px;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.6;text-wrap:pretty">{{ projects.emptyLine }}</div>
+<div style="border:1px dashed var(--ln3);border-radius:14px;padding:26px 18px;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.6;text-wrap:pretty"><i data-es="plot"></i>{{ projects.emptyLine }}</div>
 </sc-if>
-<div style="display:flex;flex-direction:column;gap:9px">
+<div data-r="projgrid" style="display:flex;flex-direction:column;gap:9px">
 <sc-for list="{{ projects.cards }}" as="s" hint-placeholder-count="4">
 <div sc-memo="{{ s.sig }}" onClick="{{ s.open }}" data-r="tap" style="border:1px solid var(--ln);background:var(--surf);border-radius:14px;padding:14px 16px;cursor:pointer;box-shadow:0 1px 2px rgba(var(--shadow),.04)">
 <div style="display:flex;align-items:flex-start;gap:12px">
+<span data-mat="{{ s.mat }}" aria-hidden="true">{{ s.ini }}</span>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">
 <span style="font-size:14.5px;font-weight:600;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">{{ s.name }}</span>
@@ -4945,6 +5131,7 @@ Choose files
 </div>
 </div>
 </sc-for>
+</div>
 </div>
 </sc-if>
 
@@ -5479,7 +5666,7 @@ Choose files
 <div style="font:500 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:13px">My tasks across all sites</div>
 <div style="display:flex;flex-direction:column;gap:11px">
 <sc-if value="{{ myTasksEmpty }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:11.5px;line-height:1.65;color:var(--fnt);text-wrap:pretty">Nothing assigned to you yet.</div>
+<div style="font-size:11.5px;line-height:1.65;color:var(--fnt);text-wrap:pretty"><i data-es="chai" data-sm="1"></i>Nothing assigned to you yet. Enjoy the chai.</div>
 </sc-if>
 <sc-for list="{{ myTasks }}" as="t" hint-placeholder-count="5">
 <div style="display:flex;gap:9px;align-items:flex-start">
@@ -6278,7 +6465,7 @@ Choose files
 <div data-r="tabbar" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--surf);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(var(--shadow),.07);justify-content:space-around;align-items:center">
 <sc-for list="{{ tabbar }}" as="t" hint-placeholder-count="5">
 <div onClick="{{ t.open }}" data-on="{{ t.on }}" style="flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:{{ t.fg }}">
-<span style="width:{{ t.box }};height:{{ t.box }};border-radius:{{ t.radius }};background:{{ t.iconBg }};color:{{ t.iconFg }};display:grid;place-items:center;font-size:{{ t.size }};line-height:1">{{ t.icon }}</span>
+<span style="width:{{ t.box }};height:{{ t.box }};border-radius:{{ t.radius }};background:{{ t.iconBg }};color:{{ t.iconFg }};display:grid;place-items:center;font-size:{{ t.size }};line-height:1"><i data-ic="{{ t.ic }}"></i></span>
 <span style="font:{{ t.weight }} 9.5px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.01em;white-space:nowrap">{{ t.label }}</span>
 </div>
 </sc-for>
@@ -6564,8 +6751,9 @@ Choose files
 </sc-if>
 
 <sc-if value="{{ authGate }}" hint-placeholder-val="{{ false }}">
-<div style="position:fixed;inset:0;z-index:430;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:center;padding:calc(28px + env(safe-area-inset-top)) 20px calc(44px + env(safe-area-inset-bottom))">
-<div style="width:100%;max-width:404px;margin:auto 0">
+<div data-r="gate" style="position:fixed;inset:0;z-index:430;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:center;padding:calc(28px + env(safe-area-inset-top)) 20px calc(44px + env(safe-area-inset-bottom))">
+<div data-r="gateart" role="img" aria-label="A building in cross-section at night, each floor at a different stage of its interior work"><p>Every floor of every project, from the first chalk line to the lamp that stays on.<small>Quotes, plans, site work, vendors and handover in one studio.</small></p></div>
+<div data-r="gatecol" style="width:100%;max-width:404px;margin:auto 0">
 <div style="display:flex;align-items:center;gap:10px;margin-bottom:30px">
 <div style="width:32px;height:32px;flex:none;border-radius:9px;background:#22262c;display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.34)"><img src="logo.png" alt="AirUP" style="width:22px;height:22px;object-fit:contain;display:block"></div>
 <span style="font:600 14px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em">AirUP</span>
@@ -6871,7 +7059,7 @@ const LEADS = { hook: '' };
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
 // both come from the release number the build is made with (sw.js carries the same one), so the label can never stay behind
-const BUILD = 'v38.2 · 23 Dec 2026', BUILD_ID = 'airup-v38-2';
+const BUILD = 'v39 · 26 Dec 2026', BUILD_ID = 'airup-v39';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -8682,6 +8870,8 @@ const HS = (() => {
   const grad = (id, a, b, c) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/>${c ? `<stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/>` : `<stop offset="1" stop-color="${b}"/>`}</linearGradient>`;
   const sky = (o, W, H, p, sun) => { const bare = sun === 0;
     const id = 'hs-sky' + (o.uid || ''), t0 = top(W); let s = `<defs>${grad(id, p.top, p.mid, p.low)}</defs>` + R(0, -t0, W, H + t0, `url(#${id})`);
+    // v39: a far city behind every street (drawn with Gemini), in the hour's own light
+    if (!o.plain) { const ih = W * 265 / 1200, hor = o.horizon || 252; s += `<image href="art/skyline.webp" x="0" y="${f1(hor - ih)}" width="${W}" height="${f1(ih)}" preserveAspectRatio="none" style="mix-blend-mode:${o.dark ? (o.part === 'night' ? 'normal' : 'luminosity') : 'multiply'};pointer-events:none" opacity="${o.dark ? (o.part === 'night' ? .9 : .42) : .16}"/>`; }
     const sx = W * (sun ? sun[0] : o.part === 'am' ? .56 : o.part === 'pm' ? .9 : .8), sy = sun ? sun[1] : o.part === 'am' || o.part === 'pm' ? 118 : 52;
     if (bare) { if (o.part === 'night') for (let i = 0; i < 26; i++) { const h = Math.imul(i + 11, 2654435761) >>> 0, v = Math.imul(i + 5, 1597334677) >>> 0; s += C(h % W, v % (130 + t0) + 6 - t0, i % 7 === 0 ? 1.6 : 1, '#fff', `opacity="${f1(.3 + (i % 5) / 9)}"`); } }
     else if (o.part === 'night') { for (let i = 0; i < 38; i++) { const h = Math.imul(i + 11, 2654435761) >>> 0, v = Math.imul(i + 5, 1597334677) >>> 0; s += C(h % W, v % (130 + t0) + 6 - t0, i % 7 === 0 ? 1.6 : 1, '#fff', `opacity="${f1(.3 + (i % 5) / 9)}"${i % 9 === 0 ? ' class="hs-tw"' : ''}`); } s += C(sx, sy, 34, '#f4ecd0', 'opacity=".07"') + P(`M${f1(sx + 4)} ${sy - 20} a20 20 0 1 0 16 27 a16.5 16.5 0 0 1 -16 -27z`, '#f4ecd0'); }
@@ -9275,7 +9465,7 @@ class Component extends DCLogic {
     seat: 'owner', setupErr: '',
     navStack: [],
     srvOwned: {}, guideFull: {}, pdfUrl: {}, bookFail: {},
-    outOpen: false, updateReady: false, verLive: '', installNo: false, installDev: '', sbOpen: false,
+    outOpen: false, updateReady: false, verLive: '', meOpen: false, installNo: false, installDev: '', sbOpen: false,
     cutlists: {}, desk: {}, autoFired: {}, todayOpen: true, swirl: null, swirlT: 0, swirlGame: null,
     news: [], newsOpen: false, newsForm: {}, newsBusy: false, newsSeenAt: 0,
     airaFiles: [], airaReading: false, airaOpen: false, airaMsgs: [], airaDraft: '', airaBusy: false, airaListen: false, airaMute: false, airaTalk: false,
@@ -9437,6 +9627,23 @@ class Component extends DCLogic {
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && this.state.updateReady && !this._reloading && Date.now() - (this._typedAt || 0) > 600000) { this._reloading = true; try { this.saveNow(); } catch (e) {} location.reload(); } });
       }
     } catch (e) {}
+  }
+  // ---- v39: every project wears a material, always the same one, so people know it at a glance ----
+  matOf(id) { let h = 0; const t = String(id || ''); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return ['oak', 'terrazzo', 'plaster', 'blueprint'][h % 4]; }
+  iniOf(st) { const w = String((st && (st.short || st.name)) || '').replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/).filter(x => !/^(mr|mrs|ms|dr|shri|smt)$/i.test(x)); return ((w[0] || '')[0] || '').toUpperCase() + ((w[1] || '')[0] || (w[0] || '')[1] || '').toUpperCase(); }
+  // ---- v39: the menu's groups fold, per person and device ----
+  navShut() { if (!this._navShut) { try { this._navShut = JSON.parse(localStorage.getItem('airup:navshut') || '{"Studio":1}') || {}; } catch (e) { this._navShut = {}; } } return this._navShut; }
+  navFold(g) { if (!g) return; const m = Object.assign({}, this.navShut()); if (m[g]) delete m[g]; else m[g] = 1; this._navShut = m; try { localStorage.setItem('airup:navshut', JSON.stringify(m)); } catch (e) {} this.forceUpdate(); }
+  // the studio's own colour, made readable on the theme in use: light enough on a dark theme, deep enough on a light one
+  brandTint(dark) {
+    const b = this.brandOf(); if (!b.inApp || !/^#[0-9a-f]{6}$/i.test(b.accent || '')) return '';
+    const n = parseInt(b.accent.slice(1), 16); let r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, bl = (n & 255) / 255;
+    const mx = Math.max(r, g, bl), mn = Math.min(r, g, bl), d = mx - mn; let h = 0, l = (mx + mn) / 2, sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+    if (d) h = mx === r ? ((g - bl) / d) % 6 : mx === g ? (bl - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
+    l = dark ? Math.max(l, .64) : Math.min(l, .42); sat = Math.min(sat, dark ? .78 : .9);
+    const c = (1 - Math.abs(2 * l - 1)) * sat, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, k = Math.floor(h / 60) % 6;
+    const [R, G, B] = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][k];
+    return '#' + [R, G, B].map(v => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('');
   }
   // ---- the version: mine is BUILD_ID, the one on the site stands in its sw.js ----
   verName(id) { return String(id || '').replace(/^airup-v/, '').replace(/-/g, '.'); }
@@ -9608,7 +9815,7 @@ class Component extends DCLogic {
       root.setAttribute('data-theme', t[0]);
       try { requestAnimationFrame(() => AirScene.theme()); } catch (e) {}
     }
-    const ac = this.state.tint || '';
+    const ac = this.state.tint || this.brandTint(!!t[3]);
     const key = t[0] + '|' + ac;
     if (this._themeKey === key) return;
     this._themeKey = key;
@@ -16913,10 +17120,16 @@ class Component extends DCLogic {
   hrSet(key, k, v) { this.setState(s => ({ hrInfo: Object.assign({}, s.hrInfo, { [key]: Object.assign({}, (s.hrInfo || {})[key], { [k]: v }) }) })); }
   peopleEl() {
     const h = React.createElement, S = this.state, L = this.hrStaff().map(p => this.hrRow(p)), pay = this.hrPay(), open = S.hrOpen, m = new Intl.DateTimeFormat('en-IN', { month: 'long' }).format(this.parseD(this.today()));
+    const hq = String(S.hrQ || '').trim().toLowerCase(), LF = L.filter(x => (!hq || (x.p.name + ' ' + x.p.role).toLowerCase().indexOf(hq) > -1) && (!S.hrRole || x.p.role === S.hrRole) && (!S.hrShow || (S.hrShow === 'leave' ? !!x.lv : S.hrShow === 'in' ? !x.lv && !!x.pu.in : !x.lv && !x.pu.in)) || open === x.p.key);
     const f = (l, el) => h('label', { key: l, className: 'vd-f' }, h('span', null, l), el), inp = (x, k, l, o) => f(l, h('input', Object.assign({ value: x.info[k] || '', maxLength: 200, onChange: e => this.hrSet(x.p.key, k, e.target.value) }, o || {})));
     return h('div', { className: 'vd', 'data-r': 'people' }, h('div', { className: 'vd-top' }, h('div', null, h('h1', { 'data-r': 'h1' }, 'People'), h('p', null, 'Everyone on the team in one place: attendance, leave, projects, performance' + (pay ? ' and pay' : '') + '. Tap a person for their file.')), h('div', { className: 'vd-row' }, this.vBtn('Team & access', this.hGo({ view: 'team' })), this.vBtn('Download ' + m, () => this.hrCSV()))),
       this.is('O') ? h('label', { key: 'hrp', className: 'vd-hide' }, h('input', { type: 'checkbox', checked: (S.access || {}).hrPay !== false, onChange: e => this.setState(s => ({ access: Object.assign({}, s.access, { hrPay: e.target.checked }) })) }), 'HR can see and set salaries') : null,
-      h('div', { className: 'vd-card' }, h('div', { className: 'rl-list' }, L.map(x => { const o = open === x.p.key, rt = (S.rates || {})[x.p.key]; return h('div', { key: x.p.key }, h('button', { type: 'button', className: 'rl-item', 'aria-expanded': o, onClick: () => this.setState({ hrOpen: o ? '' : x.p.key }) }, h('span', { className: 'rl-av' }, x.p.initials), h('span', null, h('b', null, x.p.name), h('small', null, x.p.role + ' · ' + (x.n ? x.n + ' project' + (x.n === 1 ? '' : 's') : 'no project'))), h('span', { className: 'vd-c ' + (x.lv ? '' : x.pu.in ? 'ok' : '') }, x.lv ? 'On leave' : x.pu.in ? 'In ' + x.pu.in : 'Not in'), x.pf && x.pf.score != null ? h('span', { className: 'vd-c' }, x.pf.tier) : null),
+      (() => { const roles = []; L.forEach(x => { if (roles.indexOf(x.p.role) < 0) roles.push(x.p.role); });
+        return L.length > 6 ? h('div', { key: 'bar', 'data-r': 'pplbar' }, h('label', null, h('i', { 'data-ic': 'search' }), h('input', { value: S.hrQ || '', placeholder: 'Find a person', 'aria-label': 'Find a person', onChange: e => this.setState({ hrQ: e.target.value }) })),
+          [['', 'Everyone'], ['in', 'In today'], ['out', 'Not in'], ['leave', 'On leave']].map(c => h('button', { key: 'c' + c[0], type: 'button', 'aria-pressed': (S.hrShow || '') === c[0], onClick: () => this.setState({ hrShow: c[0] }) }, c[1])),
+          roles.length > 2 ? h('select', { key: 'role', className: 'vd-sel', value: S.hrRole || '', 'aria-label': 'Role', onChange: e => this.setState({ hrRole: e.target.value }), style: { height: 30, borderRadius: 999, padding: '0 28px 0 12px', fontSize: 11.5, fontWeight: 600, width: 'auto' } }, h('option', { value: '' }, 'All roles'), roles.map(r => h('option', { key: r, value: r }, r))) : null,
+          h('small', null, LF.length === L.length ? L.length + ' people' : LF.length + ' of ' + L.length)) : null; })(),
+      h('div', { className: 'vd-card' }, h('div', { className: 'rl-list' }, !LF.length ? h('p', { style: { margin: '18px 4px', color: 'var(--mut)' } }, 'Nobody matches. Clear the search or pick Everyone.') : LF.map(x => { const o = open === x.p.key, rt = (S.rates || {})[x.p.key]; return h('div', { key: x.p.key }, h('button', { type: 'button', className: 'rl-item', 'aria-expanded': o, onClick: () => this.setState({ hrOpen: o ? '' : x.p.key }) }, h('span', { className: 'rl-av', 'data-in': !x.lv && x.pu.in ? '1' : '0' }, x.p.initials), h('span', null, h('b', null, x.p.name), h('small', null, x.p.role + ' · ' + (x.n ? x.n + ' project' + (x.n === 1 ? '' : 's') : 'no project'))), h('span', { className: 'vd-c ' + (x.lv ? '' : x.pu.in ? 'ok' : '') }, x.lv ? 'On leave' : x.pu.in ? 'In ' + x.pu.in : 'Not in'), x.pf && x.pf.score != null ? h('span', { className: 'vd-c' }, x.pf.tier) : null),
         o ? h('div', { className: 'rl-file', style: { padding: '4px 0 18px', display: 'flex', flexDirection: 'column', gap: 14 } }, this.hKs([[x.R.present + '/' + x.R.workingDays, 'days present in ' + m], [x.R.late, 'came late', x.R.late > 3 ? 'bad' : ''], [x.R.leaveDays, 'leave days'], [this.dur(x.R.worked), 'worked'], x.pf ? [x.pf.done + '/' + x.pf.due, 'tasks done, 90 days'] : null, pay && rt !== undefined ? [this.inr0(x.R.pay), 'earned so far'] : null]),
           h('div', { className: 'vd-fields' }, f('Phone', h('input', { value: (S.phones || {})[x.p.key] || '', inputMode: 'tel', maxLength: 20, onChange: e => { const v = e.target.value; this.setState(s => ({ phones: Object.assign({}, s.phones, { [x.p.key]: v }) })); } })), inp(x, 'joined', 'Joined on', { type: 'date' }), inp(x, 'birthday', 'Birthday', { type: 'date' }), inp(x, 'emergency', 'Emergency contact', { placeholder: 'Name and phone' }), pay ? f('Salary a month', h('input', { value: rt === undefined ? '' : String(rt), inputMode: 'numeric', placeholder: 'Not set', onChange: e => { const v = String(e.target.value).replace(/\D/g, '').slice(0, 9); this.setState(s => { const R = Object.assign({}, s.rates); if (v) R[x.p.key] = +v; else delete R[x.p.key]; return { rates: R }; }); } })) : null, inp(x, 'note', 'Note, only HR, the owner and this person see it', { maxLength: 300 })), x.pf && x.pf.weak ? h('p', null, 'To work on: ' + x.pf.weak) : null) : null); }))));
   }
@@ -19218,6 +19431,13 @@ class Component extends DCLogic {
       : S.role === 'hr'
       ? [['dashboard', 'Home', '◈', ''], ['people', 'People', '◎', String(teamCount)], ['attend', 'Attendance & payroll', '◔', pendingLeaves ? String(pendingLeaves) : ''], ['settings', 'Settings', '⚙', ''], ['private', 'My space', '⬤', '']]
       : [['dashboard', 'Home', '◈', ''], ['projects', 'Projects', '▦', String(self.liveSites().length || '')], ['siteday', 'Site day', '☀', ''], ['generate', 'Generate plan', '✦', ''], ['quote', 'Quotes', '₹', String(self.quotesAll().filter(q => q.status === 'In progress' || q.status === 'Hot').length || '')], ['contracts', 'Contracts & work orders', '§', ''], ['sitemode', 'Site mode', '⚒', ''], ['approvals', 'Approvals', '✓', ''], ['vendors', 'Vendors', '⬡', (n => n ? String(n) : '')((t => t.us + t.unread)(self.vTotals()))], ['reports', 'Money & reports', '◔', ''], ['network', 'Network', '◉', 'new']].filter(x => self.viewOk(x[0]) && (x[0] !== 'vendors' || self.vendorCan())).concat([ ['attend', S.role === 'owner' ? 'Attendance & payroll' : 'Attendance & leave', '◔', pendingLeaves && self.is('OP') ? String(pendingLeaves) : ''], ['kb', 'Process library', '≡', kbCount ? String(kbCount) : ''], ].concat(S.role === 'owner' ? [['gw', 'Integrations', '⌸', '']] : []).concat([['awards', 'Achievements', '★', ''], ['settings', 'Settings', '⚙', '']].concat(S.role === 'owner' ? [['people', 'People', '⬢', ''], ['team', 'Team & access', '◎', String(teamCount)], ['perf', 'Team performance', '◭', '']] : []).concat([['private', 'My space', '⬤', '']])));
+    // v39: the menu in groups, in the order a studio works: the sites, the clients, supply and money, the team, the studio itself
+    const NAV_G = { projects: 'Projects', siteday: 'Projects', sitemode: 'Projects', approvals: 'Projects', quote: 'Clients', generate: 'Clients', contracts: 'Clients', vendors: 'Supply and money', reports: 'Supply and money', network: 'Supply and money', attend: 'Team', people: 'Team', team: 'Team', perf: 'Team', awards: 'Team', kb: 'Studio', gw: 'Studio', settings: 'Studio' };
+    const NAV_O = ['', 'Projects', 'Clients', 'Supply and money', 'Team', 'Studio'], NAV_GROUPED = !AC2 && S.spaceId !== 'me' && S.role !== 'client' && navDefs.length > 7;
+    const navG = v => NAV_GROUPED ? (NAV_G[v] || '') : '';
+    if (NAV_GROUPED) navDefs.sort((a, b) => NAV_O.indexOf(navG(a[0])) - NAV_O.indexOf(navG(b[0])));
+    const NAV_IC = { dashboard: 'home', projects: 'grid', siteday: 'sun', generate: 'spark', quote: 'rupee', contracts: 'doc', sitemode: 'hammer', approvals: 'check', vendors: 'hex', reports: 'chart', network: 'globe', attend: 'clock', kb: 'book', gw: 'plug', awards: 'star', settings: 'gear', people: 'people', team: 'shield', perf: 'trend', private: 'user', tasks: 'list', notes: 'note', site: 'layers', docs: 'doc', 'ac:shelf': 'book', 'ac:store': 'grid', 'ac:members': 'people', 'ac:publish': 'spark' };
+    const navShut = self.navShut();
 
     const ME = (function () {
       const p0 = self.person(self.peekKey()), p = p0.name === 'Unassigned' && S.role !== 'owner' ? Object.assign({}, p0, { name: { client: 'Client', sales: 'Sales' }[S.role] || 'Team' }) : p0;
@@ -19313,15 +19533,17 @@ class Component extends DCLogic {
       const fil = S.projFilter || (all0.some(st => st.status !== 'Scoping' && st.status !== 'Handed over') ? 'running' : 'all');
       const all = all0.map(st => self.withEdits(st)).filter(st => !isClient || st.id === CLIENT_SITE);
       const running = all.filter(st => st.status !== 'Scoping' && st.status !== 'Handed over'), proposals = all.filter(st => st.status === 'Scoping'), handed = all.filter(st => st.status === 'Handed over');
-      const list = fil === 'all' ? all : fil === 'proposals' ? proposals : fil === 'handed' ? handed : running;
+      const list0 = fil === 'all' ? all : fil === 'proposals' ? proposals : fil === 'handed' ? handed : running;
+      const pq = String(S.projQ || '').trim().toLowerCase(), list = pq ? list0.filter(st => (st.name + ' ' + (st.short || '') + ' ' + (st.meta || '')).toLowerCase().indexOf(pq) > -1) : list0;
       return {
+        many: all.length > 6 || !!pq, q: S.projQ || '', onQ: e => self.setState({ projQ: e.target.value }),
         line: running.length + ' running' + (self.canQuotes() ? ' · ' + proposals.length + (proposals.length === 1 ? ' proposal' : ' proposals') : ''),
         filters: [['running', 'Running', running.length]].concat(self.canQuotes() ? [['proposals', 'Proposals', proposals.length]] : []).concat(handed.length ? [['handed', 'Handed over', handed.length]] : []).concat([['all', 'All', all.length]]).map(([v, l, n]) => ({
           label: l + (n ? ' · ' + n : ''), bg: fil === v ? 'var(--tx)' : 'transparent', fg: fil === v ? 'var(--bg)' : 'var(--tx2)', brd: fil === v ? 'var(--tx)' : 'var(--ln2)', weight: fil === v ? '600' : '500',
           pick: () => self.setState({ projFilter: v }) })),
         empty: !list.length,
-        emptyLine: fil === 'handed' ? 'Nothing handed over yet.' : !self.canQuotes() ? 'Nothing is running yet. A project shows up here the moment you are assigned to it.' : fil === 'proposals' ? 'No proposals yet. A quotation that is shared with a client shows here as a proposal with its proposed plan.' : fil === 'running' ? 'Nothing running yet. Mark a quotation Finalised and the project starts here with its design phase.' : 'No projects yet.',
-        cards: list.map(st => { const r = siteRow(st); r.sig = [st.id, r.name, r.status, r.pct, r.msLabel, r.nowPhase, r.openTasks, r.meta].join('\u001f'); return r; })
+        emptyLine: fil === 'handed' ? 'Nothing handed over yet.' : !self.canQuotes() ? 'Nothing is running yet. A project shows up here the moment you are assigned to it.' : fil === 'proposals' ? 'No proposals yet. A quotation that is shared with a client shows here as a proposal with its proposed plan.' : pq ? 'No project matches “' + S.projQ + '”.' : fil === 'running' ? 'Nothing running yet. Mark a quotation Finalised and the project starts here with its design phase.' : 'No projects yet.',
+        cards: list.map(st => { const r = siteRow(st); r.mat = self.matOf(st.id); r.ini = self.iniOf(st); r.sig = [st.id, r.name, r.status, r.pct, r.msLabel, r.nowPhase, r.openTasks, r.meta].join('\u001f'); return r; })
       };
     })();
     const __lz = {};
@@ -19341,6 +19563,15 @@ class Component extends DCLogic {
       }))); },
       toggleTheme: () => self.flipTheme(),
       themeIcon: self.themeDef()[3] ? '☀' : '☾',
+      mark: (function () { const b = self.brandOf(), on = !AC2 && S.spaceId !== 'me' && !!b.logo, src = on ? self.brandData('logo') : ''; return { has: src ? '1' : '0', logo: src || '', none: !src, initials: (AC2 ? 'AC' : S.spaceId === 'me' ? ME[1] : STUDIO.split(' ').map(w => w[0] || '').join('').slice(0, 2).toUpperCase()) || 'ST' }; })(),
+      me: (function () {
+        const shut = f => () => { self.setState({ meOpen: false }); f(); }, dark = !!self.themeDef()[3];
+        return { open: !!S.meOpen, openAttr: S.meOpen ? 'true' : 'false', toggle: () => self.setState({ meOpen: !S.meOpen, airaOpen: false }), close: () => self.setState({ meOpen: false }),
+          name: ME[0], line: ((S.auth && S.auth.email) || (ROLE_LABEL[SEAT] || ROLE_LABEL[S.role] || '')), key: /Mac|iPhone|iPad/.test(typeof navigator !== 'undefined' ? navigator.platform || '' : '') ? '⌘ K' : 'Ctrl K', ver: BUILD.split(' ')[0],
+          streak: (n => n >= 2 ? n + ' days in a row' : '')(self.streak ? self.streak() : 0),
+          themeIc: dark ? 'sun' : 'moon', themeLabel: dark ? 'Light theme' : 'Dark theme',
+          mySpace: shut(() => self.go(navDefs.some(d => d[0] === 'private') ? 'private' : 'dashboard')), theme: shut(() => self.flipTheme()), news: shut(() => self.openNews()), rest: shut(() => self.openSwirl()), tour: shut(() => out.startTour()), settings: shut(() => self.go('settings')), out: shut(() => self.signOut()) };
+      })(),
       themeHint: self.themeDef()[3] ? 'Switch to your light theme' : 'Switch to your dark theme',
       meName: ME[0], meLine: meOpen + ' open · ' + meDone + ' done this week',
       get meTasks() { return 'meTasks' in __lz ? __lz.meTasks : (__lz.meTasks = (mine.slice(0, 5).map(t => {
@@ -19385,7 +19616,7 @@ class Component extends DCLogic {
         const has = v => navDefs.some(d => d[0] === v);
         const home = S.product === 'up' && S.view === 'dashboard' && !S.searchOpen && !S.notesOpen;
         const mk = (icon, label, on, open, primary) => ({
-          icon: icon, label: label, open: open, on: on ? '1' : '0',
+          icon: icon, ic: ({ Home: 'home', Projects: 'grid', New: 'plus', 'Site day': 'sun', Quotes: 'rupee', Approvals: 'check', Vendors: 'hex', Attendance: 'clock', 'Site mode': 'hammer', People: 'people', 'My tasks': 'list', Notes: 'note', 'My project': 'layers', Documents: 'doc' })[label] || 'grid', label: label, open: open, on: on ? '1' : '0',
           fg: primary ? 'var(--ac)' : on ? 'var(--ac)' : 'var(--mut)',
           weight: on || primary ? '600' : '500',
           box: primary ? '30px' : '24px', radius: primary ? '10px' : '6px',
@@ -19729,7 +19960,8 @@ class Component extends DCLogic {
         const card = a => {
           const st = a.cur >= a.goal ? 'done' : a.cur > 0 ? 'going' : 'new';
           return {
-            icon: a.icon, title: a.title, desc: a.desc, xp: '+' + a.xp + ' XP', group: a.group,
+            icon: a.icon, title: a.title, desc: a.desc, xp: '+' + a.xp + ' XP', group: a.group, st: st === 'done' ? 'done' : st === 'going' ? 'going' : 'locked',
+            art: (id => /project/.test(id) ? 'brick' : id === 'handover' ? 'key' : /^tasks|zero-block/.test(id) ? 'hat' : /^team|signed/.test(id) ? 'deal' : /^streak/.test(id) ? 'flame' : /hour/.test(id) ? 'rocket' : /^ms|five-day/.test(id) ? 'cup' : /photo|search/.test(id) ? 'camera' : /material/.test(id) ? 'cabinet' : /claim|approval/.test(id) ? 'coins' : /calendar/.test(id) ? 'roller' : 'plan')(a.id),
             prog: a.cur + ' / ' + a.goal,
             w: Math.round(a.cur / a.goal * 100) + '%',
             iconBg: st === 'done' ? '#b45309' : st === 'going' ? 'var(--acs)' : 'var(--chip)',
@@ -20729,8 +20961,21 @@ class Component extends DCLogic {
         weight: (AC2 ? 'ac:' + S.acTab : S.view) === v ? '600' : '500',
         on: cur ? '1' : '0',
         open: () => v.indexOf('ac:') === 0 ? self.setState({ product: 'ac', acTab: v.slice(3) }) : self.go(v)
-      }); }).map(n => Object.assign(n, { bg: n.cur ? 'var(--act)' : 'transparent', fg: n.cur ? AC : 'var(--tx3)', weight: n.cur ? '600' : '500' })))); },
+      }); }).map(n => Object.assign(n, { bg: n.cur ? 'var(--act)' : 'transparent', fg: n.cur ? AC : 'var(--tx3)', weight: n.cur ? '600' : '500' })).map((n, i, all) => {
+        // a folded group keeps the page you are on in sight, and its heading carries what is waiting inside
+        const g = navG(n.key), first = g && (i === 0 || navG(all[i - 1].key) !== g), shut = !!(g && navShut[g]);
+        const inside = shut && first ? all.filter(x => navG(x.key) === g).reduce((t, x) => t + (x.key === 'kb' || x.key === 'team' ? 0 : +x.count || 0), 0) : 0;
+        return Object.assign(n, { ic: NAV_IC[n.key] || 'grid', head: first ? g : '', shut: shut ? '1' : '0', open2: shut ? 'false' : 'true', sum: inside ? String(inside) : '', disp: shut && !n.cur ? 'none' : 'flex', fold: e => { if (e && e.stopPropagation) e.stopPropagation(); self.navFold(g); } });
+      }))); },
       get siteList() { return 'siteList' in __lz ? __lz.siteList : (__lz.siteList = (visibleSites.map(siteRow))); },
+      get sideSites() { return 'sideSites' in __lz ? __lz.sideSites : (__lz.sideSites = ((function () {
+        if (visibleSites.length <= 8) return out.siteList;
+        const mine = self.peekKey(), rank = s => (s.id === S.siteId ? 0 : (s.team || []).indexOf(mine) > -1 ? 1 : 2);
+        const pick = visibleSites.map((s, i) => [rank(s), i, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 7).sort((a, b) => a[1] - b[1]).map(x => x[2].id);
+        return visibleSites.filter(x => pick.indexOf(x.id) > -1).map(siteRow);
+      })())); },
+      get moreSites() { return visibleSites.length > 8 ? 'All ' + visibleSites.length + ' projects' : ''; },
+      goProjects: () => self.go('projects'),
       get siteCards() { return 'siteCards' in __lz ? __lz.siteCards : (__lz.siteCards = (activeSites.filter(s => !isClient || s.id === CLIENT_SITE).map(siteRow))); },
       goGenerate: () => { if (isClient) return; self.setState({ view: 'generate', wizStep: 0 }); },
       createDisplay: S.role === 'owner' ? 'grid' : 'none',
@@ -21006,7 +21251,7 @@ class Component extends DCLogic {
         const b = self.brandOf(), can = self.is('O');
         const acc = b.accent || self.quoteFmt().accent || '#2E4A42';
         return { can: can, cant: !can, hasLogo: !!b.logo, noLogo: !b.logo, logo: b.logo ? self.brandData('logo') : '', hasSign: !!b.sign, noSign: !b.sign, sign: b.sign ? self.brandData('sign') : '',
-          accent: acc, onAccent: e => self.brandSet('accent', e.target.value), footer: b.footer || '', onFooter: e => self.brandSet('footer', String(e.target.value).slice(0, 160)),
+          accent: acc, inAppAttr: b.inApp ? 'true' : 'false', swBg: b.inApp ? 'var(--ac)' : 'var(--ln3)', swLeft: b.inApp ? '14px' : '2px', onInApp: () => { if (!can) return; const on = !b.inApp; self.setState(st => ({ brand: Object.assign({}, st.brand, { inApp: on, accent: (st.brand || {}).accent || acc }) })); }, onAccent: e => { self.brandSet('accent', e.target.value); self._themeKey = ''; }, footer: b.footer || '', onFooter: e => self.brandSet('footer', String(e.target.value).slice(0, 160)),
           onLogo: e => self.brandUpload('logo', e), onSign: e => self.brandUpload('sign', e),
           clearLogo: () => { self.brandSet('logo', ''); self.toast('Logo removed · documents use your initials'); }, clearSign: () => { self.brandSet('sign', ''); self.toast('Signature removed'); },
           sample: () => { const sid = (self.liveSites()[0] || {}).id; const html = self.docHTML('Sample document', 'How your letterhead looks', [{ kind: 'facts', rows: [['Studio', self.quoteFmt().company || self.studioName()], ['Accent colour', acc]] }, { kind: 'prose', text: 'Every client document, invoice and purchase order uses this letterhead.' }], [{ name: self.pnameRole ? self.pnameRole('owner') : 'Studio', role: 'For the studio' }], { site: sid ? self.liveSites()[0] : null, kind: 'Letterhead' }); self.printHTML(html, { kind: 'sample', title: 'Letterhead sample' }); } };
@@ -21482,6 +21727,21 @@ class Component extends DCLogic {
         key: k, fg: S.siteTab === k ? 'var(--ac)' : 'var(--mut)', brd: S.siteTab === k ? 'var(--ac)' : 'transparent', bg: S.siteTab === k ? 'var(--acs)' : 'transparent', fw: S.siteTab === k ? '600' : '500', on: S.siteTab === k ? '1' : '0',
         open: () => self.setState({ siteTab: k, ovSec: '' })
       })))); },
+      get siteGroups() { return 'siteGroups' in __lz ? __lz.siteGroups : (__lz.siteGroups = ((function () {
+        const T = out.siteTabs || []; if (T.length <= 6) return [];
+        const G = [['Overview', ['overview']], ['Design', ['design', 'gallery', 'units', 'cutlist', 'desk']], ['Site work', ['tasks', 'gantt', 'live', 'kanban', 'people', 'briefs', 'signoffs', 'changes']], ['Supply and money', ['materials', 'money', 'vendor']], ['Records', ['docs', 'files']]];
+        const known = {}; G.forEach(g => g[1].forEach(k => { known[k] = 1; })); T.forEach(t => { if (!known[t.key]) G[4][1].push(t.key); });
+        self._grpTab = self._grpTab || {};
+        return G.map(([label, keys]) => { const mine = T.filter(t => keys.indexOf(t.key) > -1); if (!mine.length) return null;
+          const on = keys.indexOf(S.siteTab) > -1 || (label === 'Overview' && S.siteTab === 'hub'); if (on && S.siteTab !== 'hub') self._grpTab[label] = S.siteTab;
+          const n = mine.reduce((a, t) => a + (+((String(t.label).match(/ · (\d+)$/) || [])[1]) || 0), 0);
+          return { label: label, keys: keys, on: on ? '1' : '0', sel: on ? 'true' : 'false', n: n && !on ? String(n) : '', open: () => { const want = self._grpTab[label]; self.setState({ siteTab: mine.some(t => t.key === want) ? want : mine[0].key, ovSec: '' }); } }; }).filter(Boolean);
+      })())); },
+      get siteGrouped() { return (out.siteGroups || []).length > 0; },
+      get siteGroupedAttr() { return out.siteGrouped ? '1' : '0'; },
+      get siteTabsIn() { const G = out.siteGroups || []; if (!G.length) return out.siteTabs; const g = G.find(x => x.on === '1') || G[0]; return out.siteTabs.filter(t => g.keys.indexOf(t.key) > -1); },
+      get siteFewAttr() { return out.siteGrouped && out.siteTabsIn.length < 2 ? '1' : '0'; },
+      siteMat: S.view === 'site' && S.siteId ? self.matOf(S.siteId) : '',
       sbToggle: () => self.sbToggle(), sbClose: () => self.sbSet(false),
       sbOpenAttr: S.sbOpen ? 'true' : 'false', sbLabel: S.sbOpen ? 'Close the menu' : 'Open the menu',
       sbBar1: S.sbOpen ? 'translateY(4.7px) rotate(45deg)' : 'none',
@@ -22355,7 +22615,7 @@ class Component extends DCLogic {
     const sg = v => { try { return JSON.stringify(v); } catch (e) { return String(Math.random()); } };
     out.sideSig = sg([S.product, S.spaceId, out.spaceKind, out.studioLabel, out.spaceMeta, out.studioLocked, out.showSites, out.isAcademy, out.createDisplay, S.sbOpen, S.role, S.seat,
       (out.spaces || []).map(x => [x.initials, x.bg, x.fg, x.brd]), out.meInitials,
-      (out.nav || []).map(n => [n.label, n.on, n.count, n.bg, n.fg, n.weight, n.icon]),
+      (out.nav || []).map(n => [n.label, n.on, n.count, n.bg, n.fg, n.weight, n.icon, n.head, n.shut, n.sum]), out.mark, (out.sideSites || []).length, out.moreSites,
       (out.siteList || []).map(x => [x.short, x.pct, x.on, x.dot, x.bg, x.fg, x.killDisplay]),
       (out.reading || []).map(b => [b.title, b.pct, b.color, b.navBg])]);
     return out;

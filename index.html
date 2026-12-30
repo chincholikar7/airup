@@ -1334,25 +1334,22 @@ html[data-lite] [data-r="pane"] h1[data-r="h1"]::after{animation:none}
 [data-r="matheadr"]{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 [data-r="matsec"] select,[data-r="matform"] input,[data-r="matpaste"] textarea{height:36px;box-sizing:border-box;border:1px solid var(--ln2);background:var(--s2);color:var(--tx);border-radius:9px;padding:0 11px;font:500 12.5px/1 'Plus Jakarta Sans',sans-serif;outline:none;min-width:0;width:100%}
 [data-r="matheadr"] select{width:auto}
-[data-r="matsec"] button,[data-r="matcard"] button{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font:600 12px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap}
-[data-r="matsec"] button[data-k="main"],[data-r="matcard"] button[data-k="main"]{background:var(--ac);border-color:var(--ac);color:#fff}
-[data-r="matsec"] button[data-k="quiet"],[data-r="matcard"] button[data-k="quiet"]{border-color:transparent;color:var(--mut);padding:0 8px}
+[data-r="matsec"] button{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font:600 12px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap}
+[data-r="matsec"] button[data-k="main"]{background:var(--ac);border-color:var(--ac);color:#fff}
+[data-r="matsec"] button[data-k="quiet"]{border-color:transparent;color:var(--mut);padding:0 8px}
 [data-r="matform"]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;padding:16px;margin-bottom:14px;border:1px solid var(--ln);background:var(--surf);border-radius:14px}
 [data-r="matform"] label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:600;color:var(--tx3)}
 [data-r="matformact"]{grid-column:1 / -1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}[data-r="matformact"] span{font-size:11px;color:var(--fnt)}
 [data-r="matlist"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}[data-r="matlist"]>[data-r="matk"]{grid-column:1 / -1}
 [data-r="matitem"]{display:flex;gap:14px;padding:14px;border:1px solid var(--ln);background:var(--surf);border-radius:14px;min-width:0}
 [data-r="matitem"][data-new="1"]{border-color:color-mix(in srgb,var(--ac) 45%,var(--ln))}
-[data-r="matitem"]>[data-mat],[data-r="matcard"]>[data-mat]{width:54px;height:54px;border-radius:10px;flex:none}
-[data-r="matitem"]>div,[data-r="matcard"]>div{flex:1;min-width:0}
+[data-r="matitem"]>[data-mat]{width:54px;height:54px;border-radius:10px;flex:none}
+[data-r="matitem"]>div{flex:1;min-width:0}
 [data-r="matk"]{font:600 10.5px/1.2 'Plus Jakarta Sans',sans-serif;color:var(--mut)}
-[data-r="matitem"] h4,[data-r="matcard"] h4{margin:4px 0 4px;font:600 14.5px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--tx)}
-[data-r="matitem"] p,[data-r="matcard"] p{margin:0 0 3px;font-size:12px;line-height:1.55;color:var(--tx3)}[data-r="matuse"]{color:var(--tx2)!important}
+[data-r="matitem"] h4{margin:4px 0 4px;font:600 14.5px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--tx)}
+[data-r="matitem"] p{margin:0 0 3px;font-size:12px;line-height:1.55;color:var(--tx3)}[data-r="matuse"]{color:var(--tx2)!important}
 [data-r="matmeta"]{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:6px 0 0;font-size:11px;color:var(--mut)}[data-r="matmeta"] b{font-size:13px;color:var(--tx)}
 [data-r="matact"]{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}[data-r="matby"]{font-size:10.5px;color:var(--fnt);overflow:hidden;text-overflow:ellipsis}
-[data-r="matshare"]{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln2)}[data-r="matshare"]>span,[data-r="matshare"] em{font-size:11px;color:var(--mut);width:100%;font-style:normal}
-[data-r="matshare"] button{height:30px;padding:0 11px;font-weight:500}[data-r="matshare"] button i{font-style:normal;color:var(--fnt);margin-left:6px;font-size:10.5px}
-[data-r="matshare"] button[data-on="1"]{background:var(--acs);border-color:var(--ac);color:var(--ac)}
 [data-r="matnone"]{margin:0 0 14px;padding:14px 16px;border:1px dashed var(--ln2);border-radius:12px;font-size:12px;color:var(--mut)}
 [data-r="matdesk"]{margin-bottom:14px;padding:14px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--ln));border-radius:14px;background:color-mix(in srgb,var(--ac) 5%,var(--surf));display:grid;gap:10px}
 [data-r="matdeskh"]{display:flex;gap:10px;align-items:center;flex-wrap:wrap}[data-r="matdeskh"] b{font-size:13px;color:var(--tx)}[data-r="matdeskh"] span{font-size:11.5px;color:var(--mut);flex:1}
@@ -1360,11 +1357,47 @@ html[data-lite] [data-r="pane"] h1[data-r="h1"]::after{animation:none}
 [data-r="matpaste"]{display:flex;gap:8px;align-items:flex-start}[data-r="matpaste"] textarea{height:90px;padding:9px 11px;line-height:1.5;resize:vertical;font-family:ui-monospace,monospace;font-size:11px}
 [data-r="matmine"]{display:grid;gap:4px;margin-bottom:14px}[data-r="matmine"]>div:not([data-r]){display:flex;gap:10px;justify-content:space-between;padding:8px 12px;border:1px solid var(--ln);border-radius:10px;font-size:12px;color:var(--tx2)}
 [data-r="matmine"] i{font-style:normal;font-size:11px;color:var(--mut)}[data-r="matmine"] i[data-k="live"]{color:#2f9a6a}[data-r="matmine"] i[data-k="rejected"]{color:#c9781f}
-[data-r="matcard"]{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:240;width:340px;max-width:calc(100vw - 24px);display:flex;gap:12px;padding:14px;border:1px solid var(--ln2);background:var(--surf);border-radius:16px;box-shadow:0 18px 50px -18px rgba(0,0,0,.55);animation:matin .45s cubic-bezier(.2,.8,.2,1) both}
-[data-r="matcard"]>[data-mat]{width:44px;height:44px}[data-r="matcard"] p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@keyframes matin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){[data-r="matcard"]{animation:none}}
-@media(max-width:900px){[data-r="matlist"]{grid-template-columns:1fr}[data-r="matform"]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-r="matcard"]{right:12px;left:12px;width:auto;bottom:calc(150px + env(safe-area-inset-bottom))}[data-r="matheadr"]{width:100%}}
+[data-r="matthumb"]{position:relative;width:96px;height:96px;flex:none;padding:0!important;border:0!important;border-radius:12px!important;overflow:hidden;cursor:zoom-in;background:var(--s2)!important}
+[data-r="matthumb"] img{width:100%;height:100%;object-fit:cover;display:block}[data-r="matthumb"] i{position:absolute;left:6px;bottom:6px;font:600 9.5px/1 'Plus Jakarta Sans',sans-serif;font-style:normal;color:#fff;background:rgba(0,0,0,.6);border-radius:999px;padding:4px 7px}
+[data-r="mattimes"]{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--tx3);width:100%}[data-r="mattimes"] select{width:auto;height:32px}
+[data-r="matmine"]>div:not([data-r]) button{height:28px;padding:0 10px;font-size:11px}[data-r="matmine"]>div:not([data-r])>span{flex:1;min-width:0}
+[data-r="matpics"]{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+[data-r="matpics"]>span{position:relative;width:104px;height:78px;border-radius:10px;overflow:hidden;border:1px solid var(--ln2)}[data-r="matpics"]>span img{width:100%;height:100%;object-fit:cover;display:block}
+[data-r="matpics"]>span button{position:absolute;top:4px;right:4px;width:22px;height:22px;padding:0;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1}
+[data-r="matadd"]{position:relative;flex:1 1 180px;min-height:78px;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:8px!important;border:1.5px dashed var(--ln3);border-radius:10px;font-size:12px!important;color:var(--tx2)!important;cursor:pointer;overflow:hidden}
+[data-r="matadd"] [data-ic]{width:15px;height:15px}[data-r="matadd"] input{position:absolute;inset:0;opacity:0;cursor:pointer;height:auto!important}
+[data-r="matpop"]{position:fixed;right:22px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:240;width:384px;max-width:calc(100vw - 24px);border-radius:6px 22px 22px 22px;overflow:hidden;background:var(--surf);border:1px solid color-mix(in srgb,var(--tx) 14%,transparent);box-shadow:0 34px 90px -28px rgba(0,0,0,.72),0 1px 0 rgba(255,255,255,.05) inset;animation:matin .7s cubic-bezier(.16,1,.3,1) both}
+[data-r="matpopimg"]{display:block;width:100%;height:208px;padding:0;border:0;border-radius:0;background-color:var(--s2);cursor:pointer;overflow:hidden;position:relative;animation:matwipe .9s cubic-bezier(.16,1,.3,1) .15s both}
+[data-r="matpopimg"] img{width:100%;height:100%;object-fit:cover;display:block;animation:matken 9s ease-out both}
+[data-r="matpopbody"]{padding:16px 20px 20px;position:relative}
+[data-r="matpopk"]{display:flex;align-items:center;gap:9px;font:500 11.5px/1 'Plus Jakarta Sans',sans-serif;color:var(--mut);animation:matup .5s ease .45s both}
+[data-r="matchip"]{font:600 10.5px/1 'Plus Jakarta Sans',sans-serif;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);border-radius:999px;padding:4px 8px}
+[data-r="matpop"] h3{margin:10px 0 6px;font:500 23px/1.16 'Fraunces','Plus Jakarta Sans',serif;letter-spacing:-.02em;color:var(--tx);text-wrap:balance;animation:matup .5s ease .55s both}
+[data-r="matpop"] p{margin:0;font-size:12.5px;line-height:1.6;color:var(--tx3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;animation:matup .5s ease .62s both}
+[data-r="matspec"]{display:flex;gap:0;margin:12px 0 0;padding:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+[data-r="matspec"]:empty{display:none}
+[data-r="matspec"]>div{flex:1 1 0;min-width:0;padding:9px 12px 9px 0;margin-right:12px;border-right:1px solid var(--ln)}[data-r="matspec"]>div:last-child{border-right:0;margin-right:0;padding-right:0}
+[data-r="matspec"] dt{font:500 10px/1 'Plus Jakarta Sans',sans-serif;color:var(--fnt);margin-bottom:5px}
+[data-r="matspec"] dd{margin:0;font:600 13px/1.25 'Plus Jakarta Sans',sans-serif;font-variant-numeric:tabular-nums;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-r="matpop"] [data-r="matspec"]{animation:matup .5s ease .7s both}
+[data-r="matpop"] [data-r="matact"]{margin-top:14px;animation:matup .5s ease .78s both}
+[data-r="matpop"] [data-r="matact"] button{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font:600 12.5px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+[data-r="matpop"] [data-r="matact"] button[data-k="main"]{background:var(--tx);border-color:var(--tx);color:var(--surf);flex:1}
+[data-r="matpop"] button:focus-visible,[data-r="matzoom"] button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+[data-r="matpopbar"]{position:absolute;left:0;top:207px;height:2px;width:100%;background:var(--ac);transform-origin:left;animation:matbar 5s linear both;z-index:3}
+[data-r="matpopx"]{position:absolute;top:12px;right:12px;z-index:4;width:32px;height:32px;padding:0;border-radius:50%;border:0;background:rgba(10,12,16,.58);color:#fff;font-size:18px;line-height:1;cursor:pointer;backdrop-filter:blur(8px);animation:matx 5s steps(1,end) both}
+@keyframes matwipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes matup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes matin{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes matken{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes matbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes matx{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
+[data-r="matzoom"]{position:fixed;inset:0;z-index:400;background:rgba(6,8,12,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;box-sizing:border-box}
+[data-r="matzoom"] img{max-width:100%;max-height:calc(100% - 70px);border-radius:12px;object-fit:contain}
+[data-r="matzoomx"]{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+[data-r="matzoomn"]{height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:600 12.5px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){[data-r="matpop"],[data-r="matpop"] *:not([data-r="matpopx"]):not([data-r="matpopbar"]){animation:none!important}}
+@media(max-width:900px){[data-r="matlist"]{grid-template-columns:1fr}[data-r="matform"]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-r="matpop"]{right:10px;left:10px;width:auto;max-width:none;bottom:calc(78px + env(safe-area-inset-bottom))}[data-r="matpopimg"]{height:160px}[data-r="matpopbar"]{top:159px}[data-r="matthumb"]{width:72px;height:72px}[data-r="matheadr"]{width:100%}}
 </style><script defer src="vendor/supabase.js"></script></helmet>
 <template id="__bundler_thumbnail">
 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
@@ -5251,41 +5284,36 @@ Choose files
 </div>
 <div data-r="matsec">
 <sc-if value="{{ mt.on }}" hint-placeholder-val="{{ false }}">
-<div data-r="mathead"><div><h2>New in materials</h2><p>Materials and offers checked by the AirUP materials desk before they reach you. Only owners and co-founders see them; you choose who else does.</p></div>
-<div data-r="matheadr"><sc-if value="{{ mt.boss }}" hint-placeholder-val="{{ false }}"><select value="{{ mt.city }}" onChange="{{ mt.onCity }}" aria-label="City" data-r="matcity"><sc-for list="{{ mt.cities }}" as="c" hint-placeholder-count="3"><option value="{{ c.v }}">{{ c.label }}</option></sc-for></select></sc-if>
-<sc-if value="{{ mt.formShut }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ mt.openForm }}" data-r="tap" data-k="main">Share a material or offer</button></sc-if></div></div>
+<div data-r="mathead"><div><h2>New in materials</h2><p>New materials, prices and offers from vendors and the AirUP team. Every post is checked before anyone sees it.</p></div>
+<div data-r="matheadr"><sc-if value="{{ mt.boss }}" hint-placeholder-val="{{ false }}"><select value="{{ mt.city }}" onChange="{{ mt.onCity }}" aria-label="City" data-r="matcity"><sc-for list="{{ mt.cities }}" as="c" hint-placeholder-count="3"><option value="{{ c.v }}">{{ c.label }}</option></sc-for></select></sc-if><sc-if value="{{ mt.notBoss }}" hint-placeholder-val="{{ false }}"><span data-r="matk">{{ mt.city }}</span></sc-if>
+<sc-if value="{{ mt.formShut }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ mt.openForm }}" data-r="tap" data-k="main">{{ mt.formBtn }}</button></sc-if></div></div>
 <sc-if value="{{ mt.formOpen }}" hint-placeholder-val="{{ false }}"><div data-r="matform">
+<div data-r="matpics"><sc-for list="{{ mt.pics }}" as="p" hint-placeholder-count="1"><span><img src="{{ p.src }}" alt=""><button type="button" onClick="{{ p.del }}" aria-label="Remove this picture">×</button></span></sc-for>
+<sc-if value="{{ mt.picsRoom }}" hint-placeholder-val="{{ true }}"><label data-r="matadd"><span data-ic="plus" aria-hidden="true"></span>{{ mt.picsLine }}<input type="file" accept="image/*" multiple="multiple" onChange="{{ mt.onPics }}"></label></sc-if></div>
 <label style="grid-column:1 / -1">Category<select value="{{ mt.cat }}" onChange="{{ mt.onCat }}"><sc-for list="{{ mt.cats }}" as="c" hint-placeholder-count="3"><option value="{{ c.v }}">{{ c.label }}</option></sc-for></select></label>
 <sc-for list="{{ mt.fields }}" as="f" hint-placeholder-count="6"><label style="grid-column:{{ f.span }}">{{ f.label }}<input value="{{ f.value }}" onChange="{{ f.on }}" placeholder="{{ f.ph }}"></label></sc-for>
-<label>City<select value="{{ mt.fcity }}" onChange="{{ mt.onFcity }}"><sc-for list="{{ mt.cities }}" as="c" hint-placeholder-count="3"><option value="{{ c.v }}">{{ c.label }}</option></sc-for></select></label>
-<div data-r="matformact"><button type="button" onClick="{{ mt.send }}" data-r="tap" data-k="main">Send for review</button><button type="button" onClick="{{ mt.closeForm }}" data-r="tap">Cancel</button><span>The AirUP team reviews every post. Studios see it only after it is approved.</span></div>
+<label>City<select value="{{ mt.fcity }}" onChange="{{ mt.onFcity }}"><sc-for list="{{ mt.fcities }}" as="c" hint-placeholder-count="3"><option value="{{ c.v }}">{{ c.label }}</option></sc-for></select></label>
+<div data-r="matformact"><button type="button" onClick="{{ mt.send }}" data-r="tap" data-k="main">Send for review</button><button type="button" onClick="{{ mt.closeForm }}" data-r="tap">Cancel</button><span>{{ mt.formNote }}</span></div>
 </div></sc-if>
 <sc-if value="{{ mt.admin }}" hint-placeholder-val="{{ false }}"><div data-r="matdesk"><div data-r="matdeskh"><b>Materials desk · only you see this</b><span>{{ mt.deskLine }}</span><button type="button" onClick="{{ mt.togglePaste }}" data-r="tap">Add the agent's list</button></div>
 <sc-if value="{{ mt.pasteOpen }}" hint-placeholder-val="{{ false }}"><div data-r="matpaste"><textarea value="{{ mt.pasteTxt }}" onChange="{{ mt.onPaste }}" placeholder='Paste the list from the weekly materials report here: [{"name": "…", "city": "Pune", …}]' aria-label="Materials list"></textarea><button type="button" onClick="{{ mt.paste }}" data-r="tap" data-k="main">Add to the desk</button></div></sc-if>
-<sc-if value="{{ mt.deskEmpty }}" hint-placeholder-val="{{ false }}"><p data-r="matnone">Nothing is waiting. New vendor posts and found materials land here first.</p></sc-if>
-<sc-for list="{{ mt.desk }}" as="m" hint-placeholder-count="2"><div data-r="matitem" data-new="{{ m.fresh }}"><span data-mat="{{ m.mat }}" aria-hidden="true"></span><div>
-<div data-r="matk">{{ m.cat }} · {{ m.city }}</div><h4>{{ m.name }}</h4>
+<sc-if value="{{ mt.deskEmpty }}" hint-placeholder-val="{{ false }}"><p data-r="matnone">Nothing is waiting. New vendor posts, ads and found materials land here first.</p></sc-if>
+<sc-for list="{{ mt.desk }}" as="m" hint-placeholder-count="2"><div data-r="matitem"><sc-if value="{{ m.hasPic }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.zoom }}" data-r="matthumb" aria-label="Open the picture"><img src="{{ m.pic }}" alt=""><sc-if value="{{ m.hasPicN }}" hint-placeholder-val="{{ false }}"><i>{{ m.picN }}</i></sc-if></button></sc-if><sc-if value="{{ m.noPic }}" hint-placeholder-val="{{ true }}"><span data-mat="{{ m.mat }}" aria-hidden="true"></span></sc-if><div>
+<div data-r="matk">{{ m.where }}</div><h4>{{ m.name }}</h4>
 <sc-if value="{{ m.hasWhat }}" hint-placeholder-val="{{ true }}"><p>{{ m.what }}</p></sc-if>
 <sc-if value="{{ m.hasUse }}" hint-placeholder-val="{{ false }}"><p data-r="matuse">Good for: {{ m.use }}</p></sc-if>
-<div data-r="matmeta"><sc-if value="{{ m.hasPrice }}" hint-placeholder-val="{{ false }}"><b>{{ m.price }}</b></sc-if><sc-if value="{{ m.hasFrom }}" hint-placeholder-val="{{ false }}"><span>{{ m.from }}</span></sc-if><sc-if value="{{ m.hasTill }}" hint-placeholder-val="{{ false }}"><span>{{ m.till }}</span></sc-if><span>{{ m.src }}</span></div>
-<div data-r="matact"><button type="button" onClick="{{ m.approve }}" data-r="tap" data-k="main">Approve for studios</button><button type="button" onClick="{{ m.reject }}" data-r="tap">Reject</button><span data-r="matby">{{ m.by }}</span></div></div></div></sc-for>
+<dl data-r="matspec"><sc-for list="{{ m.specs }}" as="sp" hint-placeholder-count="3"><div><dt>{{ sp.l }}</dt><dd>{{ sp.v }}</dd></div></sc-for></dl><div data-r="matmeta"><span>{{ m.src }}</span></div>
+<div data-r="matact"><label data-r="mattimes">Each person sees the pop-up<select value="{{ m.times }}" onChange="{{ m.onTimes }}" aria-label="How many times each person sees the pop-up"><sc-for list="{{ mt.timeOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></label><button type="button" onClick="{{ m.approve }}" data-r="tap" data-k="main">Approve for everyone</button><button type="button" onClick="{{ m.reject }}" data-r="tap">Reject</button><span data-r="matby">{{ m.by }}</span></div></div></div></sc-for>
+<sc-if value="{{ mt.hasDeskLive }}" hint-placeholder-val="{{ false }}"><div data-r="matmine"><div data-r="matk">Live now</div><sc-for list="{{ mt.deskLive }}" as="m" hint-placeholder-count="2"><div><span>{{ m.name }} · {{ m.city }}</span><i>{{ m.timesLine }}</i><button type="button" onClick="{{ m.reject }}" data-r="tap">Take down</button></div></sc-for></div></sc-if>
 </div></sc-if>
-<sc-if value="{{ mt.hasLive }}" hint-placeholder-val="{{ false }}"><div data-r="matlist"><sc-for list="{{ mt.live }}" as="m" hint-placeholder-count="2"><div data-r="matitem" data-new="{{ m.fresh }}"><span data-mat="{{ m.mat }}" aria-hidden="true"></span><div>
-<div data-r="matk">{{ m.cat }} · {{ m.city }}</div><h4>{{ m.name }}</h4>
+<sc-if value="{{ mt.hasLive }}" hint-placeholder-val="{{ false }}"><div data-r="matlist"><sc-for list="{{ mt.live }}" as="m" hint-placeholder-count="2"><div data-r="matitem"><sc-if value="{{ m.hasPic }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.zoom }}" data-r="matthumb" aria-label="Open the picture"><img src="{{ m.pic }}" alt=""><sc-if value="{{ m.hasPicN }}" hint-placeholder-val="{{ false }}"><i>{{ m.picN }}</i></sc-if></button></sc-if><sc-if value="{{ m.noPic }}" hint-placeholder-val="{{ true }}"><span data-mat="{{ m.mat }}" aria-hidden="true"></span></sc-if><div>
+<div data-r="matk">{{ m.where }}</div><h4>{{ m.name }}</h4>
 <sc-if value="{{ m.hasWhat }}" hint-placeholder-val="{{ true }}"><p>{{ m.what }}</p></sc-if>
 <sc-if value="{{ m.hasUse }}" hint-placeholder-val="{{ false }}"><p data-r="matuse">Good for: {{ m.use }}</p></sc-if>
-<div data-r="matmeta"><sc-if value="{{ m.hasPrice }}" hint-placeholder-val="{{ false }}"><b>{{ m.price }}</b></sc-if><sc-if value="{{ m.hasFrom }}" hint-placeholder-val="{{ false }}"><span>{{ m.from }}</span></sc-if><sc-if value="{{ m.hasTill }}" hint-placeholder-val="{{ false }}"><span>{{ m.till }}</span></sc-if><span>{{ m.src }}</span></div>
-<div data-r="matact"><sc-if value="{{ m.canShare }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.toggleShare }}" data-r="tap" data-k="main">{{ m.shareLabel }}</button></sc-if><sc-if value="{{ m.hasPhone }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.call }}" data-r="tap">Call {{ m.phone }}</button></sc-if><sc-if value="{{ m.hasLink }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.openLink }}" data-r="tap">Open catalogue</button></sc-if><sc-if value="{{ m.canLater }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.later }}" data-r="tap" data-k="quiet">Seen</button></sc-if></div>
-<sc-if value="{{ m.shareOpen }}" hint-placeholder-val="{{ false }}"><div data-r="matshare"><span>Choose who in your team sees this:</span><sc-for list="{{ m.team }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.pick }}" data-on="{{ p.on }}" data-r="tap">{{ p.name }}<i>{{ p.role }}</i></button></sc-for><sc-if value="{{ m.noTeam }}" hint-placeholder-val="{{ false }}"><em>Add your team in Team &amp; access first.</em></sc-if></div></sc-if></div></div></sc-for></div></sc-if>
-<sc-if value="{{ mt.noLive }}" hint-placeholder-val="{{ false }}"><p data-r="matnone">No new materials for {{ mt.city }} yet. The desk adds to this every week.</p></sc-if>
-<sc-if value="{{ mt.hasForMe }}" hint-placeholder-val="{{ false }}"><div data-r="matlist"><div data-r="matk" style="margin:4px 0 2px">Shared with you by your studio</div><sc-for list="{{ mt.forMe }}" as="m" hint-placeholder-count="2"><div data-r="matitem" data-new="{{ m.fresh }}"><span data-mat="{{ m.mat }}" aria-hidden="true"></span><div>
-<div data-r="matk">{{ m.cat }} · {{ m.city }}</div><h4>{{ m.name }}</h4>
-<sc-if value="{{ m.hasWhat }}" hint-placeholder-val="{{ true }}"><p>{{ m.what }}</p></sc-if>
-<sc-if value="{{ m.hasUse }}" hint-placeholder-val="{{ false }}"><p data-r="matuse">Good for: {{ m.use }}</p></sc-if>
-<div data-r="matmeta"><sc-if value="{{ m.hasPrice }}" hint-placeholder-val="{{ false }}"><b>{{ m.price }}</b></sc-if><sc-if value="{{ m.hasFrom }}" hint-placeholder-val="{{ false }}"><span>{{ m.from }}</span></sc-if><sc-if value="{{ m.hasTill }}" hint-placeholder-val="{{ false }}"><span>{{ m.till }}</span></sc-if><span>{{ m.src }}</span></div>
-<div data-r="matact"><sc-if value="{{ m.canShare }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.toggleShare }}" data-r="tap" data-k="main">{{ m.shareLabel }}</button></sc-if><sc-if value="{{ m.hasPhone }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.call }}" data-r="tap">Call {{ m.phone }}</button></sc-if><sc-if value="{{ m.hasLink }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.openLink }}" data-r="tap">Open catalogue</button></sc-if><sc-if value="{{ m.canLater }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.later }}" data-r="tap" data-k="quiet">Seen</button></sc-if></div>
-<sc-if value="{{ m.shareOpen }}" hint-placeholder-val="{{ false }}"><div data-r="matshare"><span>Choose who in your team sees this:</span><sc-for list="{{ m.team }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.pick }}" data-on="{{ p.on }}" data-r="tap">{{ p.name }}<i>{{ p.role }}</i></button></sc-for><sc-if value="{{ m.noTeam }}" hint-placeholder-val="{{ false }}"><em>Add your team in Team &amp; access first.</em></sc-if></div></sc-if></div></div></sc-for></div></sc-if>
-<sc-if value="{{ mt.hasMine }}" hint-placeholder-val="{{ false }}"><div data-r="matmine"><div data-r="matk">What you have shared</div><sc-for list="{{ mt.mine }}" as="m" hint-placeholder-count="2"><div><span>{{ m.name }}</span><i data-k="{{ m.stK }}">{{ m.status }}</i></div></sc-for></div></sc-if>
+<dl data-r="matspec"><sc-for list="{{ m.specs }}" as="sp" hint-placeholder-count="3"><div><dt>{{ sp.l }}</dt><dd>{{ sp.v }}</dd></div></sc-for></dl><div data-r="matmeta"><span>{{ m.src }}</span></div>
+<div data-r="matact"><sc-if value="{{ m.hasPhone }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.call }}" data-r="tap" data-k="main">Call {{ m.phone }}</button></sc-if><sc-if value="{{ m.hasLink }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.openLink }}" data-r="tap">Open catalogue</button></sc-if></div></div></div></sc-for></div></sc-if>
+<sc-if value="{{ mt.noLive }}" hint-placeholder-val="{{ false }}"><p data-r="matnone">Nothing new for {{ mt.city }} yet. New posts show here as soon as they are approved.</p></sc-if>
+<sc-if value="{{ mt.hasMine }}" hint-placeholder-val="{{ false }}"><div data-r="matmine"><div data-r="matk">What you have posted</div><sc-for list="{{ mt.mine }}" as="m" hint-placeholder-count="2"><div><span>{{ m.name }}</span><i data-k="{{ m.stK }}">{{ m.status }}</i></div></sc-for></div></sc-if>
 </sc-if>
 </div>
 <div style="display:flex;align-items:center;gap:8px;border:1px dashed var(--ln2);border-radius:10px;padding:9px 13px;margin-bottom:14px;font-size:11.5px;color:var(--mut)"><span style="color:var(--ac)">◉</span><span style="flex:1">Preview with sample profiles so you can feel how it works. Real, verified vendors with contact numbers are being onboarded now — apply below to be listed.</span></div>
@@ -6729,12 +6757,16 @@ Choose files
 </div>
 </sc-if>
 
-<sc-if value="{{ mt.cardShow }}" hint-placeholder-val="{{ false }}"><aside data-r="matcard" aria-label="New in materials"><span data-mat="{{ mt.card.mat }}" aria-hidden="true"></span><div>
-<div data-r="matk">New in materials · {{ mt.card.city }}</div><h4>{{ mt.card.name }}</h4><p>{{ mt.card.what }}</p>
-<sc-if value="{{ mt.card.hasUse }}" hint-placeholder-val="{{ false }}"><p data-r="matuse">Good for: {{ mt.card.use }}</p></sc-if>
-<div data-r="matmeta"><sc-if value="{{ mt.card.hasPrice }}" hint-placeholder-val="{{ false }}"><b>{{ mt.card.price }}</b></sc-if><sc-if value="{{ mt.card.hasFrom }}" hint-placeholder-val="{{ false }}"><span>{{ mt.card.from }}</span></sc-if></div>
-<div data-r="matact"><button type="button" onClick="{{ mt.cardGo }}" data-r="tap" data-k="main">Have a look</button><button type="button" onClick="{{ mt.cardShare }}" data-r="tap">Share with team</button><button type="button" onClick="{{ mt.card.later }}" data-r="tap" data-k="quiet">Later</button></div>
+<sc-if value="{{ mt.popShow }}" hint-placeholder-val="{{ false }}"><aside data-r="matpop" data-k="{{ mt.popKey }}" aria-label="New in materials"><i data-r="matpopbar" aria-hidden="true"></i>
+<button type="button" onClick="{{ mt.popClose }}" data-r="matpopx" aria-label="Close">×</button>
+<sc-if value="{{ mt.pop.hasPic }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ mt.popGo }}" data-r="matpopimg" aria-label="Open the picture"><img src="{{ mt.pop.pic }}" alt=""></button></sc-if>
+<sc-if value="{{ mt.pop.noPic }}" hint-placeholder-val="{{ true }}"><div data-r="matpopimg" data-mat="{{ mt.pop.mat }}" aria-hidden="true"></div></sc-if>
+<div data-r="matpopbody"><div data-r="matpopk"><span data-r="matchip">{{ mt.popKind }}</span><span>{{ mt.pop.where }}</span></div><h3>{{ mt.pop.name }}</h3>
+<sc-if value="{{ mt.pop.hasWhat }}" hint-placeholder-val="{{ true }}"><p>{{ mt.pop.what }}</p></sc-if>
+<dl data-r="matspec"><sc-for list="{{ mt.pop.specs }}" as="sp" hint-placeholder-count="3"><div><dt>{{ sp.l }}</dt><dd>{{ sp.v }}</dd></div></sc-for></dl>
+<div data-r="matact"><button type="button" onClick="{{ mt.popGo }}" data-r="tap" data-k="main">See details</button><sc-if value="{{ mt.pop.hasPhone }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ mt.pop.call }}" data-r="tap">Call</button></sc-if></div>
 </div></aside></sc-if>
+<sc-if value="{{ mt.zoomShow }}" hint-placeholder-val="{{ false }}"><div data-r="matzoom" role="dialog" aria-label="Picture"><button type="button" onClick="{{ mt.zoomClose }}" data-r="matzoomx" aria-label="Close">×</button><img src="{{ mt.zoomPic }}" alt=""><sc-if value="{{ mt.zoomMany }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ mt.zoomNext }}" data-r="matzoomn">Next picture · {{ mt.zoomLine }}</button></sc-if></div></sc-if>
 <div data-r="dock" style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:250;display:{{ aira.fabDisplay }};align-items:center;gap:2px;padding:6px;border-radius:32px;background:color-mix(in srgb,var(--surf) 84%,transparent);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 14px 40px rgba(var(--shadow),.22),inset 0 0 0 1px var(--ln2);animation:dockIn .35s ease">
 <div onClick="{{ dockNew.go }}" data-r="tap" title="{{ dockNew.label }}" style="display:{{ dockNew.show }};position:relative;height:44px;min-width:44px;padding:0 13px;border-radius:22px;align-items:center;justify-content:center;gap:8px;color:var(--tx2);cursor:pointer;font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;transition:background .15s" style-hover="background:var(--ln2)"><span style="font-size:15px;line-height:1">+</span><span>{{ dockNew.label }}</span></div>
 <div onClick="{{ search.show }}" data-r="tap" title="Search" style="position:relative;height:44px;min-width:44px;padding:0 13px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--tx2);cursor:pointer;font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;transition:background .15s" style-hover="background:var(--ln2)"><span style="font-size:15px;line-height:1">⌕</span><span>Search</span></div>
@@ -7189,7 +7221,7 @@ const LEADS = { hook: '' };
 // Google gate is always on.
 const PREVIEW_MODE = (function () { try { return window.self !== window.top && !/airup\.space|github\.io/i.test(location.host); } catch (e) { return false; } })();
 // both come from the release number the build is made with (sw.js carries the same one), so the label can never stay behind
-const BUILD = 'v40 · 27 Dec 2026', BUILD_ID = 'airup-v40';
+const BUILD = 'v40.1 · 27 Dec 2026', BUILD_ID = 'airup-v40-1';
 const CLOUD_LOGIN = !PREVIEW_MODE;
 const SUPA = {
   url: 'https://ufmvqjruhenepktldnvw.supabase.co',
@@ -17568,8 +17600,26 @@ class Component extends DCLogic {
   // ===== v40 · materials desk =====
   matHash(e) { let h = 5381; const s = String(e || '').trim().toLowerCase(); for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); }
   matCity() { return (this.state.brand || {}).matCity || 'Pune'; }
-  matSeen() { try { return JSON.parse(localStorage.getItem('airup:matseen') || '{}') || {}; } catch (e) { return {}; } }
-  matMark(id) { const m = this.matSeen(); m[id] = 1; try { localStorage.setItem('airup:matseen', JSON.stringify(m)); } catch (e) {} this.setState({ matTick: (this.state.matTick || 0) + 1 }); }
+  matSeen() { try { return JSON.parse(localStorage.getItem('airup:matseen2') || '{}') || {}; } catch (e) { return {}; } }
+  matCount(id) { const m = this.matSeen(); m[id] = (+m[id] || 0) + 1; try { localStorage.setItem('airup:matseen2', JSON.stringify(m)); } catch (e) {} }
+  // one picture of a post, fetched when it is first needed and kept for the session
+  matPicGet(id, n) { const k = id + ':' + (n || 0), P = this._matPics || (this._matPics = {}); if (P[k] !== undefined) return P[k] || ''; P[k] = '';
+    this.matCall('mat_pic', { i: id, n: n || 0 }).then(d => { if (typeof d === 'string' && /^data:image\//.test(d)) { P[k] = d; this.setState({ matTick: (this.state.matTick || 0) + 1 }); } }); return ''; }
+  // the pop-up: one post at a time, never the same post twice in one visit, ten minutes apart, and only as many times per person as the admin chose
+  matPopPick() {
+    const S = this.state; if (S.matPop || !S.auth || this.is('C') || Date.now() < (this._matPopNext || 0)) return; const seen = this.matSeen(), shown = this._matShown || (this._matShown = {});
+    const x = (S.matLive || []).find(y => !shown[y.id] && (+seen[y.id] || 0) < (+y.times || 3)); if (!x) return;
+    shown[x.id] = 1; this._matPopNext = Date.now() + 600000; this.setState({ matPop: x.id, matPopAt: Date.now() });
+    clearTimeout(this._matPopT); this._matPopT = setTimeout(() => { this.matCount(x.id); this.setState({ matTick: (this.state.matTick || 0) + 1 }); }, 5000);
+  }
+  matPopClose(force) { if (!force && Date.now() - (this.state.matPopAt || 0) < 5000) return; this.setState({ matPop: null }); }
+  async matPickPics(e) {
+    const files = [...((e.target && e.target.files) || [])].filter(f => /^image\//.test(f.type)).slice(0, 3); try { e.target.value = ''; } catch (x) {} if (!files.length) return;
+    const shrink = (f, max, q) => new Promise(res => { const url = URL.createObjectURL(f), img = new Image(); img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); try { res(c.toDataURL('image/jpeg', q)); } catch (x) { res(''); } }; img.onerror = () => res(''); img.src = url; });
+    const out = []; for (const f of files) { let d = await shrink(f, 1100, .74); if (d.length > 250000) d = await shrink(f, 820, .6); if (d && d.length <= 250000) out.push(d); }
+    if (!out.length) { this.toast('That picture could not be read. Try a JPG or PNG.'); return; }
+    this.setState(s => ({ matForm: Object.assign({}, s.matForm, { pics: ((s.matForm || {}).pics || []).concat(out).slice(0, 3) }) }));
+  }
   async matCall(fn, a) { const c = this.sb(); if (!c) return null; try { const r = await c.rpc(fn, a || {}); if (r.error) { if (this.noFn(r.error, fn)) this._matOff = true; this._matErr = String(r.error.message || ''); return null; } return r.data; } catch (e) { return null; } }
   async matLoad(force) {
     const S = this.state; if (!this.sb() || !S.auth || this._matBusy) return; if (!force && Date.now() - (this._matAt || 0) < 120000) return; this._matAt = Date.now(); this._matBusy = true;
@@ -17577,58 +17627,55 @@ class Component extends DCLogic {
       const adm = await this.matCall('mat_admin'); if (this._matOff) { this.setState({ matOff: true }); return; }
       const up = { matOff: false, matAdmin: adm === true, matLoaded: true };
       up.matMine = (await this.matCall('mat_mine')) || [];
-      if (this.is('O') || adm === true) up.matLive = (await this.matCall('mat_live', { c: this.matCity() })) || [];
+      if (!this.is('C') || adm === true) up.matLive = (await this.matCall('mat_live', { c: this.matCity() })) || [];
       if (adm === true) up.matDesk = (await this.matCall('mat_desk')) || [];
       this.setState(up);
     } finally { this._matBusy = false; }
   }
   async matSend() {
-    const f = Object.assign({}, this.state.matForm || {}); if (!String(f.name || '').trim()) { this.toast('Give the material a name first'); return; }
+    const f = Object.assign({}, this.state.matForm || {}); if (this.state.matAdmin && !f.kind) f.kind = 'ad'; if (!f.cat) f.cat = MAT_CATS[0]; if (!String(f.name || '').trim()) { this.toast('Give the material a name first'); return; }
     if (!f.city) f.city = this.matCity();
     const id = await this.matCall('mat_submit', { p: f });
     if (!id) { this.toast(this._matOff ? 'The materials desk is not switched on yet' : (this._matErr || 'Could not send. Check your connection and try again.')); return; }
-    this.setState({ matForm: {}, matFormOpen: false }); this.toast('Sent to the AirUP materials desk. Studios see it only after it is approved.'); this.matLoad(true);
+    this.setState({ matForm: {}, matFormOpen: false }); this.toast(this.state.matAdmin ? 'Added to your desk. Approve it there to show it to everyone.' : 'Sent to the AirUP team. Everyone sees it once it is approved.'); this.matLoad(true);
   }
-  async matDecide(id, ok) { const r = await this.matCall('mat_decide', { i: id, ok: !!ok }); if (r !== true) { this.toast('Could not save that decision'); return; } this.toast(ok ? 'Approved. Owners and co-founders in that city can see it now.' : 'Rejected. Nobody else sees it.'); this.matLoad(true); }
+  async matDecide(id, ok) { const t = +((this.state.matTimes || {})[id]) || 3; const r = await this.matCall('mat_decide', { i: id, ok: !!ok, t: t }); if (r !== true) { this.toast('Could not save that decision'); return; } this.toast(ok ? 'Approved. Every studio user in that city sees it, up to ' + t + (t === 1 ? ' time' : ' times') + ' each.' : 'Taken off. Nobody sees it.'); this.matLoad(true); }
   async matPaste() {
     let arr = null; try { arr = JSON.parse(this.state.matPasteTxt || ''); } catch (e) {} if (!Array.isArray(arr) || !arr.length) { this.toast('Paste the list the materials agent prepared (it starts with [ and ends with ])'); return; }
     let n = 0; for (const x of arr.slice(0, 40)) { if (x && x.name && await this.matCall('mat_submit', { p: Object.assign({}, x, { kind: 'scout' }) })) n++; }
     this.setState({ matPasteTxt: '', matPasteOpen: false }); this.toast(n + ' found materials added to the desk, waiting for your approval'); this.matLoad(true);
   }
-  matShareToggle(x, h) {
-    if (!this.is('O')) return;
-    this.setState(s => { const b = Object.assign({}, s.brand), list = (b.matShare || []).slice(); let i = list.findIndex(y => y.id === x.id);
-      if (i < 0) { list.unshift({ id: x.id, it: x.it, city: x.city, kind: x.kind, to: [], at: Date.now() }); i = 0; }
-      const to = (list[i].to || []).slice(), k = to.indexOf(h); if (k > -1) to.splice(k, 1); else to.push(h); list[i] = Object.assign({}, list[i], { to: to });
-      b.matShare = list.filter(y => y.to.length).slice(0, 30); return { brand: b }; });
-  }
   matView() {
-    const self = this, S = this.state, boss = !!S.auth && this.is('O'), seen = this.matSeen(), shares = ((S.brand || {}).matShare || []);
-    const myH = S.auth ? this.matHash(S.auth.email) : '', team = []; (S.extraPeople || []).concat(S.teamRows || []).forEach(r => { if (!r || !r.email || !r.name) return; const h = self.matHash(r.email); if (h === myH || /client/i.test(r.role || '') || team.some(t => t.h === h)) return; team.push({ name: r.name, role: r.role || '', h: h }); });
-    const row = (x, mode) => { const it = x.it || {}, sh = shares.find(s => s.id === x.id), open = S.matShareOpen === x.id, n = sh ? sh.to.length : 0;
+    const self = this, S = this.state, boss = !!S.auth && this.is('O'), user = !!S.auth && !this.is('C'), seen = this.matSeen();
+    const row = (x, mode) => { const it = x.it || {}, np = +x.np || 0, pic = np ? self.matPicGet(x.id, 0) : '';
       return { id: x.id, name: it.name || 'Material', cat: it.cat || 'Material', what: it.what || '', hasWhat: !!it.what, use: it.use || '', hasUse: !!it.use,
         price: it.price ? (/^[\d.,\s-]+$/.test(String(it.price)) ? '₹' + it.price : String(it.price)) + (it.unit ? ' / ' + it.unit : '') : '', hasPrice: !!it.price,
         from: [it.brand, it.vendor, it.area].filter(Boolean).join(' · '), hasFrom: !!(it.brand || it.vendor || it.area), phone: it.phone || '', hasPhone: !!it.phone, call: () => { try { location.href = 'tel:' + String(it.phone).replace(/[^\d+]/g, ''); } catch (e) {} },
         hasLink: /^https?:\/\//.test(it.link || ''), openLink: () => { try { window.open(it.link, '_blank', 'noopener'); } catch (e) {} }, till: it.till ? 'Offer runs till ' + it.till : '', hasTill: !!it.till,
-        src: x.kind === 'scout' ? 'Found by the AirUP materials desk' : 'Shared by a Network vendor', city: x.city || '', mat: self.matOf('m' + x.id), fresh: mode === 'live' && !seen[x.id] ? '1' : '0',
-        status: x.status === 'live' ? 'Live for studios' : x.status === 'rejected' ? 'Not approved' : 'Waiting for review', stK: x.status || '', by: x.by || '',
-        canShare: mode === 'live' && boss, shareOpen: open, shareLabel: n ? 'Shared with ' + n : 'Share with team', toggleShare: () => self.setState({ matShareOpen: open ? null : x.id }),
-        team: team.map(t => ({ name: t.name, role: t.role, on: sh && sh.to.indexOf(t.h) > -1 ? '1' : '0', pick: () => self.matShareToggle(x, t.h) })), noTeam: !team.length,
-        later: () => self.matMark(x.id), canLater: mode === 'live' && !seen[x.id], approve: () => self.matDecide(x.id, true), reject: () => self.matDecide(x.id, false), pending: x.status === 'pending' }; };
-    const live = boss ? (S.matLive || []) : [], forMe = boss ? [] : shares.filter(x => (x.to || []).indexOf(myH) > -1);
-    const fresh = live.find(x => !seen[x.id]), F = S.matForm || {}, set = k => e => self.setState({ matForm: Object.assign({}, S.matForm, { [k]: e.target.value }) });
+        src: x.kind === 'ad' ? 'Featured by AirUP' : x.kind === 'scout' ? 'Found by the AirUP materials desk' : 'Posted by a vendor on AirUP', city: x.city || '', mat: self.matOf('m' + x.id),
+        specs: [['Price', it.price ? (/^[\d.,\s-]+$/.test(String(it.price)) ? '₹' + it.price : String(it.price)) + (it.unit ? ' / ' + it.unit : '') : ''], ['From', it.vendor || it.brand || ''], ['Where', it.area || x.city || ''], ['Offer till', it.till || '']].filter(z => z[1]).slice(0, 3).map(z => ({ l: z[0], v: z[1] })), where: (it.cat || 'Material') + ' in ' + (x.city || 'your city'),
+        pic: pic, hasPic: !!pic, noPic: !pic, picN: np > 1 ? np + ' pictures' : '', hasPicN: np > 1, zoom: () => { if (np) self.setState({ matZoom: { id: x.id, n: 0, np: np } }); },
+        status: x.status === 'live' ? 'Live for everyone' : x.status === 'rejected' ? 'Not approved' : 'Waiting for review', stK: x.status || '', by: x.by || '',
+        approve: () => self.matDecide(x.id, true), reject: () => self.matDecide(x.id, false), pending: x.status === 'pending',
+        times: String((S.matTimes || {})[x.id] || x.times || 3), onTimes: e => self.setState({ matTimes: Object.assign({}, S.matTimes, { [x.id]: +e.target.value || 3 }) }), timesLine: 'Pop-up shows ' + (x.times || 3) + '× per person' }; };
+    const live = user ? (S.matLive || []) : [], F = S.matForm || {}, set = k => e => self.setState({ matForm: Object.assign({}, S.matForm, { [k]: e.target.value }) });
     const fld = (k, label, ph, wide) => ({ label: label, ph: ph, value: F[k] || '', on: set(k), span: wide ? '1 / -1' : 'auto' });
-    const desk = S.matAdmin ? (S.matDesk || []) : [];
-    return { on: !!S.auth && !S.matOff, boss: boss, city: this.matCity(), cities: MAT_CITIES.map(c => ({ v: c, label: c })), onCity: e => { if (!boss) return; self.brandSet('matCity', e.target.value); self._matAt = 0; setTimeout(() => self.matLoad(true), 50); },
-      live: live.map(x => row(x, 'live')), hasLive: live.length > 0, noLive: boss && !live.length, liveLine: live.length ? live.length + (live.length === 1 ? ' material' : ' materials') + ' approved for ' + this.matCity() : '',
-      forMe: forMe.map(x => row(x, 'shared')), hasForMe: forMe.length > 0,
-      card: fresh ? row(fresh, 'live') : {}, cardShow: !!fresh && S.view !== 'network' && S.product !== 'ac' && !S.win, cardGo: () => self.setState({ product: 'up', view: 'network' }), cardShare: () => { self.setState({ product: 'up', view: 'network', matShareOpen: fresh.id }); },
+    const desk = S.matAdmin ? (S.matDesk || []) : [], popX = S.matPop ? live.find(x => x.id === S.matPop) : null, Z = S.matZoom;
+    const quiet = S.view === 'network' || S.product === 'ac' || S.win || (S.tourStep !== undefined && S.tourStep >= 0);
+    if (user && !S.matPop && !quiet && live.length && !self._matPickT) self._matPickT = setTimeout(() => { self._matPickT = 0; self.matPopPick(); }, 4000);
+    return { on: !!S.auth && !S.matOff && (user || S.matAdmin), boss: boss, notBoss: !boss, city: this.matCity(), cities: MAT_CITIES.map(c => ({ v: c, label: c })), onCity: e => { if (!boss) return; self.brandSet('matCity', e.target.value); self._matAt = 0; setTimeout(() => self.matLoad(true), 50); },
+      live: live.map(x => row(x, 'live')), hasLive: live.length > 0, noLive: user && !live.length,
+      pop: popX ? row(popX, 'live') : {}, popShow: !!popX && !quiet, popKey: 'p' + (S.matPop || ''), popClose: () => self.matPopClose(), popKind: popX && popX.kind === 'ad' ? 'Featured' : 'New in materials',
+      popGo: () => { self.setState({ matPop: null, product: 'up', view: 'network', matZoom: popX && popX.np ? { id: popX.id, n: 0, np: popX.np } : null }); },
+      zoomShow: !!Z, zoomPic: Z ? self.matPicGet(Z.id, Z.n) : '', zoomMany: !!Z && Z.np > 1, zoomLine: Z ? (Z.n + 1) + ' of ' + Z.np : '', zoomClose: () => self.setState({ matZoom: null }), zoomNext: () => self.setState({ matZoom: Object.assign({}, Z, { n: (Z.n + 1) % Z.np }) }),
       formOpen: !!S.matFormOpen, formShut: !S.matFormOpen, openForm: () => self.setState({ matFormOpen: true, matForm: Object.assign({ city: self.matCity() }, S.matForm) }), closeForm: () => self.setState({ matFormOpen: false }), send: () => self.matSend(),
-      fields: [fld('name', 'Material or product', 'Fluted charcoal panel, 8 ft × 4 in', true), fld('what', 'What it is', 'What it is made of, sizes, finishes', true), fld('use', 'Best used for', 'TV walls, ceilings; replaces veneer fluting', true),
-        fld('price', 'Price', '185'), fld('unit', 'Per', 'sqft / sheet / piece'), fld('brand', 'Brand', ''), fld('vendor', 'Shop or vendor', ''), fld('area', 'Area', 'Timber Market, Pune'), fld('phone', 'Phone', ''), fld('link', 'Link (catalogue or photo)', 'https://'), fld('till', 'Offer till (optional)', '2027-01-31')],
-      cat: F.cat || MAT_CATS[0], cats: MAT_CATS.map(c => ({ v: c, label: c })), onCat: set('cat'), fcity: F.city || this.matCity(), onFcity: set('city'),
-      mine: (S.matMine || []).map(x => row(x, 'mine')), hasMine: (S.matMine || []).length > 0,
-      admin: !!S.matAdmin, desk: desk.filter(x => x.status === 'pending').map(x => row(x, 'desk')), deskDone: desk.filter(x => x.status !== 'pending').slice(0, 20).map(x => row(x, 'desk')), deskLine: desk.filter(x => x.status === 'pending').length + ' waiting for your decision', deskEmpty: !desk.some(x => x.status === 'pending'),
+      formBtn: S.matAdmin ? 'Post an ad or a material' : 'Post a material or offer', formNote: S.matAdmin ? 'It goes to your desk first. Approve it there and choose how many times each person sees it.' : 'The AirUP team reviews every post. Everyone sees it only after it is approved.',
+      fields: [fld('name', 'Material, product or headline', 'Fluted charcoal panel, 8 ft × 4 in', true), fld('what', 'What it is', 'What it is made of, sizes, finishes', true), fld('use', 'Best used for', 'TV walls, ceilings; replaces veneer fluting', true),
+        fld('price', 'Price', '185'), fld('unit', 'Per', 'sqft / sheet / piece'), fld('brand', 'Brand', ''), fld('vendor', 'Shop or vendor', ''), fld('area', 'Area', 'Timber Market, Pune'), fld('phone', 'Phone', ''), fld('link', 'Link (catalogue or website)', 'https://'), fld('till', 'Offer till (optional)', '2027-01-31')],
+      cat: F.cat || MAT_CATS[0], cats: MAT_CATS.map(c => ({ v: c, label: c })), onCat: set('cat'), fcity: F.city || this.matCity(), onFcity: set('city'), fcities: MAT_CITIES.concat(['All India']).map(c => ({ v: c, label: c })),
+      pics: (F.pics || []).map((d, i) => ({ src: d, del: () => self.setState({ matForm: Object.assign({}, S.matForm, { pics: (F.pics || []).filter((y, j) => j !== i) }) }) })), onPics: e => self.matPickPics(e), picsLine: (F.pics || []).length ? (F.pics || []).length + ' of 3 pictures added' : 'Add up to 3 pictures', picsFull: (F.pics || []).length >= 3, picsRoom: (F.pics || []).length < 3,
+      mine: (S.matMine || []).map(x => row(x, 'mine')), hasMine: (S.matMine || []).length > 0 && !S.matAdmin,
+      admin: !!S.matAdmin, desk: desk.filter(x => x.status === 'pending').map(x => row(x, 'desk')), deskLive: desk.filter(x => x.status === 'live').slice(0, 30).map(x => row(x, 'desk')), hasDeskLive: desk.some(x => x.status === 'live'), deskLine: desk.filter(x => x.status === 'pending').length + ' waiting for your decision · ' + desk.filter(x => x.status === 'live').length + ' live', deskEmpty: !desk.some(x => x.status === 'pending'), timeOpts: [1, 2, 3, 5, 10, 20].map(n => ({ v: String(n), label: n + (n === 1 ? ' time' : ' times') })),
       pasteOpen: !!S.matPasteOpen, togglePaste: () => self.setState({ matPasteOpen: !S.matPasteOpen }), pasteTxt: S.matPasteTxt || '', onPaste: e => self.setState({ matPasteTxt: e.target.value }), paste: () => self.matPaste() };
   }
   async accessCheck() {
